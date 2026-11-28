@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261128-all-channel-bars-polish";
+  const RENDER_VER = "20261128-ls-drop-ga-trust";
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
   const CHANNEL_COLORS = {
     Search: "#c45c26",
@@ -24,6 +24,8 @@
   let cashCollectedViewYear = 2026;
   /** Cases created chart year: 2026 default · 2025 via toggle. */
   let casesCreatedViewYear = 2026;
+  /** Flat fee by lead attorney active quarter: newest quarter default. */
+  let flatFeeAttorneyQuarter = "2026-Q4";
   /** Export-backed source footnotes — file path + fields for quick re-pull. */
   const KPI_SOURCES = {
     "#01": {
@@ -124,7 +126,7 @@
     },
     "sales-cost-funnel": {
       file: "Campaign reports Jul–Nov, account_activities May–Nov, Call details (37), leads-inbox (34), Yelp Ad Analytics Jul–Nov, Engagement_overview (5) GA4 May–Sep, FindLaw INSIGHT 11/19, Contact_11-19, case_list_report (15), channelMonths, recheck 11/27/2026",
-      fields: "May–Nov on-file totals matching Net Lead Share and the Channel Activity table: Impressions 101,752 (Search 42,057, Yelp 36,751, Websites 16,401, FindLaw 6,543), Clicks 12,650 (Websites 9,911, Search 2,357, Yelp 356, FindLaw 26), Direct contacts 1,109 (LSA 542, Search 406, Websites 75, Yelp 34, FindLaw 33, Justia 19), Signed cases 168, Contracted cases 151, Trust with open values 139"
+      fields: "May–Nov on-file totals matching Net Lead Share and the Channel Activity table: Impressions 101,752 (Search 42,057, Yelp 36,751, Websites 16,401, FindLaw 6,543), Clicks 12,650 (Websites 9,911, Search 2,357, Yelp 356, FindLaw 26), Direct contacts 1,109 (LSA 542, Search 406, Websites 75, Yelp 34, FindLaw 33, Justia 19), Signed cases 168"
     },
     "dg-ctr": {
       file: "Campaign report (67) Oct 31–Nov 27 Impr, account_activities_202611 (2) Nov 1–27 clicks, Yelp Ad Analytics Nov 1–18, leads-inbox (34), recheck 11/27/2026",
@@ -296,14 +298,14 @@
       formula: "Quoted mean and Trust mean on the same Client+fee rows. Biggest opportunity = quoted mean ÷ LOE · only when n ≥ 15."
     },
     "attorney-flat-fee": {
-      title: "Flat Fee By Lead Attorney: All-Time, 672 Cases",
-      desc: "All-Time MyCase cases through 11/23/2026 grouped by Lead Attorney from case_list_report (15).csv, matching Practice Bucket Breakdown. Covers 672 total matters with 551 priced cases totaling $2,860,510 in listed flat fees. Excludes 121 cases without a listed flat fee above $0 from fee averages: 61 flat-fee at $0, 23 hourly, 23 blank fee structure, 9 pro bono, 4 contingency, and 1 mixed at $0.",
-      formula: "Average Flat Fee = Total Contracted divided by Priced Cases for each Lead Attorney. Share Of Total = attorney Total Contracted divided by $2,860,510."
+      title: "Flat Fee By Lead Attorney: Quarterly",
+      desc: "Quarterly MyCase open caseload and new cases grouped by Lead Attorney from case_list_report (15).csv across Q1 2025 through Q4 2026. Open Cases counts all assigned matters opened on or before the end of the quarter with no Closed Date on or before that date. New This Q counts cases opened inside the selected quarter. Q4 2026* is partial through 11/19/2026.",
+      formula: "Average Flat Fee = Total Contracted divided by Priced Cases among Open Cases for each Lead Attorney in the selected quarter. Share Of Total = attorney Total Contracted divided by quarter Total Contracted."
     },
     "practice-bucket-fees": {
       title: "Practice Area x Collections",
       desc: "Compares MyCase Listed Flat Fee against Total Outstanding unpaid fee across all 672 matters through 11/23/2026, sorted highest to lowest by % Of Fee. Overdue shows distinct accounts with Invoice Status = Overdue in Accounts_receivable_11-19-2026.csv matched to the 672-case list, 54 total across 56 overdue invoices; 6 older overdue AR invoices are outside the 672-case export. % Unpaid is the share of total cases with $0 net trust paid. Trust Paid Net equals Case-Link plus single-case blank-link trust credits minus client refunds and rejected eChecks.",
-      formula: "Priced / Paying / Overdue = cases with Listed Fee > $0, cases with Trust Paid Net > $0, and distinct accounts with Invoice Status = Overdue. Avg Listed Fee = Listed Fee divided by Priced cases. Total Outstanding = Listed Fee minus Trust Paid Net. Avg Paid = Trust Paid Net divided by Paying cases. % Of Fee = Trust Paid Net divided by Listed Fee. % Unpaid = cases with $0 net trust paid divided by total Cases."
+      formula: "Paying / Overdue = cases with Trust Paid Net > $0 and distinct accounts with Invoice Status = Overdue. Avg Fee = Listed Fee divided by Priced cases. Total Outstanding = Listed Fee minus Trust Paid Net. Avg Paid = Trust Paid Net divided by Paying cases. % Of Fee = Trust Paid Net divided by Listed Fee. % Unpaid = cases with $0 net trust paid divided by total Cases."
     },
     "cases-leads-spend": {
       title: "#05 Key Channel Activity",
@@ -342,8 +344,8 @@
     },
     "sales-cost-funnel": {
       title: "Sales Funnel",
-      desc: "Covers the same May through November 2026 on-file window as Net Lead Share and the Channel Activity table below. Stages show Impressions, Clicks, Direct contacts, Signed cases, Contracted cases, and Trust with open values across all channels with data on file.",
-      formula: "Impressions combine Search Ads, Yelp Ads, GA4 pav.law and ntguilt.com views through 10/01/2026, and FindLaw INSIGHT 12-month impressions through 10/31/2026. Clicks combine GA4 active users, Search Ads clicks, Yelp Ads clicks, and FindLaw directory clicks through 09/30/2026. Direct contacts sum May through November channel leads. Signed, Contracted, and Trust open sum May through November MyCase client cohorts."
+      desc: "Covers the same May through November 2026 on-file window as Net Lead Share and the Channel Activity table below. Stages show Impressions, Clicks, Direct contacts, and Signed cases across all channels with data on file.",
+      formula: "Impressions combine Search Ads, Yelp Ads, GA4 pav.law and ntguilt.com views through 10/01/2026, and FindLaw INSIGHT 12-month impressions through 10/31/2026. Clicks combine GA4 active users, Search Ads clicks, Yelp Ads clicks, and FindLaw directory clicks through 09/30/2026. Direct contacts sum May through November channel leads. Signed cases sum May through November MyCase client cohorts."
     },
     "dg-ctr": {
       title: "Digital Goal: CTR",
@@ -1086,6 +1088,137 @@
         { attorney: "Ginger Vidrine", totalCases: 10, cases: 10, total: 45500, avg: 4550 },
         { attorney: "Unassigned", totalCases: 6, cases: 4, total: 17500, avg: 4375 },
         { attorney: "Gabriel Orendain", totalCases: 1, cases: 1, total: 5000, avg: 5000 }
+      ],
+      quarters: [
+        {
+          id: "2026-Q4",
+          label: "Q4 2026*",
+          asOf: "11/19/2026",
+          window: "10/01/2026 through 11/19/2026",
+          openCases: 143,
+          newCases: 44,
+          partial: true,
+          nonPricedSummary: "9 hourly, 8 flat-fee at $0, 4 blank fee structure, 1 contingency",
+          rows: [
+            { attorney: "Andrew Brown", openCases: 53, newCases: 14, cases: 46, total: 322900, avg: 7019.57 },
+            { attorney: "Cassandra Dinaro", openCases: 43, newCases: 6, cases: 36, total: 192000, avg: 5333.33 },
+            { attorney: "Jack Strong", openCases: 46, newCases: 23, cases: 38, total: 175600, avg: 4621.05 },
+            { attorney: "Unassigned", openCases: 1, newCases: 1, cases: 1, total: 9000, avg: 9000 }
+          ]
+        },
+        {
+          id: "2026-Q3",
+          label: "Q3 2026",
+          asOf: "09/30/2026",
+          window: "07/01/2026 through 09/30/2026",
+          openCases: 145,
+          newCases: 96,
+          partial: false,
+          nonPricedSummary: "7 flat-fee at $0, 6 hourly, 3 blank fee structure, 1 contingency",
+          rows: [
+            { attorney: "Andrew Brown", openCases: 57, newCases: 39, cases: 51, total: 317000, avg: 6215.69 },
+            { attorney: "Cassandra Dinaro", openCases: 55, newCases: 35, cases: 49, total: 254000, avg: 5183.67 },
+            { attorney: "Jack Strong", openCases: 33, newCases: 21, cases: 28, total: 150300, avg: 5367.86 },
+            { attorney: "Unassigned", openCases: 0, newCases: 1, cases: 0, total: 0, avg: 0 }
+          ]
+        },
+        {
+          id: "2026-Q2",
+          label: "Q2 2026",
+          asOf: "06/30/2026",
+          window: "04/01/2026 through 06/30/2026",
+          openCases: 117,
+          newCases: 86,
+          partial: false,
+          nonPricedSummary: "5 blank fee structure, 4 flat-fee at $0, 4 hourly, 1 contingency",
+          rows: [
+            { attorney: "Andrew Brown", openCases: 54, newCases: 34, cases: 46, total: 287500, avg: 6250 },
+            { attorney: "Cassandra Dinaro", openCases: 50, newCases: 44, cases: 46, total: 243500, avg: 5293.48 },
+            { attorney: "Jack Strong", openCases: 12, newCases: 6, cases: 11, total: 63300, avg: 5754.55 },
+            { attorney: "Unassigned", openCases: 1, newCases: 2, cases: 0, total: 0, avg: 0 }
+          ]
+        },
+        {
+          id: "2026-Q1",
+          label: "Q1 2026",
+          asOf: "03/31/2026",
+          window: "01/01/2026 through 03/31/2026",
+          openCases: 109,
+          newCases: 65,
+          partial: false,
+          nonPricedSummary: "7 flat-fee at $0, 7 hourly, 3 blank fee structure, 2 contingency, 1 pro bono",
+          rows: [
+            { attorney: "Andrew Brown", openCases: 72, newCases: 49, cases: 57, total: 326250, avg: 5723.68 },
+            { attorney: "Cassandra Dinaro", openCases: 28, newCases: 15, cases: 24, total: 145750, avg: 6072.92 },
+            { attorney: "Jack Strong", openCases: 6, newCases: 1, cases: 5, total: 35000, avg: 7000 },
+            { attorney: "Admin Operations", openCases: 3, newCases: 0, cases: 3, total: 31500, avg: 10500 }
+          ]
+        },
+        {
+          id: "2025-Q4",
+          label: "Q4 2025",
+          asOf: "12/31/2025",
+          window: "10/01/2025 through 12/31/2025",
+          openCases: 87,
+          newCases: 39,
+          partial: false,
+          nonPricedSummary: "5 flat-fee at $0, 5 hourly, 3 blank fee structure, 2 pro bono, 1 contingency",
+          rows: [
+            { attorney: "Andrew Brown", openCases: 54, newCases: 29, cases: 45, total: 299300, avg: 6651.11 },
+            { attorney: "Cassandra Dinaro", openCases: 15, newCases: 9, cases: 11, total: 98500, avg: 8954.55 },
+            { attorney: "Admin Operations", openCases: 13, newCases: 1, cases: 11, total: 85000, avg: 7727.27 },
+            { attorney: "Jack Strong", openCases: 5, newCases: 0, cases: 4, total: 30500, avg: 7625 }
+          ]
+        },
+        {
+          id: "2025-Q3",
+          label: "Q3 2025",
+          asOf: "09/30/2025",
+          window: "07/01/2025 through 09/30/2025",
+          openCases: 102,
+          newCases: 48,
+          partial: false,
+          nonPricedSummary: "7 flat-fee at $0, 6 hourly, 4 blank fee structure, 1 pro bono",
+          rows: [
+            { attorney: "Andrew Brown", openCases: 69, newCases: 32, cases: 58, total: 391500, avg: 6750 },
+            { attorney: "Admin Operations", openCases: 19, newCases: 10, cases: 14, total: 101500, avg: 7250 },
+            { attorney: "Cassandra Dinaro", openCases: 8, newCases: 5, cases: 7, total: 67500, avg: 9642.86 },
+            { attorney: "Jack Strong", openCases: 5, newCases: 1, cases: 4, total: 30500, avg: 7625 },
+            { attorney: "Ginger Vidrine", openCases: 1, newCases: 0, cases: 1, total: 5500, avg: 5500 }
+          ]
+        },
+        {
+          id: "2025-Q2",
+          label: "Q2 2025",
+          asOf: "06/30/2025",
+          window: "04/01/2025 through 06/30/2025",
+          openCases: 123,
+          newCases: 79,
+          partial: false,
+          nonPricedSummary: "5 hourly, 2 flat-fee at $0, 1 blank fee structure, 1 pro bono",
+          rows: [
+            { attorney: "Andrew Brown", openCases: 98, newCases: 58, cases: 90, total: 509000, avg: 5655.56 },
+            { attorney: "Admin Operations", openCases: 9, newCases: 6, cases: 9, total: 72500, avg: 8055.56 },
+            { attorney: "Cassandra Dinaro", openCases: 3, newCases: 3, cases: 3, total: 51500, avg: 17166.67 },
+            { attorney: "Ginger Vidrine", openCases: 9, newCases: 10, cases: 9, total: 36500, avg: 4055.56 },
+            { attorney: "Jack Strong", openCases: 4, newCases: 2, cases: 3, total: 20500, avg: 6833.33 }
+          ]
+        },
+        {
+          id: "2025-Q1",
+          label: "Q1 2025",
+          asOf: "03/31/2025",
+          window: "01/01/2025 through 03/31/2025",
+          openCases: 82,
+          newCases: 65,
+          partial: false,
+          nonPricedSummary: "6 hourly, 3 flat-fee at $0, 2 blank fee structure",
+          rows: [
+            { attorney: "Andrew Brown", openCases: 77, newCases: 63, cases: 67, total: 391000, avg: 5835.82 },
+            { attorney: "Admin Operations", openCases: 3, newCases: 2, cases: 3, total: 23000, avg: 7666.67 },
+            { attorney: "Jack Strong", openCases: 2, newCases: 0, cases: 1, total: 10000, avg: 10000 }
+          ]
+        }
       ]
     },
     /* MyCase case_list_report (15).csv through 11/23/2026, active open matters (Closed Date blank and stage not Closed), aggregates only */
@@ -1617,19 +1750,19 @@
         source:
           "HubSpot Google Ads 11/20 joined to Contact_11-19-2026(1), Call details, NTGUILT form UTMs, and Leads_referral_11-27-2026",
         verifiedPaid: {
-          trustClients: 17,
-          trustSum: 62750,
+          trustClients: 18,
+          trustSum: 70250,
           mayNov2026TrustClients: 12,
           mayNov2026TrustSum: 30000,
           searchCalls: { trustClients: 8, trustSum: 33750, mayNov2026Clients: 6, mayNov2026TrustSum: 23000 },
           ntguiltPaidForms: { trustClients: 6, trustSum: 7000, mayNov2026Clients: 6, mayNov2026TrustSum: 7000 },
-          myCaseGooglePpc: { trustClients: 3, trustSum: 22000, mayNov2026Clients: 0, mayNov2026TrustSum: 0 }
+          myCaseGooglePpc: { trustClients: 3, trustSum: 22000, mayNov2026Clients: 0, mayNov2026TrustSum: 0 },
+          hubspotUnmatched: { trustClients: 1, trustSum: 7500, mayNov2026Clients: 0, mayNov2026TrustSum: 0 }
         },
         unverifiedMix: {
-          trustClients: 118,
-          trustSum: 538425,
-          myCaseAdvertisement: { trustClients: 117, trustSum: 530925, mayNov2026Clients: 44, mayNov2026TrustSum: 144600 },
-          hubspotUnmatched: { trustClients: 1, trustSum: 7500, mayNov2026Clients: 0, mayNov2026TrustSum: 0 }
+          trustClients: 117,
+          trustSum: 530925,
+          myCaseAdvertisement: { trustClients: 117, trustSum: 530925, mayNov2026Clients: 44, mayNov2026TrustSum: 144600 }
         }
       },
       organicMyCase: {
@@ -3070,6 +3203,18 @@
     ]);
   }
 
+  function chartSegmentCountClass(fill) {
+    const hex = String(fill || "").trim();
+    const h = hex.startsWith("#") ? hex.slice(1) : hex;
+    if (h.length !== 6) return "kpi-chart-segment-count";
+    const r = parseInt(h.slice(0, 2), 16);
+    const g = parseInt(h.slice(2, 4), 16);
+    const b = parseInt(h.slice(4, 6), 16);
+    if (![r, g, b].every(Number.isFinite)) return "kpi-chart-segment-count";
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return lum > 0.58 ? "kpi-chart-segment-count-dark" : "kpi-chart-segment-count";
+  }
+
   function stackedLeadsByMonthChart(months, opts) {
     const totals = months.map(m => m.segments.reduce((s, x) => s + (Number(x.count) || 0), 0));
     const rawMax = Math.max(...totals, 1);
@@ -3084,9 +3229,9 @@
       : axisMaxAboveData(rawMax * 1.06, step);
     const tickVals = [];
     for (let t = 0; t <= axisMax; t += step) tickVals.push(t);
-    const w = 640;
-    const h = 300;
-    const pad = { l: 84, r: 18, t: 34, b: 48 };
+    const w = 600;
+    const h = 296;
+    const pad = { l: 72, r: 12, t: 44, b: 42 };
     const plotW = w - pad.l - pad.r;
     const plotH = h - pad.t - pad.b;
     const slot = plotW / months.length;
@@ -3099,6 +3244,7 @@
       </g>`;
     }).join("");
     const bars = months.map((m, i) => {
+      const total = totals[i] || 0;
       const x = pad.l + i * slot + (slot - barW) / 2;
       let y = pad.t + plotH;
       const segs = m.segments.map(seg => {
@@ -3106,11 +3252,13 @@
         const hh = (plotH * count) / axisMax;
         y -= hh;
         if (!count) return "";
-        /* Only label when the segment is tall enough. tiny slices live in the table. */
-        const showLabel = hh >= 22;
-        const label = showLabel
-          ? `<text x="${x + barW / 2}" y="${y + hh / 2 + 4}" text-anchor="middle" class="kpi-chart-segment-count">${count}</text>`
-          : "";
+        let label = "";
+        if (hh >= 15) {
+          const cls = chartSegmentCountClass(seg.color);
+          label = `<text x="${x + barW / 2}" y="${y + hh / 2 + 4}" text-anchor="middle" class="${cls}">${count}</text>`;
+        } else if (hh >= 6) {
+          label = `<text x="${x + barW / 2}" y="${Math.max(pad.t + 10, y - 3)}" text-anchor="middle" class="kpi-chart-segment-count-outside">${count}</text>`;
+        }
         return `<g>
           <rect x="${x}" y="${y}" width="${barW}" height="${Math.max(hh, 0)}" fill="${seg.color}">
             <title>${escapeHtml(seg.name)}: ${count}</title>
@@ -3118,8 +3266,12 @@
           ${label}
         </g>`;
       }).join("");
+      const totalLabel = total > 0
+        ? `<text x="${x + barW / 2}" y="${chartTopAnnoY(pad.t)}" text-anchor="middle" class="kpi-chart-total">${total}</text>`
+        : "";
       return `<g>
         ${segs}
+        ${totalLabel}
         <text x="${x + barW / 2}" y="${h - 16}" text-anchor="middle" class="kpi-chart-label">${escapeHtml(m.month)}</text>
       </g>`;
     }).join("");
@@ -3799,6 +3951,74 @@
     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
   ];
 
+  function inclusiveMonthCount(startAbbrev, endAbbrev, startYear, endYear) {
+    const si = CALENDAR_MONTH_ABBREVS.indexOf(String(startAbbrev || "").replace(/\*$/, ""));
+    const ei = CALENDAR_MONTH_ABBREVS.indexOf(String(endAbbrev || "").replace(/\*$/, ""));
+    if (si < 0 || ei < 0) return null;
+    const sy = startYear != null && Number.isFinite(Number(startYear)) ? Number(startYear) : 2026;
+    const ey = endYear != null && Number.isFinite(Number(endYear)) ? Number(endYear) : 2026;
+    if (sy === ey) {
+      if (ei < si) return null;
+      return ei - si + 1;
+    }
+    return (ey - sy) * 12 + (ei - si + 1);
+  }
+
+  /** Guide Lead Source date range: Feb to Nov*, 10 mo */
+  function formatGuideMonthRange(input) {
+    const raw = String(input || "").trim();
+    if (!raw) return "—";
+    if (/, \d+ mo$/.test(raw)) return raw;
+    if (/^(All-time|2026 YTD|Paid \+ Organic|Organic)$/i.test(raw)) return raw;
+    if (/Call Details|HubSpot|paid channels|\d+ channels$/i.test(raw)) return raw;
+
+    let startPart = raw;
+    let endPart = raw;
+    if (raw.includes(" to ")) {
+      const idx = raw.indexOf(" to ");
+      startPart = raw.slice(0, idx).trim();
+      endPart = raw.slice(idx + 4).trim();
+    } else {
+      return raw;
+    }
+    const endHasStar = endPart.endsWith("*");
+    const endClean = endPart.replace(/\*$/, "").trim();
+    const startTokens = startPart.split(/\s+/);
+    let startAbbrev = startTokens[0].replace(/\*$/, "");
+    let startYear = null;
+    if (startTokens.length >= 2 && /^\d{4}$/.test(startTokens[startTokens.length - 1])) {
+      startYear = Number(startTokens[startTokens.length - 1]);
+      startAbbrev = startTokens[0].replace(/\*$/, "");
+    } else if (CALENDAR_MONTH_ABBREVS.includes(startPart.replace(/\*$/, ""))) {
+      startAbbrev = startPart.replace(/\*$/, "");
+    }
+    const endAbbrev = CALENDAR_MONTH_ABBREVS.includes(endClean)
+      ? endClean
+      : endClean.split(/\s+/)[0].replace(/\*$/, "");
+    if (!CALENDAR_MONTH_ABBREVS.includes(startAbbrev) || !CALENDAR_MONTH_ABBREVS.includes(endAbbrev)) {
+      return raw;
+    }
+    const star = endHasStar || endAbbrev === "Nov" ? "*" : "";
+    const n = inclusiveMonthCount(startAbbrev, endAbbrev, startYear, 2026);
+    const moSuffix = n != null ? (n === 1 ? ", 1 mo" : `, ${n} mo`) : "";
+    const startLabel = startYear ? `${startAbbrev} ${startYear}` : startAbbrev;
+    if (startAbbrev === endAbbrev) return `${endAbbrev}${star}${moSuffix}`;
+    return `${startLabel} to ${endAbbrev}${star}${moSuffix}`;
+  }
+
+  function formatGuideMonthRangeFromList(list) {
+    if (!list || !list.length) return "—";
+    const first = String(list[0] || "").replace(/\*$/, "");
+    const lastRaw = list[list.length - 1];
+    const last = String(lastRaw || "").replace(/\*$/, "");
+    const endStar = String(lastRaw || "").endsWith("*") || last === "Nov";
+    const n = list.length;
+    const moText = n === 1 ? "1 mo" : `${n} mo`;
+    const lastLabel = endStar ? `${last}*` : last;
+    if (first === last) return `${lastLabel}, ${moText}`;
+    return `${first} to ${lastLabel}, ${moText}`;
+  }
+
   /** Jan through endKey inclusive · calendar year order. */
   function monthsThroughYtd(endKey) {
     const end = String(endKey || "").replace(/\*$/, "");
@@ -3832,15 +4052,6 @@
       if (!label) return;
       const clean = String(label);
       if (!bucket.months.includes(clean)) bucket.months.push(clean);
-    };
-    const formatDateRange = list => {
-      if (!list || !list.length) return "—";
-      const first = list[0];
-      const last = list[list.length - 1];
-      const n = list.length;
-      const moText = n === 1 ? "1 mo" : `${n} mo`;
-      if (first === last) return `${first}, ${moText}`;
-      return `${first} to ${last}, ${moText}`;
     };
     for (const m of months) {
       const row = findCasesLeadsSpendRow(m)
@@ -3926,7 +4137,7 @@
         responses: c.responses,
         value,
         color: c.color,
-        dateRange: formatDateRange(c.months)
+        dateRange: formatGuideMonthRangeFromList(c.months)
       };
     }).filter(Boolean);
   }
@@ -4008,19 +4219,60 @@
     );
   }
 
+  function sortChannelsByCostPerLead(channels) {
+    return (channels || []).slice().sort((a, b) => {
+      const av = a.value != null && Number.isFinite(Number(a.value)) ? Number(a.value) : Infinity;
+      const bv = b.value != null && Number.isFinite(Number(b.value)) ? Number(b.value) : Infinity;
+      return av - bv;
+    });
+  }
+
   function costPerResponseDetailTable(rows) {
     const series = leadCostPerChannelSeries(rows);
     if (!series.channels.length) return "";
-    return kpiDetailTable(
-      ["Channel", "Date Range", "YTD Leads", "YTD Spend", "Cost / Lead"],
-      series.channels.map(c => [
-        `<span class="kpi-stack-swatch" style="background:${c.color}" aria-hidden="true"></span> ${escapeHtml(c.label)}`,
-        escapeHtml(c.dateRange || "—"),
-        String(c.responses),
-        fmtMoney(Number(c.spend) || 0),
-        c.value == null ? "—" : fmtMoney(c.value)
-      ])
-    );
+    return costPerResponseDetailTableFromChannels(sortChannelsByCostPerLead(series.channels));
+  }
+
+  function costPerResponseDetailTableFromChannels(channels) {
+    if (!channels || !channels.length) return "";
+    const cols = [
+      { label: "Channel", type: "text" },
+      { label: "Date Range", type: "text" },
+      { label: "YTD Leads", type: "num" },
+      { label: "YTD Spend", labelHtml: "YTD<br>Spend", type: "num" },
+      { label: "Cost / Lead", labelHtml: "Cost /<br>Lead", type: "num", initial: "ascending" }
+    ];
+    const body = channels.map(c => {
+      const spend = Number(c.spend) || 0;
+      const costSort = c.value != null && Number.isFinite(Number(c.value)) ? Number(c.value) : "";
+      const sortAttrs = [
+        `data-sort-0="${escapeHtml(c.label)}"`,
+        `data-sort-1="${escapeHtml(String(c.dateRange || ""))}"`,
+        `data-sort-2="${Number(c.responses) || 0}"`,
+        `data-sort-3="${spend}"`,
+        `data-sort-4="${costSort}"`
+      ].join(" ");
+      return `<tr ${sortAttrs}>
+        <td><span class="kpi-stack-swatch" style="background:${c.color}" aria-hidden="true"></span> ${escapeHtml(c.label)}</td>
+        <td>${escapeHtml(c.dateRange || "—")}</td>
+        <td>${String(c.responses)}</td>
+        <td class="kpi-col-spend">${fmtMoney(spend)}</td>
+        <td>${c.value == null ? "—" : fmtMoney(c.value)}</td>
+      </tr>`;
+    }).join("");
+    const headCells = cols.map((c, idx) => {
+      const sortState = c.initial || "none";
+      const ind = sortState === "descending" ? "↓" : (sortState === "ascending" ? "↑" : "↕");
+      const labelMarkup = c.labelHtml || escapeHtml(c.label);
+      const stacked = c.labelHtml ? " kpi-th-stacked" : "";
+      return `<th scope="col" class="${stacked.trim()}" aria-sort="${sortState}"><button type="button" class="kpi-sort-btn" data-sort-col="${idx}" data-sort-type="${c.type}"><span class="kpi-sort-label">${labelMarkup}</span><span class="kpi-sort-ind" aria-hidden="true">${ind}</span></button></th>`;
+    }).join("");
+    return `<div class="kpi-chart-detail">
+      <table class="kpi-table kpi-chart-table kpi-sortable-table">
+        <thead><tr>${headCells}</tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>`;
   }
 
   /** Tile-month ad media: Search + LSA + Yelp + Justia + FindLaw. Not HubSpot forms fee or digital management. */
@@ -4475,11 +4727,12 @@
   function leadSourceLeadCostYtdHtml() {
     const series = leadCostPerChannelSeries(DATA.casesLeadsSpend || []);
     if (!series.channels.length) return "";
+    const channels = sortChannelsByCostPerLead(series.channels);
     return lsCard(
       "Lead Cost Per Channel YTD",
       `<div class="ls-chart-split ls-chart-split-table-left">
-        <div class="ls-chart-desc">${costPerResponseDetailTable(DATA.casesLeadsSpend || [])}</div>
-        <div class="ls-chart-plot">${costPerResponseChart(series.channels)}</div>
+        <div class="ls-chart-desc">${costPerResponseDetailTableFromChannels(channels)}</div>
+        <div class="ls-chart-plot">${costPerResponseChart(channels)}</div>
       </div>`,
       { verified: true, asOf: "11/27/2026" }
     );
@@ -4493,9 +4746,10 @@
     if (!chart) return "";
     return lsCard(
       "Leads By Channel Per Month",
-      `<div class="ls-chart-split">
+      `<div class="ls-chart-split ls-chart-split-wide-table ls-leads-by-month-split">
         <div class="ls-chart-plot">${chart}</div>
-        <div class="ls-chart-desc">${channelsDetailTable(DATA.channels)}${sourceFootnote("#01")}</div>
+        <div class="ls-chart-desc">${channelsDetailTable(DATA.channels)}</div>
+        <div class="ls-chart-split-foot">${sourceFootnote("#01")}</div>
       </div>`,
       { verified: true, asOf: "11/27/2026" }
     );
@@ -4503,15 +4757,19 @@
 
   function costPerResponseChart(channels) {
     if (!channels || !channels.length) return "";
+    const ordered = sortChannelsByCostPerLead(channels);
     const w = 540;
     const h = 300;
     const pad = { l: 84, r: 18, t: 44, b: 48 };
     const plotW = w - pad.l - pad.r;
     const plotH = h - pad.t - pad.b;
-    const numericValues = channels
+    const numericValues = ordered
       .map(c => Number(c.value))
       .filter(value => Number.isFinite(value) && value >= 0);
-    const axisMax = chartAxisMax(numericValues, 50);
+    const dataPeak = Math.max(0, ...numericValues);
+    let axisMax = chartAxisMax(numericValues, 100);
+    if (axisMax > 600) axisMax = 600;
+    if (axisMax <= dataPeak) axisMax = chartAxisMax(numericValues, 50);
     const ticks = axisTicks(axisMax, 5).map(value => {
       const y = pad.t + plotH * (1 - value / axisMax);
       return `<g>
@@ -4519,9 +4777,9 @@
         <text x="${pad.l - 10}" y="${y + 4}" text-anchor="end" class="kpi-chart-axis">$${value}</text>
       </g>`;
     }).join("");
-    const slot = plotW / channels.length;
+    const slot = plotW / ordered.length;
     const barW = Math.min(84, slot * 0.56);
-    const bars = channels.map((c, i) => {
+    const bars = ordered.map((c, i) => {
       const numericValue = Number(c.value);
       const hasValue = c.value != null && Number.isFinite(numericValue);
       const bh = hasValue && numericValue > 0
@@ -4539,10 +4797,10 @@
         <text x="${x + barW / 2}" y="${h - 16}" text-anchor="middle" class="kpi-chart-label">${escapeHtml(c.chartLabel || c.label)}</text>
       </g>`;
     }).join("");
-    const aria = channels.map(c => `${c.label} ${c.value == null ? "unavailable" : fmtMoney(c.value)} per lead`).join(", ");
+    const aria = ordered.map(c => `${c.label} ${c.value == null ? "unavailable" : fmtMoney(c.value)} per lead`).join(", ");
     const axisTitleX = 18;
     const axisTitleY = pad.t + plotH / 2;
-    return `<svg class="kpi-chart-svg kpi-chart-svg-plot" viewBox="0 0 ${w} ${h}" role="img" aria-label="Lead Cost per Channel: ${aria}">
+    return `<svg class="kpi-chart-svg kpi-chart-svg-plot" viewBox="0 0 ${w} ${h}" role="img" aria-label="Lead Cost per Channel, lowest to highest: ${aria}">
       <rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" class="kpi-chart-plot-bg"/>
       ${ticks}${bars}
       <text x="${axisTitleX}" y="${axisTitleY}" text-anchor="middle" transform="rotate(-90 ${axisTitleX} ${axisTitleY})" class="kpi-chart-axis">Cost per lead ($)</text>
@@ -4866,8 +5124,7 @@
         spend: media ? fmtMoney(media) : "—",
         spendBasis: "May–Nov 2026 Search + LSA media",
         conversion: stepPct(cases, directKnown ? direct : null)
-      },
-      moneyStage("contracted", "Contracted cases", "#6a5acd", moneyStages.contracted, cases, moneyStages.contractedByChannel)
+      }
     ];
   }
 
@@ -5162,8 +5419,7 @@
       impr: "Impressions",
       clicks: "Clicks",
       contacts: "Direct contacts",
-      cases: "Signed",
-      contracted: "Contracted"
+      cases: "Signed"
     };
     const fmtRate = pct => {
       if (pct <= 0) return "0%";
@@ -5243,7 +5499,7 @@
     return `<section class="kpi-section kpi-section-static kpi-verified kpi-aug-updated" data-feedback-id="section-sales-funnel" data-feedback-label="Sales Funnel">
       ${statusCorner(true)}
       ${kpiHelpBtn("sales-cost-funnel")}
-      ${kpiSectionStaticHead("Sales Funnel", "Impressions, clicks, contacts, signed, contracted")}
+      ${kpiSectionStaticHead("Sales Funnel", "Impressions, clicks, contacts, signed")}
       <div class="kpi-section-body">
         <div class="data-chart-table-stack">
           ${salesCostFunnelChartBlockHtml()}
@@ -6277,7 +6533,7 @@
     const lsaMatchedTotal = (DATA.lsaMatchedCases && DATA.lsaMatchedCases.matched)
       || lsaMonths.reduce((s, r) => s + (Number(r.matches) || 0), 0);
     combinedMonthRows.push([
-      "Mar to Nov*",
+      formatGuideMonthRange("Mar to Nov*"),
       String(lsaContacts),
       String(lsaMatchedTotal),
       String(trustClientsTotal),
@@ -6304,7 +6560,7 @@
       const tr = Number(trustSum) || 0;
       return [
         label,
-        win,
+        formatGuideMonthRange(win),
         String(c),
         String(m),
         sp > 0 ? fmtMoney(sp) : "$0",
@@ -6397,7 +6653,7 @@
       0
     );
     yelpMoneyRows.push([
-      "Jun to Nov*",
+      formatGuideMonthRange("Jun to Nov*"),
       String(yelpLeadTotal),
       fmtMoney(yelpSpend),
       String(yelpMatchedTotal),
@@ -6425,7 +6681,7 @@
       ];
     });
     justiaMonthRows.push([
-      "Mar to Aug",
+      formatGuideMonthRange("Mar to Aug"),
       String(Number(justiaLast6.calls) || 0),
       String(Number(justiaLast6.emails) || Number(j.emailsLast6) || 0),
       String(justiaContacts),
@@ -6455,7 +6711,7 @@
       ];
     });
     findlawMonthRows.push([
-      "Feb to Nov*",
+      formatGuideMonthRange("Feb to Nov*"),
       String(Number(fl.callsTotal) || 29),
       String(Number(fl.emailsTotal) || 7),
       String(findlawAll2026),
@@ -6477,7 +6733,7 @@
       ${lsCard(
         "Channel Rollup: HubSpot And Directories",
         `${kpiDetailTable(
-          ["Channel", "Window", "Contacts", "Payments", "Spend", "Cost / Contact", "Trust $", "Return %"],
+          ["Channel", "Date Range", "Contacts", "Payments", "Spend", "Cost / Contact", "Trust $", "Return %"],
           channelRollupRows,
           { stackedHeads: true }
         )}`,
@@ -6574,13 +6830,62 @@
     return { pack, spend, trustTotal, costRows };
   }
 
+  function lsaMatchedQuarterKey(monthLabel) {
+    const key = String(monthLabel || "").replace(/\*$/, "");
+    if (key === "Mar") return 1;
+    if (key === "Apr" || key === "May" || key === "Jun") return 2;
+    if (key === "Jul" || key === "Aug" || key === "Sep") return 3;
+    if (key === "Oct" || key === "Nov") return 4;
+    return null;
+  }
+
+  function lsaCpaAvgPerQuarter(months) {
+    const buckets = new Map();
+    (months || []).forEach(r => {
+      const q = lsaMatchedQuarterKey(r.month);
+      if (q == null) return;
+      if (!buckets.has(q)) buckets.set(q, { spend: 0, matches: 0 });
+      const b = buckets.get(q);
+      b.spend += Number(r.spend) || 0;
+      b.matches += Number(r.matches) || 0;
+    });
+    const cpas = [];
+    [1, 2, 3, 4].forEach(q => {
+      const b = buckets.get(q);
+      if (b && b.matches > 0) cpas.push(b.spend / b.matches);
+    });
+    if (!cpas.length) return null;
+    return cpas.reduce((s, v) => s + v, 0) / cpas.length;
+  }
+
+  function lsaCpaRolling6Month(months) {
+    const window = (months || []).slice(-6);
+    const spend = window.reduce((s, r) => s + (Number(r.spend) || 0), 0);
+    const matches = window.reduce((s, r) => s + (Number(r.matches) || 0), 0);
+    if (!matches) return null;
+    return spend / matches;
+  }
+
+  function lsaCpaSummaryTilesHtml(months) {
+    const qAvg = lsaCpaAvgPerQuarter(months);
+    const roll6 = lsaCpaRolling6Month(months);
+    const qVal = qAvg != null ? fmtMoney(qAvg) : "—";
+    const rVal = roll6 != null ? fmtMoney(roll6) : "—";
+    return `<div class="kpi-goals-grid kpi-stat-grid kpi-tiles-2 ls-cpa-tile-grid">
+      ${leadSourceStatTile(qVal, "Avg Cost Per Match By Quarter", null, "lsa")}
+      ${leadSourceStatTile(rVal, "Rolling Avg, Last 6 Months", null, "lsa")}
+    </div>
+    <p class="ls-note ls-cpa-tile-note">LSA media divided by MyCase matches. Quarter tile averages Q1 through Q4 pool costs. Rolling window is the newest six months on file.</p>`;
+  }
+
   function leadSourceCostPerClientAcquisitionHtml() {
     const cpa = costPerClientAcquisitionPack();
     if (!cpa) return "";
+    const months = cpa.pack.months || [];
     return lsCard(
       "Cost Per Client Acquisition Per Month",
-      `<div class="ls-chart-split">
-        <div class="ls-chart-plot">${lsaMatchedCostBars()}</div>
+      `<div class="ls-chart-split ls-cpa-summary-split">
+        <div class="ls-chart-plot ls-cpa-tile-plot">${lsaCpaSummaryTilesHtml(months)}</div>
         <div class="ls-chart-desc">${kpiDetailTable(
           ["Month", "Matches", "Trust $", "LSA Media"],
           cpa.costRows
@@ -6696,7 +7001,7 @@
       }
       return [
         channelCell,
-        escapeHtml(window),
+        escapeHtml(formatGuideMonthRange(window)),
         volume == null ? "—" : String(volume),
         confirmed == null ? "—" : String(confirmed),
         conversionCell(confirmed, volume),
@@ -6910,7 +7215,7 @@
     return `${kpiDetailTable(
       [
         "Channel",
-        "Window",
+        "Date Range",
         "Leads / Contacts",
         "Confirmed Clients",
         "Conversion %",
@@ -6951,7 +7256,9 @@
     const gaBreak = src.googleAdsBreakdown || {};
     const gaVerified = gaBreak.verifiedPaid || {};
     const gaMixed = gaBreak.unverifiedMix || {};
-    const searchVerifiedTrust = Number(gaVerified.trustSum) || 0;
+    const gaAdvOrganicTrust = Number(gaMixed.myCaseAdvertisement && gaMixed.myCaseAdvertisement.trustSum) || 0;
+    const gaAdvOrganicClients = Number(gaMixed.myCaseAdvertisement && gaMixed.myCaseAdvertisement.trustClients) || 0;
+    const searchTotalTrust = (Number(gaVerified.trustSum) || 0) + gaAdvOrganicTrust;
     const yelpSpend = sumKey(channelStack, "yelpSpend");
     const yelpTrust = Number(
       conf.yelp && conf.yelp.trustSum != null
@@ -6986,30 +7293,78 @@
     const justiaSpend = Number((j.last6 && j.last6.spend) || 0) || (Number(j.spendMonthly) || 0) * 6;
     const justiaTrust = Number((conf.justia && conf.justia.trustSum) || 0);
 
+    const gaSearchCalls = gaVerified.searchCalls || {};
+    const gaMyCasePpc = gaVerified.myCaseGooglePpc || {};
+    const gaNtguiltForms = gaVerified.ntguiltPaidForms || {};
+    const gaUnmatched = gaVerified.hubspotUnmatched || {};
+    const mergedSearchClients =
+      (Number(gaSearchCalls.trustClients) || 0) +
+      (Number(gaMyCasePpc.trustClients) || 0) +
+      (Number(gaNtguiltForms.trustClients) || 0) +
+      (Number(gaUnmatched.trustClients) || 0);
+    const mergedSearchTrust =
+      (Number(gaSearchCalls.trustSum) || 0) +
+      (Number(gaMyCasePpc.trustSum) || 0) +
+      (Number(gaNtguiltForms.trustSum) || 0) +
+      (Number(gaUnmatched.trustSum) || 0);
     const gaSubRows = [
       {
-        name: "Search Calls, 8 clients",
-        window: "Call Details",
-        trust: Number(gaVerified.searchCalls && gaVerified.searchCalls.trustSum) || 0
+        name: "Search Calls",
+        clients: mergedSearchClients,
+        window: "Call Details + HubSpot",
+        trust: mergedSearchTrust
       },
       {
-        name: "MyCase Google PPC, 3 clients",
-        window: "Pre-May 2026",
-        trust: Number(gaVerified.myCaseGooglePpc && gaVerified.myCaseGooglePpc.trustSum) || 0
-      },
-      {
-        name: "NTGUILT Paid Forms, 6 clients",
-        window: "May to Nov*",
-        trust: Number(gaVerified.ntguiltPaidForms && gaVerified.ntguiltPaidForms.trustSum) || 0
+        name: "Advertisement/Organic*",
+        clients: gaAdvOrganicClients,
+        window: "Jul 2024 to Nov*",
+        trust: gaAdvOrganicTrust
       }
     ];
 
     const paidChannels = [
-      { name: "Google Ads Verified Paid", trust: searchVerifiedTrust, spend: searchSpend, window: "May to Nov*", subRows: gaSubRows },
-      { name: "Yelp", trust: yelpTrust, spend: yelpSpend, window: "Jun to Nov*" },
-      { name: "LSA", trust: lsaTrust, spend: lsaSpend, window: "Mar to Nov*" },
-      { name: "FindLaw", trust: findlawTrust, spend: findlawSpend, window: "May to Nov*" },
-      { name: "Justia", trust: justiaTrust, spend: justiaSpend, window: "Mar to Aug" }
+      {
+        name: "Google Ads*",
+        trust: searchTotalTrust,
+        spend: searchSpend,
+        window: "May to Nov*",
+        clients: Number(src.googleAds && src.googleAds.trustClients) || 0,
+        subRows: gaSubRows
+      },
+      {
+        name: "Yelp",
+        trust: yelpTrust,
+        spend: yelpSpend,
+        window: "Jun to Nov*",
+        clients:
+          Number(conf.yelp && conf.yelp.trustClients) ||
+          Number(src.yelp && src.yelp.trustClients) ||
+          0
+      },
+      {
+        name: "LSA",
+        trust: lsaTrust,
+        spend: lsaSpend,
+        window: "Mar to Nov*",
+        clients: Number(pack.trustClients) || Number(src.lsa && src.lsa.trustClients) || 0
+      },
+      {
+        name: "FindLaw",
+        trust: findlawTrust,
+        spend: findlawSpend,
+        window: "May to Nov*",
+        clients:
+          Number(conf.findlaw && conf.findlaw.trustClients) ||
+          Number(src.findlaw && src.findlaw.trustClients) ||
+          0
+      },
+      {
+        name: "Justia",
+        trust: justiaTrust,
+        spend: justiaSpend,
+        window: "Mar to Aug",
+        clients: Number(conf.justia && conf.justia.trustClients) || 0
+      }
     ]
       .filter(c => c.spend > 0)
       .map(c => ({ ...c, pct: Math.round(((c.trust - c.spend) / c.spend) * 100) }))
@@ -7017,35 +7372,52 @@
 
     const paidTrustTotal = paidChannels.reduce((s, c) => s + c.trust, 0);
     const paidSpendTotal = paidChannels.reduce((s, c) => s + c.spend, 0);
+    const paidClientsTotal = paidChannels.reduce((s, c) => s + (Number(c.clients) || 0), 0);
     const paidReturnLabel = paidSpendTotal > 0 ? formatRoiPct(paidTrustTotal, paidSpendTotal) : "-";
 
-    const unverifiedRows = [
+    const organicChannels = [
       {
-        name: "MyCase Advertisement Tag",
+        name: "Advertisement/Organic*",
+        trust: gaAdvOrganicTrust,
+        spend: 0,
         window: "Jul 2024 to Nov*",
-        trust: Number(gaMixed.myCaseAdvertisement && gaMixed.myCaseAdvertisement.trustSum) || 0
+        clients: gaAdvOrganicClients,
+        excludeOrganicRollup: true
       },
       {
-        name: "Google Ads Unmatched",
-        window: "Jan to Apr 2026",
-        trust: Number(gaMixed.hubspotUnmatched && gaMixed.hubspotUnmatched.trustSum) || 0
+        name: "Website Organic",
+        trust: websiteOrganicTrust + organicMyCaseTrust,
+        spend: websiteSpend,
+        window: "May to Nov*",
+        clients:
+          (Number(conf.website && conf.website.primaryIntakeTrustClients) ||
+            Number(src.websiteForm && src.websiteForm.trustClients) ||
+            0) + (Number(src.organicMyCase && src.organicMyCase.trustClients) || 0)
+      },
+      {
+        name: "Client Referral",
+        trust: clientRefTrust,
+        spend: 0,
+        window: "All-time",
+        clients: Number(src.clientReferral && src.clientReferral.trustClients) || 0
+      },
+      {
+        name: "Professional Referral",
+        trust: profRefTrust,
+        spend: 0,
+        window: "All-time",
+        clients: Number(src.professionalReferral && src.professionalReferral.trustClients) || 0
       }
-    ].filter(r => r.trust > 0);
-    const unverifiedTrustTotal = unverifiedRows.reduce((s, r) => s + r.trust, 0);
-    const unverifiedClientsTotal = Number(gaMixed.trustClients) || 0;
-
-    const organicChannels = [
-      { name: "Website Organic", trust: websiteOrganicTrust, spend: websiteSpend, window: "May to Nov*" },
-      { name: "MyCase Organic Tag", trust: organicMyCaseTrust, spend: 0, window: "Oct to Nov*" },
-      { name: "Client Referral", trust: clientRefTrust, spend: 0, window: "All-time" },
-      { name: "Professional Referral", trust: profRefTrust, spend: 0, window: "All-time" }
     ];
-    const organicTrustTotal = organicChannels.reduce((s, c) => s + c.trust, 0);
-    const organicSpendTotal = organicChannels.reduce((s, c) => s + c.spend, 0);
+    const organicRollupChannels = organicChannels.filter(c => !c.excludeOrganicRollup);
+    const organicTrustTotal = organicRollupChannels.reduce((s, c) => s + c.trust, 0);
+    const organicSpendTotal = organicRollupChannels.reduce((s, c) => s + c.spend, 0);
+    const organicClientsTotal = organicRollupChannels.reduce((s, c) => s + (Number(c.clients) || 0), 0);
     const organicReturnLabel = organicSpendTotal > 0 ? formatRoiPct(organicTrustTotal, organicSpendTotal) : "Organic";
 
     const verifiedAndOrganicTrust = paidTrustTotal + organicTrustTotal;
     const totalTrackedSpend = paidSpendTotal + organicSpendTotal;
+    const blendedClientsTotal = paidClientsTotal + organicClientsTotal;
     const blendedReturn = totalTrackedSpend > 0 ? formatRoiPct(verifiedAndOrganicTrust, totalTrackedSpend) : "-";
 
     const pctClamped = Math.max(0, Math.min(100, Number(pct) || 0));
@@ -7056,33 +7428,34 @@
         ? `<td class="ls-return-pct kpi-negative-value">${pctText} Loss</td>`
         : `<td class="ls-return-pct">${pctText}</td>`;
     };
+    const renderClientsCell = (n, { sub = false } = {}) => {
+      const cls = sub ? "ls-return-clients ls-return-sub-clients" : "ls-return-clients";
+      if (n == null || n === "") {
+        return `<td class="${cls} ls-return-muted">—</td>`;
+      }
+      return `<td class="${cls}">${Number(n).toLocaleString("en-US")}</td>`;
+    };
 
     const paidRowsHtml = paidChannels.map(c => {
       const tip = `${c.name}: ${fmtMoney(c.trust)} Trust on ${fmtMoney(c.spend)} spend, ${c.window}`;
       const mainRow = `<tr class="ls-return-row" title="${escapeHtml(tip)}">
         <td class="ls-return-ch">${escapeHtml(c.name)}</td>
-        <td class="ls-return-win">${escapeHtml(c.window)}</td>
+        ${renderClientsCell(c.clients)}
+        <td class="ls-return-win">${escapeHtml(formatGuideMonthRange(c.window))}</td>
         <td class="ls-return-money">${escapeHtml(fmtMoney(c.trust))}</td>
         <td class="ls-return-money">${escapeHtml(fmtMoney(c.spend))}</td>
         ${renderPctCell(c.pct)}
       </tr>`;
       const subsHtml = (c.subRows || []).map(sr => `<tr class="ls-return-row ls-return-sub">
         <td class="ls-return-ch">${escapeHtml(sr.name)}</td>
-        <td class="ls-return-win">${escapeHtml(sr.window)}</td>
+        ${renderClientsCell(sr.clients, { sub: true })}
+        <td class="ls-return-win">${escapeHtml(formatGuideMonthRange(sr.window))}</td>
         <td class="ls-return-money">${escapeHtml(fmtMoney(sr.trust))}</td>
         <td class="ls-return-money">-</td>
         <td class="ls-return-pct">-</td>
       </tr>`).join("");
       return mainRow + subsHtml;
     }).join("");
-
-    const unverifiedRowsHtml = unverifiedRows.map(r => `<tr class="ls-return-row">
-      <td class="ls-return-ch">${escapeHtml(r.name)}</td>
-      <td class="ls-return-win">${escapeHtml(r.window)}</td>
-      <td class="ls-return-money">${escapeHtml(fmtMoney(r.trust))}</td>
-      <td class="ls-return-money ls-return-muted">Unallocated</td>
-      <td class="ls-return-pct ls-return-muted">Mixed</td>
-    </tr>`).join("");
 
     const organicRowsHtml = organicChannels.map(c => {
       const hasSpend = c.spend > 0;
@@ -7092,7 +7465,8 @@
         : `<td class="ls-return-pct ls-return-organic">Organic</td>`;
       return `<tr class="ls-return-row">
         <td class="ls-return-ch">${escapeHtml(c.name)}</td>
-        <td class="ls-return-win">${escapeHtml(c.window)}</td>
+        ${renderClientsCell(c.clients)}
+        <td class="ls-return-win">${escapeHtml(formatGuideMonthRange(c.window))}</td>
         <td class="ls-return-money">${escapeHtml(fmtMoney(c.trust))}</td>
         <td class="ls-return-money">${escapeHtml(fmtMoney(c.spend))}</td>
         ${pctCell}
@@ -7117,39 +7491,41 @@
       "Trust Return By Channel",
       `<div class="ls-return-table-wrap">
         <table class="ls-return-list ls-return-table" aria-label="Trust return by advertising and organic channel">
+          <colgroup>
+            <col class="ls-return-col-channel" />
+            <col class="ls-return-col-clients" />
+            <col class="ls-return-col-window" />
+            <col class="ls-return-col-money" />
+            <col class="ls-return-col-money" />
+            <col class="ls-return-col-return" />
+          </colgroup>
           <thead>
             <tr class="ls-return-head">
-              <th scope="col" class="ls-return-ch">Channel</th>
-              <th scope="col" class="ls-return-win">Window</th>
-              <th scope="col" class="ls-return-money">Trust Balance</th>
-              <th scope="col" class="ls-return-money">Spend</th>
-              <th scope="col" class="ls-return-pct">Return</th>
+              <th scope="col" class="ls-return-th-channel">Channel</th>
+              <th scope="col" class="ls-return-th-clients">Clients</th>
+              <th scope="col" class="ls-return-th-window">Date Range</th>
+              <th scope="col" class="ls-return-th-money">Trust Balance</th>
+              <th scope="col" class="ls-return-th-money">Spend</th>
+              <th scope="col" class="ls-return-th-return">Return</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="ls-return-group-row"><th colspan="5" scope="colgroup">Paid Advertising</th></tr>
+            <tr class="ls-return-group-row"><th colspan="6" scope="colgroup">Paid Advertising</th></tr>
             ${paidRowsHtml}
             <tr class="ls-return-subtotal">
               <td class="ls-return-ch">Paid Advertising Subtotal</td>
+              ${renderClientsCell(paidClientsTotal)}
               <td class="ls-return-win">${paidChannels.length} paid channels</td>
               <td class="ls-return-money">${escapeHtml(fmtMoney(paidTrustTotal))}</td>
               <td class="ls-return-money">${escapeHtml(fmtMoney(paidSpendTotal))}</td>
               <td class="ls-return-pct">${escapeHtml(paidReturnLabel)}</td>
             </tr>
-            <tr class="ls-return-group-row"><th colspan="5" scope="colgroup">Unverified Advertising Or Organic Mix</th></tr>
-            ${unverifiedRowsHtml}
-            <tr class="ls-return-subtotal">
-              <td class="ls-return-ch">Unverified Mix Subtotal</td>
-              <td class="ls-return-win">${unverifiedClientsTotal.toLocaleString("en-US")} clients</td>
-              <td class="ls-return-money">${escapeHtml(fmtMoney(unverifiedTrustTotal))}</td>
-              <td class="ls-return-money ls-return-muted">-</td>
-              <td class="ls-return-pct ls-return-muted">Mixed</td>
-            </tr>
-            <tr class="ls-return-group-row"><th colspan="5" scope="colgroup">Organic And Referral Channels</th></tr>
+            <tr class="ls-return-group-row"><th colspan="6" scope="colgroup">Organic And Referral Channels</th></tr>
             ${organicRowsHtml}
             <tr class="ls-return-subtotal">
               <td class="ls-return-ch">Organic And Referral Subtotal</td>
-              <td class="ls-return-win">${organicChannels.length} channels</td>
+              ${renderClientsCell(organicClientsTotal)}
+              <td class="ls-return-win">${organicRollupChannels.length} channels</td>
               <td class="ls-return-money">${escapeHtml(fmtMoney(organicTrustTotal))}</td>
               <td class="ls-return-money">${escapeHtml(fmtMoney(organicSpendTotal))}</td>
               <td class="ls-return-pct">${escapeHtml(organicReturnLabel)}</td>
@@ -7158,13 +7534,15 @@
           <tfoot>
             <tr class="ls-return-total">
               <td class="ls-return-ch">Blended Total</td>
-              <td class="ls-return-win">Verified Paid + Organic</td>
+              ${renderClientsCell(blendedClientsTotal)}
+              <td class="ls-return-win">Paid + Organic</td>
               <td class="ls-return-money">${escapeHtml(fmtMoney(verifiedAndOrganicTrust))}</td>
               <td class="ls-return-money">${escapeHtml(fmtMoney(totalTrackedSpend))}</td>
               <td class="ls-return-pct">${escapeHtml(blendedReturn)}</td>
             </tr>
           </tfoot>
         </table>
+        <p class="ls-note">*Mixed categories: Google Ads*, Advertisement/Organic*, and the MyCase catchall for advertising, organic, and generic advertisement. Verified paid Search and HubSpot paths are shown with that catchall bucket. Historical tagging did not separate paid Google Ads, organic, and the catchall cleanly. Advertisement/Organic* under Organic And Referral is a display duplicate and is excluded from the organic subtotal.</p>
       </div>`
     );
 
@@ -7214,7 +7592,7 @@
       return row;
     });
     const totalRow = [
-      escapeHtml(cfg.periodLabel || "Total"),
+      escapeHtml(formatGuideMonthRange(cfg.periodLabel || "Total")),
       String(totalLeads),
       String(totalMatches),
       String(totalTrustN)
@@ -7278,40 +7656,8 @@
   function leadSourceSectionHtml() {
     const pack = DATA.lsaMatchedCases;
     if (!pack || !pack.months || !pack.months.length) return "";
-    const months = pack.months;
-    const totalSpend = months.reduce((s, r) => s + (Number(r.spend) || 0), 0);
-    const totalLeads = months.reduce((s, r) => s + (Number(r.leads) || 0), 0);
-    const trustSum = pack.trustSum || months.reduce((s, r) => s + (Number(r.trustSum) || 0), 0);
-    const returnPct = spend => formatRoiPct(trustSum, spend);
-    const monthReturn = r => formatRoiPct(r && r.trustSum, r && r.spend);
-    const detailRows = months.slice().reverse().map(r => {
-      const confirmed = r.trustN != null ? Number(r.trustN) : Number(r.clients) || 0;
-      const spend = Number(r.spend) || 0;
-      const costClient = confirmed > 0 ? fmtMoney(spend / confirmed) : "—";
-      return [
-        escapeHtml(r.month),
-        String(r.leads || 0),
-        String(r.matches || 0),
-        String(confirmed),
-        costClient,
-        fmtMoney(spend),
-        r.trustSum ? fmtMoney(r.trustSum) : "—",
-        monthReturn(r)
-      ];
-    });
-    const totalTrustN = pack.trustClients || months.reduce((s, r) => s + (Number(r.trustN) || 0), 0);
-    detailRows.push([
-      "Mar to Nov*",
-      String(totalLeads),
-      String(pack.matched || 0),
-      String(totalTrustN),
-      totalTrustN > 0 ? fmtMoney(totalSpend / totalTrustN) : "—",
-      fmtMoney(totalSpend),
-      fmtMoney(trustSum),
-      returnPct(totalSpend)
-    ]);
     const chMonthly = DATA.channelMonthlyTrust || {};
-    const channelDualCardsHtml = ["googleAds", "website", "yelp", "findlaw", "justia"]
+    const channelDualCardsHtml = ["website", "yelp", "findlaw", "justia"]
       .map(k => leadSourceChannelDualCardHtml(chMonthly[k]))
       .join("");
     const directory = leadSourceDirectorySectionHtml() || { summaryTilesHtml: "", cardsHtml: "" };
@@ -7321,27 +7667,6 @@
         ${leadSourceLeadCostYtdHtml()}
         ${leadSourceLeadsByChannelHtml()}
         ${leadSourceCostPerClientAcquisitionHtml()}
-        ${lsCard(
-          "LSA Leads And Trust Balance",
-          `<div class="ls-chart-plot">
-              ${leadSourceDualChart(months)}
-            </div>
-            ${kpiDetailTable(
-              [
-                "Month",
-                "LSA Leads",
-                "Matches",
-                "Payments",
-                "Cost / Client",
-                "Monthly Cost",
-                "Trust $",
-                "Return %"
-              ],
-              detailRows,
-              { stackedHeads: true }
-            )}`,
-          { draftLabel: "HubSpot Integration Build", asOf: "11/27/2026" }
-        )}
         ${channelDualCardsHtml}
         ${leadSourceLsaMoneyCardsHtml(pack)}
         <div data-feedback-id="section-lead-source-directories" data-feedback-label="Lead Source directories">
@@ -7357,6 +7682,7 @@
     el.innerHTML = leadSourceSectionHtml();
     el.dataset.rendered = RENDER_VER;
     bindKpiInteractions(el);
+    bindDashboardInteractions(el);
     dispatchRendered(el, "leadsource");
   }
 
@@ -7497,7 +7823,6 @@
         <div class="data-chart-table-stack">
           ${chartBlock({
             helpId: "cash-collected",
-            title: "Monthly Revenue",
             chart: cashCollectedChart(chartRows),
             legend: `<ul class="kpi-stack-legend" aria-label="Cash chart marks">
               <li><span class="kpi-stack-swatch" style="background:#5c4f45" aria-hidden="true"></span><span>Revenue</span></li>
@@ -7568,7 +7893,13 @@
         );
         return [
           `<span class="kpi-stack-swatch" style="background:${k.color}" aria-hidden="true"></span> ${escapeHtml(k.name)}`,
-          ...vals.map(String)
+          ...vals.map((v, i) => {
+            const cell = channelLeadMomCell(v, i > 0 ? vals[i - 1] : null);
+            const count = Number(v) || 0;
+            const title = ` title="${count} leads"`;
+            if (cell === "—") return `<span class="kpi-channel-mom-na"${title}>—</span>`;
+            return `<span${title}>${cell}</span>`;
+          })
         ];
       });
       const totals = months.map(m =>
@@ -7581,11 +7912,17 @@
       );
       rows.push([
         '<span class="kpi-table-total">Total</span>',
-        ...totals.map(t => `<span class="kpi-table-total">${t}</span>`)
+        ...totals.map((t, i) => {
+          const cell = channelLeadMomCell(t, i > 0 ? totals[i - 1] : null);
+          const title = ` title="${t} leads"`;
+          if (cell === "—") return `<span class="kpi-table-total kpi-channel-mom-na"${title}>—</span>`;
+          return `<span class="kpi-table-total"${title}>${cell}</span>`;
+        })
       ]);
       return kpiDetailTable(
         ["Lead type", ...monthLabels],
-        rows
+        rows,
+        { stackedHeads: true }
       );
     }
     return stackedSeriesDetailTable(channels, { firstCol: "Lead type" });
@@ -7894,6 +8231,18 @@
     return `<span class="kpi-mom-change ${tone}"><span class="kpi-mom-arrow" aria-hidden="true">${arrow}</span><span class="kpi-mom-pct">${escapeHtml(val)}</span></span>`;
   }
 
+  function channelLeadMomCell(curr, prior) {
+    if (prior == null) return "—";
+    const c = Number(curr) || 0;
+    const p = Number(prior);
+    if (!Number(p)) {
+      if (!c) return momChangeHtml("0%") || "—";
+      return momChangeHtml("+100%") || "—";
+    }
+    const label = momPct(c, p);
+    return label ? momChangeHtml(label) || "—" : "—";
+  }
+
   function metricWithDeltaHtml(mainHtml, mom) {
     const delta = momChangeHtml(mom);
     /* Always wrap so Monthly KPI plot panels can center the value under a pinned title. */
@@ -8007,6 +8356,36 @@
 
   const SUCCESS_GAUGE = { pale: "#b7e4d2", mid: "#4fb58f", dark: "#1f8a65" };
   const PROGRESS_GAUGE = { red: "#cf2d56", mid: "#eab308", green: "#1f8a65" };
+
+  function heatHexChannels(hex) {
+    const h = String(hex || "").replace("#", "");
+    if (h.length !== 6) return [0, 0, 0];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+
+  function lerpHeatHex(fromHex, toHex, t) {
+    const clamp = Math.max(0, Math.min(1, t));
+    const a = heatHexChannels(fromHex);
+    const b = heatHexChannels(toHex);
+    const mix = (i) => Math.round(a[i] + (b[i] - a[i]) * clamp);
+    return `#${[mix(0), mix(1), mix(2)].map(n => n.toString(16).padStart(2, "0")).join("")}`;
+  }
+
+  /** Cold red at 0% realization, warm yellow mid, hot green at 100%. */
+  function feeRealizationHeatStyle(ratio) {
+    if (ratio == null || !Number.isFinite(ratio)) return "";
+    const t = Math.max(0, Math.min(1, Number(ratio)));
+    const fg = t <= 0.5
+      ? lerpHeatHex(PROGRESS_GAUGE.red, PROGRESS_GAUGE.mid, t / 0.5)
+      : lerpHeatHex(PROGRESS_GAUGE.mid, PROGRESS_GAUGE.green, (t - 0.5) / 0.5);
+    return `color:${fg};background:color-mix(in srgb, ${fg} 20%, var(--gg-paper, #fffcf7))`;
+  }
+
+  function practiceBucketFeePctCell(ratio, pctText) {
+    if (ratio == null || !Number.isFinite(ratio)) return pctText;
+    const style = feeRealizationHeatStyle(ratio);
+    return `<span class="kpi-fee-pct-heat"${style ? ` style="${style}"` : ""}>${pctText}</span>`;
+  }
 
   function halfMoonGauge(pct, gradId, options) {
     const opts = options || {};
@@ -9479,12 +9858,27 @@
     });
   }
 
+  function setFlatFeeAttorneyQuarter(qId) {
+    const quarters = Array.isArray((DATA.flatFeeByAttorney || {}).quarters) ? DATA.flatFeeByAttorney.quarters : [];
+    if (!quarters.some(q => q.id === qId)) return;
+    if (flatFeeAttorneyQuarter === qId) return;
+    flatFeeAttorneyQuarter = qId;
+    const el = document.getElementById("kpi-report-data");
+    if (el) renderData(el, { force: true });
+  }
+
   function flatFeeByAttorneyCardHtml() {
     const pack = DATA.flatFeeByAttorney || {};
-    const rows = Array.isArray(pack.rows) ? pack.rows : [];
+    const quarters = Array.isArray(pack.quarters) ? pack.quarters : [];
+    const activeQ = quarters.find(q => q.id === flatFeeAttorneyQuarter) || quarters[0] || null;
+    const view = activeQ || pack;
+    const rows = Array.isArray(view.rows) ? view.rows : [];
     if (!rows.length) return "";
-    const hasTotalCases = rows.some(r => r.totalCases != null);
-    const totalAllCases = rows.reduce((sum, r) => sum + (Number(r.totalCases != null ? r.totalCases : r.cases) || 0), 0);
+    const isOpenView = rows.some(r => r.openCases != null);
+    const hasNewCol = rows.some(r => r.newCases != null);
+    const hasTotalCases = isOpenView || rows.some(r => r.totalCases != null);
+    const totalAllCases = rows.reduce((sum, r) => sum + (Number(r.openCases != null ? r.openCases : (r.totalCases != null ? r.totalCases : r.cases)) || 0), 0);
+    const totalNewCases = rows.reduce((sum, r) => sum + (Number(r.newCases) || 0), 0);
     const totalCases = rows.reduce((sum, r) => sum + (Number(r.cases) || 0), 0);
     const totalFees = rows.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
     const overallAvg = totalCases > 0 ? totalFees / totalCases : 0;
@@ -9494,38 +9888,55 @@
     });
     const body = rows.map(r => {
       const share = totalFees > 0 ? `${((Number(r.total) / totalFees) * 100).toFixed(1)}%` : "0%";
-      const allCell = hasTotalCases ? `<td>${Number(r.totalCases) || 0}</td>` : "";
-      return `<tr><td>${escapeHtml(r.attorney)}</td>${allCell}<td>${r.cases}</td><td>${fmtMoney(r.total)}</td><td>${fmtExact(r.avg)}</td><td>${share}</td></tr>`;
+      const openVal = Number(r.openCases != null ? r.openCases : r.totalCases) || 0;
+      const allCell = hasTotalCases ? `<td>${openVal}</td>` : "";
+      const newCell = hasNewCol ? `<td>${Number(r.newCases) || 0}</td>` : "";
+      return `<tr><td>${escapeHtml(r.attorney)}</td>${allCell}${newCell}<td>${r.cases}</td><td>${fmtMoney(r.total)}</td><td>${fmtExact(r.avg)}</td><td>${share}</td></tr>`;
     }).join("");
     const totalAllCell = hasTotalCases ? `<td>${totalAllCases}</td>` : "";
-    const totalRow = `<tr class="kpi-table-total"><td>Total</td>${totalAllCell}<td>${totalCases}</td><td>${fmtMoney(totalFees)}</td><td>${fmtExact(overallAvg)}</td><td>100%</td></tr>`;
-    const nonPricedCount = Math.max(0, (pack.openedCases || totalAllCases) - totalCases);
+    const totalNewCell = hasNewCol ? `<td>${totalNewCases}</td>` : "";
+    const totalRow = `<tr class="kpi-table-total"><td>Total</td>${totalAllCell}${totalNewCell}<td>${totalCases}</td><td>${fmtMoney(totalFees)}</td><td>${fmtExact(overallAvg)}</td><td>100%</td></tr>`;
+    const baseCases = view.openCases != null ? view.openCases : (view.openedCases || totalAllCases);
+    const nonPricedCount = Math.max(0, baseCases - totalCases);
     const noteParts = [];
-    if (pack.window) {
-      noteParts.push(`Source: MyCase case_list_report 15 exported 11/23/2026, open dates ${pack.window}.`);
+    if (isOpenView && view.asOf) {
+      noteParts.push(`Source: MyCase case_list_report 15 exported 11/23/2026. Open Cases includes all assigned matters opened on or before ${view.asOf} with no Closed Date on or before ${view.asOf}. New This Q counts cases opened ${view.window}.`);
+    } else if (view.window) {
+      noteParts.push(`Source: MyCase case_list_report 15 exported 11/23/2026, open dates ${view.window}.`);
     }
-    if (pack.nonPricedSummary) {
-      noteParts.push(`Excludes ${nonPricedCount} cases without a listed flat fee above $0 from fee averages: ${pack.nonPricedSummary}.`);
-    } else if (pack.window) {
-      noteParts.push(`Excludes ${pack.hourlyCases || 0} hourly cases and ${pack.blankFeeCases || 0} case without a fee structure out of ${pack.openedCases || totalCases} opened cases.`);
+    if (view.partial) {
+      noteParts.push("Partial quarter through 11/19/2026.");
     }
-    if (pack.ytd2026Summary) {
-      noteParts.push(pack.ytd2026Summary);
+    if (view.nonPricedSummary && nonPricedCount > 0) {
+      noteParts.push(`Excludes ${nonPricedCount} open cases without a listed flat fee above $0 from fee averages: ${view.nonPricedSummary}.`);
     }
     const noteText = noteParts.join(" ");
     const noteHtml = noteText ? `<p class="kpi-table-note">${escapeHtml(noteText)}</p>` : "";
-    const totalCasesHead = hasTotalCases ? `<th scope="col">Total Cases</th>` : "";
-    const pricedHead = hasTotalCases ? "Priced Cases" : "Flat-Fee Cases";
+    const pillsHtml = quarters.length
+      ? `<div class="kpi-report-pills kpi-attorney-quarter-pills" role="group" aria-label="Flat fee quarter">${quarters.map(q => {
+          const on = activeQ && q.id === activeQ.id;
+          return `<button type="button" class="kpi-report-pill${on ? " is-active" : ""}" data-attorney-quarter="${escapeHtml(q.id)}" aria-pressed="${on ? "true" : "false"}">${escapeHtml(q.label)}</button>`;
+        }).join("")}</div>`
+      : "";
+    const totalCasesHead = hasTotalCases
+      ? `<th scope="col">${isOpenView ? "Open<br>Cases" : "Total<br>Cases"}</th>`
+      : "";
+    const newCasesHead = hasNewCol ? `<th scope="col">New<br>This Q</th>` : "";
+    const pricedHead = hasTotalCases ? "Priced<br>Cases" : "Flat-Fee<br>Cases";
     const table = `<div class="kpi-chart-detail">
-      <table class="kpi-table kpi-chart-table">
-        <thead><tr><th scope="col">Lead Attorney</th>${totalCasesHead}<th scope="col">${pricedHead}</th><th scope="col">Total Contracted</th><th scope="col">Average Flat Fee</th><th scope="col">Share Of Total</th></tr></thead>
+      ${pillsHtml}
+      <table class="kpi-table kpi-chart-table kpi-table-stacked-heads">
+        <thead><tr><th scope="col">Lead Attorney</th>${totalCasesHead}${newCasesHead}<th scope="col">${pricedHead}</th><th scope="col">Total<br>Contracted</th><th scope="col">Average<br>Flat Fee</th><th scope="col">Share<br>Of Total</th></tr></thead>
         <tbody>${body}${totalRow}</tbody>
       </table>
       ${noteHtml}
     </div>`;
+    const titleSuffix = activeQ
+      ? `${activeQ.label}, ${totalAllCases} Open Cases`
+      : (pack.label || "");
     /* No card corner: Cases and Fees section already carries the one WIP mark. */
     return chartBlock({
-      title: pack.label ? `Flat Fee By Lead Attorney: ${pack.label}` : "Flat Fee By Lead Attorney",
+      title: titleSuffix ? `Flat Fee By Lead Attorney: ${titleSuffix}` : "Flat Fee By Lead Attorney",
       focus: "attorney-flat-fee",
       helpId: "attorney-flat-fee",
       table
@@ -9572,51 +9983,47 @@
       const avgPaid = paying > 0 ? fmtMoney(Math.round(net / paying)) : "$0";
       const ratio = fee > 0 ? net / fee : null;
       const pctText = fmtPct(net, fee);
-      let pctCell = pctText;
-      if (ratio != null && ratio >= 0.8) {
-        pctCell = `<span style="color:#1f8a65">${pctText} High</span>`;
-      } else if (ratio != null && ratio < 0.5) {
-        pctCell = `<span class="kpi-negative-value">${pctText} Low</span>`;
-      }
+      const pctCell = practiceBucketFeePctCell(ratio, pctText);
       const overdueHtml = overdue > 0 ? `<span class="kpi-negative-value">${overdue}</span>` : String(overdue);
-      const pricedPayingOverdueSort = overdue + paying / 100000 + priced / 10000000;
+      const payingOverdueSort = overdue + paying / 100000;
       const sortAttrs = [
         `data-sort-0="${escapeHtml(String(r.area || ""))}"`,
         `data-sort-1="${cases}"`,
-        `data-sort-2="${pricedPayingOverdueSort}"`,
+        `data-sort-2="${payingOverdueSort}"`,
         `data-sort-3="${unpaidRate}"`,
-        `data-sort-4="${fee}"`,
-        `data-sort-5="${outstanding}"`,
-        `data-sort-6="${avgFeeVal}"`,
-        `data-sort-7="${avgPaidVal}"`,
-        `data-sort-8="${ratio != null ? ratio : ""}"`,
-        `data-sort-9="${bal}"`
+        `data-sort-4="${avgFeeVal}"`,
+        `data-sort-5="${avgPaidVal}"`,
+        `data-sort-6="${ratio != null ? ratio : ""}"`,
+        `data-sort-7="${bal}"`,
+        `data-sort-8="${outstanding}"`
       ].join(" ");
-      return `<tr ${sortAttrs}><td>${escapeHtml(r.area)}</td><td>${cases}</td><td>${priced} / ${paying} / ${overdueHtml}</td><td>${fmtPct(unpaid, cases)}</td><td>${fmtMoney(fee)}</td><td>${fmtMoney(outstanding)}</td><td>${avgFee}</td><td>${avgPaid}</td><td>${pctCell}</td><td>${fmtMoney(bal)}</td></tr>`;
+      return `<tr ${sortAttrs}><td>${escapeHtml(r.area)}</td><td>${cases}</td><td>${paying} / ${overdueHtml}</td><td>${fmtPct(unpaid, cases)}</td><td>${avgFee}</td><td>${avgPaid}</td><td>${pctCell}</td><td>${fmtMoney(bal)}</td><td>${fmtMoney(outstanding)}</td></tr>`;
     }).join("");
     const totUnpaid = Math.max(0, totCases - totPaying);
     const totAvgFee = totPriced > 0 ? fmtMoney(Math.round(totFee / totPriced)) : "$0";
     const totAvgPaid = totPaying > 0 ? fmtMoney(Math.round(totNet / totPaying)) : "$0";
     const totOverdueHtml = totOverdue > 0 ? `<span class="kpi-negative-value">${totOverdue}</span>` : String(totOverdue);
-    const totalRow = `<tr class="kpi-table-total"><td>Total</td><td>${totCases}</td><td>${totPriced} / ${totPaying} / ${totOverdueHtml}</td><td>${fmtPct(totUnpaid, totCases)}</td><td>${fmtMoney(totFee)}</td><td>${fmtMoney(totOutstanding)}</td><td>${totAvgFee}</td><td>${totAvgPaid}</td><td>${fmtPct(totNet, totFee)}</td><td>${fmtMoney(totBal)}</td></tr>`;
-    const noteText = "Source: MyCase case_list_report 15 and ledger_account_activity_report 29 through 11/23/2026, plus Accounts_receivable_11-19-2026 for Overdue accounts. Overdue counts distinct accounts with Invoice Status Overdue matched to the 672 cases, 54 total across 56 overdue invoices; 6 older overdue AR invoices outside the 672-case export sit outside bucket totals. % Unpaid is the share of total cases with $0 net trust paid. Total Outstanding equals Listed Fee minus net trust paid, where net trust paid is Case-Link plus single-case blank-link trust credits minus client refunds and rejected eChecks. Multi-case blank-link deposits of $59,730 and unmatched legacy or third-party contacts of $92,765 stay outside case totals. Rows at 80% or higher show green High; rows below 50% show red Low.";
+    const totFeeRatio = totFee > 0 ? totNet / totFee : null;
+    const totPctText = fmtPct(totNet, totFee);
+    const totPctCell = practiceBucketFeePctCell(totFeeRatio, totPctText);
+    const totalRow = `<tr class="kpi-table-total"><td>Total</td><td>${totCases}</td><td>${totPaying} / ${totOverdueHtml}</td><td>${fmtPct(totUnpaid, totCases)}</td><td>${totAvgFee}</td><td>${totAvgPaid}</td><td>${totPctCell}</td><td>${fmtMoney(totBal)}</td><td>${fmtMoney(totOutstanding)}</td></tr>`;
+    const noteText = "Source: MyCase case_list_report 15 and ledger_account_activity_report 29 through 11/23/2026, plus Accounts_receivable_11-19-2026 for Overdue accounts. Overdue counts distinct accounts with Invoice Status Overdue matched to the 672 cases, 54 total across 56 overdue invoices; 6 older overdue AR invoices outside the 672-case export sit outside bucket totals. % Unpaid is the share of total cases with $0 net trust paid. Total Outstanding equals Listed Fee minus net trust paid, where net trust paid is Case-Link plus single-case blank-link trust credits minus client refunds and rejected eChecks. Multi-case blank-link deposits of $59,730 and unmatched legacy or third-party contacts of $92,765 stay outside case totals. % Of Fee uses a cold-to-hot scale from red through yellow to green.";
     const cols = [
       { label: "Practice Area", type: "text" },
       { label: "Cases", type: "num" },
-      { label: "Priced / Paying / Overdue", labelHtml: `Priced / Paying / <span class="kpi-negative-value">Overdue</span>`, type: "num" },
-      { label: "% Unpaid", type: "num" },
-      { label: "Listed Fee", type: "num" },
-      { label: "Total Outstanding", type: "num" },
-      { label: "Avg Listed Fee", type: "num" },
-      { label: "Avg Paid", type: "num" },
-      { label: "% Of Fee", type: "num", initial: "descending" },
-      { label: "Trust Balance", type: "num" }
+      { label: "Paying / Overdue", labelHtml: `Paying /<br><span class="kpi-negative-value">Overdue</span>`, type: "num" },
+      { label: "% Unpaid", labelHtml: `%<br>Unpaid`, type: "num" },
+      { label: "Avg Fee", labelHtml: `Avg<br>Fee`, type: "num" },
+      { label: "Avg Paid", labelHtml: `Avg<br>Paid`, type: "num" },
+      { label: "% Of Fee", labelHtml: `% Of<br>Fee`, type: "num", initial: "descending" },
+      { label: "Trust Balance", labelHtml: `Trust<br>Balance`, type: "num" },
+      { label: "Total Outstanding", labelHtml: `Total<br>Outstanding`, type: "num" }
     ];
     const headCells = cols.map((c, idx) => {
       const sortState = c.initial || "none";
       const ind = sortState === "descending" ? "↓" : (sortState === "ascending" ? "↑" : "↕");
       const labelMarkup = c.labelHtml || escapeHtml(c.label);
-      return `<th scope="col" aria-sort="${sortState}"><button type="button" class="kpi-sort-btn" data-sort-col="${idx}" data-sort-type="${c.type}">${labelMarkup}<span class="kpi-sort-ind" aria-hidden="true">${ind}</span></button></th>`;
+      return `<th scope="col" aria-sort="${sortState}"><button type="button" class="kpi-sort-btn" data-sort-col="${idx}" data-sort-type="${c.type}"><span class="kpi-sort-label">${labelMarkup}</span><span class="kpi-sort-ind" aria-hidden="true">${ind}</span></button></th>`;
     }).join("");
     const table = `<div class="kpi-chart-detail">
       <table class="kpi-table kpi-chart-table kpi-sortable-table">
@@ -11147,8 +11554,8 @@
     if (!plot.length) return "";
     const target = (plot[0] && plot[0].target) || 90;
     const max = 100;
-    const w = Math.max(720, plot.length * 80 + 110);
-    const h = 350;
+    const w = Math.max(380, plot.length * 52 + 76);
+    const h = 300;
     const pad = { l: 58, r: 18, t: 40, b: 48 };
     const plotW = w - pad.l - pad.r;
     const plotH = h - pad.t - pad.b;
@@ -11174,7 +11581,7 @@
         <text x="${x + barW / 2}" y="${h - 16}" text-anchor="middle" class="kpi-chart-label">${escapeHtml(r.month)}</text>
       </g>`;
     }).join("");
-    return `<svg class="kpi-chart-svg kpi-chart-svg-plot kpi-cash-long-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Average answer rate across Search weekday, LSA, and Yelp with ${target} percent target">
+    return `<svg class="kpi-chart-svg kpi-chart-svg-plot kpi-answer-rate-chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Average answer rate across Search weekday, LSA, and Yelp with ${target} percent target">
       <rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" class="kpi-chart-plot-bg"/>
       ${ticks}
       <line x1="${pad.l}" y1="${targetY}" x2="${w - pad.r}" y2="${targetY}" stroke="var(--gg-brown)" stroke-width="1.5" stroke-dasharray="6 4"/>
@@ -11648,28 +12055,15 @@
   function goalsClientReferralsReviewCardHtml() {
     const pack = clientReferralsReviewPack();
     if (!pack.attorneys.length) return "";
-    const noteText = `QR count starts at 0 until cards go out. Client reviews target: ${pack.teamMonthGoal} / month, ${pack.teamQuarterGoal} / quarter, ${pack.teamYearGoal} / year.`;
-    const attorneyNames = pack.attorneys.map(row => row.who).join(", ");
     return goalsWorkCardHtml({
       title: "Client Review",
       focus: "client-referrals-review",
       nowHtml: escapeHtml(String(pack.totalHits)),
-      note: noteText,
       goals: [
-        {
-          who: "Team",
-          kind: "team",
-          text: "Required 1 review per attorney per month. QR codes reviewed, no goal yet."
-        },
         {
           who: "Each Attorney",
           kind: "individual",
           text: `${pack.monthGoal} client reviews per month, ${pack.quarterGoal} per quarter, ${pack.yearGoal} per year.`
-        },
-        {
-          who: "QR Scans",
-          kind: "individual",
-          text: `${pack.totalYelpHits} Yelp and ${pack.totalGoogleHits} Google across ${attorneyNames}.`
         }
       ]
     });
@@ -11802,7 +12196,7 @@
         {
           who: "Jack and Casey",
           kind: "individual",
-          text: "Work early practice collection dials under $1,000."
+          text: "Choose intake calls toward the 90% answer-rate goal, or Affirm-backed collection calls toward a target collection rate."
         }
       ]
     });
@@ -11838,6 +12232,61 @@
       if (pct != null) return { pct: pct, month: order[i] };
     }
     return null;
+  }
+
+  function rewardSeatAnswerAvgPct(name, yearAvg) {
+    if (name === "Andrew") {
+      const weekend = rewardAndrewWeekendPct();
+      if (weekend != null) return weekend;
+    }
+    if (yearAvg != null && Number.isFinite(yearAvg)) return yearAvg;
+    return null;
+  }
+
+  function rewardSeatAvgMonthlyCases(seatName) {
+    const attorneyBySeat = {
+      Romina: "Cassandra Dinaro",
+      Andrew: "Andrew Brown",
+      Jack: "Jack Strong"
+    };
+    const attorney = attorneyBySeat[seatName];
+    const pack = DATA.flatFeeByAttorney;
+    if (seatName === "Casey") {
+      const mayOctMonths = ["May", "Jun", "Jul", "Aug", "Sep", "Oct"];
+      const mayOctRows = (DATA.casesLeadsSpend || []).filter(r => {
+        return mayOctMonths.indexOf(String(r.month || "")) >= 0 && !/\*$/.test(String(r.month || "")) && Number(r.cases) > 0;
+      });
+      if (!mayOctRows.length) return 2;
+      const firmAvg = mayOctRows.reduce((s, r) => s + Number(r.cases), 0) / mayOctRows.length;
+      return Math.max(1, Math.ceil(firmAvg / 4 - 1e-9));
+    }
+    if (!pack || !Array.isArray(pack.quarters) || !attorney) return null;
+    const quarters = pack.quarters.filter(q => {
+      if (q.partial) return false;
+      const id = String(q.id || "");
+      return id === "2026-Q2" || id === "2026-Q3";
+    });
+    let sum = 0;
+    let months = 0;
+    quarters.forEach(q => {
+      const row = (q.rows || []).find(r => r.attorney === attorney);
+      if (!row) return;
+      const n = Number(row.newCases);
+      if (!Number.isFinite(n)) return;
+      sum += n;
+      months += 3;
+    });
+    if (!months) return null;
+    return Math.ceil(sum / months - 1e-9);
+  }
+
+  function rewardFirmAvgMonthlyCasesMayOct() {
+    const mayOctMonths = ["May", "Jun", "Jul", "Aug", "Sep", "Oct"];
+    const rows = (DATA.casesLeadsSpend || []).filter(r => {
+      return mayOctMonths.indexOf(String(r.month || "")) >= 0 && !/\*$/.test(String(r.month || "")) && Number(r.cases) > 0;
+    });
+    if (!rows.length) return null;
+    return Math.ceil(rows.reduce((s, r) => s + Number(r.cases), 0) / rows.length - 1e-9);
   }
 
   function rewardAndrewWeekendPct() {
@@ -12198,6 +12647,8 @@
       Jack: supportSeatCases,
       Casey: supportSeatCases
     };
+    const teamCasesGoal = seatNames.reduce((s, n) => s + (defaultSeatCases[n] != null ? defaultSeatCases[n] : 0), 0);
+    const firmCasesAvgMo = rewardFirmAvgMonthlyCasesMayOct();
     const caseloadMap = (DATA.currentCaseloadBySeat && DATA.currentCaseloadBySeat.seats) || {};
     let totalCurrentCases = 0;
     let totalCurrentValue = 0;
@@ -12222,13 +12673,29 @@
       const caseloadTip = load && load.cases > 0
         ? `${name} active open caseload as of 11/23/2026: ${Math.ceil(load.cases)} active cases, ${load.priced} priced, ${fmtMoney(load.value)} listed value`
         : `${name} has no Lead Attorney caseload`;
-      return `<tr class="kpi-reward-scale-seat" data-seat="${i}" data-seat-name="${escapeHtml(name)}" data-seat-base-rev="${seatRevDefault}" data-seat-base-cases="${seatCaseDefault}">
+      const seatAnswerAvg = rewardSeatAnswerAvgPct(name, yearAvg);
+      const seatAvgLabel = seatAnswerAvg == null ? "—" : seatAnswerAvg + "%";
+      const seatAvgAttr = seatAnswerAvg == null ? "" : String(seatAnswerAvg);
+      const seatCasesAvgMo = rewardSeatAvgMonthlyCases(name);
+      const seatCasesAvgLabel = seatCasesAvgMo == null ? "—" : String(seatCasesAvgMo);
+      const seatCasesAvgAttr = seatCasesAvgMo == null ? "" : String(seatCasesAvgMo);
+      return `<tr class="kpi-reward-scale-seat" data-seat="${i}" data-seat-name="${escapeHtml(name)}" data-seat-base-rev="${seatRevDefault}" data-seat-base-cases="${seatCaseDefault}" data-seat-answer-avg="${seatAvgAttr}" data-seat-cases-avg="${seatCasesAvgAttr}">
           <th scope="row" class="kpi-reward-seat-name">${escapeHtml(name)}</th>
-          <td class="kpi-reward-seat-input-cell">
-            <span class="kpi-reward-pct-wrap"><input id="${id}-answer" class="kpi-reward-scale-average kpi-reward-answer-input" type="number" min="0" max="100" step="1" value="${collectiveGoal}" data-seat-answer aria-label="${escapeHtml(name)} answer rate percent"><span class="kpi-reward-pct-unit" aria-hidden="true">%</span></span>
+          <td class="kpi-reward-seat-input-cell kpi-reward-answer-avg-goal-cell">
+            <div class="kpi-reward-answer-pair" role="group" aria-label="${escapeHtml(name)} answer rate ${seatAvgLabel} average, ${collectiveGoal}% goal">
+              <span class="kpi-mtd-line" data-seat-answer-avg>${seatAvgLabel}</span>
+              <span class="kpi-goal-slash">/</span>
+              <span class="kpi-forecast-line" data-seat-answer-goal>${collectiveGoal}%</span>
+            </div>
+            <input type="hidden" value="${collectiveGoal}" data-seat-answer>
           </td>
-          <td class="kpi-reward-seat-input-cell">
-            <input id="${id}-cases" class="kpi-reward-scale-average" type="number" min="0" step="1" value="${seatCaseDefault}" data-seat-cases aria-label="${escapeHtml(name)} new cases signed">
+          <td class="kpi-reward-seat-input-cell kpi-reward-answer-avg-goal-cell">
+            <div class="kpi-reward-answer-pair" role="group" aria-label="${escapeHtml(name)} average ${seatCasesAvgLabel} new cases per month, goal ${seatCaseDefault}">
+              <span class="kpi-mtd-line" data-seat-cases-avg>${seatCasesAvgLabel}</span>
+              <span class="kpi-goal-slash">/</span>
+              <span class="kpi-forecast-line" data-seat-cases-goal>${seatCaseDefault}</span>
+            </div>
+            <input type="hidden" value="${seatCaseDefault}" data-seat-cases>
           </td>
           <td class="kpi-reward-caseload-cell" title="${escapeHtml(caseloadTip)}">${caseloadHtml}</td>
           <td class="kpi-reward-td-eq" aria-hidden="true">=</td>
@@ -12264,7 +12731,8 @@
     const targetRevDefault = minCasesForGoal * lift.fee;
     const targetPctDefault = lift.cashGoal > 0 ? Math.round((targetRevDefault / lift.cashGoal) * 100) : 0;
     const recordPhrase = record.record != null ? " Sales record is " + record.record + " in " + record.recordMonth + "." : "";
-    return `<div class="kpi-reward-scale" data-reward-scale data-year-avg="${yearAvg == null ? "" : yearAvg}" data-collective="${collective ? collective.pct : ""}" data-collective-goal="${collectiveGoal}" data-monthly-baseline="${yearBaseline}" data-calls-for-goal="${minCallsForGoal}" data-answers-for-goal="${lift.answersForCashGoal || 0}" data-cases-for-goal="${minCasesForGoal}" data-avg-monthly-cases="${avgMonthlyCases2026}" data-record-cases="${record.record == null ? "" : record.record}" data-record-month="${escapeHtml(record.recordMonth || "")}" data-cash-goal="${lift.cashGoal || 150000}" data-close="${lift.close}" data-call-close="${lift.callClose}" data-answered-pct="${lift.answeredPct || ""}" data-fee="${lift.fee}" data-seat-count="${seatNames.length}" data-answer-floor="${answerFloor.pct}" data-answer-floor-month="${escapeHtml(answerFloor.month)}">
+    const firmCasesAvgAttr = firmCasesAvgMo == null ? "" : String(firmCasesAvgMo);
+    return `<div class="kpi-reward-scale" data-reward-scale data-year-avg="${yearAvg == null ? "" : yearAvg}" data-collective="${collective ? collective.pct : ""}" data-collective-goal="${collectiveGoal}" data-monthly-baseline="${yearBaseline}" data-calls-for-goal="${minCallsForGoal}" data-answers-for-goal="${lift.answersForCashGoal || 0}" data-cases-for-goal="${minCasesForGoal}" data-team-cases-goal="${teamCasesGoal}" data-firm-cases-avg-mo="${firmCasesAvgAttr}" data-avg-monthly-cases="${avgMonthlyCases2026}" data-record-cases="${record.record == null ? "" : record.record}" data-record-month="${escapeHtml(record.recordMonth || "")}" data-cash-goal="${lift.cashGoal || 150000}" data-close="${lift.close}" data-call-close="${lift.callClose}" data-answered-pct="${lift.answeredPct || ""}" data-fee="${lift.fee}" data-seat-count="${seatNames.length}" data-answer-floor="${answerFloor.pct}" data-answer-floor-month="${escapeHtml(answerFloor.month)}">
       <div class="kpi-reward-scale-inputs">
         <h4 class="kpi-reward-scale-impact-title">Individual Goal Calculator</h4>
         <div class="kpi-reward-scale-seats">
@@ -12273,8 +12741,8 @@
               <thead>
                 <tr>
                   <th scope="col" class="kpi-reward-th-seat" aria-label="Team member"></th>
-                  <th scope="col" class="kpi-reward-th-answer">Answer Rate</th>
-                  <th scope="col" class="kpi-reward-th-cases">New Cases</th>
+                  <th scope="col" class="kpi-reward-th-answer" title="Average is call-log weekday, May through October. Andrew uses weekend cover when weekend volume exists. Goal is fixed at ${collectiveGoal}%.">Answer Rate<br><span class="kpi-reward-th-sub">Avg / Goal</span></th>
+                  <th scope="col" class="kpi-reward-th-cases" title="Average is MyCase new matters opened per month in Q2 and Q3 2026 for attorneys. Casey uses a May through October firm-share estimate. Goal is the monthly new-case target for the cash goal.">New Cases<br><span class="kpi-reward-th-sub">Avg Mo / Goal</span></th>
                   <th scope="col" class="kpi-reward-th-fee" title="Active open caseload and listed case value from MyCase as of 11/23/2026">Current Caseload / Value</th>
                   <th scope="col" class="kpi-reward-th-eq" aria-label="Equals"></th>
                   <th scope="col" class="kpi-reward-th-result kpi-reward-th-contrib" title="Uses shared firm average case value ${fmtMoney(seatFeeShared)} for every seat">Est. Contribution</th>
@@ -12285,8 +12753,20 @@
               <tfoot>
                 <tr class="kpi-reward-seats-total">
                   <th scope="row" class="kpi-reward-seat-name">Team Total</th>
-                  <td class="kpi-reward-seat-total-num" data-seat-total-answer>${collectiveGoal}%</td>
-                  <td class="kpi-reward-seat-total-num" data-seat-total-cases>0</td>
+                  <td class="kpi-reward-seat-total-num kpi-reward-answer-avg-goal-cell" data-seat-total-answer>
+                    <div class="kpi-reward-answer-pair">
+                      <span class="kpi-mtd-line" data-seat-total-answer-avg>—</span>
+                      <span class="kpi-goal-slash">/</span>
+                      <span class="kpi-forecast-line" data-seat-total-answer-goal>${collectiveGoal}%</span>
+                    </div>
+                  </td>
+                  <td class="kpi-reward-seat-total-num kpi-reward-answer-avg-goal-cell" data-seat-total-cases>
+                    <div class="kpi-reward-answer-pair">
+                      <span class="kpi-mtd-line" data-seat-total-cases-avg>${firmCasesAvgMo == null ? "—" : firmCasesAvgMo}</span>
+                      <span class="kpi-goal-slash">/</span>
+                      <span class="kpi-forecast-line" data-seat-total-cases-goal>${teamCasesGoal}</span>
+                    </div>
+                  </td>
                   <td class="kpi-reward-caseload-cell" data-seat-total-caseload><span class="kpi-reward-caseload-count">${totalCurrentCases.toLocaleString("en-US")}</span><span class="kpi-goal-slash"> / </span><span class="kpi-reward-caseload-val">${fmtMoney(totalCurrentValue)}</span></td>
                   <td class="kpi-reward-td-eq" aria-hidden="true">=</td>
                   <td class="kpi-reward-seat-result-cell">
@@ -12324,8 +12804,8 @@
       let casesSum = 0;
       let revSum = 0;
       let baseRevSum = 0;
-      let answerSum = 0;
-      let answerCount = 0;
+      let answerAvgSum = 0;
+      let answerAvgCount = 0;
       let bonusSum = 0;
       seats.forEach((seat) => {
         const answerEl = seat.querySelector("[data-seat-answer]");
@@ -12342,16 +12822,20 @@
         const seatName = seat.getAttribute("data-seat-name") || "Seat";
         const baseRev = Math.max(0, Number(seat.getAttribute("data-seat-base-rev")) || 0);
         baseRevSum += baseRev;
+        const seatAvgRaw = seat.getAttribute("data-seat-answer-avg");
+        const seatAvgPct = seatAvgRaw === "" || seatAvgRaw == null ? null : Number(seatAvgRaw);
+        if (seatAvgPct != null && Number.isFinite(seatAvgPct)) {
+          answerAvgSum += seatAvgPct;
+          answerAvgCount += 1;
+        }
         let seatAns = answerGoal;
         if (answerEl) {
           let ans = Number(answerEl.value);
-          if (!Number.isFinite(ans) || ans < 0) ans = 0;
+          if (!Number.isFinite(ans) || ans < 0) ans = answerGoal;
           if (ans > 100) ans = 100;
           ans = Math.round(ans);
           if (String(answerEl.value) !== String(ans)) answerEl.value = String(ans);
           seatAns = ans;
-          answerSum += ans;
-          answerCount += 1;
         }
         let cases = casesEl ? Number(casesEl.value) : 0;
         if (!Number.isFinite(cases) || cases < 0) cases = 0;
@@ -12415,17 +12899,31 @@
       const totalBonusMoneyEl = box.querySelector("[data-seat-total-bonus-money]");
       const totalBonusMultEl = box.querySelector("[data-seat-total-bonus-mult]");
       const totalGainMoneyEl = box.querySelector("[data-seat-total-gain-money]");
-      const avgAns = answerCount > 0 ? Math.round(answerSum / answerCount) : 0;
-      if (totalAnswerEl) {
-        totalAnswerEl.textContent = answerCount > 0 ? avgAns + "%" : "—";
+      const collectiveRaw = box.getAttribute("data-collective");
+      const collectivePct = collectiveRaw === "" || collectiveRaw == null ? null : Number(collectiveRaw);
+      const teamAvgPct = collectivePct != null && Number.isFinite(collectivePct)
+        ? Math.round(collectivePct)
+        : (answerAvgCount > 0 ? Math.round(answerAvgSum / answerAvgCount) : null);
+      const totalAnswerAvgEl = box.querySelector("[data-seat-total-answer-avg]");
+      if (totalAnswerAvgEl) {
+        totalAnswerAvgEl.textContent = teamAvgPct == null ? "—" : teamAvgPct + "%";
       }
-      if (totalCasesEl) totalCasesEl.textContent = casesSum.toLocaleString("en-US");
+      const firmCasesAvgRaw = box.getAttribute("data-firm-cases-avg-mo");
+      const teamCasesGoalRaw = box.getAttribute("data-team-cases-goal");
+      const totalCasesAvgEl = box.querySelector("[data-seat-total-cases-avg]");
+      const totalCasesGoalEl = box.querySelector("[data-seat-total-cases-goal]");
+      if (totalCasesAvgEl) {
+        totalCasesAvgEl.textContent = firmCasesAvgRaw === "" || firmCasesAvgRaw == null ? "—" : firmCasesAvgRaw;
+      }
+      if (totalCasesGoalEl && teamCasesGoalRaw) {
+        totalCasesGoalEl.textContent = teamCasesGoalRaw;
+      }
       if (totalAvgFeeEl) totalAvgFeeEl.textContent = fmtMoney(weightedFee);
       if (totalContribMoneyEl) totalContribMoneyEl.textContent = fmtMoney(revSum);
       if (totalContribPctEl) totalContribPctEl.textContent = teamShare + "%";
       if (totalBonusMoneyEl) totalBonusMoneyEl.textContent = fmtMoney(bonusSum);
       if (totalBonusMultEl) {
-        const team2x = answerCount > 0 && avgAns >= answerGoal;
+        const team2x = teamAvgPct != null && teamAvgPct >= answerGoal;
         totalBonusMultEl.textContent = team2x ? "2×" : "1×";
         totalBonusMultEl.classList.toggle("is-2x", team2x);
       }
@@ -12544,19 +13042,7 @@
       paintIncoming();
     };
     seats.forEach((seat) => {
-      const answerEl = seat.querySelector("[data-seat-answer]");
-      const cases = seat.querySelector("[data-seat-cases]");
       const feeEl = seat.querySelector("[data-seat-fee]");
-      if (answerEl) {
-        answerEl.addEventListener("input", paintIncoming);
-        answerEl.addEventListener("change", paintIncoming);
-        answerEl.addEventListener("blur", paintIncoming);
-      }
-      if (cases) {
-        cases.addEventListener("input", paintIncoming);
-        cases.addEventListener("change", paintIncoming);
-        cases.addEventListener("blur", paintIncoming);
-      }
       if (feeEl) {
         feeEl.addEventListener("input", paintIncoming);
         feeEl.addEventListener("change", paintIncoming);
@@ -12615,10 +13101,8 @@
     const cards = (mdCards && mdCards.length)
       ? mdCards
       : [
-          goalsLeadResponseCardHtml(),
           goalsCollectionsCardHtml(),
-          goalsClientReferralsReviewCardHtml(),
-          goalsLaterOpsCardHtml()
+          goalsClientReferralsReviewCardHtml()
         ].filter(Boolean);
     if (!cards.length) return "";
     const sectionsHtml = cards.join("");
@@ -12634,12 +13118,13 @@
   function renderData(el, opts) {
     if (!el) return;
     if (!(opts && opts.force) && el.dataset.rendered === RENDER_VER) return;
+    const practiceFeesAsOf = (DATA.practiceBucketBreakdown && DATA.practiceBucketBreakdown.asOf) || "2026-11-23";
     el.innerHTML = `
       ${goalsTabSectionHtml()}
       ${financialBreakdownTilesHtml()}
       ${answerRateDataSectionHtml()}
-      <section class="kpi-section kpi-section-static" data-feedback-id="section-cases-yoy-fee" data-feedback-label="Cases YoY and fees">
-        ${wipMark()}
+      <section class="kpi-section kpi-section-static kpi-verified kpi-aug-updated" data-feedback-id="section-cases-yoy-fee" data-feedback-label="Cases YoY and fees">
+        ${statusCorner(true, practiceFeesAsOf)}
         ${kpiSectionStaticHead("Cases and Fees", "Practice area average fee · year-over-year cases")}
         <div class="kpi-section-body">
           <div class="data-chart-table-stack">
@@ -12647,8 +13132,7 @@
             ${flatFeeByAttorneyCardHtml()}
           </div>
         </div>
-      </section>
-      ${cashCollectedDataSectionHtml()}`;
+      </section>`;
     el.dataset.rendered = RENDER_VER;
     bindKpiInteractions(el);
     bindRewardScale(el);
@@ -13512,6 +13996,12 @@
       btn.addEventListener("click", () => {
         const year = btn.getAttribute("data-cases-year");
         if (year) setCasesCreatedYear(year);
+      });
+    });
+    root.querySelectorAll("[data-attorney-quarter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qId = btn.getAttribute("data-attorney-quarter");
+        if (qId) setFlatFeeAttorneyQuarter(qId);
       });
     });
     root.querySelectorAll(".kpi-sortable-table").forEach(table => {
