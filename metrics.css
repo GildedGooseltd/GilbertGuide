@@ -233,6 +233,38 @@ body {
   color: var(--gg-slate);
   border-color: var(--gg-slate);
 }
+.kpi-report-pill.is-rollup-pill {
+  border-color: color-mix(in srgb, var(--gg-positive, #1f8a65) 55%, var(--gg-slate));
+  color: color-mix(in srgb, var(--gg-positive, #1f8a65) 80%, #1a1033);
+}
+.kpi-report-pill.is-rollup-pill.is-active {
+  background: var(--gg-positive, #1f8a65);
+  border-color: color-mix(in srgb, var(--gg-positive, #1f8a65) 78%, #1a1033);
+  color: #fff;
+}
+.kpi-rollup-win-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--gg-positive, #1f8a65);
+  margin: 0.4rem 0 0.3rem;
+  line-height: 1.2;
+}
+.kpi-rollup-win-detail {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--secondary);
+  line-height: 1.45;
+}
+.kpi-rollup-subhead {
+  margin: 1.25rem 0 0.65rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pav-shield-blue);
+}
+.kpi-rollup-growth-table .kpi-rollup-pos {
+  color: var(--gg-positive, #1f8a65);
+  font-weight: 700;
+}
 .kpi-feedback-mode-toggle {
   display: inline-flex; align-items: center; gap: 0.4rem;
   padding: 0.4rem 0.85rem; border-radius: 999px; border: 2px solid #c02670;
@@ -397,6 +429,28 @@ body.feedback-mode-on .feedback-target:hover {
 }
 .kpi-stack-legend li { display: flex; align-items: center; gap: 0.45rem; }
 .kpi-stack-legend .kpi-mom-change { margin-left: 0.15rem; font-size: 0.8rem; }
+.data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-sales-funnel-legend {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.35rem;
+  margin-top: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.15;
+  width: 100%;
+  max-width: 100%;
+}
+.data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-sales-funnel-legend li {
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 0.22rem;
+  white-space: nowrap;
+}
+.data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-sales-funnel-legend .kpi-stack-swatch {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 2px;
+}
 .kpi-seg-count {
   fill: #fffef9;
   stroke: var(--gg-royal-deep);
@@ -433,6 +487,43 @@ body.feedback-mode-on .feedback-target:hover {
   column-gap: 1rem;
   margin-bottom: 0.9rem;
   max-width: none;
+}
+.kpi-top-team-goals-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1rem;
+  row-gap: 0.2rem;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0.5rem 0.75rem 0.65rem;
+  border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--pav-shield-blue, #1e3a8a) 48%, var(--border));
+  background: color-mix(in srgb, var(--pav-shield-blue, #1e3a8a) 26%, #fffcf7);
+  box-sizing: border-box;
+}
+@supports (grid-template-columns: subgrid) {
+  .kpi-goals-grid.kpi-tiles-4 > .kpi-top-team-goals-group {
+    grid-template-columns: subgrid;
+  }
+}
+.kpi-top-team-goals-title {
+  grid-column: 1 / -1;
+  align-self: start;
+  justify-self: center;
+  width: 100%;
+  margin: 0 0 0.1rem;
+  padding: 0;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 20pt;
+  font-weight: 800;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--pav-teal, #0f766e);
+  line-height: 1.15;
+}
+.kpi-top-team-goals-group > .kpi-tile-with-projects {
+  min-width: 0;
 }
 /* 4-up in a narrow pane: trim side gutters only. Chrome stays in the top band. */
 @media (max-width: 1000px) {
@@ -600,6 +691,14 @@ body.feedback-mode-on .feedback-target:hover {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+}
+.kpi-goals-reviews-below {
+  margin-top: 0.15rem;
+  margin-bottom: 0;
+}
+.kpi-goals-reviews-below > .kpi-tile-with-projects {
+  grid-column: 1;
+  min-width: 0;
 }
 .kpi-goals-related-band {
   display: flex;
@@ -912,6 +1011,11 @@ ol.kpi-work-goal-bullets li::marker {
   font-size: 0.78rem;
   line-height: 1.25;
   color: var(--secondary, #5c4f45);
+}
+.kpi-section-body > .kpi-cases-fees-intro,
+.kpi-section-body > .kpi-answer-rate-intro {
+  margin: 0 0 1rem;
+  max-width: 52rem;
 }
 .kpi-work-goal-highlight {
   margin: 0.2rem 0 0;
@@ -1311,6 +1415,26 @@ ol.kpi-work-goal-bullets li::marker {
   font-weight: 700;
   color: var(--secondary, #5c4f45);
 }
+.kpi-reward-seats-table .kpi-reward-th-sub {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--secondary, #5c4f45);
+  margin-top: 0.12rem;
+}
+.kpi-reward-seats-table .kpi-reward-answer-pair {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.12rem;
+  white-space: nowrap;
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-reward-seats-table .kpi-reward-answer-avg-goal-cell {
+  text-align: right;
+}
 .kpi-reward-seats-table .kpi-reward-caseload-cell {
   text-align: right;
   white-space: nowrap;
@@ -1574,6 +1698,11 @@ ol.kpi-work-goal-bullets li::marker {
   background: color-mix(in srgb, var(--gg-negative) 18%, var(--gg-paper)) !important;
   background-color: color-mix(in srgb, var(--gg-negative) 18%, var(--gg-paper)) !important;
   border-color: color-mix(in srgb, var(--gg-negative) 45%, transparent);
+}
+.kpi-goals-grid .kpi-top-team-goals-group .kpi-goal-card .kpi-goal-visual {
+  background: color-mix(in srgb, var(--pav-teal, #0f766e) 22%, var(--gg-paper, #fffcf7)) !important;
+  background-color: color-mix(in srgb, var(--pav-teal, #0f766e) 22%, var(--gg-paper, #fffcf7)) !important;
+  border-color: color-mix(in srgb, var(--pav-teal, #0f766e) 40%, transparent);
 }
 .kpi-yelp-single {
   display: flex;
@@ -1878,6 +2007,10 @@ ol.kpi-work-goal-bullets li::marker {
   font-size: 0.72rem;
 }
 /* Digital goals platform tracks · label and amount on one line · Kate 11/19/2026 */
+.kpi-section-digital-goals > .kpi-section-summary-static .kpi-section-title {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
 .kpi-section-digital-goals .kpi-goal-track tr {
   flex-wrap: nowrap !important;
   align-items: baseline;
@@ -1905,6 +2038,26 @@ ol.kpi-work-goal-bullets li::marker {
   line-height: 1.25;
   white-space: nowrap;
   padding: 0 0.2rem;
+}
+.kpi-section-digital-goals .kpi-goal-card[data-kpi-focus="dg-ctr"] > .kpi-goal-visual {
+  flex: 0 0 auto;
+  min-height: 12rem;
+  height: auto;
+}
+.kpi-section-digital-goals .kpi-ctr-platform-track {
+  width: 100%;
+  margin-top: 0.12rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--gg-royal-border);
+  box-sizing: border-box;
+}
+.kpi-section-digital-goals .kpi-ctr-platform-track .kpi-goal-track th,
+.kpi-section-digital-goals .kpi-ctr-platform-track .kpi-goal-track td {
+  white-space: normal;
+}
+.kpi-section-digital-goals .kpi-ctr-platform-track .kpi-goal-track td {
+  max-width: 62%;
+  line-height: 1.2;
 }
 /* Weekday / weekend missed-rate split on the Missed Opportunity text tile. */
 .kpi-missed-split { margin-top: 0.4rem; }
@@ -1945,10 +2098,25 @@ ol.kpi-work-goal-bullets li::marker {
 .kpi-stat-val { display: block; font-size: 1.45rem; font-weight: 800; color: var(--gg-royal-deep); line-height: 1.1; }
 .kpi-val-negative,
 .kpi-negative-value { color: var(--gg-negative) !important; }
+.kpi-fee-pct-heat {
+  display: inline-block;
+  padding: 0.1rem 0.38rem;
+  border-radius: 4px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #111;
+}
 .kpi-stat-label { display: block; font-size: 0.875rem; color: var(--secondary); margin-top: 0.2rem; }
 .kpi-mom-down { color: var(--gg-contrast-dark, #111); font-size: 0.875rem; font-weight: 400; }
 .kpi-mom-up { color: var(--gg-contrast-dark, #111); font-size: 0.875rem; font-weight: 400; }
 .kpi-mom-flat { color: var(--gg-contrast-dark, #111); font-size: 0.875rem; font-weight: 400; }
+.kpi-section-digital-goals .kpi-mom-change.kpi-mom-cost-good {
+  color: var(--gg-positive, #1f8a65);
+}
+.kpi-section-digital-goals .kpi-mom-change.kpi-mom-cost-bad {
+  color: var(--gg-negative, #cf2d56);
+}
 .kpi-metric-with-delta {
   display: flex;
   align-items: center;
@@ -2238,35 +2406,46 @@ ol.kpi-work-goal-bullets li::marker {
 .kpi-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 .kpi-table th { text-align: left; color: var(--gg-royal); font-weight: 700; padding: 0.4rem 0.45rem; border-bottom: 1px solid var(--border); }
 .kpi-table td { padding: 0.4rem 0.45rem; border-bottom: 1px solid rgba(61, 48, 40, 0.08); color: var(--gg-brown-muted); }
-.kpi-sortable-table th { padding: 0; }
+.kpi-sortable-table th { padding: 0; white-space: normal; vertical-align: bottom; }
 .kpi-sort-btn {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: flex-end;
-  gap: 0.25rem;
+  gap: 0.2rem;
   width: 100%;
-  padding: 0.4rem 0.45rem;
+  padding: 0.34rem 0.28rem;
   background: transparent;
   border: 0;
   color: inherit;
   font: inherit;
-  text-align: inherit;
+  line-height: 1.2;
+  text-align: right;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
 }
-.kpi-sortable-table th:first-child .kpi-sort-btn { justify-content: flex-start; }
+.kpi-sortable-table th:first-child .kpi-sort-btn { justify-content: flex-start; text-align: left; }
+.kpi-sort-label { display: inline-block; }
 .kpi-sort-btn:hover { background: rgba(58, 26, 110, 0.08); }
 .kpi-sort-btn:focus-visible {
   background: rgba(58, 26, 110, 0.08);
   outline: 2px solid var(--gg-royal);
   outline-offset: -2px;
 }
-.kpi-sort-ind { font-size: 0.75em; opacity: 0.42; line-height: 1; }
+.kpi-sort-ind { font-size: 0.75em; opacity: 0.42; line-height: 1.2; flex-shrink: 0; }
 .kpi-sortable-table th[aria-sort="ascending"] .kpi-sort-ind,
 .kpi-sortable-table th[aria-sort="descending"] .kpi-sort-ind {
   opacity: 1;
   color: var(--gg-royal);
 }
+.data-report-root .kpi-sortable-table,
+.data-report-root .kpi-table-stacked-heads { display: table; width: 100%; min-width: 0; }
+.data-report-root .kpi-sortable-table th { padding: 0; white-space: normal; vertical-align: bottom; }
+.data-report-root .kpi-table-stacked-heads th { white-space: normal; vertical-align: bottom; line-height: 1.2; padding: 0.32rem 0.28rem; }
+.data-report-root .kpi-sortable-table td,
+.data-report-root .kpi-table-stacked-heads td { padding: 0.32rem 0.28rem; }
+.data-report-root .kpi-sortable-table td:first-child,
+.data-report-root .kpi-table-stacked-heads td:first-child { white-space: normal; }
+.data-report-root .kpi-sort-btn { padding: 0.32rem 0.28rem; }
 .kpi-table-compact { margin-top: 0.45rem; }
 .kpi-split-grid, .kpi-dash-grid-2, .kpi-dash-grid-3 { display: grid; gap: 0.75rem; }
 .kpi-split-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2814,9 +2993,9 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
 }
 #kpi-report-data .kpi-chart-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(14rem, 0.95fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(17rem, 1fr);
   gap: 1rem 1.35rem;
-  align-items: start;
+  align-items: stretch;
   width: 100%;
 }
 #kpi-report-data .kpi-chart-split .kpi-chart-plot {
@@ -2837,6 +3016,20 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
   max-width: 100%;
   height: auto;
   display: block;
+}
+#kpi-report-data .kpi-chart-split .kpi-chart-plot:has(.kpi-answer-rate-chart) {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  height: 100%;
+  min-height: 0;
+}
+#kpi-report-data .kpi-chart-split .kpi-chart-plot .kpi-answer-rate-chart {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 14rem;
+  max-height: none;
 }
 #kpi-report-data .kpi-chart-split .kpi-chart-desc {
   min-width: 0;
@@ -2864,13 +3057,26 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
 }
 #kpi-report-data .kpi-chart-split .kpi-chart-table {
   width: 100%;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  table-layout: fixed;
 }
 #kpi-report-data .kpi-chart-split .kpi-chart-table th,
 #kpi-report-data .kpi-chart-split .kpi-chart-table td {
-  padding: 0.4rem 0.45rem;
-  vertical-align: top;
-  line-height: 1.35;
+  padding: 0.22rem 0.32rem;
+  vertical-align: middle;
+  line-height: 1.15;
+}
+#kpi-report-data .kpi-chart-split .kpi-chart-table .kpi-col-month {
+  width: 4.5rem;
+  min-width: 4.5rem;
+  text-align: left;
+  padding-left: 0.15rem;
+  padding-right: 0.55rem;
+}
+#kpi-report-data .kpi-chart-split .kpi-chart-table .kpi-col-pct {
+  text-align: right;
+  padding-left: 0.35rem;
+  padding-right: 0.15rem;
 }
 @media (max-width: 480px) {
   #kpi-report-data .kpi-chart-split { grid-template-columns: 1fr; }
@@ -2912,9 +3118,9 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.72fr);
   gap: 1rem;
-  align-items: start;
+  align-items: stretch;
   width: 100%;
-  margin: 0 0 1rem;
+  margin: 0;
 }
 .data-chart-channel-funnel-row > .kpi-chart-card {
   min-width: 0;
@@ -2937,12 +3143,27 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
 }
 .data-chart-channel-funnel-row > .kpi-chart-card .kpi-chart-desc {
   margin-top: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.data-chart-channel-funnel-row > .kpi-chart-card .kpi-chart-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-split {
+  gap: 0.2rem;
 }
 .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-plot {
-  flex: 0 0 auto;
-  justify-content: flex-start;
+  flex: 1 1 auto;
+  justify-content: center;
+  align-items: center;
   padding: 0;
   gap: 0;
+  min-height: 0;
 }
 .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-donut-wrap {
   flex-direction: column;
@@ -2953,16 +3174,23 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
   width: 100%;
 }
 .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-donut-svg {
-  width: 92%;
-  max-width: 15.5rem;
+  width: 100%;
+  max-width: 100%;
   height: auto;
-  max-height: none;
+  min-height: 9rem;
+  max-height: 12.75rem;
   margin: 0 auto;
   display: block;
 }
+.data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-desc {
+  flex: 0 0 auto;
+  justify-content: flex-start;
+}
 .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-detail {
-  margin-top: 0.25rem;
-  padding-top: 0.35rem;
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  margin-top: 0;
+  padding-top: 0.1rem;
 }
 .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-donut-legend {
   width: 100%;
