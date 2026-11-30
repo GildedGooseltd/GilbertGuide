@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261130-revenue-target-table";
+  const RENDER_VER = "20261130-answer-rate-table";
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
   const CHANNEL_COLORS = {
     Search: "#c45c26",
@@ -3427,6 +3427,8 @@
       : (rows || []);
     const colClass = h => {
       const label = plainHeader(h).toLowerCase();
+      if (label === "month") return "kpi-col-month";
+      if (/%/.test(plainHeader(h))) return "kpi-col-pct";
       if (label === "trust $" || label === "trust credits") return "kpi-col-trust";
       if (
         label === "lsa spend"
