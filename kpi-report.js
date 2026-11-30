@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261128-ls-return-fit";
+  const RENDER_VER = "20261130-revenue-target-table";
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
   const CHANNEL_COLORS = {
     Search: "#c45c26",
@@ -12448,6 +12448,12 @@
     return null;
   }
 
+  function rewardSeatCaseGoalLocked(seatName) {
+    const locked = { Andrew: 15, Jack: 5, Casey: 5 };
+    const n = locked[seatName];
+    return n != null ? n : null;
+  }
+
   function rewardSeatAvgMonthlyCases(seatName) {
     const attorneyBySeat = {
       Romina: "Cassandra Dinaro",
@@ -12796,6 +12802,90 @@
     return { amount: 0, label: "—" };
   }
 
+  function rewardSeatPlanningFees() {
+    const firmFee = Number(DATA.phoneIntake && DATA.phoneIntake.avgCaseFee) || 5661;
+    const seats = (DATA.currentCaseloadBySeat && DATA.currentCaseloadBySeat.seats) || {};
+    const jackLoad = seats.Jack;
+    const caseyLoad = seats.Casey;
+    const jackFee = jackLoad && Number(jackLoad.priced) > 0
+      ? Math.round(Number(jackLoad.value) / Number(jackLoad.priced))
+      : 4621;
+    const caseyFee = caseyLoad && Number(caseyLoad.priced) > 0
+      ? Math.round(Number(caseyLoad.value) / Number(caseyLoad.priced))
+      : 5545;
+    return { firmFee, jackFee, caseyFee };
+  }
+
+  function rewardRevenueTargetSeatSplit(totalCases) {
+    const jcGoal = 5;
+    let jack = jcGoal;
+    let casey = jcGoal;
+    if (totalCases < jack + casey) {
+      jack = Math.floor(totalCases / 2);
+      casey = totalCases - jack;
+    }
+    const rem = totalCases - jack - casey;
+    if (rem <= 0) return { romina: 0, andrew: 0, jack, casey };
+    let romina = Math.floor(rem * 12 / 27);
+    let andrew = Math.floor(rem * 15 / 27);
+    let leftover = rem - romina - andrew;
+    while (leftover > 0) {
+      if (romina / 12 < andrew / 15) romina += 1;
+      else andrew += 1;
+      leftover -= 1;
+    }
+    return { romina, andrew, jack, casey };
+  }
+
+  function rewardRevenueTargetPair(cases, dollars) {
+    if (!(cases > 0)) return "—";
+    return `${cases} / ${fmtMoney(dollars)}`;
+  }
+
+  function rewardRevenueTargetBySeatTableHtml() {
+    const fees = rewardSeatPlanningFees();
+    const asOf = (DATA.currentCaseloadBySeat && DATA.currentCaseloadBySeat.asOf) || "2026-11-23";
+    const rows = [];
+    for (let cash = 100000; cash <= 200000; cash += 10000) {
+      const firmCases = Math.ceil(cash / fees.firmFee - 1e-9);
+      const split = rewardRevenueTargetSeatSplit(firmCases);
+      const firmRev = split.romina * fees.firmFee
+        + split.andrew * fees.firmFee
+        + split.jack * fees.jackFee
+        + split.casey * fees.caseyFee;
+      rows.push({ cash, firmCases, firmRev, split });
+    }
+    const body = rows.map((row) => {
+      const s = row.split;
+      return `<tr>
+        <th scope="row">${fmtMoney(row.cash)}</th>
+        <td>${rewardRevenueTargetPair(row.firmCases, row.firmRev)}</td>
+        <td>${rewardRevenueTargetPair(s.romina, s.romina * fees.firmFee)}</td>
+        <td>${rewardRevenueTargetPair(s.andrew, s.andrew * fees.firmFee)}</td>
+        <td>${rewardRevenueTargetPair(s.jack, s.jack * fees.jackFee)}</td>
+        <td>${rewardRevenueTargetPair(s.casey, s.casey * fees.caseyFee)}</td>
+      </tr>`;
+    }).join("");
+    const note = `Planning revenue only. Each cell is cases / dollars. Firm case count rounds from the cash label at ${fmtMoney(fees.firmFee)} average. Romina and Andrew use that firm average. Jack uses ${fmtMoney(fees.jackFee)} and Casey uses ${fmtMoney(fees.caseyFee)} from open caseload listed value divided by priced cases on MyCase as of ${escapeHtml(asOf)}. Jack and Casey stay at 5 cases each when the firm row has at least 10 cases. Remaining cases split Romina 12 and Andrew 15. Firm total is the sum at each seat fee; it may not match the cash label.`;
+    return `<div class="kpi-revenue-target-by-seat">
+      <table class="kpi-reward-scale-table">
+        <caption>Revenue Target By Seat</caption>
+        <thead>
+          <tr>
+            <th scope="col">Cash Target</th>
+            <th scope="col">Firm</th>
+            <th scope="col">Romina</th>
+            <th scope="col">Andrew</th>
+            <th scope="col">Jack</th>
+            <th scope="col">Casey</th>
+          </tr>
+        </thead>
+        <tbody>${body}</tbody>
+      </table>
+      <p class="kpi-reward-scale-note">${note}</p>
+    </div>`;
+  }
+
   function rewardScaleHtml() {
     const yearAvg = answerRateYearAvgPct();
     const yearText = yearAvg == null ? "Not set" : yearAvg + "%";
@@ -12850,7 +12940,8 @@
     seatNames.forEach(name => {
       const seatCasesAvgMo = rewardSeatAvgMonthlyCases(name);
       const baseCases = seatCasesAvgMo != null ? seatCasesAvgMo : (name === "Jack" || name === "Casey" ? 2 : avgCases);
-      defaultSeatCases[name] = Math.max(1, baseCases + 1);
+      const caseGoalLock = rewardSeatCaseGoalLocked(name);
+      defaultSeatCases[name] = caseGoalLock != null ? caseGoalLock : Math.max(1, baseCases + 1);
       const personalAns = rewardSeatAnswerAvgPct(name, yearAvg);
       defaultSeatAnswer[name] = name === "Jack" || name === "Casey"
         ? 53
@@ -13350,6 +13441,7 @@
     return `<section class="kpi-section kpi-section-static kpi-section-work-goals" data-feedback-id="section-goals-tab" data-feedback-label="Goals">
       ${kpiSectionStaticHead("Goals", DATA.period || "")}
       <div class="kpi-section-body">
+        ${rewardRevenueTargetBySeatTableHtml()}
         <div class="kpi-work-goals-list kpi-work-goals-list-top">${proposedTop || ""}</div>
         ${rewardScaleHtml()}
         <div class="kpi-work-goals-list">${sectionsHtml}</div>
