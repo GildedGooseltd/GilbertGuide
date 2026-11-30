@@ -29,7 +29,7 @@
 
 Defined in `index.html` ****`:root`. `metrics.css` repeats the core GG set for the metrics page.
 
-### Gilded Goose (royal-led UI · gold reserved for critical highlights)
+### Cockpit colors
 
 
 | Token               | Default               | Use                                           |
@@ -62,28 +62,31 @@ Defined in `index.html` ****`:root`. `metrics.css` repeats the core GG set for t
 | `--gg-royal-border` | `rgba(45,20,84,0.38)` | Borders                                       |
 | `--gg-negative`     | `#cf2d56`             | **Negative numbers only** (− values / gaps)   |
 | `--gg-positive`     | `#1f8a65`             | Cash in / target hit only                     |
+| `--gg-poo-fill`     | `#db2777`             | Locked poo inside · Referrals Border · 11/01/2026 |
+| `--gg-poo-outline`  | `#8d2154`             | Locked poo contour only                       |
+| `--gg-poo-face`     | `#6c1e43`             | Locked poo pupils and mouth                   |
 
 Percentage-change labels use black, regular-weight `↑ +N%` / `↓ −N%` text. Do not color or bold them.
 
 
-### Dark panels + chart series (GGL — **no teal**)
+### Dark panels and chart series
 
 
 | Token                              | Default                                      | Use                                      |
 | ---------------------------------- | -------------------------------------------- | ---------------------------------------- |
 | `--gg-series-1` … `4`              | royal · burnt · rose · slate                  | KPI chart series                         |
 | `--gg-head-accent`                 | Pav shield gold-dark                         | Title underline, zone bars, section accents |
-| `--pav-ink` / `--pav-ink-panel`    | near-black                                   | Gilbert chat / thank-you dark shells     |
+| `--pav-ink` / `--pav-ink-panel`    | near-black                                   | Chat and thank-you dark shells           |
 | `--pav-text`                       | `#e8e8ec`                                    | Text on **dark** panels only             |
 | `--pav-border`                     | royal rgba                                   | Dark panel borders                       |
 | `--pav-gradient-panel` / `-accent` | royal / burnt → ink                          | Dark shells only                         |
-| `--pav-teal`                       | → `--gg-series-2` (burnt)                    | **Deprecated** — do not introduce teal   |
+| `--pav-teal` / `--peacock-teal`    | `#0f766e`                                    | Peacock teal accent when needed · Kate 11/09/2026 |
 | Cockpit title                      | `--pav-shield-navy` + gold rule · no shield mark | `.cockpit-title`              |
 
 
 Semantic aliases (`--bg`, `--surface`, `--text`, `--border`, `--gradient-brand`, `--radius`, `--space-*`) map to GG tokens — prefer editing the `--gg-*` / `--pav-shield-*` sources.
 
-**Gold lock:** shield gold is allowed on section left rules, cockpit title underline, and zone accents. CTA gold stays for Review Plan / continue, thank-you milestones, Why Gilded Goose, and Solutions callouts. Never use gold as a chart category. Semantic red/yellow/green stays in written status, values, corner marks, and non-tile callouts. Monthly KPIs tiles use Pav shield navy wash + border. No teal/cyan from the shield eye on Guide chrome.
+**Gold lock:** shield gold is allowed on section left rules, cockpit title underline, and zone accents. CTA gold stays for Review Plan / continue, thank-you milestones, and Solutions callouts. Never use gold as a chart category. Semantic red/yellow/green stays in written status, values, corner marks, and non-tile callouts. Monthly KPIs tiles use Pav shield navy wash + border. Teal is allowed when it fits the peacock brand.
 
 ### Layout scale
 
@@ -119,7 +122,7 @@ Links on light: `--gg-royal` + underline. Focus: `outline: 2px solid var(--gg-ro
 | --------------------- | ---------------------- | --------------------------------------------------------------------------- |
 | Body (cockpit)        | `body` in `index.html` | Georgia / Times, serif · `1.14rem` · line-height `1.65` — “legal memo” feel |
 | Body (metrics page)   | `metrics.css` `body`   | system-ui sans — metrics-only exception                                     |
-| Cockpit title         | `.cockpit-title`       | `clamp(2.35rem, 6vw, 3.75rem)`, weight 800, `--pav-shield-navy` + gold underline · no shield mark |
+| Cockpit title         | `.cockpit-title`       | `clamp(1.05rem, 2.2vw, 1.65rem)`, weight 800, nowrap one line, `--pav-shield-navy` + gold underline · no shield mark · copy Pav Law Performance Metrics & Goals Dashboard |
 | Section / zone labels | `.picker-zone-label`   | Uppercase navy label + gold rule                                      |
 | KPI section titles    | `.kpi-section-title`   | Bold white; summary = solid `--pav-shield-blue` fill · no left gold bar                  |
 | Card titles           | `.card-title`          | ~`1.28rem`, weight 800, royal                                               |
@@ -128,7 +131,7 @@ Links on light: `--gg-royal` + underline. Focus: `outline: 2px solid var(--gg-ro
 | Table headers         | `.toc-table thead`     | Uppercase, muted brown                                                      |
 
 
-**Section title pattern:** solid Pav shield blue header → short uppercase white label → mist hint. No left gold rule. No pale wash. No teal/cyan chrome.
+**Section title pattern:** solid Pav shield blue header → short uppercase white label → mist hint. No left gold rule. No pale wash.
 
 To switch cockpit body to sans: change only `body { font-family }` in `index.html`; re-check card density.
 
@@ -153,7 +156,7 @@ To switch cockpit body to sans: change only `body { font-family }` in `index.htm
    ├─ .picker-zone-outlines ──── value filters + priority table
    └─ .picker-zone-cards ─────── project cards → overviews
 
-Overlays: Gilbert chat · confirm · thank-you
+Overlays: chat · confirm · thank-you
 ```
 
 
@@ -178,7 +181,7 @@ Confirm flow: payment options → submit → fixed SOW emailed by private link �
 
 ## 6. KPI chart colors
 
-**Structure:** every graph card uses `chartBlock({ title, chart, table, … })` — **required** header title in `.kpi-chart-head` only. Do not add a chart subtitle or period/source subhead under the title. Then plot + detail table. **No color key under the plot** — series identity lives in table swatches only (`chartBlock` does not inject `.kpi-stack-legend` into `.kpi-chart-plot`). **KPIs / Recommendations:** wrap pairs in `chartPairGridHtml()` / `.data-chart-table-grid` — two columns side by side; detail table under each plot. **Data tab / Key Channel stack:** stack full-width cards in `.data-chart-table-stack` with a royal top border between cards; inside each card `.kpi-chart-split` puts plot left and descriptive table right. Odd leftovers on paired tabs sit in the left cell of the next row. Section heads alone do not satisfy the chart-title rule. Rotated Y-axis titles must clear tick labels (left pad ≥ 84 for multi-word axis titles — see REPORTING-BRAND-GUIDE §7). Stacked lead charts use the same pad as Lead Cost bars. **Y-scale headroom:** top tick ≥ one integer above the highest data point (same guide §7). Financial Breakdown is locked to 300 contacts and $40k spend while current data remains below those tops. **Lead Source tab:** no lateral scroll. Wide month detail splits into paired condensed tables under the directory chart. Justia + FindLaw cards share `.ls-card-pair`. See REPORTING-BRAND-GUIDE §9.
+**Structure:** every graph card uses `chartBlock({ title, chart, table, … })` — **required** header title in `.kpi-chart-head` only. Do not add a chart subtitle or period/source subhead under the title. Then plot + detail table. **No color key under the plot** — series identity lives in table swatches only (`chartBlock` does not inject `.kpi-stack-legend` into `.kpi-chart-plot`). **KPIs / Recommendations:** wrap pairs in `chartPairGridHtml()` / `.data-chart-table-grid` — two columns side by side; detail table under each plot. **Data tab / Key Channel stack:** stack full-width cards in `.data-chart-table-stack` with a royal top border between cards; inside each card `.kpi-chart-split` puts plot left and descriptive table right. Odd leftovers on paired tabs sit in the left cell of the next row. Section heads alone do not satisfy the chart-title rule. Rotated Y-axis titles must clear tick labels (left pad ≥ 84 for multi-word axis titles — see REPORTING-BRAND-GUIDE §7). Stacked lead charts use the same pad as Lead Cost bars. **Y-scale headroom:** top tick ≥ one integer above the highest data point (same guide §7). Financial Breakdown is locked to 300 contacts and $40k spend while current data remains below those tops. No horizontal scroll on reporting tables, locked 11/28/2026: tables across KPIs, Goals, Data, and Lead Source fit their container width without a lateral scrollbar. Stack multi-word or multi-part column headers onto 2 lines, allow `white-space: normal` on sortable and wide table headers with tight cell padding, and split wide Lead Source month detail into paired condensed tables under the directory chart. Justia and FindLaw cards share `.ls-card-pair`. See REPORTING-BRAND-GUIDE §9.
 
 **Plot field · LOCKED Kate 10/18/2026:** `--gg-chart-plot` = shield purple at 15% on paper behind every chart and every KPI `.kpi-goal-visual` panel. Do not change opacity or invent a second wash. Stacked bars use a single **royal-deep** stroke — never white/paper outlines between segments.
 
@@ -198,10 +201,23 @@ Confirm flow: payment options → submit → fixed SOW emailed by private link �
 | LSA / intake                                   | `#1e3a8a` | `--gg-royal-blue` |
 | Spend / cost                                   | `#6a5acd` | `--gg-plum` |
 
+Locked Channel Color Map, 11/28/2026. Every chart, funnel, donut, legend, and table swatch pulls from `CHANNEL_COLORS` in `kpi-report.js` and `--gg-channel-*` in `index.html` and `metrics.css`:
+
+| Channel | Color Name | Hex | Token |
+| --- | --- | --- | --- |
+| Search / Paid Search / PPC / Google Ads | Burnt Orange | `#c45c26` | `--gg-channel-search` |
+| LSA | Royal Blue | `#1e3a8a` | `--gg-channel-lsa` |
+| Websites / HubSpot Forms | Rose | `#b23a78` | `--gg-channel-websites` |
+| Yelp | Violet | `#7c3aed` | `--gg-channel-yelp` |
+| Justia | Peacock Blue | `#0284c7` | `--gg-channel-justia` |
+| FindLaw | Burgundy | `#7f234f` | `--gg-channel-findlaw` |
+| Referral | Peacock Teal | `#0f766e` | `--gg-channel-referral` |
+| Other | Slate | `#64748b` | `--gg-channel-other` |
+
 
 **Cases MoM stack:** Closed `#64748b` · New `#1e3a8a` · Red accounts `#b23a78` (red accounts are rose as a named category, not alert red).
 
-**Forbidden:** teal/cyan (`#00d4c4`, `#2dd4bf`, etc.) anywhere in the cockpit. `--gg-negative` only for negative deltas. Half-moon gauges in progress use the red → caution → positive rim gradient — never a solid green fill while behind target. Solid `--gg-positive` is only for celebrate / target hit. Target achievement is green, not gold.
+**Forbidden:** `--gg-negative` only for negative deltas. Half-moon gauges in progress use the red → caution → positive rim gradient — never a solid green fill while behind target. Solid `--gg-positive` is only for celebrate / target hit. Target achievement is green, not gold.
 
 **Half-moon gauge format:** numeric value only at the inside base of the arc; no descriptive or target text inside/beneath the gauge. Keep both endpoint scale labels black (`#111`) in every state. Goal ticks are unlabeled; nearby title/stat copy carries the context. Revenue dial matches Lead Calls: progress rim while collected is under goal; solid positive only when collected hits the monthly goal.
 
@@ -268,11 +284,10 @@ Agent rule: `[.cursor/rules/pav-law-value-icons.mdc](../../../../.cursor/rules/p
 - Generic AI look: purple-on-white marketing gradients, Inter/Roboto stacks as “brand,” glow blobs, pill spam, card walls with heavy shadows.
 - Gradient text on `.cockpit-title`; use solid `--gg-royal-deep` with the standard burnt rule.
 - Gold on ranks, scores, table chrome, ordinary badges, category series, target-hit gauges, or selected rows.
-- Teal/cyan chart or UI accents (`#00d4c4`, `#2dd4bf`, peacock teal).
 - Light-on-light or `--pav-text` on cream panels.
 - White or `#fff` number labels on chart bars, goal tiles, or light plots.
 - Swap chart series to two near-identical purples.
-- Gilded Goose purple `#3a1a6e` on Pav client print. Letters, glovebox inserts, and mailers use Pav blue `#1e3a8a`. Guide dashboard ranks stay `--gg-royal`.
+- `#3a1a6e` on Pav client print. Letters, glovebox inserts, and mailers use Pav blue `#1e3a8a`. Guide dashboard ranks stay `--gg-royal`.
 - Recolor value icons on one surface only.
 - Put branding hex in project markdown or `projects-data.js`.
 
@@ -287,12 +302,10 @@ Voice: practical law-firm cockpit for Andrew/team — polished, scannable, not s
 
 | Asset                | Path                              | Referenced from        |
 | -------------------- | --------------------------------- | ---------------------- |
-| Gilbert / brand icon | `assets/gigi-seal.jpg`            | `content/settings.md`  |
-| Gilbert thinking     | `assets/gilbert-thinking.png`     | Launcher / ask-Gilbert |
-| Gilbert celebrating  | `assets/gilbert-celebrating.png`  | Thank-you              |
-| Gilded Goose logo    | `assets/gigi-logo.jpg`            | Confirm header · Logo  |
-| Gilded Goose account | `assets/gilded-goose-account.svg` | Badges                 |
+| Poo count icons      | `assets/poo/poo-1.png` through `poo-5.png` | Locked poo icon |
 
+
+Locked 11/01/2026. Inside is Referrals Border `#db2777`, token `--gg-poo-fill`. Outline is `#8d2154`, token `--gg-poo-outline`, contour only. Face is `#6c1e43`, token `--gg-poo-face`. Pupils and mouth are the same color. No ring around the pupils. No dark blue. Background is transparent. Each file is one horizontal line of small icons, from one poo through five.
 
 Replace files or update paths in `content/settings.md`, then `npm run build` if settings affect generated output.
 
