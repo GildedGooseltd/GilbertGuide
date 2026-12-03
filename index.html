@@ -6312,9 +6312,20 @@
       color: var(--secondary, #5c4f45);
     }
     .kpi-section-body > .kpi-cases-fees-intro,
-    .kpi-section-body > .kpi-answer-rate-intro {
+    .kpi-section-body > .kpi-answer-rate-intro,
+    .kpi-chart-card > .kpi-cases-fees-intro,
+    .kpi-chart-card > .kpi-answer-rate-intro {
       margin: 0 0 1rem;
       max-width: 52rem;
+    }
+    ul.kpi-work-goal-note.kpi-cases-fees-intro,
+    ul.kpi-work-goal-note.kpi-answer-rate-intro {
+      padding-left: 1.15rem;
+      list-style: disc;
+    }
+    ul.kpi-work-goal-note.kpi-cases-fees-intro li + li,
+    ul.kpi-work-goal-note.kpi-answer-rate-intro li + li {
+      margin-top: 0.3rem;
     }
     .kpi-work-goal-highlight {
       margin: 0.2rem 0 0;
@@ -7641,6 +7652,11 @@
       line-height: 1.2;
       white-space: nowrap;
       color: #111;
+    }
+    .kpi-fee-pct-heat--low {
+      padding: 0.12rem 0.42rem;
+      font-weight: 800;
+      box-shadow: inset 0 0 0 2px var(--gg-negative, #cf2d56);
     }
     .kpi-reward-seat-avg-hint {
       display: block;
@@ -10122,8 +10138,8 @@
   <script src="projects-data.js?v=20261127-spelling-fixes"></script>
   <script src="recommendations-data.js?v=20260727-hubspot-casey-r1"></script>
   <script src="dui-goal-data.js?v=20261119-auto55"></script>
-  <script src="goals-data.js?v=20261128-rm-qr-scans-goal"></script>
-  <script src="kpi-report.js?v=20261130-answer-rate-table"></script>
+  <script src="goals-data.js?v=20261203-collection-rate"></script>
+  <script src="kpi-report.js?v=20261203-dl-refresh"></script>
   <script src="metrics-feedback.js?v=20260715-comments-off"></script>
   <script src="app.js?v=20261104-platform-parens"></script>
 </body>
