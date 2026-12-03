@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261203-dl-refresh";
+  const RENDER_VER = "20261203-syntax-fix";
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
   const CHANNEL_COLORS = {
     Search: "#c45c26",
@@ -412,7 +412,7 @@
     },
     "cash-collected": {
       title: "Monthly Revenue",
-      desc: "MyCase Trust account activity. Client revenue collected by month. Default chart is 2026 YTD. Jan through Oct complete in ledger_account_activity_report (31) through 12/03/2026. Oct $120,470 includes $104,970 ledger credits plus $15,000 cashier's check and $500 cash. Nov $92,343 through 11/30 from ledger (31). 2026 royal dashed line = $120k monthly revenue goal."
+      desc: "MyCase Trust account activity. Client revenue collected by month. Default chart is 2026 YTD. Jan through Oct complete in ledger_account_activity_report (31) through 12/03/2026. Oct $120,470 includes $104,970 ledger credits plus $15,000 cashier's check and $500 cash. Nov $92,343 through 11/30 from ledger (31). 2026 royal dashed line = $120k monthly revenue goal.",
       formula: "Sum Credit column by month from Trust account activity CSV. Chart goal line matches cashGoalMonthly ($120,000)."
     },
     "client-referrals-review": {
