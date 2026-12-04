@@ -32,6 +32,8 @@ The locked meaning for each color. Same series keeps the same color in every cha
 
 **Percentage-change labels:** use black, regular-weight text in the consistent `↑ +N%` / `↓ −N%` format. Do not color or bold percentage-change labels.
 
+**Trust Return ROI column (Lead Source):** show the signed percent, then a small directional tab arrow only. Do not spell Gain or Loss after the percent. Positive return: percent plus green `↑` in `.kpi-ls-return-trend-up` / `--gg-positive`. Negative return: percent in `--gg-negative` on the cell plus red `↓` in `.kpi-ls-return-trend-down`. Zero: percent only, no arrow. Renderer: `lsReturnRoiTrendCell()` in `kpi-report.js`. Keep `aria-label` on the trend span for screen readers.
+
 ### Locked Channel Color Map
 
 Every marketing channel keeps the exact same hex across every chart, funnel, donut, bar, line, legend, and table swatch. Single source of truth in `kpi-report.js` is `CHANNEL_COLORS`, mirrored as `--gg-channel-*` tokens in `index.html` and `metrics.css`. Locked 11/28/2026.
@@ -119,9 +121,22 @@ Practice areas keep one fixed color in every chart and matching table swatch:
 | Theft / Property | Slate Dark | `#334155` |
 | Assault / Menacing | Burnt Orange | `#c45c26` |
 | Domestic Violence / DV | Rose | `#b23a78` |
+| Other Criminal | Royal Mid | `#4c1d95` |
 | Criminal Defense (other) | Royal | `#3a1a6e` |
 | Probation Revocation | Slate | `#64748b` |
-| DUI / DWAI / Traffic | Royal Blue | `#1e3a8a` |
+| DUI / DWAI | Royal Blue | `#1e3a8a` |
+| Traffic | Cyan | `#0891b2` |
+
+Guide practice-bucket tables use the eight bucket names above. `#29` fee-by-practice may still group DUI / DWAI / Traffic on one row; that row keeps Royal Blue `#1e3a8a`.
+
+### Auto charge buckets (Team Goal, Auto Cases tile only)
+
+Signed-case split on the **Auto Cases** goal tile only. Bars use the same DUI / DWAI and Traffic practice-area hex as the table above so charge types read as siblings under the Auto grouping. Canonical map: `AUTO_CHARGE_COLORS` in `kpi-report.js` points at `PRACTICE_AREA_COLORS`.
+
+| Charge bucket | Color | Hex |
+|---|---|---|
+| DUI/DWAI | Royal Blue | `#1e3a8a` |
+| Traffic | Cyan | `#0891b2` |
 
 ---
 
@@ -234,7 +249,7 @@ Do not redesign the tile layout; future changes are color, typography, border, o
 - **Every chart card:** **required header title** in `.kpi-chart-head` via `chartBlock({ title })` — one clear title, no subtitle or period/source subhead. Section/panel titles are not a substitute. Then plot + detail table. **Never put a color key under the plot** — series swatches live in the detail table only. Opacity-only forecast states belong in the table or ? help.
 - **2-column lock · KPIs / Recommendations:** graph rows use `.data-chart-table-grid` / `chartPairGridHtml()` — two chart cards side by side, each with its breakdown table under the graph. Do not leave orphan full-width charts when a pair belongs in the section.
 - **Data tab split:** full-width cards in `.data-chart-table-stack`. Inside each card, `.kpi-chart-split` places the graph on the left and the descriptive detail table on the right. Graph SVGs must stay inside the plot column (`max-width: 100%`; long cash charts do not use the 70rem override here). Table column has its own paper background and left rule so nothing paints over it. Stacks to one column under 480px.
-- **Plot area · LOCKED Kate 10/18/2026:** `--gg-chart-plot` = `color-mix(#3a1a6e 15%, #fffcf7)` behind every graph and every KPI `.kpi-goal-visual` panel. Do not change opacity. Stacked segments use one royal-deep outline — never white/paper hairlines. Keep the surrounding chart card paper `#fffcf7`.
+- **Plot area · LOCKED Kate 12/03/2026:** `--gg-chart-plot` = `color-mix(#3a1a6e 10%, #fffcf7)` behind every graph and every KPI `.kpi-goal-visual` panel. Do not change opacity. Stacked segments use one royal-deep outline — never white/paper hairlines. Keep the surrounding chart card paper `#fffcf7`.
 - **Chart border:** thin royal inner line plus aged-brass accent details; ornament must not compete with labels or data.
 - **Time axis direction:** every chart month or period axis reads **oldest → newest, left to right**, so the most recent period is the rightmost bar or point. Caption the direction as `oldest → newest`. Detail-table month rows use current month first. Chart order and table row order are intentionally different.
 - **Forecast periods:** extend to the right of the last actual period, separated by a dashed divider, drawn at reduced opacity, with the actual and forecast spans captioned above the plot.
@@ -246,7 +261,7 @@ Do not redesign the tile layout; future changes are color, typography, border, o
 - **Unavailable data:** slate/gray with a written “No data” label — never red.
 - **Target lines:** every plotted number below its applicable target or minimum line is red (`--gg-negative`); values on or above the line use ink `--gg-brown` (`#3d3028`) unless a series color is already required for a line. Keep the number visible so color is not the only signal.
 - **Monthly Revenue cash labels (locked · 10/09/2026):** bar totals use `cashBarLabelFill()`. Any collected amount **≥ $100k** is green (`--gg-positive` / `#1f8a65`), even when still under the $150k goal line. Below $100k and under the month target stays red. On or above the month target and under $100k uses brown ink. Do not paint $100k+ months red solely because they miss $150k.
-- **Revenue week rows (locked · 11/06/2026):** on the Revenue tile, a W1–W4 amount is green only when that running total is at or above the $120,000 month goal. Under $120,000 the amount is red. A forecast is not a reason to paint the row green.
+- **Revenue week rows (locked · 12/03/2026):** on the Revenue tile, a W1–W4 amount is green only when that running total is at or above the $130,000 month goal from `cashGoalMonthly`. Under that goal the amount is red. A forecast is not a reason to paint the row green.
 - **Chart number labels:** ink `--gg-brown` (`#3d3028`) or `#111` by default. Never white, `#fff`, or `#ffffff`. Monthly Revenue cash totals may use green or red per the cash-label rule above. Place counts outside the bar fill, above or beside the bar, on the plot field. Short goal-tile bars must not put the count inside the fill. Combo charts: sit count and spend labels above the series — never on the line.
 - **Goal-tile chart box:** every target-bar chart inside a `.kpi-goal-card` uses the same drawing box so tiles in one row read at the same scale — viewBox `320 × 210`, pad `l 36 · r 10 · t 18 · b 28`, bar width up to `88`. Auto Cases is the reference and any new goal tile matches it. Pass `width` / `height` / `pad` / `barWidth` to `barWithTargetChart()` rather than letting the compact defaults shrink one tile.
 - **Unverified method notes:** when a formula is directional only, say so in the tile note. Do not force a red freshness mark solely for method caveats if the export numbers are on file.
@@ -334,7 +349,7 @@ Every table rendered by `kpiDetailTable()` / section in `kpi-report.js`, with it
 - **Fees and totals:** plum or royal; do not use green unless the value explicitly means cash received or a positive result.
 - **Missing/unavailable:** slate/gray; red is reserved for an actual error, gap, loss, or below-target state.
 - No horizontal scroll on reporting tables, locked 11/28/2026: reporting tables across KPIs, Goals, Data, and Lead Source must fit their container width with no lateral scrollbar. Stack multi-word or slash-separated headers onto 2 lines using stacked header markup and `white-space: normal`, tighten cell horizontal padding, keep numeric cells tabular and right-aligned, and let the first text column wrap cleanly when narrow. Keep sort indicators pinned beside stacked labels via `.kpi-sort-label` and `.kpi-sort-ind`. On Lead Source, also split wide month detail into paired tables instead of one 10+ column row. Do not rely on `overflow-x: auto` to hide wide unwrapped headers.
-- Trust Return By Channel, locked 11/28/2026: `.ls-return-table-wrap` uses `overflow-x: visible` and full width. `.ls-return-list.ls-return-table` stays `table-layout: fixed` with `min-width: 0`, no `min-width: 42rem`. Stack Date Range and Trust Balance headers on two lines. Date Range cells may wrap. Channel column uses `overflow-wrap: break-word`. Horizontal padding on return rows is `0.32rem`, not `0.55rem`.
+- Trust Return By Channel, locked 11/28/2026: `.ls-return-table-wrap` uses `overflow-x: visible` and full width. `.ls-return-list.ls-return-table` stays `table-layout: fixed` with `min-width: 0`, no `min-width: 42rem`. Stack Date Range and Trust Balance headers on two lines. Date Range cells may wrap. Channel column uses `overflow-wrap: break-word`. Horizontal padding on return rows is `0.32rem`, not `0.55rem`. Return column uses `lsReturnRoiTrendCell()`: signed ROI percent plus colored tab arrow, never the words Gain or Loss.
 
 ---
 
@@ -358,3 +373,9 @@ KPI recommended projects screen. Headline hierarchy and the locked palette:
 - Put two near‑identical purples on adjacent stack segments.
 - Use semantic red/yellow/green as arbitrary chart categories.
 - Fork a second palette in `app.js`, `projects-data.js`, or markdown.
+
+---
+
+## 12. Tableau alignment
+
+Layout, spacing, color discipline, and analysis habits from Tableau Help are summarized for agents in [TABLEAU-DASHBOARD-PRACTICES.md](TABLEAU-DASHBOARD-PRACTICES.md). Pav tokens and locks in this guide and in [BRANDING-LAYOUT.md](BRANDING-LAYOUT.md) override generic Tableau defaults when they differ.
