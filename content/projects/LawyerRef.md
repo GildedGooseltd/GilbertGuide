@@ -23,8 +23,6 @@ Topic ideas: how to not get a ticket · when you need a lawyer · how to stay sa
 
 Targets: student life · orientation / move-in · residence life · student government · campus safety or wellness series · criminal justice guest spots · Colorado College where it fits.
 
-Campus outreach links and ask log: [COLLEGE-OUTREACH-PROJECT-PLAN.md](../../COLLEGE-OUTREACH-PROJECT-PLAN.md).
-
 ## HubSpot Application
 
 - No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting

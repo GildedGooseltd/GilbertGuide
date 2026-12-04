@@ -270,7 +270,7 @@ No signing-link secret is created or pasted manually. Apps Script generates a ra
 2. The Sheet stores only the token’s SHA-256 hash. Andrew’s raw token exists only in his email/URL.
 3. Andrew checks review, firm-authority, individual-capacity, and e-consent fields; then signs once in both capacities.
 4. His token becomes unusable. Apps Script emails Kate a different private, single-use countersign link.
-5. After Kate countersigns, Apps Script emails the final PDF to both parties and saves a private Google Doc and PDF in the Drive folder named Gilbert Guide Signed SOWs.
+5. After Kate countersigns, Apps Script emails the final PDF to both parties and saves a private Google Doc + PDF in Drive folder **Gilbert Guide Signed SOWs**.
 
 Tab **SowSigning** stores status, expiry, document hashes, server/client timestamps, browser-reported public IP, timezone, user agent, checkbox record, and Drive file IDs. Links expire after 14 days.
 

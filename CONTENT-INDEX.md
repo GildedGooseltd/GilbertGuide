@@ -14,7 +14,7 @@ Layout/colors → [BRANDING-LAYOUT.md](BRANDING-LAYOUT.md) · Project writing ru
 | Write or revise Yelp ad text, keyword boosts, SEO pillars | [CONTENT-WRITING-GUIDE.md](CONTENT-WRITING-GUIDE.md)                             |
 | Change Recommendations tab copy                      | `content/recommendations.md` → `npm run build`                                      |
 | Edit expense pace / forecast planning notes          | `content/forecasting-planning.md` (manual — not auto-built)                         |
-| Change guide name, greeting, default package         | `content/settings.md`                                                               |
+| Change Gilbert’s name, greeting, default package     | `content/settings.md`                                                               |
 | Change retainer card                                 | `content/retainer.md`                                                               |
 | Change tab labels, confirm intro, thank-you headline | `index.html` (search the visible phrase)                                            |
 | Change “why this combination” logic text             | `app.js` → `OMNI_CHANNEL_WHY`, `buildRecommendation()`                              |
@@ -55,8 +55,8 @@ After markdown edits: `npm run build` (or `npm run watch`).
 
 | What users see                                     | File                                              | Field / location                                                            |
 | -------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------------- |
-| Survey dock + Pav Priorities (merged)              | `index.html` + `app.js`                           | `#do-next-panel.pav-priorities-merged` — survey dock **hidden** (parked); priorities full width · restore: [`parked/ASK-GILBERT-WIP.md`](parked/ASK-GILBERT-WIP.md) |
-| Survey word cloud (drill-down)                     | `app.js` + `parked/ASK-GILBERT-WIP.md`            | `GILBERT_CLOUD` / `renderGilbertSurvey()` — parked UI; logic kept for later restore |
+| Ask Gilbert + Pav Priorities (merged)              | `index.html` + `app.js`                           | `#do-next-panel.pav-priorities-merged` — Ask Gilbert dock **hidden** (parked); priorities full width · restore: [`parked/ASK-GILBERT-WIP.md`](parked/ASK-GILBERT-WIP.md) |
+| Ask Gilbert word cloud (drill-down)                | `app.js` + `parked/ASK-GILBERT-WIP.md`            | `GILBERT_CLOUD` / `renderGilbertSurvey()` — parked UI; logic kept for later restore |
 | “Best to do next” (scored shortlist)               | `app.js`                                          | `renderDoNextPanel()` — ranked from survey `goalText`                       |
 | “Pav's Priority Project Picklist” panel title    | `app.js`                                          | `renderDoNextPanel()` → `h3` inside `#do-next-panel`                        |
 | Pav Priorities cart (project names only)           | `app.js`                                          | `buildPrioritiesCartHtml()` — **no fees** in top panel                      |
@@ -82,7 +82,7 @@ After markdown edits: `npm run build` (or `npm run watch`).
 
 
 
-### Chat
+### Gilbert chat (floating)
 
 
 | What users see             | File                  | Field / location                                           |
@@ -116,7 +116,7 @@ After markdown edits: `npm run build` (or `npm run watch`).
 | Email field label / placeholder | `index.html` | `#submitted-email`                                         |
 | Invoice schedule labels         | `index.html` | `#invoice-payment-months`, hints                           |
 | E-sign consent clickwrap        | SOW page     | `#sow-esign-consent` on SOW (not confirm) |
-| Submit gating                   | `app.js`     | `canSubmit()` — email + cart/notes/chat only |
+| Submit gating                   | `app.js`     | `canSubmit()` — email + cart/notes/Gilbert only |
 | Submit / Back buttons           | `index.html` | `#submit-selections`, `#confirm-back`                      |
 | Deposit / QuickBooks notes      | `index.html` | `.submit-note` |
 | Webhook warning                 | `app.js`     | `updateWebhookWarning()`                                   |
@@ -222,7 +222,7 @@ After markdown edits: `npm run build` (or `npm run watch`).
 | [content/INDEX.md](content/INDEX.md)                 | Master table: priority, status, **display titles** — build never overwrites |
 | [content/recommendations.md](content/recommendations.md) | Recommendations tab — edit then `npm run build` |
 | [content/forecasting-planning.md](content/forecasting-planning.md) | Expense pace · forecast planning notes (manual) |
-| [content/settings.md](content/settings.md)           | Guide name, image paths, default package                                    |
+| [content/settings.md](content/settings.md)           | Gilbert names, image paths, default package                                 |
 | [content/retainer.md](content/retainer.md)           | Retainer project card                                                       |
 | [content/projects/AdEnhance.md … AdultAds.md](content/projects/) | Campaign / project cards                                                    |
 | [content/projects/HsPipe.md … DigProf.md](content/projects/) | Infrastructure / marketing cards                                            |
@@ -261,7 +261,7 @@ After markdown edits: `npm run build` (or `npm run watch`).
 | Path            | Contains                                                      |
 | --------------- | ------------------------------------------------------------- |
 | `index.html`    | All CSS, static labels, confirm/thank-you chrome, tab names   |
-| `app.js`        | Dynamic strings, chat logic, recommendations, action items |
+| `app.js`        | Dynamic strings, Gilbert logic, recommendations, action items |
 | `kpi-report.js` | KPI/dashboard copy and numbers                                |
 
 

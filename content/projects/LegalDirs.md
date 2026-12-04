@@ -17,12 +17,12 @@
 
 ## Project Overview
 
-Update legal directory profiles for Pav Law for accurate information, tracking, and new ad copy. Directories in scope: Justia, FindLaw, and Apple Maps, plus TBD platforms. Avvo swapped out for Apple Maps.
+Update legal directory profiles for Pav Law for accurate information, tracking, and new ad copy. Directories in scope: Justia, FindLaw, and Avvo, plus TBD platforms.
 
 - Paid directories: Revise each profile for updated content, expanded practice areas, improved tracking, additional images, and FAQs
   - Justia refresh
   - FindLaw refresh
-  - Apple Maps refresh
+  - Avvo refresh
   - TBD refresh
 - Tracking
   - URL and content tracking: Measure leads from directory pages
@@ -60,7 +60,7 @@ Kate 10/10/2026. Icons replace list bullets when set. Empty emoji = keep a norma
 
 ### 1 · Tracking phone
 
-CH-DIRS = HubSpot Calling DID for Justia · FindLaw · Apple Maps profile phone / call buttons. Inbound rings Romina → Jack → voicemail and sets `pl_lead_source` = Directories. Site and Google Ads stay on 719-888-7888. Do not reuse CH-YELP on directories. Do not paste a new DID onto profiles until this block is open.
+CH-DIRS = HubSpot Calling DID for Justia · FindLaw · Avvo profile phone / call buttons. Inbound rings Romina → Jack → voicemail and sets `pl_lead_source` = Directories. Site and Google Ads stay on 719-888-7888. Do not reuse CH-YELP on directories. Do not paste a new DID onto profiles until this block is open.
 
 - [x] Check HubSpot Calling phone-number limit
 - [x] Added custom phone tracking number for directories

@@ -160,11 +160,11 @@ Paid search proves demand. Organic and AI content scale the same topics.
 
 | Order | Pillar                                           | Cluster examples                                                          |
 | ----- | ------------------------------------------------ | ------------------------------------------------------------------------- |
-| 1     | Military criminal defense Colorado / Fort Carson | Fort Carson legal help · domestic violence assault · clearance risk · MPO vs restraining order |
-| 2     | Domestic violence defense Colorado Springs       | Domestic violence assault · protection orders · what to do after arrest · firearm / career stakes |
-| 3     | Felony / serious criminal charges                | Serious criminal charges lawyer · what counts as a felony · early defense steps |
+| 1     | Military criminal defense Colorado / Fort Carson | DV on base · UCMJ vs civilian · clearance risk · MPO vs restraining order |
+| 2     | Domestic violence defense Colorado Springs       | Protection orders · what to do after arrest · firearm / career stakes     |
+| 3     | Felony / serious criminal charges                | What counts as felony · early defense steps                               |
 | 4     | Assault / menacing                               | Degree differences · Colorado Springs courts                              |
-| 5     | Auto / traffic / DUI                             | Traffic ticket lawyer in Colorado · Colorado Springs traffic lawyer · DMV lawyer · driving under restraint. Own this on the website. Keep it off the Yelp lead. |
+| 5     | Auto / traffic / DUI                             | Own on website SEO — not Yelp lead                                        |
 | 6     | Divorce                                          | Separate cluster when offer is live                                       |
 
 
@@ -295,7 +295,7 @@ Do not use on the live criminal Yelp ad until Kate approves a divorce flight. Dr
 | ---------------------------------------------------- | --------------------------------------------------------------- |
 | [BRANDING-LAYOUT.md](BRANDING-LAYOUT.md)             | Guide UI tokens, type, layout                                   |
 | [REPORTING-BRAND-GUIDE.md](REPORTING-BRAND-GUIDE.md) | KPI color meaning · practice-area chart colors                  |
-| [CONTENT-EDIT.md](CONTENT-EDIT.md)                   | Project markdown rules                                          |
+| [CONTENT-EDIT.md](CONTENT-EDIT.md)                   | Gilbert project markdown rules                                  |
 | [CONTENT-INDEX.md](CONTENT-INDEX.md)                 | Where Guide strings live                                        |
 | Ads exports                                          | Search terms / keyword CSVs — refresh pillars from live winners |
 

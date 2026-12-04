@@ -1,4 +1,4 @@
-# Parked survey word cloud
+# Parked — Ask Gilbert (word cloud)
 
 **Status:** Hidden on live Guide (2026-07-25). Work here, then restore into `index.html`.  
 **Live shell:** `#gilbert-priority-dock` in `index.html` — keep `hidden` + `aria-hidden="true"` until ready.  
@@ -14,7 +14,7 @@ Do not delete `app.js` cloud code while parked — Best Fit scoring still uses `
 
 1. In `index.html`, remove `hidden` and `aria-hidden` from `#gilbert-priority-dock`.
 2. Confirm `.pav-guide-ask-section` is two columns again (CSS `:has([hidden])` override drops automatically).
-3. Put back the Project Outlines blurb line about the survey if you want it.
+3. Put back the Project Outlines blurb line about Ask Gilbert if you want it.
 4. Hard-refresh; tap topics and confirm Pav Priorities re-ranks.
 
 ---

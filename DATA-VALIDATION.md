@@ -42,4 +42,4 @@ See [DATA-EXPORT-CLICKPATHS.md](DATA-EXPORT-CLICKPATHS.md).
 
 - Raw CSV/PDF exports stay in `Ad Reports/exports/` on your Mac only.
 - `.gitignore` blocks CSV/XLSX/PDF from git push.
-- Guide deploy ships `project-picker/` only — not `Ad Reports/`.
+- Gilbert Guide deploy ships `project-picker/` only — not `Ad Reports/`.

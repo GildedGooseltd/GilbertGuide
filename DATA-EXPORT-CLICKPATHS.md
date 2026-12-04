@@ -146,7 +146,7 @@ Not this report:
 
 ---
 
-## What never goes to GitHub / the live Guide
+## What never goes to GitHub / Gilbert Guide
 
 | Keep local only | OK to commit |
 |-----------------|--------------|
@@ -156,4 +156,4 @@ Not this report:
 | PDF/XLSX/tar.gz ad exports | `DATA-EXPORT-CLICKPATHS.md` |
 | Phone numbers in any export | `kpi-expected.mjs` (numbers only) |
 
-Guide deploy path: `gilded-goose/clients/pav-law/project-picker/` — **does not include** `Ad Reports/`.
+Gilbert Guide deploy path: `gilded-goose/clients/pav-law/project-picker/` — **does not include** `Ad Reports/`.

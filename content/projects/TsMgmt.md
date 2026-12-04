@@ -42,4 +42,4 @@ Monthly retainer for MyCase, Google Suite, Bluehost, and the Ops Dashboard, incl
 - [x] Cancel FindLaw · 10/19/2026 · $924.38 per month
 - [x] Cancel Justia · 10/19/2026 · $1,500 per month
 - [ ] Log completed month work for invoice support
-- [ ] Create computer plan for Gabriel's update
+- [ ] Create computer plan for Gabrial's update

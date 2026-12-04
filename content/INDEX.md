@@ -1,11 +1,11 @@
 # Project Index
 
-Click a **Project** name to open its `.md`. Shown and WIP rows sit first, most complete first. The rest follow project `.md` **Status**, then Priority / Tile space #. Template: `[_TEMPLATE.md](_TEMPLATE.md)` (matches `HsVoip.md`).
+Click a **Project** name to open its `.md`. Sorted by project `.md` **Status**, then Priority / Tile space #. Template: `[_TEMPLATE.md](_TEMPLATE.md)` (matches `HsVoip.md`).
 
 Two tables (same projects, linked by the Project column):
 
 1. **Stack** — Short title · Show · Project (full titles)
-2. **Pricing** — Est. cost · Project (same order as Stack)
+2. **Pricing** — Est. cost · Payment plan · Project (same order as Stack)
 
 Edit either table — build merges by project link ID. Full fee table: [FEE-BENCHMARK-CO-SPRINGS.md](../FEE-BENCHMARK-CO-SPRINGS.md). Payment rules: [PAYMENT-SCHEDULE.md](../PAYMENT-SCHEDULE.md).
 
@@ -14,30 +14,29 @@ Edit either table — build merges by project link ID. Full fee table: [FEE-BENC
 
 | Short title              | Show | Project                                                                             |
 | ------------------------ | ---- | ----------------------------------------------------------------------------------- |
-
-| Yelp Ads                 | [x]  | [Yelp Ads](projects/Yelp.md) |
-| Directories & Profiles   | [x]  | [Legal Directory Updates](projects/LegalDirs.md) |
-| Platform Mgmt            | [x]  | [Platform Management](projects/TsMgmt.md) |
-| Insurance Mailer         | [x]  | [Insurance Envelope Mailer](projects/InsMailer.md) |
-| Digital Profiles         | [ ]  | [Digital Presence Refresh](projects/DigProf.md) |
-| Ad Expansion             | [x]  | [Ad Expansion](projects/AdEnhance.md) |
-| Pav.Law Website          | [x]  | [Pav.Law Website Build & Brand Refresh](projects/HsWebRebuild.md) |
-| HS Client Intake         | [ ]  | [HubSpot Client Intake](projects/HsSvcExpand.md) |
-| Client Referral          | [ ]  | [Client Referral Program](projects/Referral.md) |
 | Digital Ads Retainer     | [ ]  | [Digital Ads Maintenance Retainer](retainer.md) |
+| Platform Mgmt            | [x]  | [Platform Management](projects/TsMgmt.md) |
 | MyCase Data Cleanse      | [ ]  | [MyCase Data Cleanse](projects/MyCaseClr.md) |
+| Digital Profiles         | [ ]  | [Digital Presence Refresh](projects/DigProf.md) |
+| Directories & Profiles   | [x]  | [Legal Directory Updates](projects/LegalDirs.md) |
+| Client Referral          | [ ]  | [Client Referral Program](projects/Referral.md) |
 | Sealing Reengagement     | [ ]  | [Sealing & Probation Client Reengagement](projects/SealReeng.md) |
 | Safety First Kit         | [ ]  | [Safety First Kit Campaign](projects/SafetyFirst.md) |
 | NTGUILT Ads Launch       | [ ]  | [NTGUILT AdWords Campaign Launch](projects/NtguiltAd.md) |
+| Ad Expansion             | [x]  | [Ad Expansion](projects/AdEnhance.md) |
+| Yelp Ads                 | [x]  | [Yelp Ads](projects/Yelp.md) |
 | Printables & Swag        | [ ]  | [Printables, Swag & Apparel](projects/SwagPrint.md) |
 | Adult Site Ads           | [ ]  | [Adult Site(s) Ad Campaign](projects/AdultAds.md) |
 | Holiday & Winter Ads     | [ ]  | [Holiday & Winter Seasonal Ads](projects/HolidayAds.md) |
 | Winter Driving Ads       | [ ]  | [Winter Driving Images — NTGUILT Seasonal Ads](projects/WinterAds.md) |
 | HS Marketing Expand      | [ ]  | [HubSpot Marketing Hub Expansion](projects/HsMktExpand.md) |
+| HS Client Intake         | [ ]  | [HubSpot Client Intake](projects/HsSvcExpand.md) |
 | Lawyer Referral          | [ ]  | [Lawyer Referral Program](projects/LawyerRef.md) |
 | Network Speech Coaching  | [ ]  | [Networking Speech And Communications Coaching](projects/NetCoach.md) |
+| Pav.Law Website          | [x]  | [Pav.Law Website Build & Brand Refresh](projects/HsWebRebuild.md) |
 | Pav.Law Website          | [ ]  | [Pav.Law Website Build & Brand Refresh](projects/SiteSEO.md) |
 | HubSpot Setup            | [ ]  | [HubSpot Setup](projects/HubSpotSetup.md) |
+| Insurance Mailer         | [ ]  | [Insurance Envelope Mailer](projects/InsMailer.md) |
 | Financial Waste Audit    | [ ]  | [Full Financial Waste Audit](projects/WasteAud.md) |
 | HS Email Nurture Setup   | [ ]  | [HubSpot Email Nurture · Setup & Design](projects/HsEmailSetup.md) |
 | Affirm Email             | [ ]  | [Affirm Financing Email Campaign](projects/AffirmEmail.md) |
@@ -63,63 +62,66 @@ Edit either table — build merges by project link ID. Full fee table: [FEE-BENC
 | HubSpot Social           | [ ]  | [HubSpot Social Media Marketing](projects/HsSocial.md) |
 
 
-### Pricing — est. cost
 
-| Est. cost                   | Project                                                                             |
-| --------------------------- | ----------------------------------------------------------------------------------- |
-| $2,600 + $500/mo            | [Yelp Ads](projects/Yelp.md) |
-| $1,200                      | [Legal Directory Updates](projects/LegalDirs.md) |
-| $500/mo                     | [Platform Management](projects/TsMgmt.md) |
-| $2,200                      | [Insurance Envelope Mailer](projects/InsMailer.md) |
-| $3,700                      | [Digital Presence Refresh](projects/DigProf.md) |
-| $5,600 + $900/mo            | [Ad Expansion](projects/AdEnhance.md) |
-| $27,000                     | [Pav.Law Website Build & Brand Refresh](projects/HsWebRebuild.md) |
-| $4,200                      | [HubSpot Client Intake](projects/HsSvcExpand.md) |
-| $1,700                      | [Client Referral Program](projects/Referral.md) |
-| $3,000/mo                   | [Digital Ads Maintenance Retainer](retainer.md) |
-| $1,500                      | [MyCase Data Cleanse](projects/MyCaseClr.md) |
-| merged WinterSeason         | [Sealing & Probation Client Reengagement](projects/SealReeng.md) |
-| $2,200                      | [Safety First Kit Campaign](projects/SafetyFirst.md) |
-| $2,900                      | [NTGUILT AdWords Campaign Launch](projects/NtguiltAd.md) |
-| $1,600                      | [Printables, Swag & Apparel](projects/SwagPrint.md) |
-| $2,400                      | [Adult Site(s) Ad Campaign](projects/AdultAds.md) |
-| $4,400                      | [Holiday & Winter Seasonal Ads](projects/HolidayAds.md) |
-| merged HolidayAds           | [Winter Driving Images — NTGUILT Seasonal Ads](projects/WinterAds.md) |
-| $2,200                      | [HubSpot Marketing Hub Expansion](projects/HsMktExpand.md) |
-| $1,700                      | [Lawyer Referral Program](projects/LawyerRef.md) |
-| $2,200                      | [Networking Speech And Communications Coaching](projects/NetCoach.md) |
-| $27,000                     | [Pav.Law Website Build & Brand Refresh](projects/SiteSEO.md) |
-| quote                       | [HubSpot Setup](projects/HubSpotSetup.md) |
-| $500 + 20% verified savings | [Full Financial Waste Audit](projects/WasteAud.md) |
-| $3,500 + design add-on      | [HubSpot Email Nurture · Setup & Design](projects/HsEmailSetup.md) |
-| merged HsSvcExpand          | [Affirm Financing Email Campaign](projects/AffirmEmail.md) |
-| merged WinterSeason         | [Winter Safety Email Campaign](projects/SummerEmail.md) |
-| merged WinterSeason         | [Gabriel Outbound Sales Calling](projects/GabrielOut.md) |
-| $4,900                      | [Winter Seasonal Campaign](projects/WinterSeason.md) |
-| $1,800                      | [HubSpot Prequote & Booking](projects/HsPipe.md) |
-| $4,500                      | [NTGUILT & Firm Social Campaigns](projects/SocialAds.md) |
-| incl. HsWebRebuild          | [HubSpot Marketing Contacts Upload](projects/HsContacts.md) |
-| $2,000                      | [Casey Rebrand Digital & Professional Presence](projects/CaseyBrand.md) |
-| $2,200                      | [Summer Seasonal Digital Ad Campaign](projects/SummerAds.md) |
-| $1,800                      | [HubSpot Landing Page or Website Module](projects/HsLanding.md) |
-| $2,000                      | [Case Win Log and Testimonials](projects/CaseWins.md) |
-| $1,500                      | [Performance Plan Payouts](projects/PerfPay.md) |
-| $1,000                      | [Twisted Wrench](projects/TwistWrnch.md) |
-| merged HsSvcExpand          | [Phone(s) & VoIP Setup](projects/HsVoip.md) |
-| $5,500                      | [HubSpot Marketing Setup](projects/HsSetup.md) |
-| $1,500                      | [Marketing Stack Priorities Audit — Ads, CRM, Referral, and Phone](projects/StackAudit.md) |
-| $2,000                      | [Systems Access Audit & Cleanse](projects/AccessAud.md) |
-| $1,500                      | [Email Outage Triage & DNS Runbook](projects/EmailDns.md) |
-| $2,500                      | [Summer Event Activation & Lead Capture](projects/EventAct.md) |
-| merged SocialAds            | [Reddit NTGUILT Ads Test](projects/RedditAds.md) |
-| merged SocialAds            | [HubSpot Social Media Marketing](projects/HsSocial.md) |
+
+### Pricing — est. cost & payment plan
+
+
+| Est. cost                   | Payment plan | Project                                                                             |
+| --------------------------- | ------------ | ----------------------------------------------------------------------------------- |
+| $3,000/mo                   | monthly      | [Digital Ads Maintenance Retainer](retainer.md)                                     |
+| $500/mo                     | monthly      | [Platform Management](projects/TsMgmt.md)                                            |
+| $1,500                      | 50%          | [MyCase Data Cleanse](projects/MyCaseClr.md)                                              |
+| $3,700                      | 40%          | [Digital Presence Refresh](projects/DigProf.md)                                         |
+| $1,200                      | 40%          | [Legal Directory Updates](projects/LegalDirs.md)                                   |
+| $1,700                      | 20%          | [Client Referral Program](projects/Referral.md)                                           |
+| merged WinterSeason                | —            | [Sealing & Probation Client Reengagement](projects/SealReeng.md)                          |
+| $2,200                      | 30%          | [Safety First Kit Campaign](projects/SafetyFirst.md)                                  |
+| $2,900                      | 20%          | [NTGUILT AdWords Campaign Launch](projects/NtguiltAd.md)                                   |
+| $5,600 + $900/mo            | 20%          | [Ad Expansion](projects/AdEnhance.md)                                                      |
+| $2,600 + $500/mo            | —            | [Yelp Ads](projects/Yelp.md)                                                              |
+| $1,600                      | 20%          | [Printables, Swag & Apparel](projects/SwagPrint.md)                                |
+| $2,400                      | 30%          | [Adult Site(s) Ad Campaign](projects/AdultAds.md)                                        |
+| $4,400                      | 20%          | [Holiday & Winter Seasonal Ads](projects/HolidayAds.md)                         |
+| merged HolidayAds                  | —            | [Winter Driving Images — NTGUILT Seasonal Ads](projects/WinterAds.md)                     |
+| $2,200                      | 50%          | [HubSpot Marketing Hub Expansion](projects/HsMktExpand.md)                                |
+| $4,200                      | 50%          | [HubSpot Client Intake](projects/HsSvcExpand.md)                                          |
+| $1,700                      | 20%          | [Lawyer Referral Program](projects/LawyerRef.md)                                          |
+| $2,200                      | 20%          | [Networking Speech And Communications Coaching](projects/NetCoach.md)                       |
+| $27,000                     | 50%          | [Pav.Law Website Build & Brand Refresh](projects/HsWebRebuild.md)                                       |
+| $27,000                     | 50%          | [Pav.Law Website Build & Brand Refresh](projects/SiteSEO.md)                                           |
+| quote                       | —            | [HubSpot Setup](projects/HubSpotSetup.md)                                                   |
+| merged WinterSeason             | —            | [Insurance Envelope Mailer](projects/InsMailer.md)                                         |
+| $500 + 20% verified savings | 50%          | [Full Financial Waste Audit](projects/WasteAud.md)                                        |
+| $3,500 + design add-on      | 50%          | [HubSpot Email Nurture · Setup & Design](projects/HsEmailSetup.md)                          |
+| merged HsSvcExpand              | —            | [Affirm Financing Email Campaign](projects/AffirmEmail.md)                                |
+| merged WinterSeason             | —            | [Winter Safety Email Campaign](projects/SummerEmail.md)                                      |
+| merged WinterSeason             | —            | [Gabriel Outbound Sales Calling](projects/GabrielOut.md)                                    |
+| $4,900                      | 20%          | [Winter Seasonal Campaign](projects/WinterSeason.md)                                        |
+| $1,800                      | 50%          | [HubSpot Prequote & Booking](projects/HsPipe.md)                                           |
+| $4,500                      | 30%          | [NTGUILT & Firm Social Campaigns](projects/SocialAds.md)                                   |
+| incl. HsWebRebuild              | —            | [HubSpot Marketing Contacts Upload](projects/HsContacts.md)                                 |
+| $2,000                      | 20%          | [Casey Rebrand Digital & Professional Presence](projects/CaseyBrand.md)                    |
+| $2,200                      | 20%          | [Summer Seasonal Digital Ad Campaign](projects/SummerAds.md)                              |
+| $1,800                      | 50%          | [HubSpot Landing Page or Website Module](projects/HsLanding.md)                            |
+| $2,000                      | 50%          | [Case Win Log and Testimonials](projects/CaseWins.md)                                     |
+| $1,500                      | 20%          | [Performance Plan Payouts](projects/PerfPay.md)                                         |
+| $1,000                      | —            | [Twisted Wrench](projects/TwistWrnch.md)                                                   |
+| merged HsSvcExpand              | —            | [Phone(s) & VoIP Setup](projects/HsVoip.md)                                             |
+| $5,500                      | 50%          | [HubSpot Marketing Setup](projects/HsSetup.md)                                          |
+| $1,500                      |              | [Marketing Stack Priorities Audit — Ads, CRM, Referral, and Phone](projects/StackAudit.md) |
+| $2,000                      |              | [Systems Access Audit & Cleanse](projects/AccessAud.md)                                    |
+| $1,500                      |              | [Email Outage Triage & DNS Runbook](projects/EmailDns.md)                                 |
+| $2,500                      | —            | [Summer Event Activation & Lead Capture](projects/EventAct.md)                           |
+| merged SocialAds                   | —            | [Reddit NTGUILT Ads Test](projects/RedditAds.md)                                          |
+| merged SocialAds                   | —            | [HubSpot Social Media Marketing](projects/HsSocial.md)                                    |
 
 
 **Retainer / monthly-only:** omit **Priority** on the project `.md` (Guide shows —).
 
 ## Formulas
 
-Use these when editing Short title / Show / Est. cost / fees. **Status** and Priority / Tile space # live on each project `.md`.
+Use these when editing Short title / Show / Est. cost / Payment plan / fees. **Status** and Priority / Tile space # live on each project `.md`.
 
 ### Short title
 
@@ -138,7 +140,7 @@ Use these when editing Short title / Show / Est. cost / fees. **Status** and Pri
 
 ### Status sort order
 
-Shown cards and WIP or Started cards sit first, highest completion first. After that, keep projects in this status order (INDEX Stack / Pricing follow the same order):
+Keep projects ordered in this status order (INDEX Stack / Pricing follow the same order):
 
 1. Required → 2. Recommended → 3. WIP / Started → 4. Launched → 5. available → 6. Planning → 7. ongoing → 8. On Hold → 9. Blocked → 10. research / draft → 11. completed → 12. Archived
 
@@ -185,6 +187,23 @@ ID is not a column — build reads it from the **Project** link (`[Name](project
 - Full Action table: [FEE-BENCHMARK-CO-SPRINGS.md](../FEE-BENCHMARK-CO-SPRINGS.md)
 
 
+
+### Payment plan (INDEX wins)
+
+Due-now / deposit for the confirm **Payment options** section. Full schedule rules: [PAYMENT-SCHEDULE.md](../PAYMENT-SCHEDULE.md).
+
+
+| Cell value              | Meaning                                           |
+| ----------------------- | ------------------------------------------------- |
+| `50%` or `50/50`        | Default — half due now, half on schedule          |
+| `100%` or `pay in full` | Entire one-time fee due now                       |
+| `25%` · `75/25` · etc.  | Custom deposit percent                            |
+| `$800`                  | Fixed $ due now (caps at one-time fee)            |
+| `monthly`               | Retainer / monthly-only — not on project schedule |
+| `—`                     | No standalone deposit (package / merged / N/A)    |
+
+
+Blank or missing → Guide default **50%** for one-time fees.
 
 ### Fees (on project cards)
 
@@ -237,8 +256,7 @@ Survey shortlist (`gilbertRankedPicks`) adds a goal-keyword overlay on top of th
 - **HsWebRebuild** · available · Show on · Pav.Law Website · one project · PavSiteUpdate archived as merged · audit · SEO on Ads-aligned pages · measure · then port · working total $27,000, one fee · folds WebContent · WebSpeed · BlogRevamp · PaviChat · HsLanding intent · absorbs HsSetup
 - **SiteSEO** — available · Show off · Pav.Law Website Build & Brand Refresh · short title Pav.Law Website · Priority group 4 · $27,000 · parent HsWebRebuild · same fee and title as HsWebRebuild · proposal tile stays on HsWebRebuild, not WIP report
 - Referral — client / F/F Track 1 · LawyerRef attorney network · see PerfPay for Phase 2 payout tiers
-- **InsMailer** — wip · Show on · $2,200 · glovebox insurance postcard mailer · pack `direct-mail/insurance-card-inserts-10-02-2026/` · wallet + express pulled-over + emergency inserts · separate from WinterSeason
-- WinterSeason — archived · removed as active channel · Kate 10/02/2026 · SummerEmail · GabrielOut stay history-only children
+- WinterSeason — archived · removed as active channel · Kate 10/02/2026 · glovebox mailer is separate · InsMailer · SummerEmail · GabrielOut stay history-only children
 - SealReeng — archived · was merged WinterSeason · not a live channel
 - **HsPipe** — Prequote & Booking · chatbots can support · Show off until scoped with rebuild
 - **PerfPay** — Archived · Performance Plan payouts for cash-generating tasks; employee + contractor tiers · Phase 2 after core HubSpot

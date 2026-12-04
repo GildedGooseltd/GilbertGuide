@@ -12,14 +12,12 @@ import {
   applyIndexOverrides
 } from "./markdown-project.mjs";
 import { parseRecommendationsMarkdown } from "./parse-recommendations.mjs";
-import { parseGoalsMarkdown } from "./parse-goals.mjs";
 import { applyFeeEstimate } from "./estimate-project-fee.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = path.join(ROOT, "content");
 const OUT = path.join(ROOT, "projects-data.js");
 const REC_OUT = path.join(ROOT, "recommendations-data.js");
-const GOALS_OUT = path.join(ROOT, "goals-data.js");
 
 function loadProjects() {
   const dir = path.join(CONTENT, "projects");
@@ -99,18 +97,6 @@ window.RECOMMENDATIONS_CONTENT = `;
     fs.writeFileSync(REC_OUT, recHeader + JSON.stringify(recommendations, null, 2) + ";\n", "utf8");
     console.log(`Built ${REC_OUT} (${recommendations.recs.length} recommendations)`);
   }
-
-  const goalsPath = path.join(CONTENT, "goals.md");
-  if (fs.existsSync(goalsPath)) {
-    const goals = parseGoalsMarkdown(fs.readFileSync(goalsPath, "utf8"));
-    const goalsHeader = `/**
- * AUTO-GENERATED — do not edit. Source: content/goals.md
- * Rebuild: npm run build
- */
-window.GOALS_CONTENT = `;
-    fs.writeFileSync(GOALS_OUT, goalsHeader + JSON.stringify(goals, null, 2) + ";\n", "utf8");
-    console.log(`Built ${GOALS_OUT} (${goals.sections.length} sections)`);
-  }
 }
 
 function contentMarkdownPaths() {
@@ -118,8 +104,7 @@ function contentMarkdownPaths() {
     path.join(CONTENT, "INDEX.md"),
     path.join(CONTENT, "settings.md"),
     path.join(CONTENT, "retainer.md"),
-    path.join(CONTENT, "recommendations.md"),
-    path.join(CONTENT, "goals.md")
+    path.join(CONTENT, "recommendations.md")
   ];
   const projectsDir = path.join(CONTENT, "projects");
   if (fs.existsSync(projectsDir)) {

@@ -2102,15 +2102,6 @@
     if (recsPanel) recsPanel.hidden = !isRecs;
     if (pickerPanel) pickerPanel.hidden = !isPicker;
     if (impactPanel) impactPanel.hidden = !isImpact;
-    const isReportingView = isKpis || isData || isLeadSource;
-    document.body.classList.toggle("cockpit-reporting-view", isReportingView);
-    ["confirm-page", "sow-page"].forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const open = el.classList.contains("show");
-      if (open) el.removeAttribute("inert");
-      else el.setAttribute("inert", "");
-    });
     syncViewTabs();
     renderResearchSection();
     renderKpiDashboard();
