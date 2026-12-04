@@ -76,8 +76,8 @@
       --gg-channel-websites: #b23a78;
       --gg-channel-yelp: #7c3aed;
       --gg-channel-justia: #1a1a1a;
-      --gg-channel-findlaw: #6b7280;
-      --gg-channel-referral: #0f766e;
+      --gg-channel-findlaw: #1a1a1a;
+      --gg-channel-referral: #48cae4;
       --gg-channel-other: #64748b;
       --gg-head-accent: var(--pav-shield-gold-dark);
       --gg-box-border: rgba(45, 20, 84, 0.16);
@@ -3217,6 +3217,11 @@
       overflow: hidden;
       max-width: 100%;
     }
+    #kpi-report-kpis .kpi-chart-card-sales-funnel .kpi-chart-plot,
+    #kpi-report-data .kpi-chart-card-sales-funnel .kpi-chart-plot {
+      overflow-x: auto;
+      overflow-y: visible;
+    }
     #kpi-report-data .kpi-attorney-fee-table {
       table-layout: fixed;
       width: 100%;
@@ -4397,24 +4402,25 @@
       box-shadow: 0 1px 2px rgba(61, 48, 40, 0.05);
       overflow: hidden;
     }
-    .ls-metric-ribbon-yelp-4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    .ls-metric-ribbon-yelp-5 {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-    .ls-metric-ribbon-yelp-6 {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
+    .ls-metric-ribbon-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ls-metric-ribbon-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ls-metric-ribbon-cols-4,
+    .ls-metric-ribbon-yelp-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ls-metric-ribbon-cols-5,
+    .ls-metric-ribbon-yelp-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .ls-metric-ribbon-cols-6,
+    .ls-metric-ribbon-yelp-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .ls-channel-scorecard,
     .ls-yelp-scorecard {
       display: flex;
       flex-direction: column;
-      border: 1px solid rgba(107, 33, 168, 0.22);
+      border: 1px solid color-mix(in srgb, var(--ls-channel-accent, #7c3aed) 22%, transparent);
       border-radius: var(--radius);
       overflow: hidden;
       background: var(--gg-paper);
       box-shadow: 0 1px 2px rgba(61, 48, 40, 0.05);
     }
+    .ls-channel-scorecard-head,
     .ls-yelp-scorecard-head {
       display: flex;
       flex-direction: column;
@@ -4422,18 +4428,20 @@
       padding: 0.68rem 1rem 0.58rem;
       background: linear-gradient(
         165deg,
-        color-mix(in srgb, #7c3aed 9%, var(--gg-paper)) 0%,
+        color-mix(in srgb, var(--ls-channel-accent, #7c3aed) 9%, var(--gg-paper)) 0%,
         var(--gg-paper) 74%
       );
       border-bottom: 1px solid rgba(58, 26, 110, 0.12);
-      border-left: 4px solid #7c3aed;
+      border-left: 4px solid var(--ls-channel-accent, #7c3aed);
     }
+    .ls-channel-scorecard-head-main,
     .ls-yelp-scorecard-head-main {
       display: flex;
       align-items: center;
       gap: 0.5rem;
       min-width: 0;
     }
+    .ls-channel-scorecard-swatch,
     .ls-yelp-scorecard-swatch {
       width: 0.8rem;
       height: 0.8rem;
@@ -4441,6 +4449,7 @@
       flex-shrink: 0;
       box-shadow: 0 0 0 1px rgba(58, 26, 110, 0.15);
     }
+    .ls-channel-scorecard-title,
     .ls-yelp-scorecard-title {
       margin: 0;
       font-family: var(--gg-serif, "Libre Baskerville", Georgia, serif);
@@ -4450,6 +4459,7 @@
       letter-spacing: 0.01em;
       color: var(--gg-royal-deep, #2d1454);
     }
+    .ls-channel-scorecard-meta,
     .ls-yelp-scorecard-meta {
       margin: 0;
       display: flex;
@@ -4461,19 +4471,82 @@
       line-height: 1.35;
       color: var(--gg-brown-muted, #5c4f45);
     }
+    .ls-channel-scorecard-meta-item,
     .ls-yelp-scorecard-meta-item {
       white-space: nowrap;
     }
+    .ls-channel-scorecard-meta-sep,
     .ls-yelp-scorecard-meta-sep {
       width: 1px;
       height: 0.85rem;
       background: rgba(58, 26, 110, 0.22);
       flex-shrink: 0;
     }
+    .ls-channel-scorecard .ls-metric-ribbon,
     .ls-yelp-scorecard .ls-metric-ribbon {
       border: none;
       border-radius: 0;
       box-shadow: none;
+    }
+    .ls-channel-scorecard-breakdown {
+      border-top: 1px solid rgba(58, 26, 110, 0.12);
+      padding: 0.62rem 1rem 0.72rem;
+      background: color-mix(in srgb, var(--ls-channel-accent, #7c3aed) 3%, var(--gg-paper));
+    }
+    .ls-channel-scorecard-breakdown-title {
+      margin: 0 0 0.42rem;
+      font-family: var(--gg-serif, "Libre Baskerville", Georgia, serif);
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--gg-royal-deep, #2d1454);
+    }
+    .ls-channel-practice-table {
+      width: 100%;
+      font-size: 0.76rem;
+    }
+    .ls-channel-practice-table th,
+    .ls-channel-practice-table td {
+      padding: 0.28rem 0.45rem;
+      vertical-align: top;
+    }
+    .ls-channel-practice-th-clients,
+    .ls-channel-practice-clients {
+      width: 4.25rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .ls-channel-practice-th-trust,
+    .ls-channel-practice-trust {
+      width: 5.5rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .ls-channel-practice-area {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+      min-width: 0;
+    }
+    .ls-channel-practice-swatch {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 2px;
+      margin-top: 0.12rem;
+      flex-shrink: 0;
+    }
+    .ls-channel-practice-area-name {
+      min-width: 0;
+      line-height: 1.3;
+    }
+    .ls-channel-practice-types {
+      color: var(--gg-brown-muted, #5c4f45);
+      line-height: 1.35;
+    }
+    .ls-channel-practice-note {
+      margin: 0.4rem 0 0;
+      font-size: 0.72rem;
     }
     .ls-yelp-ribbon-group-title {
       margin: 0.35rem 0 0;
@@ -4593,6 +4666,10 @@
       font-size: 0.78rem;
       line-height: 1.32;
       color: var(--secondary);
+    }
+    .ls-ribbon-sub-metric {
+      font-weight: 700;
+      color: var(--gg-royal-deep, #2d1454);
     }
     .ls-return-table-wrap {
       width: 100%;
@@ -4777,12 +4854,20 @@
       font-weight: 700;
     }
     @media (max-width: 900px) {
+      .ls-metric-ribbon-cols-3,
+      .ls-metric-ribbon-cols-4,
+      .ls-metric-ribbon-cols-5,
+      .ls-metric-ribbon-cols-6,
       .ls-metric-ribbon-yelp-4,
       .ls-metric-ribbon-yelp-5,
       .ls-metric-ribbon-yelp-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 500px) {
       .ls-metric-ribbon { grid-template-columns: 1fr; }
+      .ls-metric-ribbon-cols-3,
+      .ls-metric-ribbon-cols-4,
+      .ls-metric-ribbon-cols-5,
+      .ls-metric-ribbon-cols-6,
       .ls-metric-ribbon-yelp-4,
       .ls-metric-ribbon-yelp-5,
       .ls-metric-ribbon-yelp-6 { grid-template-columns: 1fr; }
@@ -5942,52 +6027,70 @@
       display: none !important;
     }
     .kpi-sales-funnel-legend {
-      margin-top: 0.75rem;
-      justify-content: center;
+      margin-top: 0;
+      justify-content: flex-start;
     }
     .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-sales-funnel-svg {
       width: 100%;
+      min-width: min(100%, 42rem);
       min-height: 14.5rem;
       height: auto;
     }
-    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-sales-funnel-legend {
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.2rem 0.35rem;
+    .kpi-chart-card-sales-funnel .kpi-sales-funnel-svg,
+    .kpi-chart-card-sales-funnel .kpi-sales-funnel-svg text,
+    .kpi-chart-card-sales-funnel .kpi-sales-funnel-svg tspan {
+      font-family: var(--gg-serif, "Libre Baskerville", Georgia, serif);
+    }
+    .kpi-chart-card-sales-funnel .kpi-sales-funnel-svg .kpi-funnel-stage-label,
+    .kpi-chart-card-sales-funnel .kpi-sales-funnel-svg .kpi-funnel-stage-label tspan {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .kpi-chart-card-sales-funnel .kpi-chart-series-key {
+      flex-wrap: nowrap;
+      gap: 0.35rem;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+    }
+    .kpi-chart-card-sales-funnel .kpi-sales-funnel-legend {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 0.15rem 0.55rem;
       margin-top: 0;
       font-size: 0.8rem;
       font-weight: 700;
       line-height: 1.15;
-      width: 100%;
-      max-width: 100%;
+      width: auto;
+      max-width: none;
     }
-    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-sales-funnel-legend li {
-      flex: 0 1 auto;
-      min-width: 0;
+    .kpi-chart-card-sales-funnel .kpi-sales-funnel-legend li {
+      flex: 0 0 auto;
       gap: 0.22rem;
       white-space: nowrap;
     }
-    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-sales-funnel-legend li.kpi-sales-funnel-legend-other {
-      flex: 1 1 100%;
-      justify-content: center;
-      white-space: normal;
-      text-align: center;
-      gap: 0.35rem;
-      margin-top: 0.2rem;
-      padding-top: 0.2rem;
-      border-top: 1px solid rgba(58, 26, 110, 0.12);
-      font-size: 0.62rem;
-      font-weight: 600;
-      color: var(--secondary, #5c4f45);
-      line-height: 1.25;
+    .kpi-chart-card-sales-funnel .kpi-sales-funnel-legend li.kpi-sales-funnel-legend-other {
+      flex: 0 0 auto;
+      justify-content: flex-start;
+      white-space: nowrap;
+      text-align: left;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gg-brown, #3d3028);
+      line-height: 1.15;
     }
-    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-funnel-legend-other-text {
-      max-width: 28rem;
+    .kpi-chart-card-sales-funnel .kpi-funnel-legend-other-text {
+      max-width: none;
     }
-    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-sales-funnel-legend .kpi-stack-swatch {
+    .kpi-chart-card-sales-funnel .kpi-sales-funnel-legend .kpi-stack-swatch {
       width: 0.55rem;
       height: 0.55rem;
       border-radius: 2px;
+      flex-shrink: 0;
     }
     .kpi-stack-legend li { display: flex; align-items: center; gap: 0.45rem; }
     .kpi-stack-legend .kpi-mom-change { margin-left: 0.15rem; font-size: 0.8rem; }
@@ -6584,30 +6687,30 @@
       overflow: visible;
     }
     .kpi-goal-card.kpi-stat-target-bar .kpi-target-bar-val {
-      font-size: 18px;
+      font-size: 24px;
       font-weight: 800;
       fill: var(--gg-royal-deep, #2d1454);
     }
     .kpi-goal-card.kpi-stat-target-bar .kpi-target-bar-cat {
-      font-size: 16px;
+      font-size: 22px;
       font-weight: 700;
       fill: var(--gg-brown);
     }
     .kpi-goal-card.kpi-stat-target-bar .kpi-target-label {
-      font-size: 15px;
+      font-size: 19px;
       font-style: normal;
       font-weight: 800;
       fill: var(--gg-royal-deep, #2d1454);
     }
     .kpi-target-baseline { stroke: rgba(26, 26, 26, 0.85); stroke-width: 1.5; }
     .kpi-target-line { stroke: #1a1a1a; stroke-width: 3.5; stroke-linecap: butt; }
-    .kpi-target-label { fill: var(--secondary); font-size: 11px; font-style: italic; font-weight: 600; }
+    .kpi-target-label { fill: var(--secondary); font-size: 13px; font-style: italic; font-weight: 600; }
     .kpi-dui-edit {
       display: inline-block; margin-top: 0.35rem; font-size: 0.72rem; font-weight: 700;
       color: var(--gg-royal); text-decoration: underline;
     }
-    .kpi-target-bar-val { fill: var(--gg-brown, #3d3028); font-size: 12px; font-weight: 800; }
-    .kpi-target-bar-cat { fill: var(--secondary); font-size: 13px; font-weight: 700; }
+    .kpi-target-bar-val { fill: var(--gg-brown, #3d3028); font-size: 16px; font-weight: 800; }
+    .kpi-target-bar-cat { fill: var(--gg-brown, #3d3028); font-size: 15px; font-weight: 700; }
     .kpi-goals-grid {
       max-width: none;
     }
@@ -7759,7 +7862,7 @@
     .kpi-top-team-goals-group .kpi-goal-card .kpi-goal-visual .kpi-half-moon-gauge .kpi-gauge-tick,
     .kpi-top-team-goals-group .kpi-goal-card .kpi-goal-visual .kpi-half-moon-gauge .kpi-gauge-goal-label,
     .kpi-top-team-goals-group .kpi-goal-card .kpi-goal-visual .kpi-target-bar-val,
-    .kpi-top-team-goals-group .kpi-goal-card .kpi-goal-visual .kpi-target-bar-cat:not(.kpi-auto-charge-cat) {
+    .kpi-top-team-goals-group .kpi-goal-card .kpi-goal-visual .kpi-target-bar-cat {
       fill: var(--gg-royal-deep, #2d1454);
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile {
@@ -7828,14 +7931,18 @@
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile > .kpi-team-goal-card-head {
       display: block;
       width: 100%;
+      max-width: 100%;
       box-sizing: border-box;
       margin: 0 0 0.4rem;
       padding: 0.1rem 0.35rem 0.35rem;
       font-family: var(--gg-serif, "Libre Baskerville", Georgia, serif);
-      font-size: 0.98rem;
+      font-size: 0.86rem;
       font-weight: 800;
       line-height: 1.2;
-      letter-spacing: 0.01em;
+      letter-spacing: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       text-align: center;
       text-transform: none;
       color: rgba(248, 252, 255, 0.98);
@@ -7866,10 +7973,29 @@
       width: 100%;
       margin: 0 auto;
     }
-    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-target-bar .kpi-target-bar-chart-compact {
-      max-width: 11rem;
-      max-height: 6.75rem;
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-target-bar .kpi-target-bar-chart-compact,
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-target-bar .kpi-target-bar-chart-goal {
+      width: 100%;
+      max-width: none;
+      max-height: 7.25rem;
       margin: 0 auto;
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-target-bar .kpi-target-bar-val {
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-target-bar .kpi-target-bar-cat {
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-target-bar .kpi-target-label {
+      font-size: 19px;
+      font-style: normal;
+      font-weight: 800;
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-pace-status,
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-mom-change {
+      font-size: var(--font-min-rem, 0.875rem);
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-metric-with-delta {
       flex: 1 1 auto;
@@ -9311,7 +9437,7 @@
     }
     .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-split {
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(11rem, 1fr);
+      grid-template-columns: minmax(0, 1.05fr) minmax(10rem, 0.95fr);
       gap: 1rem 1.25rem;
       align-items: start;
       flex: 0 0 auto;
@@ -9334,12 +9460,12 @@
     }
     .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-donut-svg {
       width: 100%;
-      max-width: 100%;
+      max-width: 17.5rem;
       height: auto;
       min-height: 0;
       max-height: none;
-      aspect-ratio: 184 / 132;
-      margin: 0;
+      aspect-ratio: 232 / 200;
+      margin: 0 auto;
       display: block;
     }
     .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-desc {
@@ -9365,60 +9491,136 @@
       gap: 0.35rem;
       align-items: flex-start;
     }
+    .kpi-chart-card-lead-share .kpi-lead-share-note {
+      margin: 0 0 0.55rem;
+      font-size: 0.72rem;
+      line-height: 1.38;
+      color: var(--gg-brown-muted, #6b5d50);
+    }
+    .kpi-chart-card-lead-share .kpi-chart-table-stacked .kpi-col-pct {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
     .data-chart-channel-funnel-row > .kpi-chart-card .kpi-chart-detail {
       max-width: 100%;
+      min-width: 0;
       overflow-x: auto;
+    }
+    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-chart-detail,
+    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-chart-detail-stacked {
+      overflow-x: visible;
     }
     .data-chart-channel-funnel-row > .kpi-chart-card .kpi-table th,
     .data-chart-channel-funnel-row > .kpi-chart-card .kpi-table td {
-      font-size: 0.76rem;
-      line-height: 1.15;
-      padding: 0.16rem 0.28rem;
+      font-size: 0.72rem;
+      line-height: 1.1;
+      padding: 0.1rem 0.18rem;
+    }
+    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-chart-table-stacked {
+      table-layout: fixed;
+      width: 100%;
+      min-width: 0;
+    }
+    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-table th:first-child,
+    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-table td:first-child {
+      width: 28%;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: normal;
+      word-break: normal;
+      vertical-align: top;
+      padding-top: 0.12rem;
+      padding-right: 0.25rem;
     }
     .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-table th:nth-child(2),
     .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-table td:nth-child(2) {
+      width: 72%;
+      min-width: 0;
       text-align: left;
     }
-    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-table td:first-child {
-      vertical-align: top;
-      white-space: nowrap;
-      padding-top: 0.36rem;
-    }
-    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-table td:first-child .kpi-funnel-stage-transition {
-      white-space: normal;
+    .kpi-funnel-stage-transition {
+      min-width: 0;
+      max-width: 100%;
     }
     .kpi-funnel-stage-transition-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.06rem;
       font-weight: 700;
-      line-height: 1.25;
+      font-size: 0.74rem;
+      line-height: 1.2;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+    .kpi-funnel-stage-line {
+      display: block;
+      min-width: 0;
+    }
+    .kpi-funnel-stage-arrow {
+      color: var(--gg-royal, #3a1a6e);
+      font-weight: 800;
+      margin-right: 0.12rem;
     }
     .kpi-funnel-stage-transition-avg {
-      margin-top: 0.22rem;
-      font-size: 0.82rem;
+      margin-top: 0.16rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.15rem 0.3rem;
+      font-size: 0.68rem;
       font-weight: 600;
       color: var(--gg-brown, #3d3028);
-      line-height: 1.3;
+      line-height: 1.25;
+    }
+    .kpi-funnel-stage-avg-val {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gg-royal-deep, #2d1454);
+    }
+    .kpi-chart-card-sales-funnel .kpi-funnel-rank-list {
+      width: fit-content;
+      max-width: 100%;
+      min-width: 0;
     }
     .kpi-funnel-rank-list {
       display: flex;
       flex-direction: column;
-      gap: 0.18rem;
+      gap: 0.06rem;
     }
     .kpi-funnel-rank-row {
       display: grid;
-      grid-template-columns: 1.4rem minmax(0, 1fr) 3rem minmax(4.75rem, 7.25rem);
+      grid-template-columns: 1.2rem max-content 2.25rem max-content;
       align-items: center;
-      gap: 0.35rem;
+      column-gap: 0.28rem;
+      row-gap: 0;
+      font-size: 0.72rem;
+      line-height: 1.1;
       font-variant-numeric: tabular-nums;
     }
     .kpi-funnel-rank-head {
-      padding-bottom: 0.12rem;
-      margin-bottom: 0.08rem;
+      padding-bottom: 0.06rem;
+      margin-bottom: 0.04rem;
       border-bottom: 1px solid rgba(58, 26, 110, 0.14);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--gg-royal, #3a1a6e);
       text-transform: none;
       letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .kpi-funnel-rank-head .kpi-funnel-rank-num,
+    .kpi-funnel-rank-head .kpi-funnel-rank-ch,
+    .kpi-funnel-rank-head .kpi-funnel-rank-rate {
+      white-space: nowrap;
+      overflow: visible;
+      min-width: 0;
+    }
+    .kpi-funnel-rank-head .kpi-funnel-rank-conv {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      text-align: right;
+      line-height: 1.15;
     }
     .kpi-funnel-rank-head .kpi-funnel-rank-rate,
     .kpi-funnel-rank-head .kpi-funnel-rank-conv {
@@ -9429,12 +9631,44 @@
       color: var(--gg-royal);
       font-weight: 700;
     }
+    .kpi-chart-card-sales-funnel .kpi-table th,
+    .kpi-chart-card-sales-funnel .kpi-table td {
+      font-size: 0.72rem;
+      line-height: 1.1;
+      padding: 0.1rem 0.18rem;
+    }
+    .kpi-chart-card-sales-funnel .kpi-table th:first-child,
+    .kpi-chart-card-sales-funnel .kpi-table td:first-child {
+      width: 28%;
+      padding-top: 0.12rem;
+      padding-right: 0.25rem;
+    }
+    .kpi-chart-card-sales-funnel .kpi-table th:nth-child(2),
+    .kpi-chart-card-sales-funnel .kpi-table td:nth-child(2) {
+      width: 72%;
+    }
+    .kpi-chart-card-sales-funnel .kpi-funnel-stage-transition-title {
+      font-size: 0.7rem;
+      gap: 0.02rem;
+      line-height: 1.15;
+    }
+    .kpi-chart-card-sales-funnel .kpi-funnel-stage-transition-avg {
+      margin-top: 0.08rem;
+      font-size: 0.65rem;
+      gap: 0.1rem 0.22rem;
+    }
+    .kpi-chart-card-sales-funnel .kpi-funnel-stage-avg-val {
+      font-size: 0.72rem;
+    }
     .kpi-funnel-rank-ch {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.22rem;
       min-width: 0;
+      max-width: 100%;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .kpi-funnel-rank-rate {
       text-align: right;
@@ -11135,7 +11369,7 @@
   <script src="recommendations-data.js?v=20260727-hubspot-casey-r1"></script>
   <script src="dui-goal-data.js?v=20261203-auto-est-fee"></script>
   <script src="goals-data.js?v=20261203-proposed-goals"></script>
-  <script src="kpi-report.js?v=20261204-est-floor-trust"></script>
+  <script src="kpi-report.js?v=20261204-kpi-display-polish"></script>
   <script src="metrics-feedback.js?v=20260715-comments-off"></script>
   <script src="app.js?v=20261104-platform-parens"></script>
 </body>

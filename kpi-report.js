@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261204-est-floor-trust";
+  const RENDER_VER = "20261204-kpi-display-polish";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -32,8 +32,8 @@
     Websites: "#b23a78",
     Yelp: "#7c3aed",
     Justia: "#1a1a1a",
-    FindLaw: "#6b7280",
-    Referral: "#0f766e",
+    FindLaw: "#1a1a1a",
+    Referral: "#48cae4",
     Other: "#64748b"
   };
   /** Corner check · as-of older than this many calendar days → red. Kate 10/27/2026. */
@@ -165,6 +165,10 @@
       file: "Contact_12-03, account_activities_202611 (2), Call details (38), leads-inbox (35), HubSpot form submits 11/19, Yelp Ad Analytics Nov 3–Dec 2, ledger (31), recheck 12/03/2026",
       fields: "May 126, Jun 228, Jul 289, Aug 111, Sep cases 16, leads 101, Search+LSA spend $19,083.93, Oct* cases 22, leads 109, HubSpot Forms 18, Search+LSA $13,874.46, Yelp 7, Yelp spend Oct 1–31 $1,500, Nov cases 20, leads 160, Search+LSA $19,623.95, Yelp spend Nov 3–30 $4,723.98, Yelp 7 implied"
     },
+    "net-lead-share": {
+      file: "channelMonths May–Nov, referralSourceContacts and leadSourceConfirmed trust sums, casesLeadsSpend media, recheck 12/03/2026",
+      fields: "Donut lead share from channel contact totals. Table ROI on Ad Spend from trust credited and channel spend on the same window."
+    },
     "sales-cost-funnel": {
       file: "Campaign reports Jul–Nov, account_activities May–Nov, Call details (38), leads-inbox (35), Yelp Ad Analytics Jul–Nov 30, Engagement_overview (6) GA4 views and users through Nov, FindLaw INSIGHT 11/19, Contact_12-03, channelMonths, recheck 12/03/2026",
       fields: "May–Nov on-file totals matching Net Lead Share and the Channel Activity table: Search, LSA, Websites, Yelp (40,492 impr, 410 clicks, 40 contacts through Nov 30), FindLaw, Justia, and Signed cases"
@@ -188,6 +192,10 @@
     "dg-case-cost": {
       file: "casesLeadsSpend Search+LSA through 11/27 + channelMonths Yelp Nov 3–30 ÷ Contact_12-03 Client creates, recheck 12/03/2026",
       fields: "Avg cost per new case: Oct $13,874.46 + $1,500 Yelp ÷ 22 = ~$699, Nov $19,623.95 + $4,723.98 Yelp ÷ 20 = ~$1,217, goal ≤ $650, proof Jun–Aug ~$518–$623"
+    },
+    "dg-contact-case": {
+      file: "Same May–Nov window as sales-cost-funnel: channelMonths direct contacts and casesLeadsSpend Client creates, recheck 12/03/2026",
+      fields: "All channels signed ÷ direct contacts. May–Nov totals match Sales Funnel Direct Contacts → Signed Cases row. Team goal 16%."
     },
     "spend-goal-nov": {
       file: "account_activities_202611 (2) Nov 1–27, Yelp Ad Analytics Nov 3–30, channelMonths Nov*, recheck 12/03/2026",
@@ -231,7 +239,7 @@
     },
     "lead-source-trust-return": {
       file: "Contact_12-03-2026, Leads_referral_12-03-2026, Call details (38), HubSpot forms 11/19, Case_balance_summary_12-03-2026, account_activities Nov Search spend, lsaMatchedCases, leadSourceConfirmed 12/03",
-      fields: "Trust Return one row per marketing channel only. Search* and Website Organic* roll soft ADV cohort trust pending T181 into the channel total. Spend legs unchanged."
+      fields: "Trust Return one row per marketing channel only. Search* and Website Organic* roll soft ADV cohort trust pending T181 into the channel total. Website Organic spend is locked $27,000 website build fee."
     },
   };
 
@@ -357,6 +365,11 @@
       desc: "Channel activity on KPIs: lead share and reviews by channel. Leads by Channel per Month, Lead Cost per Channel YTD, and Cost per Client Acquisition per Month live on the Lead Source tab.",
       formula: "Channel mix tables use tile-month and window aggregates from casesLeadsSpend and channelMonths."
     },
+    "net-lead-share": {
+      title: "Net Lead Share",
+      desc: "May through November lead volume mix beside the Sales Funnel. The donut shows each channel share of direct contacts. The table adds trust ROI on ad spend for the same window.",
+      formula: "Lead share % = channel leads ÷ all channel leads, largest-remainder rounding to 100%. ROI on Ad Spend = (trust credited − channel spend) ÷ channel spend × 100. Matches Lead Source trust-return math where trust is on file."
+    },
     "cost-per-client-acquisition": {
       title: "Cost per Client Acquisition per Month",
       desc: "LSA media ÷ matched clients by month, with Trust $ on the same matched window.",
@@ -389,7 +402,7 @@
     },
     "sales-cost-funnel": {
       title: "Sales Funnel",
-      desc: "Covers the same May through November 2026 on-file window as Net Lead Share and the Channel Activity table below. Stages show Impressions, Clicks, Direct Contacts, and Signed Cases across all channels with data on file. Other on Signed Cases is clients with no Search, LSA, Websites, Yelp, Justia, FindLaw, or Referral tag on the MyCase join.",
+      desc: "Covers the same May through November 2026 on-file window as Net Lead Share and the Channel Activity table below. Stages show Impressions, Clicks, Direct Contacts, and Signed Cases across all channels with data on file. No Lead Source Data on Signed Cases means the client was not placed on Search, LSA, Websites, Yelp, Justia / FindLaw, or Referral after the marketing join. MyCase Lead Source is mostly blank on Contact_12-03-2026; joins drive the slice. See salesFunnelCaseEconomics.dataPulls in kpi-report.js for the file list.",
       formula: "Impressions combine Search Ads, Yelp Ads, GA4 pav.law and ntguilt.com views through 11/30/2026 on Engagement_overview (6), and FindLaw INSIGHT 12-month impressions through 10/31/2026. Clicks combine GA4 active users through November, Search Ads clicks, Yelp Ads clicks, and FindLaw directory clicks through 09/30/2026. Direct Contacts sum May through November channel leads. Signed Cases sum May through November MyCase client cohorts. Channel rankings match the same channel label across stages. Conv % is lower-stage count divided by upper-stage count. The count column is lower / upper for that row, for example Clicks / Impressions on the Impressions to Clicks transition."
     },
     "dg-ctr": {
@@ -416,6 +429,11 @@
       title: "Digital Goal: Avg Cost per New Case",
       desc: "Month outcome check. Average media cost to sign one new Client. Search plus LSA plus Yelp media divided by MyCase Client creates that month. Nov is about $1,217 from $24,348 media on file and 20 creates through Contact_12-03. Oct is about $699 from $15,374 media and 22 creates in Contact_12-03. Proof Jun through Aug was about $518 to $623. September was about $1,220. Goal is at most $650.",
       formula: "Search + LSA + Yelp media $ ÷ new Client creates. Goal ≤ $650."
+    },
+    "dg-contact-case": {
+      title: "Contact → Case",
+      desc: "Health Metrics team metric to improve. May through November all-channel conversion from Direct Contacts to Signed Cases. Same numerator and denominator as the Sales Funnel stage table. Intake and follow-up move this rate without more ad spend.",
+      formula: "Signed Cases ÷ Direct Contacts × 100 for the May–Nov on-file window. Goal ≥ 16%. Counts match Sales Funnel All channels on the Direct Contacts → Signed Cases row."
     },
     "financial": {
       title: "#09 Financials",
@@ -700,6 +718,7 @@
       "dg-click-call": "2026-12-03",
       "dg-phone-cost": "2026-12-03",
       "dg-case-cost": "2026-12-03",
+      "dg-contact-case": "2026-12-03",
       "click-call-monitor": "2026-12-03",
       "client-referrals-review": "2026-11-23",
       "collections-goals": "2026-12-03",
@@ -728,6 +747,7 @@
       "dg-click-call": "fresh",
       "dg-phone-cost": "fresh",
       "dg-case-cost": "fresh",
+      "dg-contact-case": "fresh",
       "#28": "fresh",
       "click-call-monitor": "fresh",
       "client-referrals-review": "fresh",
@@ -746,6 +766,7 @@
       clickToCall: 15,
       costPerPhone: 175,
       costPerClient: 650,
+      contactToCase: 16,
       /* Baseline tracked share for hidden-phone estimate. Kate 10/19/2026 · 15% across the account. */
       clickToCallBaseline: 15
     },
@@ -1724,7 +1745,37 @@
           Sep: { signed: 0, contractedTotal: 0, trustCredits: 0, potential: 1 },
           Oct: { signed: 0, contractedTotal: 0, trustCredits: 0 },
           Nov: { signed: 0, contractedTotal: 0, trustCredits: 0 }
-        }
+        },
+        /**
+         * Yelp Lead Source=Yelp matches on Contact_12-03-2026 · Guide practice buckets · Case Type mix · aggregates only.
+         */
+        byPracticeArea: [
+          {
+            area: "Other Criminal",
+            clients: 2,
+            trust: 11075,
+            caseTypes: [{ type: "Homicide", n: 2 }]
+          },
+          {
+            area: "Assault / Menacing",
+            clients: 1,
+            trust: 3145,
+            caseTypes: [{ type: "Menacing", n: 1 }]
+          },
+          {
+            area: "Traffic",
+            clients: 1,
+            trust: 500,
+            caseTypes: [{ type: "Violation of DL Restriction", n: 1 }]
+          },
+          {
+            area: "Potential Case",
+            clients: 1,
+            trust: 0,
+            caseTypes: [{ type: "Unspecified", n: 1 }]
+          }
+        ],
+        byPracticeAreaAsOf: "2026-12-03"
       },
       reviews: 13,
       reviewsTotal: 13,
@@ -1764,6 +1815,8 @@
     },
     /** HubSpot forms fee — $1,095/mo starting Jun 2026 (not charged Jan–May). Kate 10/23/2026. */
     websiteHubspotMonthlyFromJun: 1095,
+    /** Trust Return Website Organic spend — locked HsWebRebuild website fee, not HubSpot monthly rollup. Kate 12/04/2026. */
+    websiteOrganicSpendTrustReturn: 27000,
     /** GA4 website traffic for ntguilt.com from latest on-file Engagement overview export. */
     ga4Ntguilt: {
       views: 733,
@@ -2055,8 +2108,20 @@
      * Contracted = Case_balance Total > 0 on Billing Contact join · 11/19.
      */
     salesFunnelCaseEconomics: {
-      asOf: "2026-11-23",
-      source: "Contact_11-19-2026 Client Created + Trust balance > 0, case_list_report (15) 11/23/2026 Flat Fee > 0, joined to LSA leads-inbox (33), Call details (35), HubSpot forms 11/19, FindLaw INSIGHT, and Lead Source tags. Aggregates only.",
+      asOf: "2026-12-03",
+      source:
+        "May–Nov 2026 Client Created cohort from Contact_12-03-2026 (171 clients). signedByChannel places each client on one funnel channel using marketing joins, not the MyCase Lead Source column alone. Nov Other +3 on 12/03/2026 so signed slices sum to 20 Nov creates. Aggregates only.",
+      dataPulls: [
+        "Contact_12-03-2026.csv · Client Created May–Nov",
+        "leads-inbox (35).csv · LSA match",
+        "Call details (38).csv · Search phones",
+        "HubSpot form submits through 11/19/2026 · Websites",
+        "FindLaw INSIGHT · directory",
+        "Leads_referral_12-03-2026.csv · supplemental tags",
+        "Case_balance_summary_12-03-2026 · money stages when used"
+      ],
+      mycaseLeadSourceBlankNote:
+        "On Contact_12-03-2026, Lead Source is blank on 168 of 171 May–Nov Client creates. Only 3 rows show Yelp. HubSpot remainder import T181 updates CRM tags; funnel Signed Cases still use the join pack above until re-run.",
       byMonth: {
         May: {
           contracted: 20,
@@ -2110,7 +2175,7 @@
           contracted: 13,
           trustOpen: 15,
           paidClosed: null,
-          signedByChannel: { LSA: 5, Websites: 5, Other: 7 },
+          signedByChannel: { LSA: 5, Websites: 5, Other: 10 },
           contractedByChannel: { LSA: 4, Websites: 5, Other: 4 },
           trustOpenByChannel: { LSA: 4, Websites: 5, Other: 6 }
         }
@@ -3730,6 +3795,17 @@
     return (roi > 0 ? "+" : "") + roi.toLocaleString("en-US") + "%";
   }
 
+  /** Net Lead Share table ROI column · right-aligned pct styling and red when negative. */
+  function netLeadShareRoiCellHtml(revenue, spend) {
+    const text = formatRoiPct(revenue, spend);
+    if (text === "—") return "—";
+    const roi = roiReturnPctValue(revenue, spend);
+    if (roi != null && roi < 0) {
+      return `<span class="kpi-negative-value">${escapeHtml(text)}</span>`;
+    }
+    return `<span class="kpi-track-actual">${escapeHtml(text)}</span>`;
+  }
+
   /** Trust Return ROI % · percent plus green ↑ gain or red ↓ loss tab arrow, not Gain/Loss words. */
   function lsReturnRoiTrendCell(pctVal) {
     const n = Number(pctVal);
@@ -3786,6 +3862,7 @@
       const label = plainHeader(h).toLowerCase();
       if (label === "month") return "kpi-col-month";
       if (/%/.test(plainHeader(h))) return "kpi-col-pct";
+      if (/roi/.test(label) && /spend/.test(label)) return "kpi-col-pct";
       if (label === "trust $" || label === "trust credits") return "kpi-col-trust";
       if (label === "contracted fee") return "kpi-col-trust";
       if (
@@ -3824,8 +3901,10 @@
         const hdr = plainHeader((headers || [])[i]).toLowerCase();
         const baseCls = colClass((headers || [])[i]);
         const value = baseCls === "kpi-col-spend" ? formatSpendCell(cell) : cell;
-        const isNegReturn = (hdr === "return %" || hdr === "return")
-          && /^-\d[\d,]*%$/.test(String(value == null ? "" : value).trim());
+        const plainVal = String(value == null ? "" : value).replace(/<[^>]*>/g, "").trim();
+        const isNegReturn = ((hdr === "return %" || hdr === "return")
+          && /^-\d[\d,]*%$/.test(plainVal))
+          || (hdr.includes("roi") && hdr.includes("ad spend") && /^-\d/.test(plainVal));
         const cls = [baseCls, isNegReturn ? "kpi-negative-value" : ""].filter(Boolean).join(" ");
         return `<td${cls ? ` class="${cls}"` : ""}>${value}</td>`;
       }).join("");
@@ -5048,21 +5127,23 @@
       return [
         `<span class="kpi-stack-swatch" style="background:${s.color}" aria-hidden="true"></span> ${escapeHtml(s.name)}`,
         fmtInt(s.count),
-        `${s.pct}%`,
+        netLeadShareRoiCellHtml(s.revenue, s.spend),
         fmtAvgFee(avgFee)
       ];
     });
+    const totalSpend = segments.reduce((sum, s) => sum + (Number(s.spend) || 0), 0);
+    const totalTrust = segments.reduce((sum, s) => sum + (Number(s.revenue) || 0), 0);
     leadShareRows.push([
       '<span class="kpi-table-total">Total</span>',
       `<span class="kpi-table-total">${fmtInt(totalLeads)}</span>`,
-      '<span class="kpi-table-total">100%</span>',
+      `<span class="kpi-table-total">${netLeadShareRoiCellHtml(totalTrust, totalSpend)}</span>`,
       '<span class="kpi-table-total">—</span>'
     ]);
     const leadShareTable = kpiDetailTable(
       [
         "Channel",
         "Leads",
-        "Share",
+        "ROI on<br>Ad Spend",
         "Avg Case Fee"
       ],
       leadShareRows,
@@ -5071,9 +5152,10 @@
     const topPair = `<div class="data-chart-channel-funnel-row">
       ${salesCostFunnelChartBlockHtml()}
       ${chartBlock({
-        help: false,
+        helpId: "net-lead-share",
         title: "Net Lead Share",
         chart: donutChart(segments, { hideLegend: true, showPctLabels: true }),
+        legend: `<p class="data-inline-note kpi-lead-share-note">Donut shows lead share by channel, May through November. ROI on Ad Spend uses trust credited minus channel spend, divided by channel spend on the same window.</p>`,
         table: leadShareTable,
         cardClass: "kpi-chart-card-lead-share"
       })}
@@ -5235,13 +5317,68 @@
   }
 
   const SALES_FUNNEL_CHANNEL_COLORS = CHANNEL_COLORS;
+  /** Sales Funnel only · one black band for directory partners. */
+  const SALES_FUNNEL_DIRECTORY_LABEL = "Justia / FindLaw";
+  const SALES_FUNNEL_DIRECTORY_COLOR = "#1a1a1a";
+  const SALES_FUNNEL_RANK_CHANNELS = [
+    "Search",
+    "LSA",
+    "Websites",
+    "Yelp",
+    SALES_FUNNEL_DIRECTORY_LABEL,
+    "Referral"
+  ];
+
+  function salesFunnelStageSliceMap(stage) {
+    const map = new Map();
+    ((stage && stage.slices) || []).forEach(s => {
+      if (s && s.label) map.set(s.label, s);
+    });
+    return map;
+  }
+
+  function salesFunnelRankChannelColor(label) {
+    if (label === SALES_FUNNEL_DIRECTORY_LABEL) return SALES_FUNNEL_DIRECTORY_COLOR;
+    if (label === "Other") return CHANNEL_COLORS.Other;
+    return SALES_FUNNEL_CHANNEL_COLORS[label] || CHANNEL_COLORS[label] || CHANNEL_COLORS.Other;
+  }
+
+  function salesFunnelRankChannelLabel(label) {
+    if (label === "Other") return salesFunnelLegendDisplayLabel("Other");
+    return label;
+  }
+
+  function salesFunnelMergeJustiaFindlawSlices(slices) {
+    if (!Array.isArray(slices) || !slices.length) return [];
+    let dirSum = 0;
+    const out = [];
+    slices.forEach(s => {
+      if (!s || !s.label) return;
+      if (s.label === "Justia" || s.label === "FindLaw") {
+        dirSum += Number(s.value) || 0;
+        return;
+      }
+      out.push(s);
+    });
+    if (dirSum > 0) {
+      const yelpIdx = out.findIndex(s => s.label === "Yelp");
+      const at = yelpIdx >= 0 ? yelpIdx + 1 : out.length;
+      out.splice(at, 0, {
+        label: SALES_FUNNEL_DIRECTORY_LABEL,
+        value: dirSum,
+        color: SALES_FUNNEL_DIRECTORY_COLOR
+      });
+    }
+    return out;
+  }
 
   function salesCostFunnelChannelSlices(byChannel) {
     if (!byChannel || typeof byChannel !== "object") return [];
     const order = ["Search", "LSA", "Websites", "Yelp", "Justia", "FindLaw", "Referral", "Other"];
-    return order
+    const slices = order
       .filter(k => Number(byChannel[k]) > 0)
       .map(k => ({ label: k, value: Number(byChannel[k]), color: SALES_FUNNEL_CHANNEL_COLORS[k] || CHANNEL_COLORS.Other }));
+    return salesFunnelMergeJustiaFindlawSlices(slices);
   }
 
   function salesCostFunnelContactSlices(parts) {
@@ -5254,9 +5391,10 @@
       { key: "justia", label: "Justia", color: SALES_FUNNEL_CHANNEL_COLORS.Justia, known: parts.justiaKnown },
       { key: "findlaw", label: "FindLaw", color: SALES_FUNNEL_CHANNEL_COLORS.FindLaw, known: parts.findlawKnown }
     ];
-    return defs
+    const slices = defs
       .filter(d => d.known && Number(parts[d.key]) > 0)
       .map(d => ({ label: d.label, value: Number(parts[d.key]) || 0, color: d.color }));
+    return salesFunnelMergeJustiaFindlawSlices(slices);
   }
 
   function salesCostFunnelUpperSlices(searchVal, gaWeb, totalKey, pavKey, ntKey, yelpVal, findlawVal) {
@@ -5284,7 +5422,7 @@
     if (findlawVal != null && findlawVal > 0) {
       slices.push({ label: "FindLaw", value: findlawVal, color: SALES_FUNNEL_CHANNEL_COLORS.FindLaw });
     }
-    return slices;
+    return salesFunnelMergeJustiaFindlawSlices(slices);
   }
 
   function salesCostFunnelImpressionSlices(impressions, gaWeb, yelpImpr, findlawImpr) {
@@ -5531,6 +5669,29 @@
     ];
   }
 
+  /** Sales Funnel Direct Contacts → Signed Cases · May–Nov all channels. */
+  function salesFunnelContactsToSignedPack(stages) {
+    const list = stages || salesCostFunnelStages();
+    const contacts = list.find(s => s && s.key === "contacts");
+    const cases = list.find(s => s && s.key === "cases");
+    const contactVol = contacts ? Number(contacts.volume) : 0;
+    const caseVol = cases ? Number(cases.volume) : 0;
+    const ready = contacts && cases && contactVol > 0;
+    if (!ready) {
+      return { ready: false, pct: null, label: "—", contacts: contactVol, cases: caseVol };
+    }
+    const raw = (caseVol / contactVol) * 100;
+    const label = raw <= 0
+      ? "0%"
+      : Math.abs(raw - 100) < 0.05
+      ? "100%"
+      : raw < 0.2
+      ? `${raw.toFixed(2)}%`
+      : `${raw.toFixed(1)}%`;
+    const pct = raw < 0.2 ? Math.round(raw * 100) / 100 : Math.round(raw * 10) / 10;
+    return { ready: true, pct, label, contacts: contactVol, cases: caseVol };
+  }
+
   function salesFunnelCaseEconomicsForMonth(monthKey) {
     const key = String(monthKey || "").replace(/\*$/, "");
     const pack = DATA.salesFunnelCaseEconomics || {};
@@ -5696,6 +5857,48 @@
     return !(a.x1 + p < b.x0 || b.x1 + p < a.x0 || a.y1 + p < b.y0 || b.y1 + p < a.y0);
   }
 
+  function salesFunnelCountTextWidth(text, fontSize) {
+    const fs = Number(fontSize) || 14;
+    return String(text).length * fs * 0.56 + 6;
+  }
+
+  /** Minimum half-width so every slice can fit its count at floor font size. */
+  function salesFunnelStageLabelBandHalf(stage) {
+    const usable = (stage.slices || []).filter(s => Number(s.value) > 0);
+    if (!usable.length) return 0;
+    const floorFs = stage && stage.key === "impr" ? 13 : 14;
+    const gap = 6;
+    const total = usable.reduce((sum, s) => {
+      const shown = Number(s.value).toLocaleString("en-US");
+      return sum + salesFunnelCountTextWidth(shown, floorFs) + gap;
+    }, 0);
+    return total / 2;
+  }
+
+  /**
+   * Slice shares along a band: each slice at least wide enough for its count label,
+   * remaining width split by channel volume.
+   */
+  function salesFunnelSliceLayoutWeights(usable, half0, half1, opts) {
+    const muted = !!(opts && opts.muted);
+    const floorFs = muted ? 13 : 14;
+    const bandW = 2 * Math.min(half0, half1);
+    const valueSum = usable.reduce((s, x) => s + (Number(x.value) || 0), 0) || 1;
+    const minFracs = usable.map(s => {
+      const shown = Number(s.value).toLocaleString("en-US");
+      if (bandW <= 0) return 1 / usable.length;
+      return Math.min(0.9, salesFunnelCountTextWidth(shown, floorFs) / bandW);
+    });
+    const minTotal = minFracs.reduce((a, b) => a + b, 0);
+    const valueFracs = usable.map(s => (Number(s.value) || 0) / valueSum);
+    if (minTotal >= 1) {
+      const scale = 1 / minTotal;
+      return minFracs.map(m => m * scale);
+    }
+    const slack = 1 - minTotal;
+    return usable.map((s, i) => minFracs[i] + valueFracs[i] * slack);
+  }
+
   function salesCostFunnelSlicePolys(cx, half0, half1, y0, y1, slices, fallbackColor, globalSliceMax, sliceOpts) {
     const opts = sliceOpts || {};
     const muted = !!opts.muted;
@@ -5718,9 +5921,13 @@
     const bandH = y1 - y0;
     const pack = { svg: "", overflow: [] };
     const maxFs = opts.maxFontSize != null ? opts.maxFontSize : 22;
-    const minFs = muted ? 12 : 14;
+    const minFs = muted ? 11 : 12;
     const calloutFs = muted ? Math.max(12, Math.min(15, maxFs)) : 15;
-    const textWidth = (text, size) => String(text).length * size * 0.56 + 6;
+    const textWidth = salesFunnelCountTextWidth;
+    const rowSum = usable.reduce((s, x) => s + (Number(x.value) || 0), 0);
+    const fillSpan = Math.min(1, rowSum / globalMax);
+    const layoutBandHalf = Math.min(half0, half1);
+    const layoutWeights = salesFunnelSliceLayoutWeights(usable, layoutBandHalf, layoutBandHalf, opts);
     const pickTextAndSize = (value, preferFull, capFs, safeW) => {
       let fs = capFs;
       let shown = preferFull ? value.toLocaleString("en-US") : salesFunnelCompactCount(value);
@@ -5733,8 +5940,8 @@
       return { shown, fs };
     };
     let cursor = 0;
-    const entries = usable.map(s => {
-      const share = Number(s.value) / globalMax;
+    const entries = usable.map((s, idx) => {
+      const share = (layoutWeights[idx] || 0) * fillSpan;
       const start = cursor;
       cursor += share;
       const end = cursor;
@@ -5878,14 +6085,17 @@
   }
 
   function salesFunnelLegendDetailTitle(label) {
-    if (label === "Other") {
-      return "Poor Lead Source data. Signed cases not attributed to Search, LSA, Websites, Yelp, Justia, FindLaw, or Referral on the May through November MyCase join.";
-    }
-    return "";
+    if (label !== "Other") return "";
+    const pack = DATA.salesFunnelCaseEconomics || {};
+    const pulls = Array.isArray(pack.dataPulls) ? pack.dataPulls : [];
+    const pullBit = pulls.length ? ` Data pulls: ${pulls.join("; ")}.` : "";
+    const blankBit = pack.mycaseLeadSourceBlankNote ? ` ${pack.mycaseLeadSourceBlankNote}` : "";
+    const asOf = pack.asOf ? ` As-of ${pack.asOf}.` : "";
+    return `Signed case not matched to Search, LSA, Websites, Yelp, Justia / FindLaw, or Referral after the May–Nov marketing join.${asOf}${pullBit}${blankBit}`;
   }
 
   function salesCostFunnelLegendHtml(stages) {
-    const channelOrder = ["Search", "LSA", "Websites", "Yelp", "Justia", "FindLaw", "Referral", "Other"];
+    const channelOrder = ["Search", "LSA", "Websites", "Yelp", SALES_FUNNEL_DIRECTORY_LABEL, "Referral", "Other"];
     const seen = new Map();
     (stages || []).forEach(stage => {
       (stage.slices || []).forEach(s => {
@@ -5908,34 +6118,66 @@
     return `<ul class="kpi-stack-legend kpi-sales-funnel-legend">${mainItems}${otherItem}</ul>`;
   }
 
+  function salesFunnelStageLabelSvg(label, anchorX, midY) {
+    const fs = 15;
+    const weight = 700;
+    const fill = "#241c17";
+    const twoLine = {
+      "Direct Contacts": ["Direct", "Contacts"],
+      "Signed Cases": ["Signed", "Cases"]
+    };
+    const lines = twoLine[label] || [label];
+    if (lines.length === 1) {
+      return `<text x="${anchorX}" y="${midY}" dominant-baseline="middle" text-anchor="end" class="kpi-chart-label kpi-funnel-stage-label" style="fill:${fill};font-weight:${weight};font-size:${fs}px">${escapeHtml(lines[0])}</text>`;
+    }
+    const lineH = fs + 2;
+    const y0 = midY - lineH / 2;
+    const tspans = lines.map((line, i) =>
+      `<tspan x="${anchorX}" dy="${i === 0 ? 0 : lineH}">${escapeHtml(line)}</tspan>`
+    ).join("");
+    return `<text x="${anchorX}" y="${y0}" text-anchor="end" class="kpi-chart-label kpi-funnel-stage-label" style="fill:${fill};font-weight:${weight};font-size:${fs}px">${tspans}</text>`;
+  }
+
   function salesCostFunnelSvg(stages) {
     const n = stages.length;
-    const width = 900;
     const gap = 8;
     const hasImpr = (stages || []).some(s => s && s.key === "impr");
     const top = hasImpr ? 22 : 8;
     const segHeights = stages.map(s => salesCostFunnelStageSegHeight(s));
     const height = top + segHeights.reduce((a, h) => a + h, 0) + (n - 1) * gap + 8;
-    const cx = 550;
-    const maxHalf = 340;
-    const minHalf = 155;
+    const barLeft = 118;
+    const labelBandHalf = Math.max(0, ...(stages || []).map(s => salesFunnelStageLabelBandHalf(s)));
+    let maxHalf = Math.max(387, labelBandHalf);
+    const minHalf = Math.round(maxHalf * (155 / 340));
+    const barRight = barLeft + 2 * maxHalf;
+    const width = Math.max(900, barRight + 10);
+    const cx = (barLeft + barRight) / 2;
+    const stageLabelX = barLeft - 8;
     const lowerStages = stages.filter(s => s.key !== "impr");
     const maxVolLower = Math.max(1, ...lowerStages.map(s => Number(s.volume) || 0));
-    const imprNarrowHalf = minHalf + (maxHalf - minHalf) * 0.42;
+    const imprNarrowHalf = minHalf + (maxHalf - minHalf) * 0.58;
     const halves = stages.map(stage => {
-      if (stage.key === "impr") return imprNarrowHalf;
-      if (stage.volumeText === "—" && !(Number(stage.volume) > 0)) {
-        return minHalf + (maxHalf - minHalf) * 0.45;
+      const labelHalf = salesFunnelStageLabelBandHalf(stage);
+      let half;
+      if (stage.key === "impr") half = imprNarrowHalf;
+      else if (stage.volumeText === "—" && !(Number(stage.volume) > 0)) {
+        half = minHalf + (maxHalf - minHalf) * 0.45;
+      } else {
+        half = salesCostFunnelBandHalf(stage.volume, maxVolLower, maxHalf, minHalf);
       }
-      return salesCostFunnelBandHalf(stage.volume, maxVolLower, maxHalf, minHalf);
+      return Math.max(half, labelHalf);
     });
     let yCursor = top;
     const bands = stages.map((stage, i) => {
       const segH = segHeights[i];
       const half0 = halves[i];
-      const half1 = i + 1 < n
+      let half1 = i + 1 < n
         ? (halves[i] * 0.72 + halves[i + 1] * 0.28)
         : Math.max(minHalf * 0.85, halves[i] * 0.78);
+      const labelHalf = salesFunnelStageLabelBandHalf(stage);
+      if (labelHalf > 0 && half1 < labelHalf * 0.92) {
+        half1 = labelHalf * 0.92;
+      }
       const y0 = yCursor;
       const y1 = y0 + segH;
       yCursor = y1 + gap;
@@ -5951,18 +6193,15 @@
         stage.slices,
         stage.color,
         salesCostFunnelStageSliceMax(stage),
-        isImpr ? { muted: true, maxFontSize: 18 } : { maxFontSize: 26 }
+        isImpr ? { muted: true, maxFontSize: 17 } : { maxFontSize: 22 }
       );
-      const labelFs = 26;
-      const labelWeight = 700;
-      const labelFill = "#241c17";
       const stageTotal = hasSlices
         ? ""
         : `<text x="${cx}" y="${midY}" dominant-baseline="middle" text-anchor="middle" class="kpi-chart-total" style="fill:#ffffff;font-size:20px;font-weight:700;paint-order:stroke fill;stroke:rgba(18,14,12,0.78);stroke-width:2.5px;stroke-linejoin:round">${escapeHtml(stage.volumeText)}</text>`;
       const stageClass = isImpr ? " kpi-funnel-stage-impr" : " kpi-funnel-stage-core";
       return `<g class="kpi-funnel-stage${stageClass}">
         ${slicePack.svg}
-        <text x="6" y="${midY}" dominant-baseline="middle" class="kpi-chart-label" style="fill:${labelFill};font-weight:${labelWeight};font-size:${labelFs}px">${escapeHtml(stage.label)}</text>
+        ${salesFunnelStageLabelSvg(stage.label, stageLabelX, midY)}
         ${stageTotal}
       </g>`;
     }).join("");
@@ -5977,6 +6216,19 @@
     </svg>`;
   }
 
+  function funnelStageTransitionCellHtml(fromLbl, toLbl, avgPct) {
+    return `<div class="kpi-funnel-stage-transition">` +
+      `<div class="kpi-funnel-stage-transition-title">` +
+      `<span class="kpi-funnel-stage-line">${escapeHtml(fromLbl)}</span>` +
+      `<span class="kpi-funnel-stage-line"><span class="kpi-funnel-stage-arrow" aria-hidden="true">→</span> ${escapeHtml(toLbl)}</span>` +
+      `</div>` +
+      `<div class="kpi-funnel-stage-transition-avg">` +
+      `<span class="kpi-funnel-stage-avg-label">All channels</span>` +
+      `<span class="kpi-funnel-stage-avg-val">${escapeHtml(String(avgPct))}</span>` +
+      `</div>` +
+      `</div>`;
+  }
+
   function salesFunnelRankListHtml(ranked, fmtRate, fmtCount, countPairLabel) {
     if (!ranked.length) return "—";
     const pairHead = countPairLabel || "Lower / Upper";
@@ -5987,13 +6239,15 @@
       `<span class="kpi-funnel-rank-conv">${escapeHtml(pairHead)}</span>` +
       `</div>`;
     const body = ranked.map((c, idx) => {
-      const ratePct = c.prevVal > 0 ? (c.nextVal / c.prevVal) * 100 : 0;
-      const countTip = `${pairHead}: ${fmtCount(c.nextVal)} at the lower stage, ${fmtCount(c.prevVal)} at the upper stage for this channel (May through Nov 2026 on file).`;
+      const rateStr = c.prevVal > 0 ? fmtRate((c.nextVal / c.prevVal) * 100) : "—";
+      const prevShown = c.prevVal > 0 ? fmtCount(c.prevVal) : "—";
+      const countTip = `${pairHead}: ${fmtCount(c.nextVal)} at the lower stage, ${prevShown === "—" ? "no volume" : fmtCount(c.prevVal)} at the upper stage for this channel (May through Nov 2026 on file).`;
+      const chLabel = salesFunnelRankChannelLabel(c.label);
       return `<div class="kpi-funnel-rank-row">` +
         `<span class="kpi-funnel-rank-num">#${idx + 1}</span>` +
-        `<span class="kpi-funnel-rank-ch"><span class="kpi-stack-swatch" style="background:${c.color}" aria-hidden="true"></span>${escapeHtml(c.label)}</span>` +
-        `<span class="kpi-funnel-rank-rate">${fmtRate(ratePct)}</span>` +
-        `<span class="kpi-funnel-rank-conv" title="${escapeHtml(countTip)}">${fmtCount(c.nextVal)} / ${fmtCount(c.prevVal)}</span>` +
+        `<span class="kpi-funnel-rank-ch"><span class="kpi-stack-swatch" style="background:${c.color}" aria-hidden="true"></span>${escapeHtml(chLabel)}</span>` +
+        `<span class="kpi-funnel-rank-rate">${rateStr}</span>` +
+        `<span class="kpi-funnel-rank-conv" title="${escapeHtml(countTip)}">${fmtCount(c.nextVal)} / ${prevShown}</span>` +
         `</div>`;
     }).join("");
     return `<div class="kpi-funnel-rank-list">${head}${body}</div>`;
@@ -6030,44 +6284,57 @@
       const prev = byKey.get(fromKey);
       const next = byKey.get(toKey);
       if (!prev || !next) return;
-      const nextMap = new Map();
-      (next.slices || []).forEach(s => {
-        if (s && s.label && Number(s.value) > 0) nextMap.set(s.label, s);
+      const prevMap = salesFunnelStageSliceMap(prev);
+      const nextMap = salesFunnelStageSliceMap(next);
+      const labelSet = new Set();
+      ((prev && prev.slices) || []).concat((next && next.slices) || []).forEach(s => {
+        if (s && s.label) labelSet.add(s.label);
+      });
+      const labels = [];
+      SALES_FUNNEL_RANK_CHANNELS.forEach(l => {
+        if (labelSet.has(l)) labels.push(l);
+      });
+      if (labelSet.has("Other")) labels.push("Other");
+      labelSet.forEach(l => {
+        if (!labels.includes(l)) labels.push(l);
       });
       const candidates = [];
-      (prev.slices || []).forEach(p => {
-        if (!p || !p.label || p.label === "Other") return;
-        const prevVal = Number(p.value) || 0;
-        if (prevVal <= 0) return;
-        const n = nextMap.get(p.label);
+      labels.forEach(label => {
+        const p = prevMap.get(label);
+        const n = nextMap.get(label);
+        const prevVal = p ? Number(p.value) || 0 : 0;
         const nextVal = n ? Number(n.value) || 0 : 0;
-        if (nextVal > prevVal) return;
+        if (prevVal <= 0 && nextVal <= 0) return;
+        if (prevVal > 0 && nextVal > prevVal) return;
+        const rateSort = prevVal > 0 ? (nextVal / prevVal) * 100 : -1;
         candidates.push({
-          label: p.label,
-          color: (n && n.color) || p.color || "#3a1a6e",
+          label,
+          color: (n && n.color) || (p && p.color) || salesFunnelRankChannelColor(label),
           prevVal,
           nextVal,
-          rate: (nextVal / prevVal) * 100
+          rateSort
         });
       });
-      candidates.sort((a, b) => b.rate - a.rate || b.nextVal - a.nextVal || b.prevVal - a.prevVal);
-      const ranked = candidates.filter(c => (Number(c.nextVal) || 0) > 0);
+      candidates.sort((a, b) =>
+        b.rateSort - a.rateSort || b.nextVal - a.nextVal || b.prevVal - a.prevVal || a.label.localeCompare(b.label)
+      );
+      const ranked = candidates;
       const fromLbl = transitionTitle[prev.key] || prev.label;
       const toLbl = transitionTitle[next.key] || next.label;
-      const titlePlain = `${fromLbl} → ${toLbl}`;
       const prevTot = Number(prev.volume) || 0;
       const nextTot = Number(next.volume) || 0;
-      const avgPct = prevTot > 0 ? fmtRate((nextTot / prevTot) * 100) : "—";
+      const avgPct = fromKey === "contacts" && toKey === "cases"
+        ? (salesFunnelContactsToSignedPack(stages).label || "—")
+        : prevTot > 0
+        ? fmtRate((nextTot / prevTot) * 100)
+        : "—";
       const countPairLabel = `${shortName[next.key] || toLbl} / ${shortName[prev.key] || fromLbl}`;
-      const stageCell = `<div class="kpi-funnel-stage-transition">` +
-        `<div class="kpi-funnel-stage-transition-title">${escapeHtml(titlePlain)}</div>` +
-        `<div class="kpi-funnel-stage-transition-avg">All channels ${avgPct}</div>` +
-        `</div>`;
+      const stageCell = funnelStageTransitionCellHtml(fromLbl, toLbl, avgPct);
       const rankHtml = salesFunnelRankListHtml(ranked, fmtRate, fmtCount, countPairLabel);
       rows.push([stageCell, rankHtml]);
     });
     return kpiDetailTable(
-      ["Stage Transition", "Channel Rankings"],
+      ["Stage<br>Transition", "Channel<br>Rankings"],
       rows,
       { stackedHeads: true }
     );
@@ -7915,14 +8182,19 @@
     ) || 0;
     const hubFee = Number(DATA.websiteHubspotMonthlyFromJun) || 0;
     const monthOrder = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    let websiteSpend = 0;
+    let websiteHubspotFeeSpend = 0;
     channelStack.forEach(m => {
       const web = channelWebsiteLeads(m);
       const monthKey = String(m.month || "").replace(/\*$/, "");
       if (web.forms > 0 && monthOrder.indexOf(monthKey) >= 5 && hubFee > 0) {
-        websiteSpend += hubFee;
+        websiteHubspotFeeSpend += hubFee;
       }
     });
+    const websiteSpendLocked = Number(DATA.websiteOrganicSpendTrustReturn);
+    const websiteSpend =
+      Number.isFinite(websiteSpendLocked) && websiteSpendLocked > 0
+        ? websiteSpendLocked
+        : websiteHubspotFeeSpend;
     const websiteOrganicTrust = Number(
       conf.website && conf.website.primaryIntakeTrustSum != null
         ? conf.website.primaryIntakeTrustSum
@@ -8142,7 +8414,7 @@
       if (!lsReturnChannelNeedsEstMark(n)) {
         return escapeHtml(n);
       }
-      return `${escapeHtml(n)}<span class="ls-return-ch-mark" title="Includes estimates due to Lead Source or HubSpot data gaps">*</span>`;
+      return `${escapeHtml(n)}<span class="ls-return-ch-mark" title="Includes estimated trust where Lead Source or HubSpot attribution is incomplete">*</span>`;
     };
 
     const renderLsReturnMoneyCell = (val, cls, muted) => {
@@ -8156,10 +8428,10 @@
     const paidRowsHtml = paidChannelsLive.map(c => {
       const tip =
         c.name === "Search" && softSearchClients > 0
-          ? `Search: ${fmtMoney(c.trust)} Trust includes paid capture plus soft ADV cohort pending HubSpot T181. ${fmtMoney(c.spend)} Search spend.`
+          ? `Search: ${fmtMoney(c.trust)} trust on file includes paid capture plus the soft Advertisement cohort pending HubSpot T181. Search spend ${fmtMoney(c.spend)}.`
           : c.pendingImport
-            ? `${c.name}: ${fmtMoney(c.trust)} Trust. HubSpot import pending.`
-            : `${c.name}: ${fmtMoney(c.trust)} Trust on ${fmtMoney(c.spend)} spend, ${c.window}`;
+            ? `${c.name}: ${fmtMoney(c.trust)} trust on file. HubSpot import pending.`
+            : `${c.name}: ${fmtMoney(c.trust)} trust on file on ${fmtMoney(c.spend)} spend, ${c.window}`;
       const pctCell =
         c.pct == null
           ? `<td class="ls-return-pct kpi-col-pct ls-return-muted">—</td>`
@@ -8186,7 +8458,7 @@
         : `<td class="ls-return-pct kpi-col-pct ls-return-organic">Organic</td>`;
       const organicTip =
         c.name === "Website Organic" && softOrganicClients > 0
-          ? `Website Organic: ${fmtMoney(c.trust)} Trust total. Primary Intake plus MyCase Organic plus soft ADV cohort pending HubSpot T181.`
+          ? `Website Organic: ${fmtMoney(c.trust)} trust on file. Primary Intake, MyCase Organic, and soft Advertisement cohort pending HubSpot T181.`
           : "";
       return `<tr class="ls-return-row"${organicTip ? ` title="${escapeHtml(organicTip)}"` : ""}>
         <td class="ls-return-ch">${lsReturnChannelCell(c.name)}</td>
@@ -8255,8 +8527,8 @@
           </tfoot>
         </table>
         <div class="ls-return-footnotes">
-          <p class="ls-note ls-return-est-note">Est. Collected is quoted fee times ${escapeHtml(String(collPctForEst))}% firm collection rate. When that product is below Trust on file for the channel, Est. Collected uses Trust on file instead.</p>
-          <p class="ls-note ls-return-data-note"><span class="ls-return-foot-lead">*</span> Channel total includes estimates where Lead Source or HubSpot proof is incomplete. Where source tagging and exports are thin, AI-assisted extrapolation fills channel gaps using Guide channel months, cluster timing, and organic site pace so weak data does not leave channels blank. Search* rolls paid capture (Search calls, PPC forms, phone pack, not Leads Advertisement phone match) plus soft ADV cohort trust pending HubSpot T181. Website Organic* rolls Primary Intake and MyCase Organic plus soft ADV on organic paths.</p>
+          <p class="ls-note ls-return-est-note">Est. Collected applies the ${escapeHtml(String(collPctForEst))}% firm collection rate to quoted fee. When that estimate falls below trust on file for the channel, the table uses trust on file.</p>
+          <p class="ls-note ls-return-data-note"><span class="ls-return-foot-lead">*</span> Search* and Website Organic* include estimated trust where Lead Source or HubSpot attribution is incomplete. Website Organic spend reflects the locked $27,000 website build fee.</p>
         </div>
       </div>`,
       trustReturnAsOf ? { asOf: trustReturnAsOf } : null
@@ -8369,10 +8641,131 @@
     return lsCard(cfg.title, bodyHtml, cardOpts);
   }
 
+  /**
+   * Lead Source channel scorecard shell for brief channel templates: accent, title, meta row, ribbon grid.
+   * Pass ribbonCellsHtml as concatenated ls-ribbon-cell blocks. Used for Yelp today; Search, LSA, and others next.
+   */
+  function channelScorecardShellHtml(opts) {
+    const o = opts || {};
+    const channelName = String(o.channelName || "").trim();
+    const accent = o.accentColor || "#7c3aed";
+    const spendWindow = o.spendWindow != null ? String(o.spendWindow) : "";
+    const asOf = o.asOf != null ? String(o.asOf) : "";
+    const cols = Math.min(6, Math.max(2, Number(o.ribbonCols) || 4));
+    const title =
+      o.title != null && String(o.title).trim()
+        ? String(o.title).trim()
+        : channelName
+          ? `${channelName} Channel Scorecard`
+          : "Channel Scorecard";
+    const aria =
+      o.ribbonAriaLabel != null && String(o.ribbonAriaLabel).trim()
+        ? String(o.ribbonAriaLabel).trim()
+        : channelName
+          ? `${channelName} channel metrics`
+          : "Channel metrics";
+    const ribbonInner = o.ribbonCellsHtml || "";
+    const shellStyle = `--ls-channel-accent:${accent};`;
+    const metaParts = [];
+    if (spendWindow) {
+      metaParts.push(
+        `<span class="ls-channel-scorecard-meta-item">Spend window: ${escapeHtml(spendWindow)}</span>`
+      );
+    }
+    if (asOf) {
+      if (metaParts.length) {
+        metaParts.push(`<span class="ls-channel-scorecard-meta-sep" aria-hidden="true"></span>`);
+      }
+      metaParts.push(
+        `<span class="ls-channel-scorecard-meta-item">As of ${escapeHtml(asOf)}</span>`
+      );
+    }
+    const metaHtml = metaParts.length
+      ? `<p class="ls-channel-scorecard-meta">${metaParts.join("")}</p>`
+      : "";
+    return `<div class="ls-channel-scorecard" style="${shellStyle}">
+      <div class="ls-channel-scorecard-head">
+        <div class="ls-channel-scorecard-head-main">
+          <span class="kpi-stack-swatch ls-channel-scorecard-swatch" style="background:${accent}" aria-hidden="true"></span>
+          <h3 class="ls-channel-scorecard-title">${escapeHtml(title)}</h3>
+        </div>
+        ${metaHtml}
+      </div>
+      <div class="ls-metric-ribbon ls-metric-ribbon-channel ls-metric-ribbon-cols-${cols}" role="region" aria-label="${escapeHtml(aria)}">
+        ${ribbonInner}
+      </div>
+      ${o.breakdownHtml || ""}
+    </div>`;
+  }
+
+  function channelScorecardCaseTypeMixLabel(caseTypes) {
+    const list = Array.isArray(caseTypes) ? caseTypes : [];
+    if (!list.length) return "—";
+    return list
+      .map(t => {
+        const label = String(t.type || "Unspecified").trim() || "Unspecified";
+        const n = Number(t.n) || 0;
+        return n > 1 ? `${label} (${n})` : label;
+      })
+      .join(", ");
+  }
+
+  function channelScorecardPracticeBreakdownHtml(opts) {
+    const o = opts || {};
+    const rows = (o.rows || [])
+      .map(r => ({
+        area: String(r.area || "").trim(),
+        clients: Number(r.clients) || 0,
+        trust: Number(r.trust) || 0,
+        caseTypes: Array.isArray(r.caseTypes) ? r.caseTypes : []
+      }))
+      .filter(r => r.area && r.clients > 0)
+      .sort((a, b) => b.trust - a.trust || b.clients - a.clients);
+    if (!rows.length) return "";
+    const title = o.title != null ? String(o.title) : "Practice Mix and Case Type";
+    const note = o.note != null ? String(o.note).trim() : "";
+    const bodyRows = rows
+      .map(r => {
+        const color = PRACTICE_AREA_COLORS[r.area] || "#64748b";
+        const trustCell =
+          r.trust > 0
+            ? `<td class="ls-channel-practice-trust"${lsChartMoneyTitleAttr(r.trust)}>${escapeHtml(fmtMoneyChartAbbrev(r.trust))}</td>`
+            : `<td class="ls-channel-practice-trust ls-return-muted">—</td>`;
+        return `<tr class="ls-channel-practice-row">
+          <td class="ls-channel-practice-area">
+            <span class="kpi-stack-swatch ls-channel-practice-swatch" style="background:${color}" aria-hidden="true"></span>
+            <span class="ls-channel-practice-area-name">${escapeHtml(r.area)}</span>
+          </td>
+          <td class="ls-channel-practice-clients">${r.clients.toLocaleString("en-US")}</td>
+          <td class="ls-channel-practice-types">${escapeHtml(channelScorecardCaseTypeMixLabel(r.caseTypes))}</td>
+          ${trustCell}
+        </tr>`;
+      })
+      .join("");
+    const noteHtml = note
+      ? `<p class="ls-note ls-channel-practice-note">${escapeHtml(note)}</p>`
+      : "";
+    return `<div class="ls-channel-scorecard-breakdown" role="region" aria-label="${escapeHtml(title)}">
+        <h4 class="ls-channel-scorecard-breakdown-title">${escapeHtml(title)}</h4>
+        <table class="kpi-table kpi-chart-table ls-channel-practice-table" aria-label="${escapeHtml(title)}">
+          <thead>
+            <tr>
+              <th scope="col">Practice Area</th>
+              <th scope="col" class="ls-channel-practice-th-clients">Clients</th>
+              <th scope="col">Case Type</th>
+              <th scope="col" class="ls-channel-practice-th-trust">Trust on File</th>
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+        </table>
+        ${noteHtml}
+      </div>`;
+  }
+
   function yelpRibbonSignedInfluencedValueHtml(signedN, influencedN) {
     const s = Number(signedN) || 0;
     const i = Number(influencedN) || 0;
-    return `<div class="ls-ribbon-value ls-ribbon-value-pair ls-ribbon-value-royal" aria-label="${s} signed with fee, ${i} influenced without fee">
+    return `<div class="ls-ribbon-value ls-ribbon-value-pair ls-ribbon-value-royal" aria-label="${s} signed with quoted fee, ${i} influenced without fee on file">
       <span class="ls-ribbon-pair-part">
         <span class="ls-ribbon-pair-num">${s.toLocaleString("en-US")}</span>
         <span class="ls-ribbon-pair-tag">Signed</span>
@@ -8388,7 +8781,7 @@
   function yelpRibbonContractedTrustValueHtml(contractedAmt, trustPaidAmt) {
     const contracted = fmtMoney(Number(contractedAmt) || 0);
     const trustPaid = fmtMoney(Number(trustPaidAmt) || 0);
-    return `<div class="ls-ribbon-value ls-ribbon-value-pair ls-ribbon-value-royal" aria-label="Contracted ${contracted}, Trust paid ${trustPaid}">
+    return `<div class="ls-ribbon-value ls-ribbon-value-pair ls-ribbon-value-royal" aria-label="Contracted fee ${contracted}, trust paid ${trustPaid}">
       <span class="ls-ribbon-pair-part">
         <span class="ls-ribbon-pair-num">${contracted}</span>
         <span class="ls-ribbon-pair-tag">Contracted</span>
@@ -8396,7 +8789,7 @@
       <span class="ls-ribbon-pair-sep" aria-hidden="true">/</span>
       <span class="ls-ribbon-pair-part">
         <span class="ls-ribbon-pair-num">${trustPaid}</span>
-        <span class="ls-ribbon-pair-tag">Trust paid</span>
+        <span class="ls-ribbon-pair-tag">Trust Paid</span>
       </span>
     </div>`;
   }
@@ -8468,54 +8861,52 @@
     );
 
     const yelpScorecardAsOf = formatPulledMd(y.spendAsOf || y.asOf) || "12/03/2026";
-    const ribbonHtml = `<div class="ls-yelp-scorecard">
-      <div class="ls-yelp-scorecard-head">
-        <div class="ls-yelp-scorecard-head-main">
-          <span class="kpi-stack-swatch ls-yelp-scorecard-swatch" style="background:${CHANNEL_COLORS.Yelp}" aria-hidden="true"></span>
-          <h3 class="ls-yelp-scorecard-title">Yelp Channel Scorecard</h3>
-        </div>
-        <p class="ls-yelp-scorecard-meta">
-          <span class="ls-yelp-scorecard-meta-item">Spend window: Jun to Nov*</span>
-          <span class="ls-yelp-scorecard-meta-sep" aria-hidden="true"></span>
-          <span class="ls-yelp-scorecard-meta-item">As of ${escapeHtml(yelpScorecardAsOf)}</span>
-        </p>
-      </div>
-      <div class="ls-metric-ribbon ls-metric-ribbon-yelp ls-metric-ribbon-yelp-6" role="region" aria-label="Yelp channel metrics">
-        <div class="ls-ribbon-cell">
+    const yelpRibbonCellsHtml = `<div class="ls-ribbon-cell">
           <div class="ls-ribbon-label">Signed / Influenced</div>
           ${yelpRibbonSignedInfluencedValueHtml(signedN, influencedN)}
-          <div class="ls-ribbon-sub">Quoted fee signed / potential match, no fee on file</div>
+          <div class="ls-ribbon-sub">Signed with quoted fee versus attributed matches without fee on file</div>
         </div>
         <div class="ls-ribbon-cell">
-          <div class="ls-ribbon-label">Yelp Contracted and Trust Paid</div>
+          <div class="ls-ribbon-label">Contracted Fee and Trust Paid</div>
           ${yelpRibbonContractedTrustValueHtml(cv.contractedTotal || 0, yelpTrustPaidTotal)}
+          <div class="ls-ribbon-sub ls-ribbon-sub-metric">Est. Collected ${yelpEstCollected > 0 ? fmtMoney(yelpEstCollected) : "—"}</div>
         </div>
         <div class="ls-ribbon-cell">
-          <div class="ls-ribbon-label">Yelp Cost Per Signed Client</div>
-          <div class="ls-ribbon-value">${costPerSigned != null ? fmtMoney(costPerSigned) : "—"}</div>
-        </div>
-        <div class="ls-ribbon-cell">
-          <div class="ls-ribbon-label">Yelp Ad Spend</div>
+          <div class="ls-ribbon-label">Ad Spend</div>
           <div class="ls-ribbon-value">${fmtMoney(yelpSpendTotal)}</div>
-          <div class="ls-ribbon-sub">Jun to Nov* · Return ${spendWindowReturn} on contracted fees</div>
+          <div class="ls-ribbon-sub ls-ribbon-sub-metric">Cost Per Signed Client ${costPerSigned != null ? fmtMoney(costPerSigned) : "—"}</div>
+          <div class="ls-ribbon-sub">Jun to Nov*. ${spendWindowReturn} return on contracted fees</div>
         </div>
         <div class="ls-ribbon-cell">
-          <div class="ls-ribbon-label">Yelp Est. Collected</div>
-          <div class="ls-ribbon-value">${yelpEstCollected > 0 ? fmtMoney(yelpEstCollected) : "—"}</div>
-        </div>
-        <div class="ls-ribbon-cell">
-          <div class="ls-ribbon-label">Yelp Listing and Ads Share</div>
-          <div class="ls-ribbon-value">${escapeHtml(String(y.rating || "—"))}★ · ${Number(y.reviewsTotal) || 0}</div>
-          <div class="ls-ribbon-sub">${impAdsPct}% impressions from ads · ${visitAdsPct}% page visits from ads · last 30 days on file</div>
-        </div>
-      </div>
-    </div>`;
+          <div class="ls-ribbon-label">Listing and Paid Discovery</div>
+          <div class="ls-ribbon-value">${escapeHtml(String(y.rating || "—"))}★, ${Number(y.reviewsTotal) || 0} reviews</div>
+          <div class="ls-ribbon-sub">Last 30 days on file: ${impAdsPct}% ad share of impressions, ${visitAdsPct}% of page visits</div>
+        </div>`;
+    const yelpPracticeRows =
+      (cv.byPracticeArea && cv.byPracticeArea.length ? cv.byPracticeArea : null) || [];
+    const yelpPracticeBreakdownHtml = channelScorecardPracticeBreakdownHtml({
+      rows: yelpPracticeRows,
+      note:
+        cv.byPracticeAreaAsOf
+          ? `Yelp-tagged MyCase contacts as of ${formatPulledMd(cv.byPracticeAreaAsOf) || cv.byPracticeAreaAsOf}. Practice buckets follow the Guide map from matter line and Case Type.`
+          : ""
+    });
+    const ribbonHtml = channelScorecardShellHtml({
+      channelName: "Yelp",
+      accentColor: CHANNEL_COLORS.Yelp,
+      spendWindow: "Jun to Nov*",
+      asOf: yelpScorecardAsOf,
+      ribbonCols: 4,
+      ribbonAriaLabel: "Yelp channel scorecard metrics",
+      ribbonCellsHtml: yelpRibbonCellsHtml,
+      breakdownHtml: yelpPracticeBreakdownHtml
+    });
 
   return `<section class="kpi-section kpi-section-static kpi-verified" data-feedback-id="section-lead-source-yelp" data-feedback-label="Lead Source Yelp analysis">
       ${statusCorner(true)}
       ${kpiSectionStaticHead(
         "Yelp Channel Analysis",
-        "Yelp Ads spend, listing discovery, contacts, and Trust return from Ad Analytics, Desktop screenshots, and MyCase Lead Source joins"
+        "Yelp Ads spend, listing performance, signed-client economics, and trust return from Ad Analytics exports, platform screenshots, and MyCase Lead Source matches"
       )}
       <div class="kpi-section-body ls-yelp-analysis-body">
         ${ribbonHtml}
@@ -8877,12 +9268,12 @@
   function donutChart(segments, opts) {
     const showPctLabels = Boolean(opts && opts.showPctLabels);
     const hideLegend = Boolean(opts && opts.hideLegend);
-    const vw = showPctLabels ? 184 : 112;
-    const vh = showPctLabels ? 132 : 112;
-    const r = showPctLabels ? 44 : 42;
-    const innerR = showPctLabels ? 23 : 24;
-    const cx = showPctLabels ? 96 : 56;
-    const cy = showPctLabels ? 82 : 56;
+    const vw = showPctLabels ? 232 : 112;
+    const vh = showPctLabels ? 200 : 112;
+    const r = showPctLabels ? 62 : 42;
+    const innerR = showPctLabels ? 32 : 24;
+    const cx = showPctLabels ? vw / 2 : 56;
+    const cy = showPctLabels ? vh / 2 : 56;
     let angle = -Math.PI / 2;
     const sliceMeta = [];
     const arcs = segments.map(seg => {
@@ -8903,78 +9294,30 @@
     if (showPctLabels) {
       const midR = (r + innerR) / 2;
       const insideParts = [];
-      const leftOuts = [];
-      const rightOuts = [];
       sliceMeta.forEach(({ seg, midA }) => {
         if (!(Number(seg.pct) > 0)) return;
-        const cosA = Math.cos(midA);
-        const sinA = Math.sin(midA);
-        if (seg.pct >= 10) {
-          const lx = (cx + midR * cosA).toFixed(1);
-          const ly = (cy + midR * sinA).toFixed(1);
-          insideParts.push(
-            `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" style="fill:#ffffff;font-size:10.5px;font-weight:700;paint-order:stroke fill;stroke:rgba(18,14,12,0.72);stroke-width:2px;stroke-linejoin:round">${seg.pct}%</text>`
-          );
-        } else {
-          const item = {
-            seg,
-            cosA,
-            sinA,
-            rimX: cx + r * cosA,
-            rimY: cy + r * sinA,
-            y: cy + (r + 20) * sinA
-          };
-          if (cosA < 0) leftOuts.push(item);
-          else rightOuts.push(item);
-        }
+        const pct = Number(seg.pct) || 0;
+        const labelR = pct < 6 ? midR + 5 : midR;
+        const lx = (cx + labelR * Math.cos(midA)).toFixed(1);
+        const ly = (cy + labelR * Math.sin(midA)).toFixed(1);
+        const fs = pct >= 20 ? 13 : pct >= 8 ? 11.5 : pct >= 4 ? 10 : 8.5;
+        const strokeW = pct >= 8 ? 2.25 : 1.85;
+        insideParts.push(
+          `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" style="fill:#ffffff;font-size:${fs}px;font-weight:700;paint-order:stroke fill;stroke:rgba(18,14,12,0.78);stroke-width:${strokeW}px;stroke-linejoin:round">${seg.pct}%</text>`
+        );
       });
-      const placeSide = (items, isLeft) => {
-        if (!items.length) return "";
-        const minGap = 11.5;
-        const minY = 8;
-        const maxY = vh - 10;
-        items.sort((a, b) => a.y - b.y);
-        items[0].y = Math.max(minY, items[0].y);
-        for (let i = 1; i < items.length; i += 1) {
-          if (items[i].y < items[i - 1].y + minGap) {
-            items[i].y = items[i - 1].y + minGap;
-          }
-        }
-        const overflow = items[items.length - 1].y - maxY;
-        if (overflow > 0) {
-          items.forEach(it => { it.y -= overflow; });
-          for (let i = items.length - 2; i >= 0; i -= 1) {
-            if (items[i].y > items[i + 1].y - minGap) {
-              items[i].y = items[i + 1].y - minGap;
-            }
-          }
-          if (items[0].y < minY) {
-            const shift = minY - items[0].y;
-            items.forEach(it => { it.y += shift; });
-          }
-        }
-        const edgeX = isLeft ? (cx - r - 10) : (cx + r + 10);
-        const textX = isLeft ? (edgeX - 3) : (edgeX + 3);
-        const anchor = isLeft ? "end" : "start";
-        return items.map(it => {
-          const bendX = isLeft
-            ? Math.min(it.rimX - 2, cx + (r + 6) * it.cosA)
-            : Math.max(it.rimX + 2, cx + (r + 6) * it.cosA);
-          const ly = it.y.toFixed(1);
-          const pts = `${it.rimX.toFixed(1)},${it.rimY.toFixed(1)} ${bendX.toFixed(1)},${ly} ${edgeX.toFixed(1)},${ly}`;
-          return `<polyline points="${pts}" fill="none" stroke="${it.seg.color}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>` +
-            `<text x="${textX.toFixed(1)}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle" style="fill:#241c17;font-size:10px;font-weight:700">${it.seg.pct}%</text>`;
-        }).join("");
-      };
-      pctLabelsSvg = `${insideParts.join("")}${placeSide(leftOuts, true)}${placeSide(rightOuts, false)}`;
+      pctLabelsSvg = insideParts.join("");
     }
     const legendHtml = hideLegend
       ? ""
       : `<div class="kpi-donut-legend">${segments.map(seg =>
           `<span class="kpi-donut-legend-item"><span class="kpi-donut-swatch" style="background:${seg.color}"></span>${seg.name} ${seg.pct}%</span>`
         ).join("")}</div>`;
+    const donutAria = showPctLabels
+      ? "Lead share by channel, May through November"
+      : "Mix donut";
     return `<div class="kpi-donut-wrap">
-      <svg class="kpi-donut-svg" viewBox="0 0 ${vw} ${vh}" width="${vw}" height="${vh}" role="img" aria-label="Mix donut">${arcs}<circle cx="${cx}" cy="${cy}" r="${innerR}" fill="var(--gg-paper)"/>${pctLabelsSvg}</svg>
+      <svg class="kpi-donut-svg" viewBox="0 0 ${vw} ${vh}" width="${vw}" height="${vh}" role="img" aria-label="${escapeHtml(donutAria)}">${arcs}<circle cx="${cx}" cy="${cy}" r="${innerR}" fill="var(--gg-paper)"/>${pctLabelsSvg}</svg>
       ${legendHtml}
     </div>`;
   }
@@ -9581,16 +9924,16 @@
     const colMax = columns.reduce((m, col) => Math.max(m, Number(col.current) || 0), 0);
     /* Scale to the goal so bars and the 50 line fill the tile height. */
     const maxVal = Math.max(target, colMax, 1);
-    const w = 300;
-    const h = 268;
-    const pad = { l: 40, r: 8, t: 28, b: 36 };
+    const w = 320;
+    const h = 210;
+    const pad = { l: 36, r: 10, t: 18, b: 28 };
     const plotW = w - pad.l - pad.r;
     const plotH = h - pad.t - pad.b;
     const baselineY = pad.t + plotH;
     const targetY = baselineY - (plotH * target) / maxVal;
     const n = Math.max(columns.length, 1);
     const slot = plotW / n;
-    const barW = Math.min(72, slot * 0.72);
+    const barW = Math.min(88, slot * 0.72);
 
     const bars = columns.map((col, i) => {
       const count = Number(col.current) || 0;
@@ -9604,7 +9947,7 @@
           <title>${escapeHtml(col.label)}: ${count}</title>
         </rect>
         <text x="${x + barW / 2}" y="${labelY}" text-anchor="middle" class="kpi-target-bar-val">${count}</text>
-        <text x="${x + barW / 2}" y="${h - 10}" text-anchor="middle" class="kpi-target-bar-cat kpi-auto-charge-cat" style="fill:${fill}">${escapeHtml(col.label)}</text>
+        <text x="${x + barW / 2}" y="${h - 12}" text-anchor="middle" class="kpi-target-bar-cat kpi-auto-charge-cat">${escapeHtml(col.label)}</text>
       </g>`;
     }).join("");
 
@@ -12014,6 +12357,42 @@
     </button>`;
   }
 
+  function directContactToSignedHealthMetricCardHtml() {
+    const pack = salesFunnelContactsToSignedPack();
+    const g = DATA.digitalGoals || {};
+    const goal = Number(g.contactToCase) || 16;
+    const ready = pack.ready && pack.pct != null && Number.isFinite(pack.pct);
+    const value = ready ? pack.label : "—";
+    const goalPct = `${goal}%`;
+    const asOf = resolveTileAsOf("dg-contact-case") || resolveTileAsOf("sales-cost-funnel");
+    const freshClass = periodFreshClass(true, ready, value, "dg-contact-case", asOf);
+    const hit = ready && pack.pct >= goal;
+    const fmtVol = n => Math.round(Number(n) || 0).toLocaleString("en-US");
+    const teamGoalLine = hit
+      ? `At or above ${goalPct} team goal`
+      : `Improve toward ${goalPct} on all-channel volume`;
+    const track = ready
+      ? goalTrackRows([
+        ["Window", "May–Nov 2026", "actual"],
+        ["Direct contacts", fmtVol(pack.contacts), "actual"],
+        ["Signed cases", fmtVol(pack.cases), "actual"],
+        ["Team", teamGoalLine, hit ? "actual" : "goal"]
+      ])
+      : "";
+    const alertClass = ready && !hit ? " kpi-stat-attention" : "";
+    return `<button type="button" class="kpi-goal-card${freshClass}${alertClass}" data-kpi-focus="dg-contact-case" aria-label="Contact to case ${value} · team goal ${goalPct} · May through November all channels">
+      ${periodFreshMark(true, ready, value, asOf, null, "dg-contact-case")}
+      ${kpiHelpBtn("dg-contact-case")}
+      <div class="kpi-goal-visual">
+        ${kpiCardTitle("Contact → Case")}
+        ${heroActualGoalLabel(value, goalPct)}
+      </div>
+      ${track}
+      ${hit ? '<span class="kpi-target-hit">Target reached</span>' : ""}
+      ${kpiRefMark("dg-contact-case")}
+    </button>`;
+  }
+
   /**
    * Click → call track · Search construction only.
    * Clicks · calls · rate / goal. No Yelp or LSA on this tile.
@@ -12484,6 +12863,7 @@
     const shells = (extraTileShells || []).filter(Boolean);
     shells.forEach(shell => kpiGoalsRegisterFocuses(shell, focusSeen));
     n = healthMetricsPushTile(shells, focusSeen, searchCtrHealthMetricCardHtml(), n);
+    n = healthMetricsPushTile(shells, focusSeen, directContactToSignedHealthMetricCardHtml(), n);
     n = healthMetricsPushTile(shells, focusSeen, lsaClientAcquisitionCostMergedCardHtml(), n);
     n = healthMetricsPushTile(shells, focusSeen, collectionsRateHealthMetricCardHtml(), n);
     const cards = shells.join("");
