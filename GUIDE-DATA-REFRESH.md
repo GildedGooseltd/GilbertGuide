@@ -85,6 +85,8 @@ Follow pav-kpi-month-update: period label matches values · green when filled ·
 
 | Date | Note |
 |---|---|
+| 12/03/2026 | Website Organic one group: rollup with Confirmed organic and Soft ADV cohort sub-rows. Organic ADV 29 / $168,575 no longer a separate organic row. RENDER_VER 20261203-organic-soft-group. |
+| 12/03/2026 | Search one paid group: Trust Return Search rollup with Paid capture and Soft ADV cohort sub-rows. Soft Google Ads 91 / $375,700 no longer a separate paid channel. Organic ADV 29 still on Organic. RENDER_VER 20261203-search-paid-group. |
 | 12/03/2026 | Search and Organic publish: paid Search only on Search row 15 YTD $34,568. ADV cohort pending rows Organic 29 / $168,575 and Google Ads 91 / $375,700 separate, not merged into Search. Advertisement phone join audit-only off Guide. RENDER_VER 20261203-leadsource-relabel-table. |
 | 12/03/2026 | Search refresh: Call details (38) phones in channelMonths, phoneByMonth, casesLeadsSpend Jun to Aug. Trust Return Search PPC soft match 144 clients $622,688. RENDER_VER 20261203-search-soft-match. |
 | 12/03/2026 | Evening DL: Call details (38) Nov calendar Search phones 22, 10 Received, 12 Missed, Military 10, Lead Calls 155, Search $/phone ~$466, click to call 2.7%. Held 11/27 Search spend and Campaign (67) Impr. RENDER_VER 20261203-dl-call38. |

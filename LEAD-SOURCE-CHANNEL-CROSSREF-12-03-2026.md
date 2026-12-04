@@ -6,16 +6,18 @@ As of 12/03/2026. Aggregates only.
 
 Paid capture only on the **Search** row: Search calls, paid or NTGUILT forms, Leads Google PPC, PPC phone pack. **15** clients YTD on 12/03 pull.
 
-**Trust Return also shows** ADV cohort soft-label import pending (T181), separate rows:
+**Trust Return Search** is one row: paid capture plus soft ADV cohort pending T181. **106 / $410,268** against Search spend. Not Advertisement phone join.
 
-| Row | Clients | Trust |
+**Trust Return Website Organic** is one group with sub-rows:
+
+| Sub-row | Clients | Trust |
 | --- | ---: | ---: |
-| Organic (ADV Cohort Import) | 29 | $168,575 |
-| Google Ads (ADV Cohort Import) | 91 | $375,700 |
+| Confirmed organic | 3 | $7,500 |
+| Soft ADV cohort pending T181 | 29 | $168,575 |
 
-Not merged into Search. Not Advertisement phone join as channel.
+Organic rollup **32 / $176,075** plus HubSpot website spend on the parent row.
 
-RENDER_VER `20261203-leadsource-relabel-table`.
+RENDER_VER `20261203-search-one-row`.
 
 ## Newest pulls
 
@@ -39,8 +41,7 @@ Trust Return uses `lsaMatchedCases` inbox join. HubSpot tag pool in `referralSou
 
 | Surface | Search | Organic |
 | --- | --- | --- |
-| Trust Return Search row | Paid capture YTD 15 / $34,568 + media spend | Website Organic + Client/Prof referral |
-| Trust Return ADV import | Google Ads 91 pending, not in Search row | Organic 29 pending T181 |
+| Trust Return row | Search 106 / $410,268 one row | Website Organic 32 / $176,075 with organic sub-rows |
 | Channel comparison | Paid capture all-time 19 / $66,568 | website confirmed trust |
 | Channel summary Confirmed | googleAds 15 YTD | website 7 + forms |
 | `compute-google-ads-breakdown.mjs` | searchPpc paid only | N/A |

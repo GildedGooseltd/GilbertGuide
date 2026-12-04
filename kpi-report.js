@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261203-leadsource-relabel-table";
+  const RENDER_VER = "20261203-search-one-row";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -212,7 +212,7 @@
     },
     "lead-source-trust-return": {
       file: "Contact_12-03-2026, Leads_referral_12-03-2026, Call details (38), HubSpot forms 11/19, Case_balance_summary_12-03-2026, account_activities Nov Search spend, lsaMatchedCases, leadSourceConfirmed 12/03",
-      fields: "Trust Return Search paid capture YTD. ADV cohort import pending: Organic 29 $168,575 and Google Ads 91 $375,700 on separate rows. Spend legs unchanged."
+      fields: "Trust Return Search and Website Organic each one group with confirmed or paid sub-rows plus soft ADV cohort pending T181. Spend legs unchanged."
     },
   };
 
@@ -1904,7 +1904,7 @@
         asOf: "2026-12-03",
         source:
           "Leads-Advertisement-Only-Signed-12-03-2026-2145.csv plus HubSpot-Lead-Source-UPDATE-REMAINDER-ORGANIC-LSA-PPC-12-03-2026-2203.csv soft indicators",
-        note: "HubSpot import pending T181. Soft labels only. Not paid Search proof on the Search row.",
+        note: "HubSpot import pending T181. Soft Google Ads under Search sub-row. Soft Organic under Website Organic sub-row.",
         organic: { trustClients: 29, trustSum: 168575 },
         googleAdsPending: { trustClients: 91, trustSum: 375700 }
       },
@@ -7797,14 +7797,16 @@
     const advRelabel = src.advertisementCohortRelabel || {};
     const advOrganicRelabel = advRelabel.organic || {};
     const advPendingAds = advRelabel.googleAdsPending || {};
+    const softSearchClients = Number(advPendingAds.trustClients) || 0;
+    const softSearchTrust = Number(advPendingAds.trustSum) || 0;
 
     const paidChannels = [
       {
         name: "Search",
-        trust: gaVerifiedTrust,
+        trust: gaVerifiedTrust + softSearchTrust,
         spend: searchSpend,
         window: "2026 YTD",
-        clients: gaVerifiedClients,
+        clients: gaVerifiedClients + softSearchClients,
         quotedFee: gaVerifiedFee > 0 ? gaVerifiedFee : null
       },
       {
@@ -7842,17 +7844,6 @@
         clients: Number(conf.justia && conf.justia.trustClients) || 0
       }
     ];
-    if (Number(advPendingAds.trustClients) > 0) {
-      paidChannels.push({
-        name: "Google Ads (ADV Cohort Import)",
-        trust: Number(advPendingAds.trustSum) || 0,
-        spend: 0,
-        window: "Pending T181",
-        clients: Number(advPendingAds.trustClients) || 0,
-        quotedFee: null,
-        pendingImport: true
-      });
-    }
     const paidChannelsLive = paidChannels
       .filter(c => c.spend > 0 || c.pendingImport)
       .map(withFeeCols)
@@ -7871,16 +7862,38 @@
     const paidClientsTotal = paidChannelsLive.reduce((s, c) => s + (Number(c.clients) || 0), 0);
     const paidReturnLabel = paidSpendTotal > 0 ? formatRoiPct(paidTrustTotal, paidSpendTotal) : "-";
 
+    const confirmedOrganicClients =
+      (Number(conf.website && conf.website.primaryIntakeTrustClients) ||
+        Number(src.websiteForm && src.websiteForm.trustClients) ||
+        0) + (Number(src.organicMyCase && src.organicMyCase.trustClients) || 0);
+    const confirmedOrganicTrust = websiteOrganicTrust + organicMyCaseTrust;
+    const softOrganicClients = Number(advOrganicRelabel.trustClients) || 0;
+    const softOrganicTrust = Number(advOrganicRelabel.trustSum) || 0;
+    const websiteOrganicSubRows = [
+      {
+        name: "Confirmed organic",
+        trust: confirmedOrganicTrust,
+        clients: confirmedOrganicClients,
+        window: "May to Nov*"
+      }
+    ];
+    if (softOrganicClients > 0) {
+      websiteOrganicSubRows.push({
+        name: "Soft ADV cohort",
+        trust: softOrganicTrust,
+        clients: softOrganicClients,
+        window: "Pending T181"
+      });
+    }
+
     let organicChannels = [
       {
         name: "Website Organic",
-        trust: websiteOrganicTrust + organicMyCaseTrust,
+        trust: confirmedOrganicTrust + softOrganicTrust,
         spend: websiteSpend,
         window: "May to Nov*",
-        clients:
-          (Number(conf.website && conf.website.primaryIntakeTrustClients) ||
-            Number(src.websiteForm && src.websiteForm.trustClients) ||
-            0) + (Number(src.organicMyCase && src.organicMyCase.trustClients) || 0)
+        clients: confirmedOrganicClients + softOrganicClients,
+        subRows: websiteOrganicSubRows
       },
       {
         name: "Client Referral",
@@ -7897,16 +7910,10 @@
         clients: Number(src.professionalReferral && src.professionalReferral.trustClients) || 0
       }
     ];
-    if (Number(advOrganicRelabel.trustClients) > 0) {
-      organicChannels.push({
-        name: "Organic (ADV Cohort Import)",
-        trust: Number(advOrganicRelabel.trustSum) || 0,
-        spend: 0,
-        window: "Pending T181",
-        clients: Number(advOrganicRelabel.trustClients) || 0
-      });
-    }
-    organicChannels = organicChannels.map(withFeeCols);
+    organicChannels = organicChannels.map(c => {
+      const row = withFeeCols(c);
+      return { ...row, subRows: (c.subRows || []).map(withFeeCols) };
+    });
     const organicRollupChannels = organicChannels;
     const organicTrustTotal = organicRollupChannels.reduce((s, c) => s + c.trust, 0);
     const organicSpendTotal = organicRollupChannels.reduce((s, c) => s + c.spend, 0);
@@ -7975,9 +7982,12 @@
     };
 
     const paidRowsHtml = paidChannelsLive.map(c => {
-      const tip = c.pendingImport
-        ? `${c.name}: ${fmtMoney(c.trust)} Trust. HubSpot import pending. Not paid Search proof.`
-        : `${c.name}: ${fmtMoney(c.trust)} Trust on ${fmtMoney(c.spend)} spend, ${c.window}`;
+      const tip =
+        c.name === "Search" && softSearchClients > 0
+          ? `Search: ${fmtMoney(c.trust)} Trust includes paid capture plus soft ADV cohort pending HubSpot T181. ${fmtMoney(c.spend)} Search spend.`
+          : c.pendingImport
+            ? `${c.name}: ${fmtMoney(c.trust)} Trust. HubSpot import pending.`
+            : `${c.name}: ${fmtMoney(c.trust)} Trust on ${fmtMoney(c.spend)} spend, ${c.window}`;
       const pctCell =
         c.pct == null
           ? `<td class="ls-return-pct kpi-col-pct ls-return-muted">—</td>`
@@ -8014,7 +8024,11 @@
       const pctCell = hasSpend
         ? renderPctCell(pctVal)
         : `<td class="ls-return-pct kpi-col-pct ls-return-organic">Organic</td>`;
-      return `<tr class="ls-return-row${lsReturnRowFlagClass(c.name)}">
+      const organicTip =
+        c.name === "Website Organic" && (c.subRows || []).length > 1
+          ? `Website Organic: ${fmtMoney(c.trust)} Trust total. Confirmed plus soft ADV cohort pending HubSpot T181.`
+          : "";
+      const mainOrganicRow = `<tr class="ls-return-row${lsReturnRowFlagClass(c.name)}"${organicTip ? ` title="${escapeHtml(organicTip)}"` : ""}>
         <td class="ls-return-ch">${escapeHtml(c.name)}</td>
         ${renderClientsCell(c.clients)}
         <td class="ls-return-win">${escapeHtml(formatGuideMonthRange(c.window))}</td>
@@ -8024,6 +8038,17 @@
         <td class="ls-return-money kpi-col-spend">${hasSpend ? escapeHtml(fmtMoney(c.spend)) : "—"}</td>
         ${pctCell}
       </tr>`;
+      const organicSubsHtml = (c.subRows || []).map(sr => `<tr class="ls-return-row ls-return-sub${lsReturnRowFlagClass(sr.name)}">
+        <td class="ls-return-ch">${escapeHtml(sr.name)}</td>
+        ${renderClientsCell(sr.clients, { sub: true })}
+        <td class="ls-return-win">${escapeHtml(formatGuideMonthRange(sr.window))}</td>
+        <td class="ls-return-money kpi-col-trust">${escapeHtml(fmtMoney(sr.trust))}</td>
+        ${renderFeeMoneyCell(sr.quotedFee, "kpi-col-fee")}
+        ${renderFeeMoneyCell(sr.estCollected, "kpi-col-est-collected")}
+        <td class="ls-return-money kpi-col-spend">-</td>
+        <td class="ls-return-pct kpi-col-pct">-</td>
+      </tr>`).join("");
+      return mainOrganicRow + organicSubsHtml;
     }).join("");
 
     const trustReturnAsOf =
