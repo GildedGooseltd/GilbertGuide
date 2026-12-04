@@ -490,7 +490,7 @@ body.feedback-mode-on .feedback-target:hover {
 }
 .kpi-top-team-goals-group {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--kpi-top-team-cols, 2), minmax(0, 1fr));
   column-gap: 1rem;
   row-gap: 0.2rem;
   align-self: stretch;
@@ -502,6 +502,7 @@ body.feedback-mode-on .feedback-target:hover {
   box-sizing: border-box;
 }
 @supports (grid-template-columns: subgrid) {
+  .kpi-goals-grid.kpi-tiles-3 > .kpi-top-team-goals-group,
   .kpi-goals-grid.kpi-tiles-4 > .kpi-top-team-goals-group {
     grid-template-columns: subgrid;
   }
@@ -510,17 +511,43 @@ body.feedback-mode-on .feedback-target:hover {
   grid-column: 1 / -1;
   align-self: start;
   justify-self: center;
-  width: 100%;
-  margin: 0 0 0.1rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 0.4rem;
   padding: 0;
-  font-family: var(--font-serif, Georgia, serif);
-  font-size: 20pt;
-  font-weight: 800;
   text-align: center;
+  line-height: 1;
+}
+.kpi-top-team-goals-title-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.4rem 1.35rem 0.45rem;
+  border-radius: 999px;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #fff;
   text-transform: none;
-  letter-spacing: 0.02em;
-  color: var(--pav-teal, #0f766e);
+  background: linear-gradient(118deg, var(--pav-shield-blue, #1e3a8a) 0%, var(--gg-royal-mid, #4c1d95) 52%, var(--gg-royal, #3a1a6e) 100%);
+  border: 2px solid color-mix(in srgb, var(--pav-shield-gold, #d8a850) 72%, #fff);
+  box-shadow:
+    0 3px 0 color-mix(in srgb, var(--pav-shield-gold-dark, #b07828) 50%, var(--gg-royal-deep, #2d1454)),
+    0 6px 16px color-mix(in srgb, var(--gg-royal, #3a1a6e) 24%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  text-shadow: 0 1px 2px rgba(12, 26, 72, 0.35);
   line-height: 1.15;
+}
+.kpi-top-team-goals-title-star {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  flex-shrink: 0;
+  background: linear-gradient(165deg, var(--gg-gold-bright, #e3c58d) 0%, var(--pav-shield-gold, #d8a850) 48%, var(--pav-shield-gold-dark, #b07828) 100%);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.28));
 }
 .kpi-top-team-goals-group > .kpi-tile-with-projects {
   min-width: 0;
@@ -1006,6 +1033,33 @@ ol.kpi-work-goal-bullets li::marker {
   line-height: 1;
   color: var(--gg-royal-deep, var(--gg-royal));
 }
+.kpi-work-goal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 1rem;
+  width: 100%;
+  padding: 0.55rem 0 0.15rem;
+  border-top: 1px solid rgba(58, 26, 110, 0.1);
+}
+.kpi-work-goal-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+.kpi-work-goal-stat-label {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--secondary, #5c4f45);
+  text-transform: none;
+}
+.kpi-work-goal-stat-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--gg-royal-deep, var(--gg-royal));
+}
 .kpi-work-goal-note {
   margin: 0;
   font-size: 0.78rem;
@@ -1013,9 +1067,41 @@ ol.kpi-work-goal-bullets li::marker {
   color: var(--secondary, #5c4f45);
 }
 .kpi-section-body > .kpi-cases-fees-intro,
-.kpi-section-body > .kpi-answer-rate-intro {
+.kpi-section-body > .kpi-answer-rate-intro,
+.kpi-chart-card > .kpi-cases-fees-intro,
+.kpi-chart-card > .kpi-answer-rate-intro {
   margin: 0 0 1rem;
   max-width: 52rem;
+}
+ul.kpi-work-goal-note.kpi-cases-fees-intro,
+ul.kpi-work-goal-note.kpi-answer-rate-intro {
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+ul.kpi-work-goal-note.kpi-cases-fees-intro li + li,
+ul.kpi-work-goal-note.kpi-answer-rate-intro li + li,
+ul.kpi-work-goal-note.kpi-answer-rate-refs li + li {
+  margin-top: 0.3rem;
+}
+.kpi-answer-rate-refs-head {
+  margin: 0.65rem 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gg-royal-deep, #2d1454);
+}
+ul.kpi-work-goal-note.kpi-answer-rate-refs {
+  margin: 0 0 1rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+  max-width: 52rem;
+}
+ul.kpi-work-goal-note.kpi-answer-rate-refs a {
+  color: var(--pav-shield-blue, #1e3a8a);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
+  color: var(--gg-royal, #3a1a6e);
 }
 .kpi-work-goal-highlight {
   margin: 0.2rem 0 0;
@@ -1344,10 +1430,15 @@ ol.kpi-work-goal-bullets li::marker {
   background: var(--gg-chart-plot, color-mix(in srgb, #3a1a6e 15%, #fffcf7));
   text-align: right;
 }
-.kpi-reward-seats-table thead th.kpi-reward-th-contrib {
-  color: var(--gg-positive, #1f8a65);
+.kpi-reward-seats-table thead th.kpi-reward-th-result.kpi-reward-th-cases {
   border-left: 2px solid var(--gg-royal, #3a1a6e);
   padding-left: 0.45rem;
+}
+.kpi-reward-seats-table thead th.kpi-reward-th-collection {
+  color: var(--gg-series-2, #c45c26);
+}
+.kpi-reward-seats-table thead th.kpi-reward-th-contrib {
+  color: var(--gg-positive, #1f8a65);
 }
 .kpi-reward-seats-table thead th.kpi-reward-th-gain {
   color: var(--gg-plum, #6a5acd);
@@ -1480,7 +1571,8 @@ ol.kpi-work-goal-bullets li::marker {
   padding-right: 0.5rem;
 }
 .kpi-reward-seat-contrib-value,
-.kpi-reward-seat-gain-value {
+.kpi-reward-seat-gain-value,
+.kpi-reward-seat-cases-value {
   display: inline-flex;
   align-items: baseline;
   justify-content: flex-end;
@@ -1491,6 +1583,11 @@ ol.kpi-work-goal-bullets li::marker {
   background: transparent;
   line-height: 1.2;
   cursor: default;
+}
+.kpi-reward-seat-cases-value .kpi-mtd-line,
+.kpi-reward-seat-cases-value .kpi-forecast-line {
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 .kpi-reward-seat-contrib-value .kpi-mtd-line,
 .kpi-reward-seat-gain-value .kpi-mtd-line {
@@ -1694,10 +1791,16 @@ ol.kpi-work-goal-bullets li::marker {
   text-align: center;
   justify-content: flex-start;
 }
-.kpi-goals-grid .kpi-goal-card.kpi-stat-answer-rate .kpi-goal-visual {
-  background: color-mix(in srgb, var(--gg-negative) 18%, var(--gg-paper)) !important;
-  background-color: color-mix(in srgb, var(--gg-negative) 18%, var(--gg-paper)) !important;
-  border-color: color-mix(in srgb, var(--gg-negative) 45%, transparent);
+.kpi-goals-grid .kpi-goal-card.kpi-stat-answer-rate {
+  background: linear-gradient(165deg, var(--gg-royal-dim) 0%, var(--gg-paper) 58%);
+  border-color: color-mix(in srgb, var(--gg-royal) 32%, var(--pav-shield-border));
+}
+.kpi-goals-grid .kpi-goal-card.kpi-stat-answer-rate .kpi-goal-visual,
+.kpi-goals-grid .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate .kpi-goal-visual {
+  background: color-mix(in srgb, var(--gg-positive, #1f8a65) 14%, var(--gg-paper, #fffcf7)) !important;
+  background-color: color-mix(in srgb, var(--gg-positive, #1f8a65) 14%, var(--gg-paper, #fffcf7)) !important;
+  background-image: none !important;
+  border-color: color-mix(in srgb, var(--gg-positive, #1f8a65) 28%, transparent);
 }
 .kpi-goals-grid .kpi-top-team-goals-group .kpi-goal-card .kpi-goal-visual {
   background: color-mix(in srgb, var(--pav-teal, #0f766e) 22%, var(--gg-paper, #fffcf7)) !important;
@@ -2094,10 +2197,22 @@ ol.kpi-work-goal-bullets li::marker {
   background: var(--pav-shield-blue);
   border-left: 0;
 }
+.kpi-section-top-team-goals {
+  background: color-mix(in srgb, var(--pav-shield-blue) 10%, var(--gg-cream-panel));
+  border-color: color-mix(in srgb, var(--pav-shield-blue) 42%, var(--border));
+}
+.kpi-section-top-team-goals > .kpi-section-body-flush-top {
+  padding-top: 1rem;
+}
 .kpi-stat-id { display: block; font-size: 14pt; font-weight: 700; color: var(--gg-royal); margin-bottom: 0.15rem; }
 .kpi-stat-val { display: block; font-size: 1.45rem; font-weight: 800; color: var(--gg-royal-deep); line-height: 1.1; }
 .kpi-val-negative,
 .kpi-negative-value { color: var(--gg-negative) !important; }
+.kpi-fee-pct-heat--low {
+  padding: 0.12rem 0.42rem;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px var(--gg-negative, #cf2d56);
+}
 .kpi-fee-pct-heat {
   display: inline-block;
   padding: 0.1rem 0.38rem;
