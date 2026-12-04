@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261204-kpi-display-polish";
+  const RENDER_VER = "20261204-goals-avgcases-fix";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -15239,6 +15239,8 @@
     const minCasesForGoal = lift.fee > 0
       ? Math.ceil(lift.cashGoal / lift.fee - 1e-9)
       : (lift.casesForCashGoal > 0 ? lift.casesForCashGoal : 22);
+    const firmCasesAvgMo = rewardFirmAvgMonthlyCasesMayOct();
+    const avgCases = firmCasesAvgMo != null ? firmCasesAvgMo : minCasesForGoal;
     const completeCaseRows = (DATA.casesLeadsSpend || []).filter(r => !/\*$/.test(String(r.month || "")) && Number(r.cases) > 0);
     const avgMonthlyCases2026 = completeCaseRows.length > 0
       ? Math.ceil(completeCaseRows.reduce((s, r) => s + Number(r.cases), 0) / completeCaseRows.length - 1e-9)
@@ -15259,7 +15261,6 @@
         : (personalAns != null ? personalAns : companyAnswerStart != null ? companyAnswerStart : collectiveGoal);
     });
     const teamCasesGoal = seatNames.reduce((s, n) => s + (defaultSeatCases[n] != null ? defaultSeatCases[n] : 0), 0);
-    const firmCasesAvgMo = rewardFirmAvgMonthlyCasesMayOct();
     const caseloadMap = (DATA.currentCaseloadBySeat && DATA.currentCaseloadBySeat.seats) || {};
     let totalCurrentCases = 0;
     let totalCurrentValue = 0;
