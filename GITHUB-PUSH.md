@@ -166,10 +166,12 @@ You edited `content/projects/HsPipe.md` (or any file under `project-picker/`).
 
 | Step | Where | Do this |
 |------|--------|---------|
-| 1 | **Cursor Terminal** | `cd "/Users/gildedgoose/Documents/1 Cursor Helper"` |
-| 2 | Same | `git add gilded-goose/clients/pav-law/project-picker/content/` |
-| 3 | Same | `git commit -m "Update picker content"` |
-| 4 | Same | `git push` |
+| 1 | **Cursor Terminal** | `cd "/Users/gildedgoose/Documents/1 Cursor Helper/gilded-goose/clients/pav-law/project-picker"` |
+| 2 | Same | `npm run verify:guide` when `kpi-report.js` or cache-bust siblings changed |
+| 3 | Repo root | `cd "/Users/gildedgoose/Documents/1 Cursor Helper"` |
+| 4 | Same | `git add` only the paths you intend to ship |
+| 5 | Same | `git commit -m "Update picker content"` |
+| 6 | Same | `git push origin HEAD:cursor/op01-submission-updates` |
 
 **Optional — preview before push (local only, not public):**
 

@@ -63,4 +63,5 @@ Locked set: 🚧 wip · 📌 active · 🚀 launched · 💰 LeadGen · 🏁 don
 - [ ] Build Ad 2 Search with HubSpot forms live on the college / parent landing
 - [ ] Phone routing / source tags for new-lane calls on the inbound dashboard
 - [ ] Semester mailer list + creative · freshman residencies · timed with Ad 2
+- [ ] Campus outreach opportunities log · [COLLEGE-OUTREACH-PROJECT-PLAN.md](../../COLLEGE-OUTREACH-PROJECT-PLAN.md)
 - [ ] Learning period review · keepers into Digital Ads Retainer ~$300/mo per live lane

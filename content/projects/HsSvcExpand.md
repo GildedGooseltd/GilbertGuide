@@ -26,3 +26,17 @@ Affirm financing email: monthly how-it-works send for open-balance and payment-p
 - Calling · Logged calls · missed-call tasks · same-day callback ownership when lines are in HubSpot
 - Marketing Hub · Affirm how-it-works and Nov–Dec financing / collections sends to open-balance lists
 - CRM · Open-balance and payment-plan segments for Affirm · website form tickets route to Romina
+
+---
+
+—— Unpublished below ——
+
+## Project Plan
+
+### Affirm And HubSpot Payments Setup, 11/11/2026
+
+- Use HubSpot Payments, not a separate external Stripe account, for earned operating-account invoices and one-time payment links.
+- In HubSpot under Settings, Tools, Revenue, Payments, connect only the firm operating bank account and leave Affirm and Klarna enabled as default checkout methods on one-time Invoices and Payment Links.
+- No paid Revenue Hub subscription is required for Invoices, Payment Links, Subscriptions, or HubSpot Payments. Toggle Invoices and Payment Links permissions on for Romina and intake under Settings, Users and Teams.
+- COLTAF trust retainers never run through HubSpot Payments. Trust retainers and split trust and operating links run through Confido Legal and Zapier so 100 percent of the gross retainer lands in COLTAF and all processing fees come out of the operating account at month-end.
+- Monthly Affirm how-it-works emails and November and December collections sends link open-balance operating clients to their HubSpot Invoice or Payment Link with Affirm enabled.

@@ -1,4 +1,4 @@
-# SOW email format · Gilbert Guide
+# SOW email format · Guide
 
 Purpose: How to format every SOW-related email. Signature / signing action comes before long SOW text.
 Code source: [`apps-script-webhook.gs`](apps-script-webhook.gs) (`createSowSigningRequest`, `signSowRecord`, `handleProjectRequest`)
@@ -151,7 +151,7 @@ Andrew Brown already signed for Pav Law and individually (joint and several).
 Request: [REQUEST_ID]
 Andrew-signed PDF attached.
 
-— Gilbert Guide
+— Guide
 ```
 
 ---
@@ -233,7 +233,7 @@ Must not include
 Body shape (built by `handleProjectRequest`)
 
 ```
-Pav Law · Gilbert Guide · Submit SOW
+Pav Law · Guide · Submit SOW
 
 A project plan is ready for kickoff and QuickBooks invoices.
 
@@ -259,7 +259,7 @@ Next steps:
 2. Confirm kickoff dates with Andrew.
 3. Use Submit selections & SOW on the confirm page when ready for the private signing link.
 
-— Gilded Goose Limited · Gilbert Guide
+— Gilded Goose Limited
 ```
 
 Rules: [`PAYMENT-SCHEDULE.md`](PAYMENT-SCHEDULE.md) · deploy note: [`BACKEND-SETUP.md`](BACKEND-SETUP.md)

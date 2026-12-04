@@ -1,7 +1,7 @@
 # Fee benchmark — Colorado Springs / Front Range (law-firm marketing ops)
 
 **Last checked:** July 15, 2026  
-**Purpose:** Set Gilbert Guide **Est. cost** / project fees against Cos Springs + Front Range agency norms for a criminal-defense / multi-channel legal practice (Pav Law).
+**Purpose:** Set Guide **Est. cost** / project fees against Cos Springs + Front Range agency norms for a criminal-defense / multi-channel legal practice (Pav Law).
 
 ## Market bands (public)
 

@@ -1,6 +1,4 @@
-# Gilbert Guide — project prioritizer
-
-Guide character: **Lord Gilbert Granville** (Gilbert).
+# Pav Law project prioritizer
 
 GitHub: [GildedGooseltd/GilbertGuide](https://github.com/GildedGooseltd/GilbertGuide) · Live: `https://gildedgooseltd.github.io/GilbertGuide/`
 
@@ -22,7 +20,7 @@ Do not edit `projects-data.js` — edit `content/**/*.md` only; build regenerate
 ## Data pulls (local only)
 
 **Data pulls:** [DATA-EXPORT-CLICKPATHS.md](DATA-EXPORT-CLICKPATHS.md) · [CLIENT-VALUE-BASELINE.md](CLIENT-VALUE-BASELINE.md) (#28 mean fee) · validate: `npm run validate-data` → [DATA-VALIDATION.md](DATA-VALIDATION.md)  
-Raw CSVs stay in `Ad Reports/exports/` — gitignored; not deployed with Gilbert Guide.
+Raw CSVs stay in `Ad Reports/exports/` and are gitignored. They are not deployed with the Guide.
 
 ## Deploy (Option 2 — monorepo)
 

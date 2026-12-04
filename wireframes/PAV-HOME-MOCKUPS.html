@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pav Law · 3 homepage mockup options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pav-navy: #0c1a48;
+      --pav-blue: #1e3a8a;
+      --pav-gold: #d8a850;
+      --pav-gold-dark: #b07828;
+      --pav-mist: #d6e0f5;
+      --cream: #f8f5ef;
+      --paper: #fffcf7;
+      --ink: #1a1f2e;
+      --muted: #5a6170;
+      --line: rgba(12, 26, 72, 0.14);
+      --hs: #ff7a59;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: #ddd8ce;
+      line-height: 1.45;
+    }
+    .board { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.15rem 4rem; }
+    .board > h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.55rem;
+      color: var(--pav-navy);
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .board > .lede { margin: 0 0 0.75rem; color: var(--muted); max-width: 48rem; font-size: 0.92rem; }
+    .refs {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem;
+    }
+    .refs a {
+      font-size: 0.72rem; font-weight: 600; padding: 0.3rem 0.65rem;
+      border-radius: 999px; background: var(--paper);
+      border: 1px solid rgba(30, 58, 138, 0.25); color: var(--pav-blue);
+      text-decoration: none;
+    }
+    .option-wrap {
+      margin-bottom: 2.5rem; background: #cfc9bd; border-radius: 1rem;
+      padding: 1rem; border: 1px solid rgba(61, 48, 40, 0.12);
+    }
+    .option-meta { margin-bottom: 0.85rem; padding: 0.2rem 0.3rem; }
+    .option-meta .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--pav-gold-dark);
+    }
+    .option-meta h2 {
+      margin: 0.2rem 0; font-family: "Space Grotesk", sans-serif;
+      font-size: 1.2rem; color: var(--pav-navy);
+    }
+    .option-meta p { margin: 0; font-size: 0.88rem; color: var(--muted); max-width: 50rem; }
+    .option-meta .borrow {
+      margin-top: 0.45rem; font-size: 0.8rem; color: var(--pav-navy);
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 0.4rem; padding: 0.55rem 0.7rem;
+    }
+    .pair {
+      display: grid; gap: 1rem; grid-template-columns: 1fr;
+    }
+    @media (min-width: 920px) {
+      .pair { grid-template-columns: 1.45fr 0.7fr; align-items: start; }
+    }
+    .frame-label {
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: rgba(61,48,40,0.55); margin-bottom: 0.35rem;
+    }
+    .desktop {
+      background: var(--paper); border-radius: 0.45rem; overflow: hidden;
+      border: 1px solid rgba(12, 26, 72, 0.16); box-shadow: 0 10px 28px rgba(12,26,72,0.1);
+    }
+    .phone {
+      max-width: 340px; margin: 0 auto; background: #111; border-radius: 1.45rem;
+      padding: 0.45rem; box-shadow: 0 14px 36px rgba(6,16,40,0.28);
+    }
+    .phone-screen {
+      border-radius: 1.1rem; overflow: hidden; background: var(--paper); min-height: 620px;
+    }
+    .mod { position: relative; }
+    .mod-label {
+      position: absolute; top: 0.28rem; left: 0.3rem; z-index: 3;
+      font-size: 0.55rem; font-weight: 700; letter-spacing: 0.03em;
+      text-transform: uppercase; padding: 0.1rem 0.35rem; border-radius: 0.2rem;
+      background: #fff; color: var(--hs); border: 1px solid rgba(255,122,89,0.55);
+    }
+    .call {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 0.9rem; background: var(--pav-blue); color: #fff; font-weight: 700; font-size: 0.82rem;
+    }
+    .call .num { color: var(--pav-gold); font-size: 0.98rem; }
+    .call .sub { display: block; font-size: 0.65rem; font-weight: 500; opacity: 0.9; }
+    .logo-row {
+      display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.9rem;
+      background: var(--paper); border-bottom: 1px solid var(--line);
+    }
+    .logo-row img { height: 46px; width: auto; display: block; }
+    .logo-row .firm { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--pav-navy); }
+    .logo-row .loc { font-size: 0.72rem; color: var(--muted); }
+    .hero {
+      min-height: 168px; background-size: cover; background-position: center; position: relative;
+    }
+    .hero .shade {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(30,58,138,0.06), rgba(12,26,72,0.38));
+    }
+    .hero .inner {
+      position: relative; z-index: 1; padding: 1.35rem 1rem 1rem; color: #fff; max-width: 28rem;
+    }
+    .hero .kicker {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--pav-gold); margin-bottom: 0.35rem;
+    }
+    .hero h3 {
+      margin: 0 0 0.4rem; font-family: "Space Grotesk", sans-serif;
+      font-size: 1.45rem; line-height: 1.15; letter-spacing: -0.02em;
+    }
+    .hero p { margin: 0; font-size: 0.85rem; opacity: 0.92; }
+    .band { padding: 0.95rem 1rem; }
+    .band.cream { background: var(--cream); }
+    .band.white { background: #fff; }
+    .band.mist { background: var(--pav-mist); }
+    .band h4 {
+      margin: 0 0 0.55rem; font-family: "Space Grotesk", sans-serif;
+      font-size: 0.95rem; color: var(--pav-navy);
+    }
+    .grid-5 {
+      display: grid; gap: 0.45rem;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .grid-3 { display: grid; gap: 0.45rem; grid-template-columns: 1fr 1fr 1fr; }
+    .grid-2 { display: grid; gap: 0.55rem; grid-template-columns: 1fr 1fr; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 0.35rem;
+      padding: 0.65rem 0.7rem; font-size: 0.78rem; font-weight: 600; color: var(--pav-navy);
+    }
+    .card span { display: block; font-size: 0.68rem; font-weight: 500; color: var(--muted); margin-top: 0.2rem; }
+    .trust {
+      padding: 0.6rem 1rem; font-size: 0.8rem; font-weight: 600; color: var(--pav-navy);
+      background: var(--pav-mist);
+    }
+    .form {
+      margin: 0 1rem 0.9rem; padding: 0.85rem; background: #fff;
+      border: 1px solid var(--line); border-radius: 0.4rem;
+    }
+    .form .intro { font-weight: 700; color: var(--pav-navy); font-size: 0.82rem; margin-bottom: 0.45rem; }
+    .field {
+      height: 1.9rem; border: 1px solid var(--line); border-radius: 0.28rem;
+      background: var(--cream); margin-bottom: 0.35rem; display: flex; align-items: center;
+      padding: 0 0.5rem; font-size: 0.7rem; color: var(--muted);
+    }
+    .btn {
+      display: flex; justify-content: center; padding: 0.5rem;
+      border-radius: 0.28rem; background: var(--pav-gold); color: var(--pav-navy);
+      font-weight: 700; font-size: 0.78rem;
+    }
+    .btn.navy { background: var(--pav-navy); color: #fff; }
+    .mid {
+      margin: 0 1rem 0.9rem; padding: 0.8rem 0.95rem; background: var(--pav-blue);
+      color: #fff; border-radius: 0.4rem; display: flex; justify-content: space-between;
+      align-items: center; gap: 0.6rem; flex-wrap: wrap; font-weight: 700; font-size: 0.85rem;
+    }
+    .mid .ghost {
+      background: var(--pav-gold); color: var(--pav-navy); padding: 0.4rem 0.7rem;
+      border-radius: 0.28rem; font-size: 0.75rem;
+    }
+    .footer {
+      padding: 0.85rem 1rem; background: var(--cream); border-top: 1px solid var(--line);
+      text-align: center; font-size: 0.72rem; color: var(--muted);
+    }
+    .footer .phone { display: block; color: var(--pav-blue); font-weight: 700; font-size: 0.92rem; margin-bottom: 0.25rem; }
+    .video-slot {
+      margin: 0 1rem 0.85rem; min-height: 6.5rem; background: var(--pav-mist);
+      border-radius: 0.35rem; display: grid; place-items: center;
+      color: var(--pav-blue); font-weight: 700; font-size: 0.8rem; border: 1px solid var(--line);
+    }
+    .split-intake {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 0.9rem 1rem; background: #fff;
+    }
+    .split-intake .phone-panel {
+      background: var(--cream); border: 1px solid var(--line); border-radius: 0.4rem;
+      padding: 0.85rem; display: flex; flex-direction: column; justify-content: center;
+    }
+    .split-intake .phone-panel strong {
+      font-family: "Space Grotesk", sans-serif; font-size: 1.25rem; color: var(--pav-navy);
+    }
+    .team-row {
+      display: flex; gap: 0.5rem; padding: 0.75rem 1rem; background: #fff; flex-wrap: wrap;
+    }
+    .avatar {
+      width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--pav-mist);
+      border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line);
+    }
+    .team-row .note { font-size: 0.75rem; color: var(--muted); align-self: center; }
+    .phone .grid-5, .phone .grid-3 { grid-template-columns: 1fr 1fr; }
+    .phone .split-intake { grid-template-columns: 1fr; }
+    .phone .hero { min-height: 130px; }
+    .phone .hero h3 { font-size: 1.15rem; }
+    .phone .logo-row img { height: 38px; }
+    .nav-pills {
+      display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.55rem 1rem; background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-pills span {
+      font-size: 0.68rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 999px;
+      background: var(--cream); color: var(--pav-blue); border: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <h1>Pav Law · 3 homepage mockups</h1>
+    <p class="lede">
+      HubSpot modular homes. Cream / blue / gold brand. Calm parents. Desktop + mobile each.
+      Patterns adapted from your design references. Not copied layouts.
+    </p>
+    <div class="refs">
+      <a href="https://www.dangilroy.com/" target="_blank" rel="noopener">Dan Gilroy Design</a>
+      <a href="https://www.molestreet.com/industry-expertise/law-firms" target="_blank" rel="noopener">Mole Street law</a>
+      <a href="https://www.attorneysync.com/" target="_blank" rel="noopener">AttorneySync</a>
+      <a href="https://ymmdigital.com/contact-us/" target="_blank" rel="noopener">YMM Digital</a>
+      <a href="https://www.avidlyagency.com/blog" target="_blank" rel="noopener">Avidly blog</a>
+    </div>
+
+    <!-- A -->
+    <section class="option-wrap" id="option-a">
+      <div class="option-meta">
+        <span class="tag">Option A · calmest</span>
+        <h2>Hire Clarity Home</h2>
+        <p>Clear IA. Hero states who Pav helps. Practice grid is the main visual. Minimal decoration. Easy mobile scan.</p>
+        <div class="borrow">
+          Borrowed from <a href="https://www.dangilroy.com/">dangilroy.com</a>: hire clarity and practice-first structure.
+          Pav brand stays cream shell, blue call bar, gold CTA. No black shells.
+        </div>
+      </div>
+      <div class="pair">
+        <div>
+          <div class="frame-label">Desktop</div>
+          <div class="desktop">
+            <div class="mod"><span class="mod-label">Rich text · call</span>
+              <div class="call"><span>Call Now<span class="sub">Colorado criminal defense</span></span><span class="num">719-888-7888</span></div>
+            </div>
+            <div class="mod"><span class="mod-label">Image · logo</span>
+              <div class="logo-row">
+                <img src="assets/logo-stacked.png" alt="Pav Law" />
+                <div><div class="firm">Pav Law</div><div class="loc">Colorado Springs · Front Range</div></div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Image + Rich text · hero</span>
+              <div class="hero" style="background-image:url('assets/brand-falcon-bluesky.jpg')">
+                <div class="shade"></div>
+                <div class="inner">
+                  <div class="kicker">Colorado criminal defense</div>
+                  <h3>Defense for people facing charges across the Front Range</h3>
+                  <p>Domestic violence · DUI · Military · Traffic. Clear next steps. Call when you are ready.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Rich text · practice grid</span>
+              <div class="band cream">
+                <h4>Practice areas</h4>
+                <div class="grid-5">
+                  <div class="card">Domestic violence<span>Protection · court next steps</span></div>
+                  <div class="card">DUI / DWAI<span>License · court</span></div>
+                  <div class="card">Military<span>Civilian + command</span></div>
+                  <div class="card">Traffic / tickets<span>Points · suspension</span></div>
+                  <div class="card">Protection orders<span>TPO · PPO</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Rich text · trust</span>
+              <div class="trust">Licensed criminal defense attorneys · Pav Law · Colorado Springs</div>
+            </div>
+            <div class="mod"><span class="mod-label">Form · Practice Intake</span>
+              <div class="form">
+                <div class="intro">Request a callback</div>
+                <div class="field">Name</div>
+                <div class="field">Phone</div>
+                <div class="field">Charge / county</div>
+                <div class="btn">Request a callback</div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Rich text · FAQ teasers</span>
+              <div class="band white">
+                <h4>Common questions</h4>
+                <div class="grid-3">
+                  <div class="card">What happens after a DV charge?<span>Cluster page</span></div>
+                  <div class="card">First DUI in Colorado?<span>Cluster page</span></div>
+                  <div class="card">What do I tell command?<span>Cluster page</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">CTA · soft</span>
+              <div class="mid"><span>Questions about your case?</span><span class="ghost">Call 719-888-7888</span></div>
+            </div>
+            <div class="mod"><span class="mod-label">Rich text · footer</span>
+              <div class="footer"><span class="phone">719-888-7888</span>© Pav Law · Colorado criminal defense · Privacy Policy</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="frame-label">Mobile</div>
+          <div class="phone"><div class="phone-screen">
+            <div class="call" style="padding:0.5rem 0.7rem;font-size:0.75rem"><span>Call Now</span><span class="num" style="font-size:0.85rem">719-888-7888</span></div>
+            <div class="logo-row" style="padding:0.55rem 0.7rem"><img src="assets/logo-stacked.png" alt="Pav Law" /><div><div class="firm" style="font-size:0.85rem">Pav Law</div><div class="loc">Front Range</div></div></div>
+            <div class="hero" style="background-image:url('assets/brand-falcon-bluesky.jpg')"><div class="shade"></div>
+              <div class="inner"><div class="kicker">Criminal defense</div><h3>Clear next steps</h3><p>DV · DUI · Military · Traffic</p></div>
+            </div>
+            <div class="band cream"><div class="grid-5">
+              <div class="card">DV</div><div class="card">DUI</div><div class="card">Military</div><div class="card">Traffic</div>
+            </div></div>
+            <div class="form" style="margin:0.65rem"><div class="field">Phone</div><div class="btn">Request a callback</div></div>
+            <div class="trust" style="font-size:0.7rem">Licensed Colorado defense</div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B -->
+    <section class="option-wrap" id="option-b">
+      <div class="option-meta">
+        <span class="tag">Option B · most modular</span>
+        <h2>Modular HubSpot Home</h2>
+        <p>Stacked bands like a HubSpot website page. Repeatable practice cards. Obvious form module. Rebuild-ready for Content Hub.</p>
+        <div class="borrow">
+          Borrowed from <a href="https://www.molestreet.com/industry-expertise/law-firms">Mole Street law</a> and
+          <a href="https://www.avidlyagency.com/blog">Avidly blog</a>: modular CMS feel and rebuild-not-port mindset.
+          Pav cream / blue / gold only.
+        </div>
+      </div>
+      <div class="pair">
+        <div>
+          <div class="frame-label">Desktop</div>
+          <div class="desktop">
+            <div class="mod"><span class="mod-label">Rich text · call</span>
+              <div class="call"><span>Call Now<span class="sub">Pav Law · Colorado Springs</span></span><span class="num">719-888-7888</span></div>
+            </div>
+            <div class="mod"><span class="mod-label">Image · logo</span>
+              <div class="logo-row">
+                <img src="assets/logo-stacked.png" alt="Pav Law" />
+                <div><div class="firm">Pav Law</div><div class="loc">Modular website · HubSpot rebuild</div></div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Rich text · nav pills</span>
+              <div class="nav-pills">
+                <span>DV</span><span>DUI</span><span>Military</span><span>Traffic</span><span>Protection</span><span>Contact</span>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Rich text · headline band</span>
+              <div class="band white">
+                <div class="kicker" style="color:var(--pav-gold-dark);font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.35rem">Colorado criminal defense</div>
+                <h3 style="margin:0 0 0.4rem;font-family:Space Grotesk,sans-serif;font-size:1.55rem;color:var(--pav-navy);line-height:1.15">Pav Law helps people facing charges protect their record and next steps</h3>
+                <p style="margin:0;color:var(--muted);font-size:0.88rem;max-width:36rem">Plain answers. Phone and short form on every hire page. Practice parents stay calm. Cluster pages push the callback.</p>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Rich text · practice cards</span>
+              <div class="band cream">
+                <h4>Choose a practice parent</h4>
+                <div class="grid-3">
+                  <div class="card">Domestic violence<span>Parent · FAQ clusters</span></div>
+                  <div class="card">DUI / DWAI<span>Parent · FAQ clusters</span></div>
+                  <div class="card">Military defense<span>Parent · FAQ clusters</span></div>
+                  <div class="card">Traffic / tickets<span>Parent · FAQ clusters</span></div>
+                  <div class="card">Protection orders<span>Parent · FAQ clusters</span></div>
+                  <div class="card">Contact / intake<span>Form · phone</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Form band</span>
+              <div class="form">
+                <div class="intro">Module · Practice Intake form</div>
+                <div class="grid-2">
+                  <div class="field">Name</div>
+                  <div class="field">Phone</div>
+                </div>
+                <div class="field">What do you need help with?</div>
+                <div class="btn">Request a callback</div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Rich text · trust</span>
+              <div class="trust">Forms and calls land in Pav HubSpot CRM · Licensed Colorado defense</div>
+            </div>
+            <div class="mod"><span class="mod-label">Rich text · team teaser</span>
+              <div class="team-row">
+                <div class="avatar"></div><div class="avatar"></div><div class="avatar"></div>
+                <div class="note">Meet the team · Andrew · Casey · Jack</div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Video optional</span>
+              <div class="video-slot">▶ HubSpot Video module · captions on</div>
+            </div>
+            <div class="mod"><span class="mod-label">CTA · soft</span>
+              <div class="mid"><span>Need a page for your charge?</span><span class="ghost">Call 719-888-7888</span></div>
+            </div>
+            <div class="mod"><span class="mod-label">Footer</span>
+              <div class="footer"><span class="phone">719-888-7888</span>© Pav Law · Privacy Policy</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="frame-label">Mobile</div>
+          <div class="phone"><div class="phone-screen">
+            <div class="call" style="padding:0.5rem 0.7rem;font-size:0.75rem"><span>Call Now</span><span class="num" style="font-size:0.85rem">719-888-7888</span></div>
+            <div class="logo-row" style="padding:0.55rem 0.7rem"><img src="assets/logo-stacked.png" alt="Pav Law" /><div><div class="firm" style="font-size:0.85rem">Pav Law</div><div class="loc">HubSpot modular</div></div></div>
+            <div class="band white"><h3 style="margin:0;font-family:Space Grotesk,sans-serif;font-size:1.15rem;color:var(--pav-navy)">Colorado criminal defense</h3><p style="margin:0.35rem 0 0;font-size:0.8rem;color:var(--muted)">Stacked modules. Same kit on every page.</p></div>
+            <div class="band cream"><div class="grid-5"><div class="card">DV</div><div class="card">DUI</div><div class="card">Military</div><div class="card">Traffic</div></div></div>
+            <div class="form" style="margin:0.65rem"><div class="field">Phone</div><div class="btn">Request a callback</div></div>
+            <div class="trust" style="font-size:0.7rem">CRM-ready forms</div>
+            <div class="video-slot" style="margin:0.65rem;min-height:4.5rem">▶ Video</div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C -->
+    <section class="option-wrap" id="option-c">
+      <div class="option-meta">
+        <span class="tag">Option C · conversion-forward · still plain</span>
+        <h2>Trust + Intake Home</h2>
+        <p>Phone and short form early. Trust strip early. Practice areas second. Calm, not salesy.</p>
+        <div class="borrow">
+          Borrowed from <a href="https://www.attorneysync.com/">AttorneySync</a> and
+          <a href="https://ymmdigital.com/contact-us/">YMM Digital</a>: trust and contact path first, above-fold phone and short form.
+          Still Pav cream / blue / gold. No shouty CTAs.
+        </div>
+      </div>
+      <div class="pair">
+        <div>
+          <div class="frame-label">Desktop</div>
+          <div class="desktop">
+            <div class="mod"><span class="mod-label">Rich text · call</span>
+              <div class="call"><span>Call Now<span class="sub">Tap to reach Pav Law</span></span><span class="num">719-888-7888</span></div>
+            </div>
+            <div class="mod"><span class="mod-label">Image · logo</span>
+              <div class="logo-row">
+                <img src="assets/logo-stacked.png" alt="Pav Law" />
+                <div><div class="firm">Pav Law</div><div class="loc">Colorado criminal defense · Colorado Springs</div></div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Image · compact hero</span>
+              <div class="hero" style="min-height:120px;background-image:url('assets/brand-night-drive.jpg')">
+                <div class="shade"></div>
+                <div class="inner">
+                  <div class="kicker">Talk with the firm</div>
+                  <h3 style="font-size:1.25rem">Colorado criminal defense · clear next steps</h3>
+                </div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Phone + Form split</span>
+              <div class="split-intake">
+                <div class="phone-panel">
+                  <div style="font-size:0.72rem;font-weight:700;color:var(--pav-gold-dark);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.35rem">Call</div>
+                  <strong>719-888-7888</strong>
+                  <p style="margin:0.4rem 0 0;font-size:0.8rem;color:var(--muted)">Licensed criminal defense. Call when you are ready.</p>
+                  <div class="btn navy" style="margin-top:0.65rem;width:fit-content;padding:0.45rem 0.8rem">Call now</div>
+                </div>
+                <div class="form" style="margin:0">
+                  <div class="intro">Or request a callback</div>
+                  <div class="field">Name</div>
+                  <div class="field">Phone</div>
+                  <div class="btn">Request a callback</div>
+                </div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">Rich text · trust / reviews</span>
+              <div class="trust">Trusted Front Range criminal defense · plain answers · no outcome promises</div>
+            </div>
+            <div class="mod"><span class="mod-label">Rich text · practice links</span>
+              <div class="band cream">
+                <h4>How we can help</h4>
+                <div class="grid-5">
+                  <div class="card">Domestic violence</div>
+                  <div class="card">DUI / DWAI</div>
+                  <div class="card">Military</div>
+                  <div class="card">Traffic</div>
+                  <div class="card">Protection orders</div>
+                </div>
+              </div>
+            </div>
+            <div class="mod"><span class="mod-label">CTA · soft</span>
+              <div class="mid"><span>Ready to talk through your next step?</span><span class="ghost">Call 719-888-7888</span></div>
+            </div>
+            <div class="mod"><span class="mod-label">Footer</span>
+              <div class="footer"><span class="phone">719-888-7888</span>© Pav Law · Colorado criminal defense · Privacy Policy</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="frame-label">Mobile</div>
+          <div class="phone"><div class="phone-screen">
+            <div class="call" style="padding:0.5rem 0.7rem;font-size:0.75rem"><span>Call Now</span><span class="num" style="font-size:0.85rem">719-888-7888</span></div>
+            <div class="logo-row" style="padding:0.55rem 0.7rem"><img src="assets/logo-stacked.png" alt="Pav Law" /><div><div class="firm" style="font-size:0.85rem">Pav Law</div><div class="loc">Intake first</div></div></div>
+            <div class="hero" style="min-height:90px;background-image:url('assets/brand-night-drive.jpg')"><div class="shade"></div>
+              <div class="inner"><h3 style="font-size:1.05rem">Clear next steps</h3></div>
+            </div>
+            <div class="form" style="margin:0.65rem"><div class="intro">Request a callback</div><div class="field">Phone</div><div class="btn">Request a callback</div></div>
+            <div class="trust" style="font-size:0.7rem">Licensed Colorado defense</div>
+            <div class="band cream"><div class="grid-5"><div class="card">DV</div><div class="card">DUI</div><div class="card">Military</div><div class="card">Traffic</div></div></div>
+            <div class="mid" style="margin:0.65rem;font-size:0.78rem"><span>Talk next step?</span><span class="ghost">Call</span></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# Edit Gilbert Content
+# Edit Guide Content
 
 **Markdown only.** Your `.md` edits are the source of truth.
 

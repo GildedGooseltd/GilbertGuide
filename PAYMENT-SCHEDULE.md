@@ -1,4 +1,4 @@
-# Gilbert Guide — payment schedule & calculator
+# Guide payment schedule and calculator
 
 **Used by:** Confirm / invoicing page (`Payment options` + biweekly schedule in `app.js`).  
 **Client-facing:** amounts come from cart fees; rules below are fixed unless a project overrides deposit.
