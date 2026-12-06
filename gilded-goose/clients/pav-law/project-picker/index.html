@@ -29,6 +29,8 @@
         var(--kpi-tile-cyan-plot-stop-2) 46%,
         var(--kpi-tile-cyan-plot-stop-3) 100%
       );
+      /* KPI plot panel · standard + Team Goal tiles · Kate 12/05/2026 */
+      --kpi-goal-visual-h: 12rem;
       --gg-brown: #3d3028;
       --gg-brown-muted: #5c4f45;
       --gg-sage: #d4ddd0;
@@ -54,6 +56,15 @@
       --pav-shield-mint: #d4ede4;
       --pav-shield-dim: rgba(12, 26, 72, 0.10);
       --pav-shield-border: rgba(30, 58, 138, 0.42);
+      /* Key Metrics goal cards · mist + shield blue wash · not cockpit navy · Kate 12/05/2026 */
+      --kpi-team-goal-card-bg: linear-gradient(
+        168deg,
+        color-mix(in srgb, var(--pav-shield-mist) 48%, #ffffff) 0%,
+        color-mix(in srgb, var(--pav-shield-blue) 18%, #ffffff) 46%,
+        color-mix(in srgb, var(--pav-shield-mist) 36%, #ffffff) 100%
+      );
+      --kpi-team-goal-card-border: color-mix(in srgb, var(--pav-shield-blue) 34%, var(--gg-royal-border));
+      --kpi-team-goal-card-shadow: 0 2px 12px color-mix(in srgb, var(--pav-shield-blue) 14%, transparent);
       --gg-burnt: #c45c26;
       --gg-burnt-dark: #9a3f14;
       --gg-burnt-bright: #e07a3d;
@@ -72,6 +83,9 @@
       --gg-positive: #1f8a65;
       --gg-contrast-dark: #000000;
       --gg-magenta: #c02670;
+      --kpi-period-pill-active: #ff1493;
+      --kpi-period-pill-active-border: #c2186f;
+      --kpi-period-pill-active-hover: #e91e96;
       /* Poo icon locked 11/01/2026. No dark blue. No pupil ring. */
       --gg-poo-fill: #db2777;
       --gg-poo-outline: #8d2154;
@@ -4421,6 +4435,43 @@
     .ls-metric-ribbon-yelp-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .ls-metric-ribbon-cols-6,
     .ls-metric-ribbon-yelp-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .ls-channel-scorecard-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      align-items: start;
+    }
+    .ls-channel-scorecard-row > .ls-channel-scorecard {
+      min-width: 0;
+    }
+    .ls-channel-scorecard-row .ls-channel-scorecard-title {
+      font-size: 0.9rem;
+    }
+    .ls-channel-scorecard-row .ls-channel-scorecard-meta {
+      font-size: 0.68rem;
+      gap: 0.25rem 0.45rem;
+      padding-left: calc(0.75rem + 0.45rem);
+    }
+    .ls-channel-scorecard-row .ls-channel-scorecard-head {
+      padding: 0.52rem 0.75rem 0.45rem;
+    }
+    .ls-channel-scorecard-row .ls-metric-ribbon.ls-metric-ribbon-cols-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ls-channel-scorecard-row .ls-ribbon-label {
+      font-size: 0.68rem;
+    }
+    .ls-channel-scorecard-row .ls-ribbon-value {
+      font-size: 0.92rem;
+    }
+    .ls-channel-scorecard-row .ls-ribbon-sub {
+      font-size: 0.64rem;
+    }
+    @media (max-width: 900px) {
+      .ls-channel-scorecard-row {
+        grid-template-columns: 1fr;
+      }
+    }
     .ls-channel-scorecard,
     .ls-yelp-scorecard {
       display: flex;
@@ -4527,6 +4578,8 @@
       text-align: right;
       font-variant-numeric: tabular-nums;
     }
+    .ls-channel-practice-th-contracted,
+    .ls-channel-practice-contracted,
     .ls-channel-practice-th-trust,
     .ls-channel-practice-trust {
       width: 5.5rem;
@@ -4611,6 +4664,28 @@
     .ls-ribbon-value-royal {
       color: var(--gg-royal-deep, #2d1454);
     }
+    .ls-ribbon-value-split {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 0.32rem 0.4rem;
+      line-height: 1.12;
+    }
+    .ls-ribbon-split-num {
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .ls-ribbon-split-sep {
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: rgba(58, 26, 110, 0.42);
+      line-height: 1;
+    }
     .ls-ribbon-value-pair {
       display: flex;
       align-items: flex-end;
@@ -4679,8 +4754,44 @@
       color: var(--secondary);
     }
     .ls-ribbon-sub-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.1rem;
+    }
+    .ls-ribbon-sub-metric-label {
+      font-size: 0.72rem;
       font-weight: 700;
+      line-height: 1.2;
+      color: var(--gg-brown-muted, #5c4f45);
+    }
+    .ls-ribbon-sub-metric-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.1;
       color: var(--gg-royal-deep, #2d1454);
+    }
+    .kpi-money {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .kpi-money-sym,
+    .kpi-money-amt {
+      font-size: 1em;
+      font-weight: inherit;
+      line-height: 1;
+      font-family: inherit;
+    }
+    .ls-ribbon-value .kpi-money,
+    .ls-ribbon-value-split .kpi-money,
+    .ls-ribbon-sub-metric-val .kpi-money,
+    .ls-canvas .kpi-stat-val .kpi-money,
+    .ls-matrix-cell .kpi-money,
+    .kpi-goals-grid .kpi-goal-visual .kpi-money {
+      font-family: var(--font-display, Georgia, "Times New Roman", serif);
     }
     .ls-return-table-wrap {
       width: 100%;
@@ -5593,6 +5704,16 @@
       color: #fff;
       border-color: var(--pav-shield-border);
     }
+    .kpi-report-pill.is-active[data-kpi-period]:not(.is-rollup-pill) {
+      background: var(--kpi-period-pill-active);
+      color: #fff;
+      border-color: var(--kpi-period-pill-active-border);
+    }
+    .kpi-report-pill.is-active[data-kpi-period]:not(.is-rollup-pill):hover {
+      background: var(--kpi-period-pill-active-hover);
+      color: #fff;
+      border-color: var(--kpi-period-pill-active-border);
+    }
     .kpi-report-pill.is-unavailable,
     .kpi-report-pill:disabled {
       cursor: not-allowed;
@@ -5875,21 +5996,15 @@
       font-size: 12px;
       font-weight: 900;
       pointer-events: none;
-      paint-order: stroke fill;
-      stroke-linejoin: round;
-      stroke: var(--gg-royal-deep);
     }
     .kpi-chart-segment-count {
       fill: #fffef9;
-      stroke-width: 2px;
     }
     .kpi-chart-segment-count-dark {
       fill: var(--gg-contrast-dark);
-      stroke-width: 2px;
     }
     .kpi-chart-segment-count-outside {
       fill: var(--gg-royal-deep);
-      stroke-width: 0;
     }
     .kpi-chart-table th:not(:first-child),
     .kpi-chart-table td:not(:first-child) {
@@ -5985,6 +6100,66 @@
     .kpi-table-note {
       font-size: 0.72rem; line-height: 1.4; color: var(--secondary);
       margin: 0.45rem 0 0; font-weight: 500;
+    }
+    .kpi-table-note-acc {
+      margin: 0.45rem 0 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+    }
+    .kpi-table-note-acc-summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.2rem 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--secondary);
+      background: transparent;
+      user-select: none;
+    }
+    .kpi-table-note-acc-summary::-webkit-details-marker { display: none; }
+    .kpi-table-note-acc-chevron {
+      flex-shrink: 0;
+      font-size: 0.65rem;
+      color: var(--secondary);
+      transition: transform 0.2s ease;
+    }
+    .kpi-table-note-acc[open] > .kpi-table-note-acc-summary .kpi-table-note-acc-chevron {
+      transform: rotate(180deg);
+    }
+    .kpi-table-note-acc[open] {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--gg-paper, #fffcf7);
+      overflow: hidden;
+    }
+    .kpi-table-note-acc[open] > .kpi-table-note-acc-summary {
+      padding: 0.35rem 0.55rem;
+      font-weight: 700;
+      color: var(--gg-royal);
+      border-bottom: 1px solid var(--border);
+    }
+    .kpi-table-note-acc-body {
+      padding: 0.4rem 0.55rem 0.5rem;
+      border-top: none;
+    }
+    .data-report-root .kpi-chart-detail .kpi-table-note-acc,
+    .data-report-root .kpi-chart-detail .kpi-table-note-acc-summary {
+      background: transparent;
+    }
+    .data-report-root .kpi-chart-detail .kpi-table-note-acc[open] {
+      background: var(--gg-paper, #fffcf7);
+    }
+    .kpi-table-note-acc-body .kpi-table-note {
+      margin: 0 0 0.35rem;
+    }
+    .kpi-table-note-acc-body .kpi-table-note:last-child {
+      margin-bottom: 0;
     }
     .kpi-problem-summary {
       margin: 1rem 0 0;
@@ -6111,13 +6286,9 @@
     .kpi-stack-legend .kpi-mom-change { margin-left: 0.15rem; font-size: 0.8rem; }
     .kpi-seg-count {
       fill: #fffef9;
-      stroke: var(--gg-royal-deep);
-      stroke-width: 2px;
-      paint-order: stroke fill;
       font-size: 12px;
       font-weight: 800;
       pointer-events: none;
-      stroke-linejoin: round;
     }
     .kpi-stack-swatch,
     .kpi-swatch {
@@ -6167,96 +6338,20 @@
       margin-bottom: 0.9rem;
       max-width: none;
     }
-    @keyframes kpi-top-team-nebula-drift {
-      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.72; }
-      50% { transform: translate(1.5%, -1%) scale(1.04); opacity: 0.92; }
-    }
-    @keyframes kpi-top-team-star-twinkle {
-      0% { opacity: 0.55; }
-      100% { opacity: 0.95; }
-    }
-    @keyframes kpi-top-team-title-shine {
-      to { background-position: 200% center; }
-    }
+    /* Key Metrics band · no dark nebula panel · Kate 12/05/2026 */
     .kpi-top-team-goals-group {
       display: grid;
       grid-template-columns: repeat(var(--kpi-top-team-cols, 2), minmax(0, 1fr));
       column-gap: 1rem;
-      row-gap: 0.2rem;
+      row-gap: 0.35rem;
       align-self: stretch;
       min-width: 0;
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      padding: 0.65rem 0.85rem 0.75rem;
-      border-radius: 14px;
-      border: 2px solid transparent;
-      background:
-        radial-gradient(ellipse 85% 75% at 12% 22%, rgba(18, 42, 78, 0.22) 0%, transparent 55%),
-        radial-gradient(ellipse 75% 65% at 88% 78%, rgba(8, 24, 52, 0.28) 0%, transparent 52%),
-        radial-gradient(ellipse 72% 58% at 50% 100%, rgba(0, 0, 0, 0.58) 0%, transparent 72%),
-        linear-gradient(168deg, #000309 0%, #000814 20%, #010b18 46%, #000610 82%, #000206 100%) padding-box,
-        linear-gradient(130deg, #0a1e38, #152d4f, #0c223d, #060e1c, #0a1e38) border-box;
-      background-clip: padding-box, border-box;
-      background-origin: padding-box, border-box;
-      box-shadow:
-        0 0 32px rgba(0, 10, 28, 0.55),
-        0 0 64px rgba(0, 6, 18, 0.4),
-        inset 0 0 90px rgba(0, 0, 0, 0.62),
-        inset 0 1px 0 rgba(90, 115, 150, 0.1);
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
       box-sizing: border-box;
-      filter: saturate(0.92) contrast(1.08);
-    }
-    .kpi-top-team-goals-group::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      z-index: 0;
-      opacity: 0.42;
-      mix-blend-mode: soft-light;
-      background:
-        radial-gradient(ellipse at 22% 42%, rgba(22, 48, 88, 0.35) 0%, transparent 50%),
-        radial-gradient(ellipse at 68% 62%, rgba(12, 32, 62, 0.4) 0%, transparent 48%),
-        radial-gradient(ellipse at 48% 88%, rgba(0, 0, 0, 0.45) 0%, transparent 40%);
-      animation: kpi-top-team-nebula-drift 24s ease-in-out infinite;
-      pointer-events: none;
-    }
-    .kpi-top-team-goals-group::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.38;
-      mix-blend-mode: normal;
-      background-color: rgba(0, 4, 12, 0.35);
-      background-image:
-        radial-gradient(circle at 4% 12%, rgba(255, 255, 255, 0.98) 0 0.65px, transparent 1.3px),
-        radial-gradient(circle at 11% 28%, rgba(202, 240, 248, 0.9) 0 0.45px, transparent 1px),
-        radial-gradient(circle at 19% 7%, rgba(255, 255, 255, 0.95) 0 0.5px, transparent 1px),
-        radial-gradient(circle at 27% 41%, rgba(173, 232, 244, 0.85) 0 0.4px, transparent 0.9px),
-        radial-gradient(circle at 33% 15%, rgba(255, 255, 255, 0.92) 0 0.55px, transparent 1.1px),
-        radial-gradient(circle at 41% 62%, rgba(255, 255, 255, 0.88) 0 0.45px, transparent 1px),
-        radial-gradient(circle at 48% 9%, rgba(224, 247, 255, 0.9) 0 0.5px, transparent 1px),
-        radial-gradient(circle at 55% 33%, rgba(255, 255, 255, 0.96) 0 0.6px, transparent 1.2px),
-        radial-gradient(circle at 59% 71%, rgba(186, 230, 253, 0.82) 0 0.45px, transparent 1px),
-        radial-gradient(circle at 66% 18%, rgba(255, 255, 255, 0.94) 0 0.55px, transparent 1.1px),
-        radial-gradient(circle at 72% 52%, rgba(255, 255, 255, 0.9) 0 0.5px, transparent 1px),
-        radial-gradient(circle at 78% 8%, rgba(255, 255, 255, 0.97) 0 0.65px, transparent 1.3px),
-        radial-gradient(circle at 84% 44%, rgba(202, 240, 248, 0.8) 0 0.4px, transparent 0.9px),
-        radial-gradient(circle at 88% 76%, rgba(255, 255, 255, 0.9) 0 0.5px, transparent 1px),
-        radial-gradient(circle at 93% 24%, rgba(255, 255, 255, 0.92) 0 0.55px, transparent 1.1px),
-        radial-gradient(circle at 97% 58%, rgba(224, 242, 254, 0.85) 0 0.45px, transparent 1px),
-        radial-gradient(circle at 8% 82%, rgba(255, 255, 255, 0.86) 0 0.45px, transparent 1px),
-        radial-gradient(circle at 22% 91%, rgba(255, 255, 255, 0.9) 0 0.5px, transparent 1px),
-        radial-gradient(circle at 37% 68%, rgba(173, 232, 244, 0.75) 0 0.35px, transparent 0.8px),
-        radial-gradient(circle at 51% 88%, rgba(255, 255, 255, 0.88) 0 0.5px, transparent 1px),
-        radial-gradient(circle at 64% 92%, rgba(255, 255, 255, 0.84) 0 0.4px, transparent 0.9px);
-      animation: kpi-top-team-star-twinkle 4.2s ease-in-out infinite alternate;
-    }
-    .kpi-top-team-goals-group > * {
-      position: relative;
-      z-index: 1;
     }
     /* Top band keeps --kpi-top-team-cols tracks; subgrid collapsed tiles in narrow panes. */
     .kpi-top-team-goals-title {
@@ -6272,11 +6367,9 @@
       font-family: var(--font-serif, Georgia, serif);
       font-size: 1.15rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-      text-shadow:
-        0 1px 2px rgba(0, 0, 0, 0.9),
-        0 0 1px rgba(0, 0, 0, 0.75);
+      letter-spacing: 0.02em;
+      color: var(--pav-shield-navy);
+      text-shadow: none;
     }
     .kpi-top-team-goals-title-star {
       display: inline-block;
@@ -6702,7 +6795,7 @@
       flex: 1 1 auto;
       min-height: 0;
       height: auto;
-      max-height: 9.25rem;
+      max-height: calc(var(--kpi-goal-visual-h) - 2.75rem);
       margin: 0;
       overflow: visible;
     }
@@ -7835,10 +7928,10 @@
       border-radius: 10px;
       box-sizing: border-box;
       padding: 0.4rem 0.4rem 0.45rem;
-      height: 12rem;
-      min-height: 12rem;
-      max-height: 12rem;
-      flex: 0 0 12rem;
+      height: var(--kpi-goal-visual-h);
+      min-height: var(--kpi-goal-visual-h);
+      max-height: var(--kpi-goal-visual-h);
+      flex: 0 0 var(--kpi-goal-visual-h);
       justify-content: flex-start;
       overflow: hidden;
     }
@@ -7865,8 +7958,8 @@
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-goal .kpi-goal-visual .kpi-metric-with-delta {
       width: 100%;
-      border-radius: 8px;
-      background: var(--kpi-tile-cyan-plot-grad);
+      border-radius: 0;
+      background: transparent;
     }
     /* Team Goal plot · solid text · no brown/purple split or celebrate green */
     .kpi-top-team-goals-group .kpi-goal-card .kpi-goal-visual {
@@ -7890,12 +7983,12 @@
     .kpi-top-team-goals-group .kpi-goal-card .kpi-goal-visual .kpi-target-bar-cat {
       fill: var(--gg-royal-deep, #2d1454);
     }
-    /* Key Metrics top-band goal cards · solid navy · Kate 12/05/2026 */
+    /* Key Metrics top-band goal cards · shield mist wash · Kate 12/05/2026 */
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile {
       padding: 0.85rem 1.15rem 0.65rem;
-      border-color: var(--pav-shield-border);
-      background: var(--pav-shield-navy);
-      box-shadow: 0 2px 14px rgba(0, 8, 20, 0.3);
+      border: 1px solid var(--kpi-team-goal-card-border);
+      background: var(--kpi-team-goal-card-bg);
+      box-shadow: var(--kpi-team-goal-card-shadow);
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile > .kpi-team-goal-tile-foot {
       display: flex;
@@ -7907,7 +8000,7 @@
       box-sizing: border-box;
       margin-top: auto;
       padding: 0.5rem 0.05rem 0.1rem;
-      border-top: 1px solid rgba(173, 232, 244, 0.28);
+      border-top: 1px solid color-mix(in srgb, var(--pav-shield-blue) 22%, var(--gg-royal-border));
       flex: 0 0 auto;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-tile-foot-start {
@@ -7921,17 +8014,17 @@
       top: auto;
       left: auto;
       font-size: 0.62rem;
-      color: rgba(232, 247, 255, 0.92);
+      color: var(--gg-brown-muted);
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-help {
       position: static;
       top: auto;
       right: auto;
       font-size: 0.72rem;
-      color: rgba(232, 247, 255, 0.92);
+      color: var(--pav-shield-blue);
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-help:hover {
-      color: #ffffff;
+      color: var(--pav-shield-navy);
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-aug-updated-mark,
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-outdated-mark {
@@ -7943,17 +8036,36 @@
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-tile-asof {
       font-size: 0.58rem;
-      color: rgba(232, 247, 255, 0.92);
+      color: var(--gg-brown-muted);
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track {
-      border-top-color: rgba(173, 232, 244, 0.28);
+      border-top-color: color-mix(in srgb, var(--pav-shield-blue) 18%, var(--gg-royal-border));
     }
-    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track th,
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track th {
+      color: var(--gg-royal);
+      border-bottom-color: color-mix(in srgb, var(--gg-royal) 12%, transparent);
+    }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track td,
-    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track td.kpi-track-actual,
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track td.kpi-track-actual {
+      color: var(--gg-brown);
+      border-bottom-color: color-mix(in srgb, var(--gg-royal) 10%, transparent);
+    }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track td.kpi-track-goal {
-      color: rgba(232, 247, 255, 0.94);
-      border-bottom-color: rgba(173, 232, 244, 0.18);
+      color: var(--gg-royal);
+      border-bottom-color: color-mix(in srgb, var(--gg-royal) 10%, transparent);
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track .kpi-mom-change.kpi-team-goal-pace-delta.kpi-mom-up {
+      color: var(--gg-positive) !important;
+      font-weight: 700;
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track .kpi-mom-change.kpi-team-goal-pace-delta.kpi-mom-down {
+      color: var(--gg-negative) !important;
+      font-weight: 700;
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track .kpi-team-goal-pace-delta .kpi-mom-arrow {
+      font-size: 1.05em;
+      font-weight: 800;
+      line-height: 1;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile > .kpi-team-goal-card-head {
       display: block;
@@ -7972,24 +8084,20 @@
       text-overflow: ellipsis;
       text-align: center;
       text-transform: none;
-      color: rgba(248, 252, 255, 0.98);
+      color: var(--pav-shield-navy);
       background: transparent;
       border: none;
       outline: none;
       border-radius: 0;
       box-shadow: none;
-      text-shadow: 0 1px 2px rgba(0, 12, 28, 0.35);
+      text-shadow: none;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile:focus-visible > .kpi-team-goal-card-head {
       outline: none;
       box-shadow: none;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile > .kpi-goal-visual {
-      height: 8.5rem;
-      min-height: 8.5rem;
-      max-height: 8.5rem;
-      flex: 0 0 8.5rem;
-      padding: 0.28rem 0.35rem 0.32rem;
+      padding: 0.4rem 0.4rem 0.45rem;
       justify-content: center;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-visual .kpi-stat-label {
@@ -8006,17 +8114,13 @@
       font-weight: 700;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-target-bar > .kpi-goal-visual {
-      height: 9.25rem;
-      min-height: 9.25rem;
-      max-height: 9.25rem;
-      flex: 0 0 9.25rem;
-      padding: 0.28rem 0.35rem 0.4rem;
+      padding: 0.4rem 0.4rem 0.45rem;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-target-bar .kpi-target-bar-chart-compact,
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-target-bar .kpi-target-bar-chart-goal {
       width: 100%;
       max-width: none;
-      max-height: 8.35rem;
+      max-height: calc(var(--kpi-goal-visual-h) - 1.65rem);
       margin: 0 auto;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-target-bar .kpi-target-bar-val {
@@ -8031,6 +8135,52 @@
       font-size: 19px;
       font-style: normal;
       font-weight: 800;
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-auto-thermostat > .kpi-goal-visual {
+      padding: 0.4rem 0.4rem 0.45rem;
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-auto-thermostat .kpi-auto-thermostat-chart {
+      display: block;
+      width: 100%;
+      max-width: 5.75rem;
+      height: auto;
+      max-height: calc(var(--kpi-goal-visual-h) - 1.5rem);
+      margin: 0 auto;
+    }
+    .kpi-auto-thermostat-chart .kpi-auto-thermo-shell {
+      fill: var(--gg-paper, #fffcf7);
+      stroke: color-mix(in srgb, var(--pav-shield-blue) 42%, var(--gg-royal-border));
+      stroke-width: 2.5;
+    }
+    .kpi-auto-thermostat-chart .kpi-auto-thermo-fill {
+      stroke: none;
+    }
+    .kpi-auto-thermostat-chart .kpi-auto-thermo-goal-line {
+      stroke: var(--gg-royal-deep, #2d1454);
+      stroke-width: 2;
+      stroke-dasharray: 4 3;
+    }
+    .kpi-auto-thermostat-chart .kpi-auto-thermo-goal-label {
+      fill: var(--gg-royal-deep, #2d1454);
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+    }
+    .kpi-auto-thermostat-chart .kpi-auto-thermo-val {
+      fill: var(--gg-royal-deep, #2d1454);
+      font-size: 22px;
+      font-weight: 800;
+      font-family: var(--gg-serif, "Libre Baskerville", Georgia, serif);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-auto-thermostat-chart .kpi-auto-thermo-val-on-fill {
+      fill: #ffffff;
+    }
+    .kpi-auto-thermostat-chart .kpi-auto-thermo-zero {
+      fill: var(--gg-brown-muted, #5c4f45);
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-pace-status,
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-mom-change {
@@ -8659,11 +8809,7 @@
       margin: 0.75rem 0 0;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-revenue-collected-mix > .kpi-goal-visual {
-      height: 10.35rem;
-      min-height: 10.35rem;
-      max-height: 10.35rem;
-      flex: 0 0 10.35rem;
-      padding: 0.28rem 0.35rem 0.35rem;
+      padding: 0.4rem 0.4rem 0.45rem;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-metric-with-delta {
       display: flex;
@@ -8685,17 +8831,22 @@
     .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-revenue-collected-mix-chart {
       display: block;
       width: 100%;
-      max-width: 10.5rem;
+      max-width: 13.65rem;
       height: auto;
-      max-height: 7.35rem;
+      max-height: calc(var(--kpi-goal-visual-h) - 2.45rem);
       flex: 1 1 auto;
       min-height: 0;
     }
-    .kpi-revenue-collected-mix-chart .kpi-revenue-mix-total {
-      fill: var(--gg-royal-deep, #2d1454);
-      font-size: 12px;
-      font-weight: 800;
+    .kpi-revenue-collected-mix-chart .kpi-revenue-mix-slice-label-pct,
+    .kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label {
       font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+    .kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label {
+      font-size: 15px;
+      font-weight: 800;
+      fill: var(--gg-royal-deep, #2d1454);
     }
     .kpi-revenue-mix-pie-legend {
       display: flex;
@@ -8720,9 +8871,10 @@
       align-items: flex-start;
       gap: 0.02rem;
     }
-    .kpi-revenue-mix-pie-legend-pct {
-      font-size: 0.72rem;
-      font-variant-numeric: tabular-nums;
+    .kpi-revenue-mix-pie-legend-name {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--gg-royal-deep, #2d1454);
     }
     .kpi-revenue-mix-pie-legend-amt {
       font-size: 0.64rem;
@@ -9571,10 +9723,11 @@
     }
     .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-split {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(10rem, 0.95fr);
-      gap: 1rem 1.25rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      gap: 0.85rem 1.15rem;
       align-items: start;
       flex: 0 0 auto;
+      width: 100%;
     }
     .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-plot {
       flex: 0 0 auto;
@@ -9594,7 +9747,7 @@
     }
     .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-donut-svg {
       width: 100%;
-      max-width: 17.5rem;
+      max-width: 11.5rem;
       height: auto;
       min-height: 0;
       max-height: none;
@@ -9603,13 +9756,15 @@
       display: block;
     }
     .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-desc {
-      flex: 0 0 auto;
+      flex: 1 1 auto;
       justify-content: flex-start;
       margin-top: 0;
       padding: 0.2rem 0 0.2rem 0.85rem;
       border-top: 0;
       border-left: 1px solid var(--gg-royal-border, rgba(58, 26, 110, 0.22));
       box-sizing: border-box;
+      min-width: 0;
+      overflow-x: visible;
     }
     .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-detail {
       flex: 0 0 auto;
@@ -9635,13 +9790,61 @@
       text-align: right;
       font-variant-numeric: tabular-nums lining-nums;
     }
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked {
+      table-layout: fixed;
+      width: 100%;
+      min-width: 0;
+    }
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked .kpi-th-stacked {
+      white-space: normal;
+      line-height: 1.2;
+      vertical-align: bottom;
+      font-size: 0.66rem;
+    }
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked th:nth-child(1),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked td:nth-child(1) {
+      width: 22%;
+      text-align: left;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked th:nth-child(2),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked td:nth-child(2) {
+      width: 9%;
+    }
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked th:nth-child(3),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked td:nth-child(3),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked th:nth-child(4),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked td:nth-child(4),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked th:nth-child(5),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked td:nth-child(5),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked th:nth-child(6),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked td:nth-child(6) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked th:nth-child(3),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked td:nth-child(3) {
+      width: 17%;
+    }
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked th:nth-child(4),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked td:nth-child(4) {
+      width: 16%;
+    }
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked th:nth-child(5),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked td:nth-child(5),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked th:nth-child(6),
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked td:nth-child(6) {
+      width: 18%;
+    }
     .data-chart-channel-funnel-row > .kpi-chart-card .kpi-chart-detail {
       max-width: 100%;
       min-width: 0;
       overflow-x: auto;
     }
     .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-chart-detail,
-    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-chart-detail-stacked {
+    .data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-chart-detail-stacked,
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-detail {
       overflow-x: visible;
     }
     .data-chart-channel-funnel-row > .kpi-chart-card .kpi-table th,
@@ -9711,59 +9914,65 @@
       font-weight: 700;
       color: var(--gg-royal-deep, #2d1454);
     }
-    .kpi-chart-card-sales-funnel .kpi-funnel-rank-list {
-      width: fit-content;
+    .kpi-chart-card-sales-funnel .kpi-funnel-rank-table {
+      width: 100%;
       max-width: 100%;
-      min-width: 0;
-    }
-    .kpi-funnel-rank-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.06rem;
-    }
-    .kpi-funnel-rank-row {
-      display: grid;
-      grid-template-columns: 1.2rem max-content 2.25rem max-content;
-      align-items: center;
-      column-gap: 0.28rem;
-      row-gap: 0;
+      table-layout: fixed;
       font-size: 0.72rem;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
     }
-    .kpi-funnel-rank-head {
-      padding-bottom: 0.06rem;
-      margin-bottom: 0.04rem;
-      border-bottom: 1px solid rgba(58, 26, 110, 0.14);
+    .kpi-funnel-rank-table col.kpi-funnel-rank-col-rank { width: 13%; }
+    .kpi-funnel-rank-table col.kpi-funnel-rank-col-channel { width: 34%; }
+    .kpi-funnel-rank-table col.kpi-funnel-rank-col-rate { width: 16%; }
+    .kpi-funnel-rank-table col.kpi-funnel-rank-col-counts { width: 37%; }
+    .kpi-funnel-rank-table th,
+    .kpi-funnel-rank-table td {
+      padding: 0.14rem 0.2rem;
+      vertical-align: middle;
+    }
+    .kpi-funnel-rank-table thead th {
       font-size: 0.68rem;
       font-weight: 700;
       color: var(--gg-royal, #3a1a6e);
-      text-transform: none;
-      letter-spacing: 0.01em;
-      line-height: 1.2;
-    }
-    .kpi-funnel-rank-head .kpi-funnel-rank-num,
-    .kpi-funnel-rank-head .kpi-funnel-rank-ch,
-    .kpi-funnel-rank-head .kpi-funnel-rank-rate {
+      border-bottom: 1px solid rgba(58, 26, 110, 0.14);
       white-space: nowrap;
-      overflow: visible;
+    }
+    .kpi-funnel-rank-th-rank,
+    .kpi-funnel-rank-td-rank {
+      text-align: left;
+      font-weight: 700;
+      color: var(--gg-royal, #3a1a6e);
+    }
+    .kpi-funnel-rank-th-channel,
+    .kpi-funnel-rank-td-channel {
+      text-align: left;
+    }
+    .kpi-funnel-rank-th-rate,
+    .kpi-funnel-rank-td-rate,
+    .kpi-funnel-rank-th-counts,
+    .kpi-funnel-rank-td-counts {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-funnel-rank-td-rate {
+      font-weight: 600;
+      color: var(--gg-brown, #3d3028);
+    }
+    .kpi-funnel-rank-td-counts {
+      color: var(--gg-brown-muted, #5c4f45);
+      font-size: 0.68rem;
+    }
+    .kpi-funnel-rank-td-channel {
+      display: flex;
+      align-items: center;
+      gap: 0.22rem;
       min-width: 0;
     }
-    .kpi-funnel-rank-head .kpi-funnel-rank-conv {
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-      text-align: right;
-      line-height: 1.15;
-    }
-    .kpi-funnel-rank-head .kpi-funnel-rank-rate,
-    .kpi-funnel-rank-head .kpi-funnel-rank-conv {
-      color: var(--gg-royal, #3a1a6e);
-      font-weight: 700;
-    }
-    .kpi-funnel-rank-num {
-      color: var(--gg-royal);
-      font-weight: 700;
+    .kpi-funnel-rank-channel-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .kpi-chart-card-sales-funnel .kpi-table th,
     .kpi-chart-card-sales-funnel .kpi-table td {
@@ -9794,29 +10003,7 @@
     .kpi-chart-card-sales-funnel .kpi-funnel-stage-avg-val {
       font-size: 0.72rem;
     }
-    .kpi-funnel-rank-ch {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.22rem;
-      min-width: 0;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .kpi-funnel-rank-rate {
-      text-align: right;
-      font-weight: 600;
-      color: var(--gg-brown);
-      white-space: nowrap;
-    }
-    .kpi-funnel-rank-conv {
-      text-align: right;
-      color: var(--gg-brown-muted);
-      white-space: nowrap;
-    }
-    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-table td:nth-child(2),
-    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-table td:nth-child(3) {
+    .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-table td:nth-child(n + 2) {
       white-space: nowrap;
     }
     .data-chart-ad-spend-row .kpi-chart-card-table-only {
@@ -11354,12 +11541,12 @@
 
     <div class="cockpit-tabs-wrap">
       <div class="cockpit-tabs view-tabs" role="tablist" aria-label="Cockpit views">
-        <button type="button" class="view-tab active" data-view="kpis" role="tab" aria-label="KPIs" aria-selected="true">KPIs <span class="tab-help" data-help-title="KPIs" data-help-desc="Monthly KPI tiles, Digital Quality Goals, and Channel Activity. Tile pills switch May through November 2026. Tap ? on any KPI for its description, formula, and export source." aria-label="How to use KPIs">?</span></button>
-        <button type="button" class="view-tab" data-view="data" role="tab" aria-label="Goals" aria-selected="false">Goals <span class="tab-help" data-help-title="Goals" data-help-desc="Goal tiles in the same format as Monthly KPIs. Each tile states its goal. Charts for answer rate, click to call, fees, year-over-year cases, and monthly revenue stay under the tiles." aria-label="How to use Goals">?</span></button>
-        <button type="button" class="view-tab" data-view="leadsource" role="tab" aria-label="Lead Source" aria-selected="false">Lead Source <span class="tab-help" data-help-title="Lead Source" data-help-desc="Canvas-format LSA → MyCase match, Case value, Cost per match, and directory leads for Yelp, Justia, and FindLaw. Trust balance = client. Aggregates only." aria-label="How to use Lead Source">?</span></button>
-        <button type="button" class="view-tab" data-view="picker" role="tab" aria-label="Status Updates" aria-selected="false">Status Updates <span class="tab-help" data-help-title="Status Updates" data-help-desc="See live and WIP projects, open overviews for percent-complete status, and track what is still open. Quote calculator stays hidden until projects are open to bid." aria-label="How to use Status Updates">?</span></button>
-        <button type="button" class="view-tab view-tab-wip" data-view="impact" role="tab" aria-label="Results" aria-selected="false" aria-description="Under construction" hidden>Results <span class="tab-uc">Under construction</span> <span class="tab-help" data-help-title="Results" data-help-desc="Project-tied campaign results, completed report-out, and cart revenue calculator. Under construction until exports and INDEX statuses are wired end-to-end." aria-label="How to use Results">?</span></button>
-        <button type="button" class="view-tab view-tab-wip" data-view="recommendations" role="tab" aria-label="Recommendations and Predictions" aria-selected="false" aria-description="Under construction" hidden>Recommendations &amp; Predictions <span class="tab-uc">Under construction</span> <span class="tab-help" data-help-title="Recommendations & Predictions" data-help-desc="Ranked actions plus rest-of-year case forecast, expense pace, and collectible-cash projection. Blurred until ready to publish." aria-label="How to use Recommendations and Predictions">?</span></button>
+        <button type="button" class="view-tab active" data-view="kpis" role="tab" aria-label="KPIs" aria-selected="true">KPIs</button>
+        <button type="button" class="view-tab view-tab-wip" data-view="data" role="tab" aria-label="Goals" aria-selected="false" hidden>Goals</button>
+        <button type="button" class="view-tab" data-view="leadsource" role="tab" aria-label="Lead Source" aria-selected="false">Lead Source</button>
+        <button type="button" class="view-tab" data-view="picker" role="tab" aria-label="Status Updates" aria-selected="false">Status Updates</button>
+        <button type="button" class="view-tab view-tab-wip" data-view="impact" role="tab" aria-label="Results" aria-selected="false" aria-description="Under construction" hidden>Results <span class="tab-uc">Under construction</span></button>
+        <button type="button" class="view-tab view-tab-wip" data-view="recommendations" role="tab" aria-label="Recommendations and Predictions" aria-selected="false" aria-description="Under construction" hidden>Recommendations &amp; Predictions <span class="tab-uc">Under construction</span></button>
       </div>
     </div>
 
@@ -11384,7 +11571,7 @@
             <div class="gilbert-inline-head">
               <img id="gilbert-launcher-img" class="gilbert-launcher-fig" src="assets/gilbert-thinking.png?v=20260714h" alt="Ask Gilbert">
               <div class="gilbert-inline-titles">
-                <p class="gilbert-dock-hint">Ask Gilbert <span class="tab-help" data-help-title="Ask Gilbert" data-help-desc="Tap a topic word to drill into keywords. Pick as many as fit and open several branches. Pav Priorities on the right re-ranks to your best-fit shortlist. Clears on refresh." aria-label="How to use Ask Gilbert">?</span></p>
+                <p class="gilbert-dock-hint">Ask Gilbert</p>
                 <p class="gilbert-inline-sub">Tap topics: best-fit projects</p>
               </div>
             </div>
@@ -11458,17 +11645,6 @@
 
   <div id="gilbert-chat-backdrop" class="gilbert-chat-backdrop" hidden></div>
 
-  <div id="help-popup-backdrop" class="help-popup-backdrop" hidden></div>
-  <div id="help-popup" class="help-popup" hidden role="dialog" aria-modal="true" aria-labelledby="help-popup-title">
-    <div class="help-popup-card">
-      <button type="button" class="help-popup-close" id="help-popup-close" aria-label="Close help">×</button>
-      <h3 id="help-popup-title" class="help-popup-title"></h3>
-      <p id="help-popup-desc" class="help-popup-desc"></p>
-      <p id="help-popup-formula" class="help-popup-formula" hidden></p>
-      <p id="help-popup-source" class="help-popup-source" hidden></p>
-    </div>
-  </div>
-
   <div id="project-overview-backdrop" class="help-popup-backdrop" hidden></div>
   <div id="project-overview-popup" class="help-popup project-overview-popup" hidden role="dialog" aria-modal="true" aria-labelledby="project-overview-title">
     <div class="help-popup-card">
@@ -11501,9 +11677,9 @@
   <script src="config.js" onerror="/* local override optional */"></script>
   <script src="projects-data.js?v=20261203-yelp-card-metrics"></script>
   <script src="recommendations-data.js?v=20260727-hubspot-casey-r1"></script>
-  <script src="dui-goal-data.js?v=20261205-dui-only-tile"></script>
+  <script src="dui-goal-data.js?v=20261205-auto-stack-58"></script>
   <script src="goals-data.js?v=20261203-proposed-goals"></script>
-  <script src="kpi-report.js?v=20261205-pa-collections-pct-note"></script>
+  <script src="kpi-report.js?v=20261205-revenue-mix-half-goal"></script>
   <script src="metrics-feedback.js?v=20260715-comments-off"></script>
   <script src="app.js?v=20261104-platform-parens"></script>
 </body>

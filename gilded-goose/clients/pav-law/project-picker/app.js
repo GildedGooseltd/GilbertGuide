@@ -527,9 +527,8 @@
       /* WIP progress lives on Project Picklist project overviews — not a separate tab. */
       return "picker";
     }
-    if (t === "kpis" || t === "data") {
-      return t;
-    }
+    if (t === "data" || t === "goals") return "kpis";
+    if (t === "kpis") return "kpis";
     return "kpis";
   }
 
@@ -5603,7 +5602,6 @@
       ${paymentOptionsSectionHtml(item)}
       ${hubSection}`;
 
-    closeHelpPopup();
     if (backdrop) backdrop.hidden = false;
     popup.hidden = false;
   }
@@ -7301,7 +7299,7 @@
     }
     const kpiTile = e.target.closest(".kpi-goal-card[data-kpi-focus], .kpi-stat-card[data-kpi-focus]");
     if (kpiTile) {
-      if (e.target.closest(".kpi-help, .tab-help, a, button:not(.kpi-goal-card):not(.kpi-stat-card)")) return;
+      if (e.target.closest("a, button:not(.kpi-goal-card):not(.kpi-stat-card)")) return;
       const focus = kpiTile.getAttribute("data-kpi-focus");
       if (!focus || focus === "#GOAL3") return;
       e.preventDefault();
@@ -7319,76 +7317,14 @@
   });
 
   document.querySelectorAll(".cockpit-tabs .view-tab").forEach(btn => {
-    btn.addEventListener("click", e => {
-      if (e.target.closest(".tab-help, .kpi-help")) return;
+    btn.addEventListener("click", () => {
       setActiveViewTab(btn.dataset.view || "kpis");
       renderAllCards();
       renderSummary();
     });
   });
 
-  function closeHelpPopup() {
-    const popup = document.getElementById("help-popup");
-    const backdrop = document.getElementById("help-popup-backdrop");
-    if (popup) popup.hidden = true;
-    if (backdrop) backdrop.hidden = true;
-  }
-
-  function openHelpPopup({ title, desc, formula, source }) {
-    const popup = document.getElementById("help-popup");
-    const backdrop = document.getElementById("help-popup-backdrop");
-    const titleEl = document.getElementById("help-popup-title");
-    const descEl = document.getElementById("help-popup-desc");
-    const formulaEl = document.getElementById("help-popup-formula");
-    const sourceEl = document.getElementById("help-popup-source");
-    if (!popup || !titleEl || !descEl || !formulaEl) return;
-    titleEl.textContent = title || "Help";
-    descEl.textContent = desc || "";
-    if (formula) {
-      formulaEl.hidden = false;
-      formulaEl.textContent = formula;
-    } else {
-      formulaEl.hidden = true;
-      formulaEl.textContent = "";
-    }
-    if (sourceEl) {
-      if (source) {
-        sourceEl.hidden = false;
-        sourceEl.textContent = source;
-      } else {
-        sourceEl.hidden = true;
-        sourceEl.textContent = "";
-      }
-    }
-    if (backdrop) backdrop.hidden = false;
-    popup.hidden = false;
-  }
-
-  function helpFromTarget(el) {
-    if (!el) return null;
-    const kpiId = el.getAttribute("data-kpi-help");
-    if (kpiId && window.KPI_REPORT && typeof window.KPI_REPORT.getHelp === "function") {
-      return window.KPI_REPORT.getHelp(kpiId);
-    }
-    return {
-      title: el.getAttribute("data-help-title") || el.getAttribute("aria-label") || "Help",
-      desc: el.getAttribute("data-help-desc") || el.getAttribute("title") || "",
-      formula: el.getAttribute("data-help-formula") || "",
-      source: el.getAttribute("data-help-source") || ""
-    };
-  }
-
   document.addEventListener("click", e => {
-    const help = e.target.closest(".tab-help, .kpi-help");
-    if (help) {
-      e.preventDefault();
-      e.stopPropagation();
-      openHelpPopup(helpFromTarget(help) || {});
-      return;
-    }
-    if (e.target.closest("#help-popup-close") || e.target.id === "help-popup-backdrop" || e.target.id === "help-popup") {
-      closeHelpPopup();
-    }
     const overviewOpen = document.getElementById("project-overview-popup")?.hidden === false;
     const insideOverview = e.target.closest("#project-overview-popup .help-popup-card");
     if (
@@ -7417,7 +7353,6 @@
 
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") {
-      closeHelpPopup();
       closeProjectOverviewPopup();
       closeSubmitSowNoteDialog();
     }
