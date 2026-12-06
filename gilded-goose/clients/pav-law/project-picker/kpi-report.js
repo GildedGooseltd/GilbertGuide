@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261204-goals-avgcases-fix";
+  const RENDER_VER = "20261205-kpi-grid-fix";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -167,7 +167,7 @@
     },
     "net-lead-share": {
       file: "channelMonths May–Nov, referralSourceContacts and leadSourceConfirmed trust sums, casesLeadsSpend media, recheck 12/03/2026",
-      fields: "Donut lead share from channel contact totals. Table ROI on Ad Spend from trust credited and channel spend on the same window."
+      fields: "Donut lead share from channel contact totals. Table Total Contracted Fee, Est Collected = contracted × Rolling 6 Mo rate with no trust floor, Avg Contracted Fee on priced matches, and Avg Collected from trust credited on matched clients when on file."
     },
     "sales-cost-funnel": {
       file: "Campaign reports Jul–Nov, account_activities May–Nov, Call details (38), leads-inbox (35), Yelp Ad Analytics Jul–Nov 30, Engagement_overview (6) GA4 views and users through Nov, FindLaw INSIGHT 11/19, Contact_12-03, channelMonths, recheck 12/03/2026",
@@ -239,7 +239,7 @@
     },
     "lead-source-trust-return": {
       file: "Contact_12-03-2026, Leads_referral_12-03-2026, Call details (38), HubSpot forms 11/19, Case_balance_summary_12-03-2026, account_activities Nov Search spend, lsaMatchedCases, leadSourceConfirmed 12/03",
-      fields: "Trust Return one row per marketing channel only. Search* and Website Organic* roll soft ADV cohort trust pending T181 into the channel total. Website Organic spend is locked $27,000 website build fee."
+      fields: "Trust Return one row per marketing channel only. Search* and Website Organic* roll soft Advertisement cohort trust from remainder relabel file 0012 into the channel total. Website Organic Spend is blank."
     },
   };
 
@@ -367,8 +367,8 @@
     },
     "net-lead-share": {
       title: "Net Lead Share",
-      desc: "May through November lead volume mix beside the Sales Funnel. The donut shows each channel share of direct contacts. The table adds trust ROI on ad spend for the same window.",
-      formula: "Lead share % = channel leads ÷ all channel leads, largest-remainder rounding to 100%. ROI on Ad Spend = (trust credited − channel spend) ÷ channel spend × 100. Matches Lead Source trust-return math where trust is on file."
+      desc: "May through November lead volume mix beside the Sales Funnel. The donut shows each channel share of direct contacts. The table shows Total Contracted Fee, Est Collected, Avg Contracted Fee, and Avg Collected for the same window.",
+      formula: "Lead share % = channel leads ÷ all channel leads, largest-remainder rounding to 100%. Total Contracted Fee = quoted or listed flat fee on matched clients when on file, else trust on file as display proxy only. Est Collected = Total Contracted Fee × Rolling 6 Mo collection rate when a contracted fee is on file. Never floors to trust and never exceeds Total Contracted Fee. Avg Contracted Fee = Total Contracted Fee ÷ priced matched clients when on file. Avg Collected = trust credited ÷ matched trust clients for that channel when on file."
     },
     "cost-per-client-acquisition": {
       title: "Cost per Client Acquisition per Month",
@@ -1815,8 +1815,8 @@
     },
     /** HubSpot forms fee — $1,095/mo starting Jun 2026 (not charged Jan–May). Kate 10/23/2026. */
     websiteHubspotMonthlyFromJun: 1095,
-    /** Trust Return Website Organic spend — locked HsWebRebuild website fee, not HubSpot monthly rollup. Kate 12/04/2026. */
-    websiteOrganicSpendTrustReturn: 27000,
+    /** Trust Return Website Organic spend — blank on Trust Return table. Kate 12/05/2026 removed $27,000 website build fee from Spend. */
+    websiteOrganicSpendTrustReturn: 0,
     /** GA4 website traffic for ntguilt.com from latest on-file Engagement overview export. */
     ga4Ntguilt: {
       views: 733,
@@ -1928,15 +1928,15 @@
       }
     },
     /**
-     * HubSpot Lead Source: CRM export 10/22-1 plus all Lead Source uploads through HubSpot-Combined-Contacts-11-20-2026-1255.csv.
-     * Confirmed = Trust balance > 0 on Contact_11-19-2026(1) match. Blacklist excluded. Aggregates only.
+     * HubSpot Lead Source on Guide uses paid capture and remainder relabel indicators, not raw CRM Google Ads tag totals.
+     * Confirmed = Trust balance > 0 on Contact match. Blacklist excluded. Aggregates only.
      */
     referralSourceContacts: {
       asOf: "2026-12-03",
       window: "2026",
       hubspotContacts: 1232,
       source:
-        "Trust join Contact_12-03-2026 and Case_balance_summary_12-03-2026. Capture signals Leads_referral_12-03-2026 plus Call details (38). HubSpot Lead source tags refresh after import runbook T181. MyCase Lead Source on export is mostly blank.",
+        "Trust join Contact_12-03-2026 and Case_balance_summary_12-03-2026. Capture signals Leads_referral_12-03-2026 plus Call details (38). False Google Ads revert applied in HubSpot; remainder relabel imports in progress. MyCase Lead Source on export is mostly blank.",
       googleAds: {
         contacts: 327,
         withMoney: 6,
@@ -1945,8 +1945,7 @@
         feeSum: 12860,
         leadsVolumeNote:
           "Channel summary Confirmed = paid Search capture YTD. Lead volume = Search phones May to Nov Call details (38).",
-        displayName: "Search",
-        hubspotTagPoolLegacy: { trustClients: 135, trustSum: 601175, contacts: 335 }
+        displayName: "Search"
       },
       searchPpc: {
         asOf: "2026-12-03",
@@ -1986,7 +1985,7 @@
       },
       leadsAdvertisementNotInBucket: {
         asOf: "2026-12-03",
-        note: "Audit only. MyCase Advertisement referral row phone matches Contact phone. Not lead source. Not on Guide. HubSpot revert and T181 remainder CSVs.",
+        note: "Audit only. MyCase Advertisement referral row phone matches Contact phone. Not lead source. Not on Guide. Remainder relabel CSVs in HubSpot Data Upload.",
         trustClients: 125,
         trustSum: 556120,
         feeSum: 263955,
@@ -2022,12 +2021,12 @@
         asOf: "2026-12-04",
         source:
           "Leads-Advertisement-Only-Signed-12-03-2026-2145.csv plus HubSpot-Lead-Source-UPDATE-REMAINDER-ORGANIC-LSA-PPC-12-04-2026-0012.csv soft indicators",
-        note: "HubSpot import pending T181. Organic cap 32 aligned to GA4 organic session share. Yelp 11 where Yelp beat Search on tile months. Remainder 77 Google Ads, 32 Organic, 11 Yelp.",
+        note: "Remainder relabel file 0012 on disk. Organic cap 32 aligned to GA4 organic session share. Yelp 11 where Yelp beat Search on tile months. Mix 77 Google Ads, 32 Organic, 11 Yelp on file pending CRM import.",
         organic: { trustClients: 32, trustSum: 177180 },
         googleAdsPending: { trustClients: 77, trustSum: 334395 },
         yelpPending: { trustClients: 11, trustSum: 32700 }
       },
-      /* Trust > 0, Created 2026, email or phone match to HubSpot, Lead Source after uploads through 11/20 */
+      /* Trust > 0, Created 2026, email or phone match to HubSpot; coverage % until relabel wave posts to CRM */
       active2026Clients: {
         withLeadSource: 136,
         inHubSpot: 162,
@@ -2083,7 +2082,17 @@
         creditNewClients: 1500,
         creditCollections: 9175,
         revenueSplitAsOf: "2026-12-03",
-        revenueSplitNote: "ledger (31) Dec 1–3 Credits × Contact_12-03 Created date. Same calendar month = new. Earlier Created = collections. Unmatched Case Link rows count as collections. Aggregates only."
+        revenueSplitNote: "ledger (31) Dec 1–3 Credits × Contact_12-03 Created date. Same calendar month = new. Earlier Created = collections. Unmatched Case Link rows count as collections. Aggregates only.",
+        creditByPracticeAsOf: "2026-12-03",
+        creditByPracticeNote:
+          "ledger (31) Dec 1–3 Trust Credits joined to case_list_report (16) and Contact_12-03 Case Type / practice tags. Guide practice buckets. Aggregates only.",
+        creditByPractice: [
+          { area: "Other Criminal", credit: 4500 },
+          { area: "Domestic Violence / DV", credit: 2425 },
+          { area: "Assault / Menacing", credit: 2000 },
+          { area: "DUI / DWAI", credit: 1500 },
+          { area: "Theft / Property", credit: 250 }
+        ]
       }
     ],
     cashCollectedTotals: {
@@ -2121,7 +2130,7 @@
         "Case_balance_summary_12-03-2026 · money stages when used"
       ],
       mycaseLeadSourceBlankNote:
-        "On Contact_12-03-2026, Lead Source is blank on 168 of 171 May–Nov Client creates. Only 3 rows show Yelp. HubSpot remainder import T181 updates CRM tags; funnel Signed Cases still use the join pack above until re-run.",
+        "On Contact_12-03-2026, Lead Source is blank on 168 of 171 May–Nov Client creates. Only 3 rows show Yelp. Remainder relabel wave updates CRM tags; funnel Signed Cases still use the join pack above until re-run.",
       byMonth: {
         May: {
           contracted: 20,
@@ -3204,8 +3213,9 @@
       delete kpisEl.dataset.rendered;
       renderKpis(kpisEl, { force: true });
     }
+    const dataPanel = document.getElementById("cockpit-panel-data");
     const dataEl = document.getElementById("kpi-report-data");
-    if (dataEl) {
+    if (dataEl && dataPanel && !dataPanel.hidden) {
       delete dataEl.dataset.rendered;
       renderData(dataEl, { force: true });
     }
@@ -3864,7 +3874,16 @@
       if (/%/.test(plainHeader(h))) return "kpi-col-pct";
       if (/roi/.test(label) && /spend/.test(label)) return "kpi-col-pct";
       if (label === "trust $" || label === "trust credits") return "kpi-col-trust";
-      if (label === "contracted fee") return "kpi-col-trust";
+      if (
+        label === "contracted fee"
+        || label === "total contracted fee"
+        || label === "avg contracted fee"
+      ) {
+        return "kpi-col-fee";
+      }
+      if (label === "est. collected" || label === "est collected" || label === "avg collected") {
+        return label.indexOf("est") === 0 ? "kpi-col-est-collected" : "kpi-col-trust";
+      }
       if (
         label === "lsa spend"
         || label === "lsa media"
@@ -4033,18 +4052,144 @@
   /**
    * Value label Y above a bar.
    * Sit above the bar fill. Do not clamp downward into the bar when the column is tall.
-   * Floor is the SVG top margin only so labels can use the top pad.
+   * Floor clears chart titles / top annotations so labels never sit on them.
    */
   function barLabelY(barTopY, padT, gap) {
     const g = gap == null ? 6 : gap;
     const top = Number(barTopY) || 0;
     const above = top - g;
-    return Math.max(12, above);
+    return Math.max(16, above);
   }
 
   /** Reference / target annotation sits in the top pad, never on the dashed line itself. */
   function chartTopAnnoY(padT) {
     return Math.max(14, (Number(padT) || 28) - 10);
+  }
+
+  function chartLabelRectsOverlap(a, b, pad) {
+    const p = pad == null ? 3 : pad;
+    return !(a.x1 + p < b.x0 || b.x1 + p < a.x0 || a.y1 + p < b.y0 || b.y1 + p < a.y0);
+  }
+
+  function chartEstimateTextWidth(text, fontSize) {
+    const fs = Number(fontSize) || 12;
+    return String(text || "").length * fs * 0.58 + 4;
+  }
+
+  /**
+   * Place pie / donut slice labels inside a safe box.
+   * Small slices stay legend-only when an outside callout would hit the title band or another label.
+   */
+  function placePieSliceLabels(sliceMeta, opts) {
+    const o = opts || {};
+    const cx = Number(o.cx) || 0;
+    const cy = Number(o.cy) || 0;
+    const r = Number(o.r) || 40;
+    const innerR = Number(o.innerR) || 0;
+    const bounds = o.bounds || { x0: 4, y0: 24, x1: 216, y1: 160 };
+    const midR = (r + innerR) / 2;
+    const placed = [];
+    const out = [];
+    sliceMeta.forEach(meta => {
+      const pct = Number(meta.pct) || 0;
+      if (!(pct > 0)) return;
+      const lines = (meta.lines || []).filter(Boolean);
+      if (!lines.length) return;
+      const midA = Number(meta.midA) || 0;
+      const preferInside = pct >= (o.insideMinPct != null ? o.insideMinPct : 18);
+      const lineFs = preferInside
+        ? lines.map((_, i) => (i === 0 ? (pct >= 40 ? 15 : 13) : pct >= 40 ? 10.5 : 9.5))
+        : lines.map((_, i) => (i === 0 ? 11 : 9));
+      const blockH = lines.length * 14;
+      const blockW = Math.max(
+        ...lines.map((line, i) => chartEstimateTextWidth(line, lineFs[i] || 11))
+      );
+      const tryRadii = preferInside
+        ? [midR, Math.max(midR - 6, innerR + 8), Math.min(r - 8, midR + 4)]
+        : [r + 18, r + 26, r + 12, midR];
+      let chosen = null;
+      for (let i = 0; i < tryRadii.length; i++) {
+        const labelR = tryRadii[i];
+        let lx = cx + labelR * Math.cos(midA);
+        let ly = cy + labelR * Math.sin(midA);
+        lx = Math.min(bounds.x1 - blockW / 2, Math.max(bounds.x0 + blockW / 2, lx));
+        ly = Math.min(bounds.y1 - blockH / 2, Math.max(bounds.y0 + blockH / 2, ly));
+        const box = {
+          x0: lx - blockW / 2,
+          x1: lx + blockW / 2,
+          y0: ly - blockH / 2,
+          y1: ly + blockH / 2
+        };
+        const hitsEdge =
+          box.x0 < bounds.x0 - 0.5
+          || box.y0 < bounds.y0 - 0.5
+          || box.x1 > bounds.x1 + 0.5
+          || box.y1 > bounds.y1 + 0.5;
+        const hitsLabel = placed.some(p => chartLabelRectsOverlap(box, p.box, 4));
+        if (hitsEdge || hitsLabel) continue;
+        const insideNow = labelR <= r - 2;
+        if (!preferInside && insideNow && pct < 18) continue;
+        chosen = { lx, ly, box, inside: insideNow, lineFs };
+        break;
+      }
+      if (!chosen) {
+        const canDrop = o.allowLegendOnly !== false;
+        if (canDrop && !preferInside) return;
+        const shortLines = [lines[0]];
+        const shortFs = [preferInside ? 12 : 10];
+        const shortH = 12;
+        const shortW = chartEstimateTextWidth(shortLines[0], shortFs[0]);
+        const labelR = midR;
+        let lx = cx + labelR * Math.cos(midA);
+        let ly = cy + labelR * Math.sin(midA);
+        lx = Math.min(bounds.x1 - shortW / 2, Math.max(bounds.x0 + shortW / 2, lx));
+        ly = Math.min(bounds.y1 - shortH / 2, Math.max(bounds.y0 + shortH / 2, ly));
+        const box = {
+          x0: lx - shortW / 2,
+          x1: lx + shortW / 2,
+          y0: ly - shortH / 2,
+          y1: ly + shortH / 2
+        };
+        const blocked = placed.some(p => chartLabelRectsOverlap(box, p.box, 4));
+        if (blocked && canDrop) return;
+        if (blocked) {
+          ly = Math.min(bounds.y1 - shortH / 2, Math.max(bounds.y0 + shortH / 2, ly + 10));
+          box.y0 = ly - shortH / 2;
+          box.y1 = ly + shortH / 2;
+        }
+        chosen = { lx, ly, box, inside: true, lineFs: shortFs, lines: shortLines };
+      }
+      const useLines = chosen.lines || lines;
+      placed.push({ box: chosen.box });
+      out.push({
+        lx: chosen.lx,
+        ly: chosen.ly,
+        inside: chosen.inside,
+        lineFs: chosen.lineFs,
+        lines: useLines,
+        className: meta.className || "",
+        fillStyle: chosen.inside
+          ? (meta.insideStyle
+            || "fill:#ffffff;font-weight:800;paint-order:stroke fill;stroke:rgba(18,14,12,0.72);stroke-width:2px;stroke-linejoin:round")
+          : (meta.outsideStyle
+            || "fill:var(--gg-royal-deep,#2d1454);font-weight:800")
+      });
+    });
+    return out;
+  }
+
+  function pieSliceLabelsSvg(placed) {
+    return (placed || []).map(p => {
+      const n = p.lines.length;
+      const start = p.ly - ((n - 1) * 12) / 2;
+      return p.lines.map((line, i) => {
+        const fs = p.lineFs[i] != null ? p.lineFs[i] : 11;
+        const cls = i === 0
+          ? (p.className ? `${p.className}-pct` : "kpi-pie-label-pct")
+          : (p.className ? `${p.className}-qty` : "kpi-pie-label-qty");
+        return `<text x="${p.lx.toFixed(1)}" y="${(start + i * 12).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" class="${cls}" style="${p.fillStyle};font-size:${fs}px">${escapeHtml(line)}</text>`;
+      }).join("");
+    }).join("");
   }
 
   function axisTicks(max, count) {
@@ -5103,7 +5248,8 @@
     }
     const segments = raw.map((s, i) => ({ ...s, pct: floors[i] }));
     const fmtInt = n => (n == null ? "—" : Math.round(n).toLocaleString("en-US"));
-    const fmtAvgFee = n => (n != null && Number.isFinite(n) ? fmtMoney(Math.round(n)) : "—");
+    const fmtMoneyCell = n => (n != null && Number.isFinite(n) ? fmtMoney(Math.round(n)) : "—");
+    const collPctLabel = firmCollectionRatePctForEstimates();
     const trustPackByName = {
       Search: "googleAds",
       Websites: "website",
@@ -5111,40 +5257,73 @@
       FindLaw: "findlaw",
       Justia: "justia"
     };
+    let totalContracted = 0;
+    let totalContractedKnown = false;
+    let totalEst = 0;
+    let totalEstKnown = false;
     const leadShareRows = segments.map(s => {
       let avgFee = null;
+      let trustSum = s.revenue != null && Number.isFinite(Number(s.revenue)) ? Number(s.revenue) : null;
       if (s.name === "LSA") {
         const lsaPack = conf.lsa || ref.lsa || {};
         const trustClients = Number(
           lsaPack.trustClients != null ? lsaPack.trustClients : lsaPack.withMoney
         );
-        const trustSum = Number(lsaPack.trustSum);
-        if (trustClients > 0 && Number.isFinite(trustSum)) avgFee = trustSum / trustClients;
+        const lsaTrust = Number(lsaPack.trustSum);
+        if (Number.isFinite(lsaTrust)) trustSum = lsaTrust;
+        if (trustClients > 0 && Number.isFinite(lsaTrust)) avgFee = lsaTrust / trustClients;
       } else {
         const packKey = trustPackByName[s.name];
-        if (packKey) avgFee = netLeadShareChannelTrustAvgFee(packKey, months);
+        if (packKey) {
+          avgFee = netLeadShareChannelTrustAvgFee(packKey, months);
+          const packTrust = netLeadShareChannelTrustSum(packKey, months);
+          if (packTrust != null) trustSum = packTrust;
+        }
+      }
+      const rawFee = netLeadShareChannelContractedFee(s.name, months, conf, ref);
+      const contracted =
+        rawFee != null && rawFee > 0
+          ? rawFee
+          : trustSum != null && trustSum > 0
+            ? trustSum
+            : null;
+      const avgContracted = netLeadShareChannelAvgContractedFee(s.name, months, conf, ref);
+      const est = rawFee != null && rawFee > 0
+        ? netLeadShareEstCollected(rawFee)
+        : null;
+      if (contracted != null) {
+        totalContracted += contracted;
+        totalContractedKnown = true;
+      }
+      if (est != null) {
+        totalEst += est;
+        totalEstKnown = true;
       }
       return [
         `<span class="kpi-stack-swatch" style="background:${s.color}" aria-hidden="true"></span> ${escapeHtml(s.name)}`,
         fmtInt(s.count),
-        netLeadShareRoiCellHtml(s.revenue, s.spend),
-        fmtAvgFee(avgFee)
+        fmtMoneyCell(contracted),
+        fmtMoneyCell(est),
+        fmtMoneyCell(avgContracted),
+        fmtMoneyCell(avgFee)
       ];
     });
-    const totalSpend = segments.reduce((sum, s) => sum + (Number(s.spend) || 0), 0);
-    const totalTrust = segments.reduce((sum, s) => sum + (Number(s.revenue) || 0), 0);
     leadShareRows.push([
       '<span class="kpi-table-total">Total</span>',
       `<span class="kpi-table-total">${fmtInt(totalLeads)}</span>`,
-      `<span class="kpi-table-total">${netLeadShareRoiCellHtml(totalTrust, totalSpend)}</span>`,
+      `<span class="kpi-table-total">${totalContractedKnown ? fmtMoneyCell(totalContracted) : "—"}</span>`,
+      `<span class="kpi-table-total">${totalEstKnown ? fmtMoneyCell(totalEst) : "—"}</span>`,
+      '<span class="kpi-table-total">—</span>',
       '<span class="kpi-table-total">—</span>'
     ]);
     const leadShareTable = kpiDetailTable(
       [
         "Channel",
         "Leads",
-        "ROI on<br>Ad Spend",
-        "Avg Case Fee"
+        "Total<br>Contracted Fee",
+        "Est.<br>Collected",
+        "Avg<br>Contracted Fee",
+        "Avg<br>Collected"
       ],
       leadShareRows,
       { stackedHeads: true }
@@ -5155,7 +5334,7 @@
         helpId: "net-lead-share",
         title: "Net Lead Share",
         chart: donutChart(segments, { hideLegend: true, showPctLabels: true }),
-        legend: `<p class="data-inline-note kpi-lead-share-note">Donut shows lead share by channel, May through November. ROI on Ad Spend uses trust credited minus channel spend, divided by channel spend on the same window.</p>`,
+        legend: `<p class="data-inline-note kpi-lead-share-note">Donut shows lead share by channel, May through November. Total Contracted Fee uses quoted flat fee on matched clients when on file. Est Collected is that fee × ${escapeHtml(String(collPctLabel))}% Rolling 6 Mo rate only, never above contracted and never floored to trust. Avg Contracted Fee is Total Contracted Fee ÷ priced matches. Avg Collected is trust credited per matched trust client.</p>`,
         table: leadShareTable,
         cardClass: "kpi-chart-card-lead-share"
       })}
@@ -5535,6 +5714,159 @@
       trustN += Number(row.trustN) || 0;
     });
     return trustN > 0 ? trustSum / trustN : null;
+  }
+
+  function netLeadShareChannelTrustSum(trustPackKey, monthRows) {
+    const pack = DATA.channelMonthlyTrust && DATA.channelMonthlyTrust[trustPackKey];
+    if (!pack || !Array.isArray(pack.months)) return null;
+    const labels = new Set(
+      (monthRows || []).map(m => String(m.month || "").replace(/\*$/, ""))
+    );
+    let trustSum = 0;
+    let hit = false;
+    pack.months.forEach(row => {
+      const mk = String(row.month || "").replace(/\*$/, "");
+      if (!labels.has(mk)) return;
+      hit = true;
+      trustSum += Number(row.trustSum) || 0;
+    });
+    return hit ? trustSum : null;
+  }
+
+  function netLeadShareLsaFeeSum(monthRows) {
+    const pack = DATA.lsaMatchedCases || {};
+    const labels = new Set(
+      (monthRows || []).map(m => String(m.month || "").replace(/\*$/, ""))
+    );
+    let feeSum = 0;
+    let hit = false;
+    (pack.months || []).forEach(row => {
+      const mk = String(row.month || "").replace(/\*$/, "");
+      if (!labels.has(mk)) return;
+      hit = true;
+      feeSum += Number(row.feeSum) || 0;
+    });
+    if (hit) return feeSum;
+    const all = Number(pack.feeSum);
+    return Number.isFinite(all) && all > 0 ? all : null;
+  }
+
+  function netLeadShareYelpContractedFee(monthRows) {
+    const cv = (DATA.yelpBaseline && DATA.yelpBaseline.caseValue) || {};
+    const byMonth = cv.byMonth || {};
+    const labels = new Set(
+      (monthRows || []).map(m => String(m.month || "").replace(/\*$/, ""))
+    );
+    let fee = 0;
+    let hit = false;
+    Object.keys(byMonth).forEach(mk => {
+      const key = String(mk || "").replace(/\*$/, "");
+      if (!labels.has(key)) return;
+      hit = true;
+      fee += Number(byMonth[mk] && byMonth[mk].contractedTotal) || 0;
+    });
+    if (hit) return fee;
+    const all = Number(cv.contractedTotal);
+    return Number.isFinite(all) && all > 0 ? all : null;
+  }
+
+  function netLeadShareChannelContractedFee(channelName, monthRows, conf, ref) {
+    if (channelName === "LSA") return netLeadShareLsaFeeSum(monthRows);
+    if (channelName === "Search") {
+      const paid = (ref && ref.searchPpcPaidCaptureOnly) || (ref && ref.searchPpc) || {};
+      const mayNov = Number(paid.mayNov2026FeeSum);
+      if (Number.isFinite(mayNov) && mayNov > 0) return mayNov;
+      const ytd = Number(paid.ytd2026FeeSum);
+      if (Number.isFinite(ytd) && ytd > 0) return ytd;
+      const fee = Number(paid.feeSum);
+      return Number.isFinite(fee) && fee > 0 ? fee : null;
+    }
+    if (channelName === "Yelp") return netLeadShareYelpContractedFee(monthRows);
+    if (channelName === "FindLaw") {
+      const fl = DATA.findlawPackage || {};
+      const fee = Number(fl.feeSum);
+      return Number.isFinite(fee) && fee > 0 ? fee : null;
+    }
+    if (channelName === "Websites") {
+      const webFee = Number(conf && conf.website && conf.website.feeSum);
+      return Number.isFinite(webFee) && webFee > 0 ? webFee : null;
+    }
+    return null;
+  }
+
+  function netLeadShareChannelWithFeeN(channelName, monthRows, conf, ref) {
+    if (channelName === "LSA") {
+      const pack = DATA.lsaMatchedCases || {};
+      const labels = new Set(
+        (monthRows || []).map(m => String(m.month || "").replace(/\*$/, ""))
+      );
+      let withFee = 0;
+      let hit = false;
+      (pack.months || []).forEach(row => {
+        const mk = String(row.month || "").replace(/\*$/, "");
+        if (!labels.has(mk)) return;
+        hit = true;
+        withFee += Number(row.withFee) || 0;
+      });
+      if (hit) return withFee > 0 ? withFee : null;
+      const all = Number(pack.withFee);
+      return Number.isFinite(all) && all > 0 ? all : null;
+    }
+    if (channelName === "Search") {
+      const paid = (ref && ref.searchPpcPaidCaptureOnly) || (ref && ref.searchPpc) || {};
+      const mayNov = Number(paid.mayNov2026WithFeeN);
+      if (Number.isFinite(mayNov) && mayNov > 0) return mayNov;
+      const ytd = Number(paid.ytd2026WithFeeN);
+      if (Number.isFinite(ytd) && ytd > 0) return ytd;
+      const n = Number(paid.withFeeN);
+      return Number.isFinite(n) && n > 0 ? n : null;
+    }
+    if (channelName === "Yelp") {
+      const cv = (DATA.yelpBaseline && DATA.yelpBaseline.caseValue) || {};
+      const n = Number(cv.signedWithFee);
+      return Number.isFinite(n) && n > 0 ? n : null;
+    }
+    if (channelName === "FindLaw") {
+      const fl = DATA.findlawPackage || {};
+      const n = Number(fl.withFeeN != null ? fl.withFeeN : fl.confirmedClients);
+      return Number.isFinite(n) && n > 0 ? n : null;
+    }
+    if (channelName === "Websites") {
+      const n = Number(conf && conf.website && conf.website.withFeeN);
+      return Number.isFinite(n) && n > 0 ? n : null;
+    }
+    return null;
+  }
+
+  function netLeadShareChannelAvgContractedFee(channelName, monthRows, conf, ref) {
+    if (channelName === "LSA") {
+      const pack = DATA.lsaMatchedCases || {};
+      const stored = Number(pack.avgFee);
+      if (Number.isFinite(stored) && stored > 0) {
+        const feeSum = netLeadShareLsaFeeSum(monthRows);
+        const withFee = netLeadShareChannelWithFeeN(channelName, monthRows, conf, ref);
+        if (feeSum != null && withFee > 0) return feeSum / withFee;
+        return stored;
+      }
+    }
+    if (channelName === "Yelp") {
+      const cv = (DATA.yelpBaseline && DATA.yelpBaseline.caseValue) || {};
+      const mean = Number(cv.contractedMean);
+      if (Number.isFinite(mean) && mean > 0) return mean;
+    }
+    const fee = netLeadShareChannelContractedFee(channelName, monthRows, conf, ref);
+    const n = netLeadShareChannelWithFeeN(channelName, monthRows, conf, ref);
+    if (fee != null && fee > 0 && n != null && n > 0) return fee / n;
+    return null;
+  }
+
+  /** Est Collected for Net Lead Share = contracted fee × Rolling 6 Mo rate only. Never floor to trust. Never above contracted. */
+  function netLeadShareEstCollected(contractedFee) {
+    const fee = Number(contractedFee);
+    if (!(fee > 0)) return null;
+    const est = estimateCollectibleFromListedFee(fee);
+    if (est == null) return null;
+    return Math.min(Math.round(fee), est);
   }
 
   function salesCostFunnelStages() {
@@ -5955,17 +6287,30 @@
       const countFull = Number(s.value).toLocaleString("en-US");
       const wTop = x0R - x0L;
       const wBot = x1R - x1L;
-      const safeW = Math.min(wTop, wBot, (wTop + wBot) / 2);
+      /* Mid-band width · Kate 12/05/2026. Min of top/bot pushed small counts into callouts over dark slices. */
+      const safeW = Math.max(10, ((wTop + wBot) / 2) * 0.88);
       const fit = pickTextAndSize(s.value, true, maxFs, safeW);
       const fill = muted
         ? salesFunnelMutedChannelColor(s.color || fallbackColor, 0.68)
         : (s.color || fallbackColor);
       const stroke = muted ? "rgba(58,26,110,0.12)" : "rgba(255,252,247,0.55)";
       const title = `${s.label}: ${countFull}`;
-      return { labelX, poly, fit, fill, stroke, title, safeW };
+      return { labelX, poly, fit, fill, stroke, title, safeW, value: Number(s.value) || 0 };
     });
     entries.sort((a, b) => a.labelX - b.labelX);
     const occupied = [];
+    const placeInsideLabel = (ent, fit) => {
+      const tw = textWidth(fit.shown, fit.fs);
+      const box = {
+        x0: ent.labelX - tw / 2,
+        x1: ent.labelX + tw / 2,
+        y0: midY - fit.fs / 2 - 2,
+        y1: midY + fit.fs / 2 + 2
+      };
+      if (occupied.some(o => salesFunnelLabelRectsOverlap(box, o, 2))) return null;
+      occupied.push(box);
+      return `<text x="${ent.labelX}" y="${midY}" text-anchor="middle" dominant-baseline="middle" style="${countTextStyle};font-size:${fit.fs}px;font-weight:${muted ? 700 : 800}">${fit.shown}</text>`;
+    };
     const placeCallout = ent => {
       const tw = textWidth(ent.fit.shown, calloutFs);
       const pillH = calloutFs + 8;
@@ -6010,24 +6355,19 @@
       </g>`;
     };
     pack.svg = entries.map(ent => {
-      const twInside = textWidth(ent.fit.shown, ent.fit.fs);
       let label = "";
-      let fitsInside = ent.fit.fs >= minFs && twInside <= ent.safeW && bandH >= ent.fit.fs + 6;
-      if (fitsInside) {
-        const box = {
-          x0: ent.labelX - twInside / 2,
-          x1: ent.labelX + twInside / 2,
-          y0: midY - ent.fit.fs / 2 - 2,
-          y1: midY + ent.fit.fs / 2 + 2
-        };
-        if (occupied.some(o => salesFunnelLabelRectsOverlap(box, o, 3))) {
-          fitsInside = false;
-        } else {
-          occupied.push(box);
-          label = `<text x="${ent.labelX}" y="${midY}" text-anchor="middle" dominant-baseline="middle" style="${countTextStyle};font-size:${ent.fit.fs}px;font-weight:${muted ? 700 : 800}">${ent.fit.shown}</text>`;
+      const canTry = (fit) =>
+        fit.fs >= minFs && textWidth(fit.shown, fit.fs) <= ent.safeW && bandH >= fit.fs + 4;
+      if (canTry(ent.fit)) {
+        label = placeInsideLabel(ent, ent.fit) || "";
+      }
+      if (!label) {
+        const compactFit = pickTextAndSize(ent.value, false, Math.max(minFs + 2, Math.min(maxFs, 16)), ent.safeW);
+        if (canTry(compactFit)) {
+          label = placeInsideLabel(ent, compactFit) || "";
         }
       }
-      if (!fitsInside) {
+      if (!label) {
         label = placeCallout(ent);
       }
       return `<g>
@@ -6155,11 +6495,11 @@
     const stageLabelX = barLeft - 8;
     const lowerStages = stages.filter(s => s.key !== "impr");
     const maxVolLower = Math.max(1, ...lowerStages.map(s => Number(s.volume) || 0));
-    const imprNarrowHalf = minHalf + (maxHalf - minHalf) * 0.58;
+    /* Impressions dwarf lower stages. Use full plot width so the top row reads largest. Kate 12/05/2026. */
     const halves = stages.map(stage => {
       const labelHalf = salesFunnelStageLabelBandHalf(stage);
       let half;
-      if (stage.key === "impr") half = imprNarrowHalf;
+      if (stage.key === "impr") half = maxHalf;
       else if (stage.volumeText === "—" && !(Number(stage.volume) > 0)) {
         half = minHalf + (maxHalf - minHalf) * 0.45;
       } else {
@@ -8190,11 +8530,12 @@
         websiteHubspotFeeSpend += hubFee;
       }
     });
+    /* Kate 12/05/2026: Trust Return Website Organic Spend stays blank. Do not fall back to HubSpot monthly or the old $27k build fee. */
     const websiteSpendLocked = Number(DATA.websiteOrganicSpendTrustReturn);
     const websiteSpend =
-      Number.isFinite(websiteSpendLocked) && websiteSpendLocked > 0
+      Number.isFinite(websiteSpendLocked) && websiteSpendLocked >= 0
         ? websiteSpendLocked
-        : websiteHubspotFeeSpend;
+        : 0;
     const websiteOrganicTrust = Number(
       conf.website && conf.website.primaryIntakeTrustSum != null
         ? conf.website.primaryIntakeTrustSum
@@ -8414,7 +8755,7 @@
       if (!lsReturnChannelNeedsEstMark(n)) {
         return escapeHtml(n);
       }
-      return `${escapeHtml(n)}<span class="ls-return-ch-mark" title="Includes estimated trust where Lead Source or HubSpot attribution is incomplete">*</span>`;
+      return `${escapeHtml(n)}<span class="ls-return-ch-mark" title="Includes soft Advertisement cohort trust from remainder relabel file 0012 until CRM tags match">*</span>`;
     };
 
     const renderLsReturnMoneyCell = (val, cls, muted) => {
@@ -8428,9 +8769,9 @@
     const paidRowsHtml = paidChannelsLive.map(c => {
       const tip =
         c.name === "Search" && softSearchClients > 0
-          ? `Search: ${fmtMoney(c.trust)} trust on file includes paid capture plus the soft Advertisement cohort pending HubSpot T181. Search spend ${fmtMoney(c.spend)}.`
+          ? `Search: ${fmtMoney(c.trust)} trust on file includes paid capture plus soft remainder from Advertisement cohort relabel file 0012. Search spend ${fmtMoney(c.spend)}.`
           : c.pendingImport
-            ? `${c.name}: ${fmtMoney(c.trust)} trust on file. HubSpot import pending.`
+            ? `${c.name}: ${fmtMoney(c.trust)} trust on file. Relabel import not posted to CRM yet.`
             : `${c.name}: ${fmtMoney(c.trust)} trust on file on ${fmtMoney(c.spend)} spend, ${c.window}`;
       const pctCell =
         c.pct == null
@@ -8439,8 +8780,9 @@
       const spendCell = c.pendingImport
         ? renderLsReturnMoneyCell(0, "kpi-col-spend", true)
         : renderLsReturnMoneyCell(c.spend, "kpi-col-spend", false);
+      const chClass = c.name === "Search" ? "ls-return-ch ls-return-ch-alert" : "ls-return-ch";
       return `<tr class="ls-return-row" title="${escapeHtml(tip)}">
-        <td class="ls-return-ch">${lsReturnChannelCell(c.name)}</td>
+        <td class="${chClass}">${lsReturnChannelCell(c.name)}</td>
         ${renderClientsCell(c.clients)}
         <td class="ls-return-win">${escapeHtml(formatGuideMonthRange(c.window))}</td>
         ${renderLsReturnMoneyCell(c.quotedFee, "kpi-col-fee", false)}
@@ -8458,10 +8800,11 @@
         : `<td class="ls-return-pct kpi-col-pct ls-return-organic">Organic</td>`;
       const organicTip =
         c.name === "Website Organic" && softOrganicClients > 0
-          ? `Website Organic: ${fmtMoney(c.trust)} trust on file. Primary Intake, MyCase Organic, and soft Advertisement cohort pending HubSpot T181.`
+          ? `Website Organic: ${fmtMoney(c.trust)} trust on file. Primary Intake, MyCase Organic, and soft Advertisement cohort from remainder relabel file 0012.`
           : "";
+      const chClass = c.name === "Website Organic" ? "ls-return-ch ls-return-ch-alert" : "ls-return-ch";
       return `<tr class="ls-return-row"${organicTip ? ` title="${escapeHtml(organicTip)}"` : ""}>
-        <td class="ls-return-ch">${lsReturnChannelCell(c.name)}</td>
+        <td class="${chClass}">${lsReturnChannelCell(c.name)}</td>
         ${renderClientsCell(c.clients)}
         <td class="ls-return-win">${escapeHtml(formatGuideMonthRange(c.window))}</td>
         ${renderLsReturnMoneyCell(c.quotedFee, "kpi-col-fee", false)}
@@ -8528,7 +8871,7 @@
         </table>
         <div class="ls-return-footnotes">
           <p class="ls-note ls-return-est-note">Est. Collected applies the ${escapeHtml(String(collPctForEst))}% firm collection rate to quoted fee. When that estimate falls below trust on file for the channel, the table uses trust on file.</p>
-          <p class="ls-note ls-return-data-note"><span class="ls-return-foot-lead">*</span> Search* and Website Organic* include estimated trust where Lead Source or HubSpot attribution is incomplete. Website Organic spend reflects the locked $27,000 website build fee.</p>
+          <p class="ls-note ls-return-data-note"><span class="ls-return-foot-lead">*</span> Search* and Website Organic* include soft Advertisement cohort trust from remainder relabel file 0012 until CRM tags match.</p>
         </div>
       </div>`,
       trustReturnAsOf ? { asOf: trustReturnAsOf } : null
@@ -8548,7 +8891,7 @@
       : Math.round((withSource / total) * 1000) / 10;
     const pctLabel = Number.isInteger(pct) ? String(pct) : pct.toFixed(1);
     const asOfLabel = formatPulledMd(src.asOf) || "12/03/2026";
-    return `<p class="ls-sub">${pctLabel}% of active 2026 clients in HubSpot have a Lead Source: ${withSource.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} as of ${escapeHtml(asOfLabel)}. MyCase Lead Source on Contact_12-03 is sparse until HubSpot imports finish.</p>`;
+    return `<p class="ls-sub">${pctLabel}% of active 2026 clients in HubSpot have a Lead Source: ${withSource.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} as of ${escapeHtml(asOfLabel)}. Coverage rises as remainder relabel rows post to HubSpot. MyCase Lead Source on Contact_12-03 stays sparse on the export.</p>`;
   }
 
   function leadSourceChannelDualCardHtml(cfg) {
@@ -9287,26 +9630,28 @@
       const y2 = cy + r * Math.sin(angle);
       const large = slice > Math.PI ? 1 : 0;
       const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`;
-      sliceMeta.push({ seg, midA });
+      sliceMeta.push({
+        pct: Number(seg.pct) || 0,
+        midA,
+        lines: [`${seg.pct}%`],
+        className: "kpi-donut-slice",
+        insideStyle:
+          "fill:#ffffff;font-weight:700;paint-order:stroke fill;stroke:rgba(18,14,12,0.78);stroke-width:2px;stroke-linejoin:round"
+      });
       return `<path d="${d}" fill="${seg.color}"/>`;
     }).join("");
     let pctLabelsSvg = "";
     if (showPctLabels) {
-      const midR = (r + innerR) / 2;
-      const insideParts = [];
-      sliceMeta.forEach(({ seg, midA }) => {
-        if (!(Number(seg.pct) > 0)) return;
-        const pct = Number(seg.pct) || 0;
-        const labelR = pct < 6 ? midR + 5 : midR;
-        const lx = (cx + labelR * Math.cos(midA)).toFixed(1);
-        const ly = (cy + labelR * Math.sin(midA)).toFixed(1);
-        const fs = pct >= 20 ? 13 : pct >= 8 ? 11.5 : pct >= 4 ? 10 : 8.5;
-        const strokeW = pct >= 8 ? 2.25 : 1.85;
-        insideParts.push(
-          `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" style="fill:#ffffff;font-size:${fs}px;font-weight:700;paint-order:stroke fill;stroke:rgba(18,14,12,0.78);stroke-width:${strokeW}px;stroke-linejoin:round">${seg.pct}%</text>`
-        );
+      const placed = placePieSliceLabels(sliceMeta, {
+        cx,
+        cy,
+        r,
+        innerR,
+        insideMinPct: 6,
+        allowLegendOnly: !hideLegend,
+        bounds: { x0: 10, y0: 10, x1: vw - 10, y1: vh - 10 }
       });
-      pctLabelsSvg = insideParts.join("");
+      pctLabelsSvg = pieSliceLabelsSvg(placed);
     }
     const legendHtml = hideLegend
       ? ""
@@ -9846,11 +10191,11 @@
   }
 
   function autoCaseColumns(g) {
-    const trafficYtd = (DATA.verticals || []).find(v => /^Traffic$/i.test(v.name));
-    if (g.autoColumns && g.autoColumns.length) return g.autoColumns;
+    if (g.autoColumns && g.autoColumns.length) {
+      return g.autoColumns.filter(col => !/^Traffic$/i.test(String(col.label || "")));
+    }
     return [
-      { label: g.label || "DUI", current: Number(g.current) || 0 },
-      ...(trafficYtd ? [{ label: "Traffic", current: Number(trafficYtd.ytd) || 0 }] : [])
+      { label: g.label || "DUI/DWAI", current: Number(g.current) || 0 }
     ];
   }
 
@@ -9916,6 +10261,83 @@
     };
   }
 
+  const REVENUE_COLLECTED_MIX_COLORS = {
+    Collections: "#1e3a8a",
+    New: "#1f8a65",
+    Collected: "#1e3a8a"
+  };
+
+  /** Key Metrics revenue tile: pie share of month Trust Credits, not progress vs $130k goal. */
+  function cashCollectedMixPieChart(m) {
+    const credit = Number(m && m.credit) || 0;
+    const split = cashMonthRevenueSplit(m && m.monthKey);
+    const total = split ? split.total : credit;
+    if (!(total > 0)) return `<span class="kpi-stat-val">${escapeHtml(fmtMoney(0))}</span>`;
+    const slices = split
+      ? [
+          { label: "Collections", value: split.collections, pct: split.collectionsPct },
+          { label: "New", value: split.newClients, pct: split.newPct }
+        ]
+      : [{ label: "Trust Credits", value: credit, pct: 100 }];
+    const w = 220;
+    const h = 168;
+    const titleBand = 26;
+    const cx = 110;
+    const cy = 96;
+    const r = 48;
+    let angle = -Math.PI / 2;
+    const arcs = [];
+    const sliceMeta = [];
+    slices.forEach(col => {
+      const amt = Number(col.value) || 0;
+      const pct = Number(col.pct) || 0;
+      if (!(pct > 0) && !(amt > 0)) return;
+      const startA = angle;
+      const slice = (pct / 100) * Math.PI * 2;
+      const midA = startA + slice / 2;
+      const x1 = cx + r * Math.cos(startA);
+      const y1 = cy + r * Math.sin(startA);
+      angle += slice;
+      const x2 = cx + r * Math.cos(angle);
+      const y2 = cy + r * Math.sin(angle);
+      const large = slice > Math.PI ? 1 : 0;
+      const fill = REVENUE_COLLECTED_MIX_COLORS[col.label] || "#3a1a6e";
+      const tip = `${col.label}: ${fmtMoney(amt)}, ${pct}% of month collected`;
+      arcs.push(
+        `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${fill}"><title>${escapeHtml(tip)}</title></path>`
+      );
+      sliceMeta.push({
+        pct,
+        midA,
+        lines: [`${pct}%`, fmtMoney(amt)],
+        className: "kpi-revenue-mix-pie",
+        insideStyle: "fill:#ffffff;font-weight:800"
+      });
+    });
+    const placed = placePieSliceLabels(sliceMeta, {
+      cx,
+      cy,
+      r,
+      innerR: 0,
+      insideMinPct: 22,
+      allowLegendOnly: true,
+      bounds: { x0: 8, y0: titleBand + 2, x1: w - 8, y1: h - 6 }
+    });
+    const legend = slices.map(col => {
+      const fill = REVENUE_COLLECTED_MIX_COLORS[col.label] || "#3a1a6e";
+      return `<span class="kpi-revenue-mix-pie-legend-item"><span class="kpi-revenue-mix-pie-swatch" style="background:${fill}" aria-hidden="true"></span>${escapeHtml(col.label)} ${Number(col.pct) || 0}% · ${escapeHtml(fmtMoney(Number(col.value) || 0))}</span>`;
+    }).join("");
+    const splitNote = split ? "" : " Month split pending ledger tags.";
+    return `<div class="kpi-revenue-mix-pie-wrap">
+      <svg class="kpi-chart-svg kpi-revenue-collected-mix-chart kpi-revenue-collected-mix-pie" viewBox="0 0 ${w} ${h}" role="img" aria-label="Trust Credits ${fmtMoney(total)} collected${splitNote}">
+        <text x="${w / 2}" y="14" text-anchor="middle" class="kpi-revenue-mix-total">${escapeHtml(fmtMoney(total))} collected</text>
+        ${arcs.join("")}
+        ${pieSliceLabelsSvg(placed)}
+      </svg>
+      <div class="kpi-revenue-mix-pie-legend">${legend}</div>
+    </div>`;
+  }
+
   function duiGoalTargetBarChart() {
     const g = DATA.duiGoal;
     const columns = autoCaseColumns(g);
@@ -9925,11 +10347,12 @@
     /* Scale to the goal so bars and the 50 line fill the tile height. */
     const maxVal = Math.max(target, colMax, 1);
     const w = 320;
-    const h = 210;
-    const pad = { l: 36, r: 10, t: 18, b: 28 };
+    const h = 228;
+    const pad = { l: 36, r: 10, t: 18, b: 44 };
     const plotW = w - pad.l - pad.r;
     const plotH = h - pad.t - pad.b;
     const baselineY = pad.t + plotH;
+    const catY = baselineY + 30;
     const targetY = baselineY - (plotH * target) / maxVal;
     const n = Math.max(columns.length, 1);
     const slot = plotW / n;
@@ -9947,7 +10370,7 @@
           <title>${escapeHtml(col.label)}: ${count}</title>
         </rect>
         <text x="${x + barW / 2}" y="${labelY}" text-anchor="middle" class="kpi-target-bar-val">${count}</text>
-        <text x="${x + barW / 2}" y="${h - 12}" text-anchor="middle" class="kpi-target-bar-cat kpi-auto-charge-cat">${escapeHtml(col.label)}</text>
+        <text x="${x + barW / 2}" y="${catY}" text-anchor="middle" class="kpi-target-bar-cat kpi-auto-charge-cat">${escapeHtml(col.label)}</text>
       </g>`;
     }).join("");
 
@@ -10218,6 +10641,32 @@
     };
   }
 
+  /** Trust Credits by Guide practice for the tile month. Aggregates only. */
+  function cashMonthPracticeCreditRows(monthKey) {
+    const key = String(monthKey || "").replace(/\*$/, "");
+    const row = (DATA.cashCollected2026Ytd || []).find(r => String(r.month || "").replace(/\*$/, "") === key);
+    const list = row && Array.isArray(row.creditByPractice) ? row.creditByPractice : [];
+    return list
+      .map(r => ({
+        area: String(r.area || "").trim(),
+        credit: Number(r.credit) || 0
+      }))
+      .filter(r => r.area && r.credit > 0)
+      .sort((a, b) => b.credit - a.credit || a.area.localeCompare(b.area));
+  }
+
+  function cashPracticeTrackLabel(area) {
+    return String(area || "")
+      .replace("Domestic Violence / DV", "DV")
+      .replace("Assault / Menacing", "Assault")
+      .replace("Theft / Property", "Theft")
+      .replace("Sex Assault / Sex Offense", "Sex Offense")
+      .replace("Criminal Defense (other)", "Other Crim.")
+      .replace("Other Criminal", "Other Crim.")
+      .replace("Probation Revocation", "Probation")
+      .replace("DUI / DWAI", "DUI / DWAI");
+  }
+
   function cashCollectedPaceCardHtml(variant) {
     const topTeam = variant === "top-team";
     const m = cashMonthPaceModel();
@@ -10226,10 +10675,6 @@
     const gaugeGoals = revenueGaugeGoals();
     const displayGoal = topTeam ? monthGoal : gaugeGoals.goal;
     const gaugeGoal = topTeam ? monthGoal : gaugeGoals.goal;
-    const gaugeStretch = topTeam
-      ? Math.ceil(Math.max(monthGoal, gaugeGoals.stretch, m.credit, m.projected) / 10000) * 10000
-      : gaugeGoals.stretch;
-    const scaleMax = gaugeStretch;
     const hit = m.credit >= displayGoal;
     const cashValue = fmtMoney(m.credit);
     const expectedGauge = displayGoal * (m.daysElapsed / Math.max(1, m.daysInMonth));
@@ -10239,15 +10684,21 @@
     const paceCls = onPaceGauge ? "kpi-mom-up" : "kpi-mom-down";
     const paceArrow = onPaceGauge ? "↑" : "↓";
     const paceLabel = onPaceGauge ? `Ahead ${fmtMoney(gapGauge)}` : `Behind ${fmtMoney(gapGauge)}`;
-    const gauge = halfMoonGauge(m.credit / scaleMax, "cash-pace", {
-      valueLabel: cashValue,
-      endLabel: `${Math.round(gaugeStretch / 1000)}k`,
-      goalMark: gaugeGoal / scaleMax,
-      goalLabel: `${Math.round(gaugeGoal / 1000)}k`,
-      endMark: true,
-      centerClass: "kpi-gauge-center-amt",
-      celebrate: hit
-    });
+    const gaugeStretch = topTeam
+      ? Math.ceil(Math.max(monthGoal, gaugeGoals.stretch, m.credit, m.projected) / 10000) * 10000
+      : gaugeGoals.stretch;
+    const scaleMax = gaugeStretch;
+    const plotVisual = topTeam
+      ? cashCollectedMixPieChart(m)
+      : halfMoonGauge(m.credit / scaleMax, "cash-pace", {
+          valueLabel: cashValue,
+          endLabel: `${Math.round(gaugeStretch / 1000)}k`,
+          goalMark: gaugeGoal / scaleMax,
+          goalLabel: `${Math.round(gaugeGoal / 1000)}k`,
+          endMark: true,
+          centerClass: "kpi-gauge-center-amt",
+          celebrate: hit
+        });
     const paceCell = `${pacePctTile}% <span class="kpi-mom-change ${paceCls}" title="${escapeHtml(m.detail)}">${paceArrow} ${escapeHtml(paceLabel)}</span>`;
     const cashAsOf = resolveTileAsOf("cash-pace") || cashLedgerAsOf();
     const freshClass = periodFreshClass(true, true, cashValue, "cash-pace", cashAsOf);
@@ -10261,46 +10712,40 @@
       .join(" · ");
     const title = topTeam ? "Revenue Goal" : "Revenue";
     const ariaGoal = fmtMoney(displayGoal);
-    return `<button type="button" class="kpi-goal-card kpi-stat-gauge${topTeam ? " kpi-stat-revenue-goal kpi-team-goal-tile" : ""}${freshClass}${topTeam && !hit ? " kpi-stat-attention" : ""}" data-kpi-focus="cash-pace" aria-label="${escapeHtml(title)} ${fmtMoney(m.credit)} · Goal ${ariaGoal} · projected ${fmtMoney(m.projected)} · ${paceLabel} · ${m.monthDisplay} · weeks ${weekAria} · Trust activity ${cashLedgerAsOf() || "stale"}">
+    const topTeamPlotClass = topTeam
+      ? " kpi-stat-target-bar kpi-stat-revenue-collected-mix kpi-stat-revenue-goal kpi-team-goal-tile"
+      : " kpi-stat-gauge";
+    return `<button type="button" class="kpi-goal-card${topTeamPlotClass}${freshClass}${topTeam && !hit ? " kpi-stat-attention" : ""}" data-kpi-focus="cash-pace" aria-label="${escapeHtml(title)} ${fmtMoney(m.credit)} · Goal ${ariaGoal} · projected ${fmtMoney(m.projected)} · ${paceLabel} · ${m.monthDisplay} · weeks ${weekAria} · Trust activity ${cashLedgerAsOf() || "stale"}">
       ${topTeam ? "" : freshMarkHtml}
       ${topTeam ? "" : kpiHelpBtn("cash-pace")}
       ${topTeam ? kpiTeamGoalCardTitle(title) : ""}
       <div class="kpi-goal-visual">
         ${topTeam ? "" : kpiCardTitle(title)}
-        ${metricWithDeltaHtml(gauge, null)}
+        ${metricWithDeltaHtml(plotVisual, null)}
         ${topTeam ? "" : heroActualGoalLabel(fmtMoney(m.credit), fmtMoney(displayGoal))}
       </div>
       ${goalTrackRows([
         ["Pace", paceCell],
-        ["Projected", topTeam
-          ? formatActualPart(fmtMoney(m.projected))
-          : actualGoalCell(fmtMoney(m.projected), fmtMoney(displayGoal)),
-          topTeam ? "actual" : undefined],
         ...(topTeam
-          ? (function () {
-            const split = cashMonthRevenueSplit(m.monthKey);
-            if (!split) return [];
-            return [
+          ? cashMonthPracticeCreditRows(m.monthKey).map(r => [
+              cashPracticeTrackLabel(r.area),
+              formatActualPart(fmtMoney(r.credit)),
+              "actual"
+            ])
+          : [
               [
-                "Collections",
-                `${fmtMoney(split.collections)} · ${split.collectionsPct}%`,
-                "actual"
+                "Projected",
+                actualGoalCell(fmtMoney(m.projected), fmtMoney(displayGoal))
               ],
-              [
-                "New",
-                `${fmtMoney(split.newClients)} · ${split.newPct}%`,
-                "actual"
-              ]
-            ];
-          })()
-          : (function () {
-            const cashRow = (DATA.cashCollected2026Ytd || []).find(r => String(r.month || "").replace(/\*$/, "") === m.monthKey);
-            if (!cashRow) return [];
-            const rows = [];
-            if (cashRow.cashiersCheck) rows.push(["Cashier's check", fmtMoney(cashRow.cashiersCheck), "actual"]);
-            if (cashRow.cash) rows.push(["Cash", fmtMoney(cashRow.cash), "actual"]);
-            return rows;
-          })())
+              ...(function () {
+                const cashRow = (DATA.cashCollected2026Ytd || []).find(r => String(r.month || "").replace(/\*$/, "") === m.monthKey);
+                if (!cashRow) return [];
+                const rows = [];
+                if (cashRow.cashiersCheck) rows.push(["Cashier's check", fmtMoney(cashRow.cashiersCheck), "actual"]);
+                if (cashRow.cash) rows.push(["Cash", fmtMoney(cashRow.cash), "actual"]);
+                return rows;
+              })()
+            ])
       ])}
       ${topTeam ? "" : cashWeekEstimatesTrackHtml(m, gaugeGoal)}
       ${hit ? '<span class="kpi-target-hit">Target reached</span>' : ""}
@@ -10334,8 +10779,7 @@
         ["Pace", paceCell],
         ["Total", actualGoalCell(String(total), String(target))],
         ...[
-          autoCategoryEstCollectedTrackRow(g, "dui", "DUI/DWAI", "DUI est"),
-          autoCategoryEstCollectedTrackRow(g, "traffic", "Traffic", "Traffic est")
+          autoCategoryEstCollectedTrackRow(g, "dui", "DUI/DWAI", "DUI est")
         ].filter(Boolean)
       ])}
       ${kpiTeamGoalTileFoot(autoFreshMark, kpiHelpBtn("#03"))}
@@ -11573,11 +12017,6 @@
     </section>`;
   }
 
-  function dataTabTopTeamGoalsSectionHtml() {
-    const top = topTeamGoalsSectionHtml(1);
-    return top.html || "";
-  }
-
   function dataSectionRevenuePlanningHtml() {
     const body = rewardRevenueTargetBySeatTableHtml();
     if (!body) return "";
@@ -11592,7 +12031,7 @@
     const cards = mdCards && mdCards.length ? mdCards.join("") : "";
     return `<section class="kpi-section kpi-section-static kpi-section-work-goals kpi-section-data-comp" data-feedback-id="section-goals-comp" data-feedback-label="Goals and Compensation">
       ${kpiSectionStaticHead("Goals and Compensation", "Collection tiers and sales commission")}
-      <div class="kpi-section-body">
+      <div class="kpi-section-body kpi-goals-collections-body">
         ${goalsCollectionTiersCardHtml()}
         ${rewardScaleHtml()}
         ${cards ? `<div class="kpi-work-goals-list">${cards}</div>` : ""}
@@ -12812,31 +13251,31 @@
     const shells = tileShells.filter(Boolean);
     if (!shells.length) return "";
     const span = shells.length;
-    return `<div class="kpi-top-team-goals-group" style="grid-column: span ${span}; --kpi-top-team-cols: ${span}" data-feedback-id="section-top-team-goals" data-feedback-label="Team Bonus Goals">
-      <p class="kpi-top-team-goals-title">Team Bonus Goals</p>
+    return `<div class="kpi-top-team-goals-group" style="grid-column: span ${span}; --kpi-top-team-cols: ${span}" data-feedback-id="section-top-team-goals" data-feedback-label="Key Metrics And Targets">
+      <p class="kpi-top-team-goals-title">Key Metrics &amp; Targets</p>
       ${shells.join("")}
     </div>`;
   }
 
-  function topTeamGoalsSectionHtml(tileNumStart) {
+  function topTeamGoalsSectionHtml(tileNumStart, opts) {
     let tileNum = Number(tileNumStart);
     if (!Number.isFinite(tileNum) || tileNum < 1) tileNum = 1;
-    const isDec = periodToChannelMonth(DATA.period) === "Dec";
-    const teamTiles = [];
-    if (isDec) {
-      teamTiles.push(kpiGoalsTileShell(cashCollectedPaceCardHtml("top-team"), tileNum++));
-      teamTiles.push(kpiGoalsTileShell(collectionsRateGoalCardHtml(), tileNum++));
-      teamTiles.push(kpiGoalsTileShell(teamDuiGoalCardHtml(), tileNum++));
-    }
-    teamTiles.push(kpiGoalsTileShell(answerRateGoalCardHtml("top-team"), tileNum++));
+    const teamTiles = [
+      kpiGoalsTileShell(cashCollectedPaceCardHtml("top-team"), tileNum++),
+      kpiGoalsTileShell(collectionsRateGoalCardHtml(), tileNum++),
+      kpiGoalsTileShell(teamDuiGoalCardHtml(), tileNum++),
+      kpiGoalsTileShell(answerRateGoalCardHtml("top-team"), tileNum++)
+    ].filter(Boolean);
     const topTeamGoalsGroup = kpiTopTeamGoalsGroupHtml(...teamTiles);
     if (!topTeamGoalsGroup) return { html: "", nextTileNum: tileNum };
-    const gridClass = isDec ? "kpi-tiles-4" : "kpi-tiles-3";
+    const gridClass = "kpi-tiles-4";
+    const trustMix = opts && opts.trustMixTable ? goalsTrustCreditsMixCardHtml() : "";
     return {
-      html: `<section class="kpi-section kpi-section-static kpi-section-top-team-goals" data-feedback-id="section-top-team-goals" data-feedback-label="Team Bonus Goals">
+      html: `<section class="kpi-section kpi-section-static kpi-section-top-team-goals" data-feedback-id="section-top-team-goals" data-feedback-label="Key Metrics And Targets">
         <div class="kpi-section-body kpi-section-body-flush-top">
           <div class="kpi-goals-layout">
             <div class="kpi-goals-grid kpi-stat-grid ${gridClass}">${topTeamGoalsGroup}</div>
+            ${trustMix ? `<div class="kpi-top-team-trust-mix-wrap">${trustMix}</div>` : ""}
           </div>
         </div>
       </section>`,
@@ -14568,6 +15007,59 @@
     </article>`;
   }
 
+  function goalsTrustCreditsMixCardHtml() {
+    const list = DATA.cashCollected2026Ytd || [];
+    if (!list.length) return "";
+    const totals = DATA.cashCollectedTotals || {};
+    const asOfLabel = formatPulledMd(totals.asOf) || "";
+    const bodyHtml = list.map(r => {
+      const monthKey = String(r.month || "").replace(/\*$/, "");
+      const credit = Number(r.credit) || 0;
+      const split = cashMonthRevenueSplit(monthKey);
+      const collAmt = split ? fmtMoney(split.collections) : "—";
+      const collPct = split ? `${split.collectionsPct}%` : "—";
+      const newAmt = split ? fmtMoney(split.newClients) : "—";
+      const newPct = split ? `${split.newPct}%` : "—";
+      return `<tr><td>${escapeHtml(r.month)}</td><td class="kpi-num">${escapeHtml(fmtMoney(credit))}</td><td class="kpi-num">${escapeHtml(collAmt)}</td><td class="kpi-num">${escapeHtml(collPct)}</td><td class="kpi-num">${escapeHtml(newAmt)}</td><td class="kpi-num">${escapeHtml(newPct)}</td></tr>`;
+    }).join("");
+    const totCredit = list.reduce((s, r) => s + (Number(r.credit) || 0), 0);
+    const splitRows = list.filter(r => cashMonthRevenueSplit(String(r.month || "").replace(/\*$/, "")));
+    let splitNote = "";
+    if (splitRows.length) {
+      const latest = splitRows[splitRows.length - 1];
+      const splitAsOf = latest.revenueSplitAsOf ? formatPulledMd(latest.revenueSplitAsOf) : asOfLabel;
+      splitNote = latest.revenueSplitNote
+        ? String(latest.revenueSplitNote)
+        : "Collections on prior signings and new deposits share the same month Trust Credits total.";
+      if (splitAsOf) splitNote = `${splitNote} As of ${splitAsOf}.`;
+    }
+    const noteHtml = splitNote
+      ? `<p class="data-inline-note kpi-trust-credits-mix-note">${escapeHtml(splitNote)}</p>`
+      : `<p class="data-inline-note kpi-trust-credits-mix-note">Collections % and new deposit % are shares of that month Trust Credits total. Split fills in when ledger month tags are on file.</p>`;
+    const totalRow = `<tr class="kpi-table-total"><td>${escapeHtml(totals.partialMonthKey ? "2026 YTD" : "Total")}</td><td class="kpi-num">${escapeHtml(fmtMoney(totCredit))}</td><td class="kpi-num">—</td><td class="kpi-num">—</td><td class="kpi-num">—</td><td class="kpi-num">—</td></tr>`;
+    return `<article class="kpi-chart-card kpi-trust-credits-mix-card" data-feedback-id="goals-trust-credits-mix" data-feedback-label="Trust Credits Mix By Month">
+      <div class="kpi-chart-head">
+        <span class="kpi-chart-title">Trust Credits Mix By Month</span>
+      </div>
+      <div class="kpi-chart-detail">
+        <table class="kpi-table kpi-chart-table kpi-trust-credits-mix-table">
+          <thead>
+            <tr>
+              <th scope="col">Month</th>
+              <th scope="col" class="kpi-num">Trust Credits</th>
+              <th scope="col" class="kpi-num">Collections</th>
+              <th scope="col" class="kpi-num">% Of Month</th>
+              <th scope="col" class="kpi-num">New Deposits</th>
+              <th scope="col" class="kpi-num">% Of Month</th>
+            </tr>
+          </thead>
+          <tbody>${bodyHtml}${totalRow}</tbody>
+        </table>
+        ${noteHtml}
+      </div>
+    </article>`;
+  }
+
   function goalsCollectionsCardHtml() {
     const pack = DATA.practiceBucketBreakdown;
     const rows = pack && Array.isArray(pack.rows) ? pack.rows : [];
@@ -15824,7 +16316,6 @@
     if (!(opts && opts.force) && el.dataset.rendered === RENDER_VER) return;
     const practiceFeesAsOf = (DATA.practiceBucketBreakdown && DATA.practiceBucketBreakdown.asOf) || "2026-11-23";
     el.innerHTML = `
-      ${dataTabTopTeamGoalsSectionHtml()}
       ${flatFeeByAttorneySectionHtml()}
       ${dataSectionGoalsCompensationHtml()}
       ${financialBreakdownTilesHtml()}
