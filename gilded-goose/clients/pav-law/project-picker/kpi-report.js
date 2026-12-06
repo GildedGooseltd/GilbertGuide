@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261205-kpi-grid-fix";
+  const RENDER_VER = "20261205-pa-collections-pct-note";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -10279,22 +10279,20 @@
           { label: "New", value: split.newClients, pct: split.newPct }
         ]
       : [{ label: "Trust Credits", value: credit, pct: 100 }];
-    const w = 220;
-    const h = 168;
-    const titleBand = 26;
-    const cx = 110;
-    const cy = 96;
-    const r = 48;
+    const w = 240;
+    const h = 148;
+    const titleBand = 22;
+    const cx = 120;
+    const cy = 88;
+    const r = 56;
     let angle = -Math.PI / 2;
     const arcs = [];
-    const sliceMeta = [];
     slices.forEach(col => {
       const amt = Number(col.value) || 0;
       const pct = Number(col.pct) || 0;
       if (!(pct > 0) && !(amt > 0)) return;
       const startA = angle;
       const slice = (pct / 100) * Math.PI * 2;
-      const midA = startA + slice / 2;
       const x1 = cx + r * Math.cos(startA);
       const y1 = cy + r * Math.sin(startA);
       angle += slice;
@@ -10306,33 +10304,18 @@
       arcs.push(
         `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${fill}"><title>${escapeHtml(tip)}</title></path>`
       );
-      sliceMeta.push({
-        pct,
-        midA,
-        lines: [`${pct}%`, fmtMoney(amt)],
-        className: "kpi-revenue-mix-pie",
-        insideStyle: "fill:#ffffff;font-weight:800"
-      });
-    });
-    const placed = placePieSliceLabels(sliceMeta, {
-      cx,
-      cy,
-      r,
-      innerR: 0,
-      insideMinPct: 22,
-      allowLegendOnly: true,
-      bounds: { x0: 8, y0: titleBand + 2, x1: w - 8, y1: h - 6 }
     });
     const legend = slices.map(col => {
       const fill = REVENUE_COLLECTED_MIX_COLORS[col.label] || "#3a1a6e";
-      return `<span class="kpi-revenue-mix-pie-legend-item"><span class="kpi-revenue-mix-pie-swatch" style="background:${fill}" aria-hidden="true"></span>${escapeHtml(col.label)} ${Number(col.pct) || 0}% · ${escapeHtml(fmtMoney(Number(col.value) || 0))}</span>`;
+      const pct = Number(col.pct) || 0;
+      const amt = fmtMoney(Number(col.value) || 0);
+      return `<div class="kpi-revenue-mix-pie-legend-item" title="${escapeHtml(col.label)}"><span class="kpi-revenue-mix-pie-swatch" style="background:${fill}" aria-hidden="true"></span><span class="kpi-revenue-mix-pie-legend-values"><span class="kpi-revenue-mix-pie-legend-pct">${escapeHtml(String(pct))}%</span><span class="kpi-revenue-mix-pie-legend-amt">${escapeHtml(amt)}</span></span></div>`;
     }).join("");
     const splitNote = split ? "" : " Month split pending ledger tags.";
     return `<div class="kpi-revenue-mix-pie-wrap">
       <svg class="kpi-chart-svg kpi-revenue-collected-mix-chart kpi-revenue-collected-mix-pie" viewBox="0 0 ${w} ${h}" role="img" aria-label="Trust Credits ${fmtMoney(total)} collected${splitNote}">
         <text x="${w / 2}" y="14" text-anchor="middle" class="kpi-revenue-mix-total">${escapeHtml(fmtMoney(total))} collected</text>
         ${arcs.join("")}
-        ${pieSliceLabelsSvg(placed)}
       </svg>
       <div class="kpi-revenue-mix-pie-legend">${legend}</div>
     </div>`;
@@ -12085,8 +12068,6 @@
       const pctText = fmtPct(net, fee);
       const pctCell = practiceBucketFeePctCell(ratio, pctText);
       const odRate = practiceBucketOverdueRate(overdue, priced);
-      const avgCloseDays = Number(r.avgCloseDays) > 0 ? Number(r.avgCloseDays) : null;
-      const avgCloseCell = practiceBucketAvgCloseDaysCell(r);
       const priorityRank = priorityRankByArea.get(r.area);
       const priorityScore = practiceBucketPriorityScore(r, closeNorms);
       const priorityCell = practiceBucketPriorityCell(priorityRank);
@@ -12100,22 +12081,20 @@
         `data-sort-3="${payingOverdueSort}"`,
         `data-sort-4="${ratio != null ? ratio : ""}"`,
         `data-sort-5="${odRate != null ? odRate : ""}"`,
-        `data-sort-6="${avgCloseDays != null ? avgCloseDays : ""}"`,
-        `data-sort-7="${avgFeeVal}"`,
-        `data-sort-8="${estColl != null ? estColl : ""}"`,
-        `data-sort-9="${overdueAr}"`
+        `data-sort-6="${avgFeeVal}"`,
+        `data-sort-7="${estColl != null ? estColl : ""}"`,
+        `data-sort-8="${overdueAr}"`
       ].join(" ");
-      return `<tr ${sortAttrs}><td>${priorityCell}</td><td>${escapeHtml(r.area)}</td><td>${cases}</td><td>${paying} / ${overdueHtml}</td><td>${pctCell}</td><td>${odRate != null ? fmtPct(overdue, priced) : "N/A"}</td><td>${avgCloseCell}</td><td>${avgFee}</td><td class="kpi-col-est-collected">${estCollCell}</td><td>${overdueArCell}</td></tr>`;
+      return `<tr ${sortAttrs}><td>${priorityCell}</td><td>${escapeHtml(r.area)}</td><td>${cases}</td><td>${paying} / ${overdueHtml}</td><td>${pctCell}</td><td>${odRate != null ? fmtPct(overdue, priced) : "N/A"}</td><td>${avgFee}</td><td class="kpi-col-est-collected">${estCollCell}</td><td>${overdueArCell}</td></tr>`;
     }).join("");
     const totAvgFee = totPriced > 0 ? fmtMoney(Math.round(totFee / totPriced)) : "$0";
     const totPctText = fmtPct(totNet, totFee);
     const totOdRate = practiceBucketOverdueRate(totOverdue, totPriced);
     const totEstListed = estimateCollectibleFromListedFee(totFee);
     const totEstCollCell = totEstListed != null ? fmtMoney(totEstListed) : "—";
-    const totAvgCloseDays = practiceBucketWeightedAvgCloseDays(rows);
-    const totAvgCloseCell = totAvgCloseDays != null ? `${totAvgCloseDays.toLocaleString("en-US")}d` : "—";
-    const totalRow = `<tr class="kpi-table-total"><td>—</td><td>Total</td><td>${totCases}</td><td>${totPaying} / ${totOverdue}</td><td>${totPctText}</td><td>${totOdRate != null ? fmtPct(totOverdue, totPriced) : "N/A"}</td><td>${totAvgCloseCell}</td><td>${totAvgFee}</td><td class="kpi-col-est-collected">${totEstCollCell}</td><td>${fmtMoney(totOverdueAr)}</td></tr>`;
-    const noteText = `Source: case_list_report (15) and ledger_account_activity_report (29) through 11/23/2026, plus Accounts_receivable_11-19-2026. Overdue accounts = matched Invoice Status Overdue on the 672-case export. Total Overdue = overdue AR balance on those matched rows by practice bucket, pull 11/19/2026. Avg Close Days = mean Open Date to Closed Date on priced flat-fee closed cases in each Guide practice bucket. Est. Collected = listed flat fee in the bucket times ${collPctLabel}% current firm collection rate (Rolling 6 Mo realization), projected fees still to collect at that rate. Priority # ranks buckets by weighted quality: 50% % Of Fee Paid, 35% low % Overdue on priced cases, 15% faster Avg Close Days. Faster closes do not offset weak collection. % Overdue = overdue accounts ÷ priced cases. Heat on % Of Fee Paid and Total Overdue is background color only.`;
+    const totalRow = `<tr class="kpi-table-total"><td>—</td><td>Total</td><td>${totCases}</td><td>${totPaying} / ${totOverdue}</td><td>${totPctText}</td><td>${totOdRate != null ? fmtPct(totOverdue, totPriced) : "N/A"}</td><td>${totAvgFee}</td><td class="kpi-col-est-collected">${totEstCollCell}</td><td>${fmtMoney(totOverdueAr)}</td></tr>`;
+    const pctFieldsNote = `% Of Fee Paid = Trust Paid Net ÷ Listed Fee. Listed Fee is the sum of MyCase listed flat fees for cases in the bucket. Trust Paid Net is case-link trust credits plus single-case blank-link credits minus client refunds and rejected eChecks from ledger_account_activity_report (29). % Overdue = Overdue accounts ÷ Priced cases. Overdue accounts are distinct matched accounts with Invoice Status Overdue on the 672-case export. Priced cases are matters in the bucket with listed flat fee above $0. Est. Collected applies Listed Fee × ${collPctLabel}% firm collection rate (Rolling 6 Mo realization). Priority # uses the same paid and overdue inputs plus close speed, not shown as a percent column.`;
+    const sourceNote = `Source: case_list_report (15) and ledger (29) through 11/23/2026, plus Accounts_receivable_11-19-2026. Paying / Overdue counts cases with Trust Paid Net greater than $0 and overdue account count, not a percent. Total Overdue is overdue AR dollars on matched AR rows by bucket, pull 11/19/2026. Avg Fee = Listed Fee ÷ Priced cases. Heat on % Of Fee Paid and Total Overdue is background color only.`;
     const cols = [
       { label: "Priority", type: "practice-priority", initial: "none" },
       { label: "Practice Area", type: "text" },
@@ -12123,7 +12102,6 @@
       { label: "Paying / Overdue", labelHtml: `Paying /<br><span class="kpi-negative-value">Overdue</span>`, type: "num" },
       { label: "% Of Fee", labelHtml: `% Of<br>Fee Paid${feePaidPctHeatScaleHtml()}`, type: "num" },
       { label: "% Overdue", labelHtml: `%<br>Overdue`, type: "num" },
-      { label: "Avg Close Days", labelHtml: `Avg Close<br>Days`, type: "num" },
       { label: "Avg Fee", labelHtml: `Avg<br>Fee`, type: "num" },
       { label: "Est. Collected", labelHtml: `Est.<br>Collected`, type: "num" },
       { label: "Total Overdue", labelHtml: `Total<br>Overdue${practiceBucketOverdueArHeatScaleHtml()}`, type: "num" }
@@ -12139,7 +12117,8 @@
         <thead><tr>${headCells}</tr></thead>
         <tbody>${body}${totalRow}</tbody>
       </table>
-      <p class="kpi-table-note">${escapeHtml(noteText)}</p>
+      <p class="kpi-table-note kpi-table-note-pct-fields">${escapeHtml(pctFieldsNote)}</p>
+      <p class="kpi-table-note">${escapeHtml(sourceNote)}</p>
     </div>`;
     /* No card corner: Cases and Fees section already carries the one WIP mark. */
     return chartBlock({

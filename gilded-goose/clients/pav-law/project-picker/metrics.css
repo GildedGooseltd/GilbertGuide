@@ -9,8 +9,19 @@
   --gg-gold-dark: #b8860b;
   --gg-cream: #f8f5ef;
   --gg-cream-panel: #f3ede4;
-  /* LOCKED Kate 10/18/2026 · tile + chart plot wash · shield purple @ 15% · do not change */
-  --gg-chart-plot: color-mix(in srgb, #3a1a6e 10%, #fffcf7);
+  /* Tile + chart plot wash · shield purple 10% on paper, lightened 20% for data tile panels · Kate 12/05/2026 */
+  --gg-chart-plot-base: color-mix(in srgb, #3a1a6e 10%, #fffcf7);
+  --gg-chart-plot: color-mix(in srgb, var(--gg-chart-plot-base) 80%, #ffffff);
+  --kpi-tile-cyan-plot-stop-1: color-mix(in srgb, color-mix(in srgb, #e8f7ff 88%, #ffffff) 80%, #ffffff);
+  --kpi-tile-cyan-plot-stop-2: color-mix(in srgb, color-mix(in srgb, #90e0ef 72%, #caf0f8) 80%, #ffffff);
+  --kpi-tile-cyan-plot-stop-3: color-mix(in srgb, color-mix(in srgb, #48cae4 52%, #00b4d8) 80%, #ffffff);
+  --kpi-tile-cyan-plot-fill: color-mix(in srgb, color-mix(in srgb, #ade8f4 55%, #ffffff) 80%, #ffffff);
+  --kpi-tile-cyan-plot-grad: linear-gradient(
+    180deg,
+    var(--kpi-tile-cyan-plot-stop-1) 0%,
+    var(--kpi-tile-cyan-plot-stop-2) 46%,
+    var(--kpi-tile-cyan-plot-stop-3) 100%
+  );
   --gg-paper: #fffcf7;
   --gg-brown: #3d3028;
   --gg-brown-muted: #5c4f45;
@@ -1631,7 +1642,7 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   vertical-align: middle;
 }
 .kpi-reward-seats-table thead th.kpi-reward-th-result {
-  background: var(--gg-chart-plot, color-mix(in srgb, #3a1a6e 10%, #fffcf7));
+  background: var(--gg-chart-plot);
   text-align: right;
 }
 .kpi-reward-seats-table thead th.kpi-reward-th-result.kpi-reward-th-caseload {
@@ -1822,7 +1833,7 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   user-select: none;
 }
 .kpi-reward-seats-table .kpi-reward-seat-result-cell {
-  background: var(--gg-chart-plot, color-mix(in srgb, #3a1a6e 10%, #fffcf7));
+  background: var(--gg-chart-plot);
   text-align: right;
   cursor: default;
 }
@@ -2031,7 +2042,7 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   width: 100%;
   text-align: center;
 }
-/* LOCKED Kate 12/03/2026 · every KPI tile panel · --gg-chart-plot 10% shield purple on paper */
+/* Every KPI tile panel · --gg-chart-plot and top-band cyan grad, 20% lighter · Kate 12/05/2026 */
 .kpi-goals-grid .kpi-goal-visual {
   background: var(--gg-chart-plot) !important;
   background-color: var(--gg-chart-plot) !important;
@@ -2057,24 +2068,14 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   border-color: color-mix(in srgb, var(--gg-royal) 32%, var(--pav-shield-border));
 }
 .kpi-goals-grid .kpi-top-team-goals-group .kpi-goal-card .kpi-goal-visual {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, #e8f7ff 88%, #ffffff) 0%,
-    color-mix(in srgb, #90e0ef 72%, #caf0f8) 46%,
-    color-mix(in srgb, #48cae4 52%, #00b4d8) 100%
-  ) !important;
-  background-color: color-mix(in srgb, #ade8f4 55%, #ffffff) !important;
-  border-color: color-mix(in srgb, #0077b6 36%, #caf0f8);
+  background: var(--kpi-tile-cyan-plot-grad) !important;
+  background-color: var(--kpi-tile-cyan-plot-fill) !important;
+  border-color: color-mix(in srgb, #0077b6 28%, #caf0f8);
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-goal .kpi-goal-visual .kpi-metric-with-delta {
   width: 100%;
   border-radius: 8px;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, #e8f7ff 88%, #ffffff) 0%,
-    color-mix(in srgb, #90e0ef 72%, #caf0f8) 46%,
-    color-mix(in srgb, #48cae4 52%, #00b4d8) 100%
-  );
+  background: var(--kpi-tile-cyan-plot-grad);
 }
 /* Team Goal plot · solid text · no brown/purple split or celebrate green */
 .kpi-top-team-goals-group .kpi-goal-card .kpi-goal-visual {
@@ -2098,54 +2099,12 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 .kpi-top-team-goals-group .kpi-goal-card .kpi-goal-visual .kpi-target-bar-cat {
   fill: var(--gg-royal-deep, #2d1454);
 }
+/* Key Metrics top-band goal cards · solid navy · Kate 12/05/2026 */
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile {
   padding: 0.85rem 1.15rem 0.65rem;
-  border-color: rgba(144, 224, 239, 0.44);
-  background: linear-gradient(
-    185deg,
-    rgba(0, 14, 32, 0.85) 0%,
-    rgba(1, 40, 82, 0.81) 20%,
-    rgba(2, 62, 138, 0.35) 42%,
-    rgba(202, 240, 248, 0.94) 58%,
-    rgba(255, 255, 255, 0.97) 100%
-  );
-  box-shadow:
-    0 2px 14px rgba(0, 8, 20, 0.3),
-    inset 0 1px 0 rgba(173, 232, 244, 0.16);
-}
-/* Answer Rate · Kate 12/05/2026 · reverse tile wash, light top → dark bottom, even stops */
-.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile {
-  background: linear-gradient(
-    185deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(232, 247, 255, 0.96) 18%,
-    rgba(202, 240, 248, 0.9) 36%,
-    rgba(144, 224, 239, 0.55) 54%,
-    rgba(2, 62, 138, 0.42) 72%,
-    rgba(1, 40, 82, 0.78) 88%,
-    rgba(0, 14, 32, 0.9) 100%
-  );
-}
-.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile > .kpi-team-goal-tile-foot {
-  border-top-color: rgba(173, 232, 244, 0.28);
-}
-.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-tile-num,
-.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-help,
-.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-tile-asof {
-  color: rgba(232, 247, 255, 0.92);
-}
-.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-help:hover {
-  color: #ffffff;
-}
-.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile .kpi-goal-track {
-  border-top-color: rgba(173, 232, 244, 0.28);
-}
-.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile .kpi-goal-track th,
-.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile .kpi-goal-track td,
-.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile .kpi-goal-track td.kpi-track-actual,
-.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile .kpi-goal-track td.kpi-track-goal {
-  color: rgba(232, 247, 255, 0.94);
-  border-bottom-color: rgba(173, 232, 244, 0.18);
+  border-color: var(--pav-shield-border);
+  background: var(--pav-shield-navy);
+  box-shadow: 0 2px 14px rgba(0, 8, 20, 0.3);
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile > .kpi-team-goal-tile-foot {
   display: flex;
@@ -2157,7 +2116,7 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   box-sizing: border-box;
   margin-top: auto;
   padding: 0.5rem 0.05rem 0.1rem;
-  border-top: 1px solid rgba(1, 40, 82, 0.16);
+  border-top: 1px solid rgba(173, 232, 244, 0.28);
   flex: 0 0 auto;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-tile-foot-start {
@@ -2171,17 +2130,17 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   top: auto;
   left: auto;
   font-size: 0.62rem;
-  color: #5c4f45;
+  color: rgba(232, 247, 255, 0.92);
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-help {
   position: static;
   top: auto;
   right: auto;
   font-size: 0.72rem;
-  color: #6b5d50;
+  color: rgba(232, 247, 255, 0.92);
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-help:hover {
-  color: var(--gg-royal-deep, #2d1454);
+  color: #ffffff;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-aug-updated-mark,
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-outdated-mark {
@@ -2193,7 +2152,17 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-tile-asof {
   font-size: 0.58rem;
-  color: #6b5d50;
+  color: rgba(232, 247, 255, 0.92);
+}
+.kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track {
+  border-top-color: rgba(173, 232, 244, 0.28);
+}
+.kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track th,
+.kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track td,
+.kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track td.kpi-track-actual,
+.kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track td.kpi-track-goal {
+  color: rgba(232, 247, 255, 0.94);
+  border-bottom-color: rgba(173, 232, 244, 0.18);
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile > .kpi-team-goal-card-head {
   display: block;
@@ -2268,11 +2237,11 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   font-weight: 700;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-revenue-collected-mix > .kpi-goal-visual {
-  height: 9.25rem;
-  min-height: 9.25rem;
-  max-height: 9.25rem;
-  flex: 0 0 9.25rem;
-  padding: 0.28rem 0.35rem 0.4rem;
+  height: 10.35rem;
+  min-height: 10.35rem;
+  max-height: 10.35rem;
+  flex: 0 0 10.35rem;
+  padding: 0.28rem 0.35rem 0.35rem;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-metric-with-delta {
   display: flex;
@@ -2292,8 +2261,11 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   height: 100%;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-revenue-collected-mix-chart {
-  max-height: 6.85rem;
-  width: auto;
+  display: block;
+  width: 100%;
+  max-width: 10.5rem;
+  height: auto;
+  max-height: 7.35rem;
   flex: 1 1 auto;
   min-height: 0;
 }
@@ -2305,19 +2277,35 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 }
 .kpi-revenue-mix-pie-legend {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.2rem 0.55rem;
-  font-size: 0.68rem;
-  font-weight: 700;
-  line-height: 1.15;
+  align-items: flex-start;
+  gap: 0.35rem 0.85rem;
+  width: 100%;
+  font-weight: 800;
+  line-height: 1.1;
   color: var(--gg-royal-deep, #2d1454);
 }
 .kpi-revenue-mix-pie-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  white-space: nowrap;
+  gap: 0.32rem;
+}
+.kpi-revenue-mix-pie-legend-values {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.02rem;
+}
+.kpi-revenue-mix-pie-legend-pct {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-revenue-mix-pie-legend-amt {
+  font-size: 0.64rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .kpi-revenue-mix-pie-swatch {
   width: 0.55rem;
