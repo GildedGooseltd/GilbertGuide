@@ -594,8 +594,54 @@ body.feedback-mode-on .feedback-target:hover {
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
   filter: drop-shadow(0 0 4px rgba(0, 245, 255, 0.75)) drop-shadow(0 1px 0 rgba(157, 0, 88, 0.35));
 }
-.kpi-top-team-goals-group > .kpi-tile-with-projects {
+.kpi-top-team-goals-group > .kpi-tile-with-projects,
+.kpi-top-team-goals-cards > .kpi-tile-with-projects {
   min-width: 0;
+}
+.kpi-top-team-goals-cards {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(var(--kpi-top-team-cols, 4), minmax(0, 1fr));
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+  align-items: stretch;
+  min-width: 0;
+}
+.kpi-top-team-drivers-band {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  margin-top: 0.12rem;
+  min-width: 0;
+}
+.kpi-top-team-drivers-title {
+  margin: 0.28rem auto 0.22rem;
+  padding: 0;
+  text-align: center;
+  line-height: 1.15;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #9d0058;
+}
+.kpi-top-team-drivers-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--kpi-top-team-cols, 4), minmax(0, 1fr));
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+  align-items: stretch;
+  min-width: 0;
+}
+.kpi-top-team-drivers-cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.kpi-top-team-drivers-cell > .kpi-team-goal-drivers {
+  flex: 1 1 auto;
 }
 /* 4-up in a narrow pane: trim side gutters only. Chrome stays in the top band. */
 @media (max-width: 1000px) {
@@ -2035,8 +2081,11 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   fill: var(--gg-royal-deep, #2d1454);
 }
 /* Key Metrics top-band goal cards · shield mist wash · Kate 12/05/2026 */
+.kpi-top-team-goals-group {
+  --kpi-team-goal-visual-h: 9.25rem;
+}
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile {
-  padding: 0.85rem 1.15rem 0.65rem;
+  padding: 0.65rem 0.9rem 0.5rem;
   border: 1px solid var(--kpi-team-goal-card-border);
   background: var(--kpi-team-goal-card-bg);
   box-shadow: var(--kpi-team-goal-card-shadow);
@@ -2091,6 +2140,12 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track {
   border-top-color: color-mix(in srgb, var(--pav-shield-blue) 18%, var(--gg-royal-border));
+  margin-top: 0.3rem;
+  padding-top: 0.22rem;
+}
+.kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track tr {
+  min-height: 1.4rem;
+  padding: 0.05rem 0;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track th {
   color: var(--gg-royal);
@@ -2148,15 +2203,21 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   box-shadow: none;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile > .kpi-goal-visual {
-  padding: 0.4rem 0.4rem 0.45rem;
-  justify-content: center;
+  height: var(--kpi-team-goal-visual-h);
+  min-height: var(--kpi-team-goal-visual-h);
+  max-height: var(--kpi-team-goal-visual-h);
+  flex: 0 0 var(--kpi-team-goal-visual-h);
+  padding: 0.28rem 0.35rem 0.3rem;
+  justify-content: flex-start;
+  gap: 0.12rem;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-visual .kpi-stat-label {
   display: none !important;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-visual .kpi-gauge-svg {
-  max-width: 160px;
+  max-width: 9.5rem;
   width: 100%;
+  max-height: calc(var(--kpi-team-goal-visual-h) - 0.35rem);
   margin: 0 auto;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-half-moon-gauge .kpi-gauge-tick,
@@ -2171,7 +2232,7 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-target-bar .kpi-target-bar-chart-goal {
   width: 100%;
   max-width: none;
-  max-height: calc(var(--kpi-goal-visual-h) - 1.65rem);
+  max-height: calc(var(--kpi-team-goal-visual-h) - 1.35rem);
   margin: 0 auto;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-target-bar .kpi-target-bar-val {
@@ -2207,7 +2268,7 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   width: 100%;
   max-width: 13.65rem;
   height: auto;
-  max-height: calc(var(--kpi-goal-visual-h) - 2.45rem);
+  max-height: calc(var(--kpi-team-goal-visual-h) - 1.85rem);
   flex: 1 1 auto;
   min-height: 0;
 }
@@ -2274,7 +2335,7 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   width: 100%;
   max-width: 6.35rem;
   height: auto;
-  max-height: calc(var(--kpi-goal-visual-h) - 0.25rem);
+  max-height: calc(var(--kpi-team-goal-visual-h) - 0.2rem);
   margin: 0 auto;
 }
 .kpi-auto-thermostat-chart .kpi-auto-thermo-shell {
@@ -2344,9 +2405,79 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   font-size: var(--font-min-rem, 0.875rem);
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-metric-with-delta {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: 0;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.08rem;
+  padding: 0;
+  width: 100%;
+}
+.kpi-goals-grid .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile > .kpi-goal-visual > .kpi-metric-with-delta {
+  flex: 0 1 auto;
+  justify-content: flex-start;
+  gap: 0.08rem;
+}
+.kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-visual .kpi-half-moon-gauge {
+  display: block;
+  margin: -0.15rem auto -0.5rem;
+  max-height: 5.35rem;
+}
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile > .kpi-goal-visual {
   justify-content: center;
+  align-items: center;
+  padding: 0.2rem 0.25rem 0.25rem;
+}
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile > .kpi-goal-visual > .kpi-metric-with-delta {
+  flex: 1 1 auto;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+}
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile .kpi-gauge-svg {
+  max-width: 10.75rem;
+  width: 100%;
+  max-height: calc(var(--kpi-team-goal-visual-h) - 0.15rem);
+  margin: 0 auto;
+}
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-answer-rate.kpi-team-goal-tile .kpi-goal-visual .kpi-half-moon-gauge {
+  margin: 0 auto;
+  max-height: calc(var(--kpi-team-goal-visual-h) - 0.2rem);
+  width: 100%;
+}
+.kpi-team-goal-drivers {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
+  padding: 0.42rem 0.5rem 0.45rem;
+  border: 1.5px solid var(--kpi-period-pill-active, #ff1493);
+  border-radius: 8px;
+  background: color-mix(in srgb, white 20%, color-mix(in srgb, var(--kpi-period-pill-active, #ff1493) 5%, var(--gg-paper)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kpi-period-pill-active, #ff1493) 20%, transparent);
+  box-sizing: border-box;
+  text-align: left;
+}
+.kpi-top-team-goals-has-drivers .kpi-top-team-drivers-band .kpi-team-goal-drivers .kpi-goal-track th {
+  color: var(--data-ink, #201813);
+}
+.kpi-top-team-goals-group .kpi-team-goal-drivers .kpi-goal-track {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 0.66rem;
+}
+.kpi-top-team-goals-group .kpi-team-goal-drivers .kpi-goal-track tr {
+  min-height: 1.22rem;
+  padding: 0.02rem 0;
+}
+.kpi-top-team-goals-group .kpi-team-goal-drivers .kpi-goal-track th {
+  color: var(--data-ink, #201813);
+  font-weight: 700;
+}
+.kpi-top-team-goals-group .kpi-team-goal-drivers .kpi-goal-track td {
+  color: var(--gg-brown);
+  text-align: right;
 }
 .kpi-yelp-single {
   display: flex;
@@ -2716,6 +2847,29 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   max-width: 62%;
   line-height: 1.2;
 }
+.kpi-section-digital-goals .kpi-goal-card.kpi-stat-word-metric {
+  align-items: stretch;
+  text-align: left;
+}
+.kpi-section-digital-goals .kpi-goal-card.kpi-stat-word-metric .kpi-digital-goal-head {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4rem 0.45rem 0.2rem;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  text-align: left;
+}
+.kpi-section-digital-goals .kpi-goal-card.kpi-stat-word-metric > .kpi-goal-track {
+  width: 100%;
+  margin: 0;
+  padding: 0 0.45rem 0.35rem;
+  box-sizing: border-box;
+}
+.kpi-section-digital-goals .kpi-goal-card.kpi-stat-word-metric > .kpi-goal-track tr:first-child th,
+.kpi-section-digital-goals .kpi-goal-card.kpi-stat-word-metric > .kpi-goal-track tr:first-child td {
+  font-size: 0.78rem;
+}
 /* Weekday / weekend missed-rate split on the Missed Opportunity text tile. */
 .kpi-missed-split { margin-top: 0.4rem; }
 .kpi-missed-split caption {
@@ -2781,17 +2935,43 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   color: var(--gg-royal-deep, #2d1454);
   white-space: nowrap;
 }
-.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-detail {
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-detail,
+.kpi-chart-card[data-kpi-focus="practice-area-pay-timing"] .kpi-practice-pay-timing-detail {
+  width: max-content;
   max-width: 100%;
   min-width: 0;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
 }
+.kpi-practice-table-foot,
+.kpi-practice-pay-timing-footnote {
+  margin: 0.55rem 0 0;
+  padding: 0.45rem 0.1rem 0;
+  border-top: 1px solid rgba(45, 20, 84, 0.12);
+  clear: both;
+  max-width: 44rem;
+  line-height: 1.45;
+}
+#kpi-report-kpis .kpi-practice-bucket-stack > .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] {
+  padding: 0.42rem 0.28rem 0.55rem;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] > .kpi-practice-bucket-detail.kpi-chart-detail {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table {
-  table-layout: fixed;
-  width: 100%;
+  table-layout: auto;
+  width: auto;
+  max-width: 100%;
   min-width: 0;
   font-size: 0.7rem;
+}
+.kpi-chart-card[data-kpi-focus="practice-area-pay-timing"] .ls-practice-pay-table {
+  table-layout: auto;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th,
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td {
@@ -2815,14 +2995,29 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(2),
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td:nth-child(2) {
-  padding-left: 0.1rem;
-  padding-right: 0.28rem;
+  width: 4rem;
+  max-width: 4rem;
+  padding-left: 0.08rem;
+  padding-right: 0.14rem;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(2) .kpi-sort-label {
+  max-width: 3.35rem;
+  line-height: 1.08;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table col.kpi-pb-col-priority {
+  width: 2.2rem;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table col.kpi-pb-col-area {
+  width: 6.25rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-priority {
-  width: 3.1rem;
+  width: 2.2rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-area {
-  width: 6.75rem;
+  width: 6.25rem;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td.kpi-col-practice-area {
+  white-space: nowrap;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-cases {
   width: 5%;
@@ -2833,9 +3028,11 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-pct-od {
   width: 7%;
 }
-.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-avg-fee,
-.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-est {
-  width: 11%;
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-avg-fee {
+  width: 6.5%;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-avg-coll {
+  width: 8.5%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-overdue {
   width: 12%;
@@ -2846,9 +3043,24 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td:nth-child(n + 3) {
   font-variant-numeric: tabular-nums lining-nums;
 }
-.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-col-est-collected,
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-col-avg-fee-collected,
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td:last-child {
   white-space: nowrap;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(7) .kpi-sort-btn {
+  justify-content: flex-start;
+  text-align: left;
+  padding-left: 0.1rem;
+  padding-right: 0.12rem;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(7) .kpi-sort-label {
+  max-width: 3.1rem;
+  line-height: 1.08;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td.kpi-col-avg-fee-collected {
+  text-align: left;
+  padding-left: 0.14rem;
+  padding-right: 0.1rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-sort-label {
   font-size: 0.64rem;
@@ -4161,6 +4373,17 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
   line-height: 1.2;
   vertical-align: bottom;
   font-size: 0.66rem;
+}
+.kpi-chart-table-stacked th.kpi-th-flagged .kpi-th-flag-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.12rem;
+  min-height: 100%;
+}
+.kpi-chart-table-stacked th.kpi-th-flagged .kpi-flag-mark {
+  margin-bottom: 0.05rem;
 }
 .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked th:nth-child(1),
 .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-table-stacked td:nth-child(1) {
