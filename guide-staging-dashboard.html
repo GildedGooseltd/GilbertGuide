@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pav Law — Guide staging</title>
+  <link rel="stylesheet" href="metrics.css?v=20261203-hubble-team-goal">
+  <style>
+    body.staging-page {
+      margin: 0;
+      background: var(--gg-cream, #f8f5ef);
+      color: var(--gg-brown, #3d3028);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .staging-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border, #e0d8cc);
+      background: var(--gg-paper, #fffcf7);
+    }
+    .staging-back {
+      font-size: 0.85rem;
+      color: var(--gg-royal, #3a1a6e);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .staging-back:hover { text-decoration: underline; }
+    .staging-header-sub {
+      margin: 0.35rem 0 0;
+      font-size: 0.88rem;
+      color: var(--secondary, #6b5f54);
+      max-width: 42rem;
+    }
+    .staging-main {
+      padding: 1rem 1.25rem 2rem;
+      max-width: 56rem;
+      margin: 0 auto;
+    }
+    .kpi-staging-intro {
+      margin-bottom: 1.25rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border, #e0d8cc);
+      border-radius: 8px;
+      background: var(--gg-paper, #fffcf7);
+    }
+    .kpi-staging-title {
+      margin: 0 0 0.35rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gg-royal, #3a1a6e);
+    }
+    .kpi-staging-lead {
+      margin: 0 0 0.75rem;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--secondary, #6b5f54);
+    }
+    .kpi-staging-registry {
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body class="staging-page">
+  <header class="staging-header">
+    <a class="staging-back" href="index.html">← Back to Gilbert Guide</a>
+    <p class="staging-header-sub">Holding area for Data and KPI tables and charts before they ship on the live dashboard. Registry and restore steps: <a href="DASHBOARD-STAGING.md">DASHBOARD-STAGING.md</a>.</p>
+  </header>
+
+  <main class="staging-main">
+    <div class="data-report-root kpi-report-root" id="kpi-report-staging" aria-label="Guide staging blocks"></div>
+  </main>
+
+  <script src="pages-config.js?v=20260717-qb-deposit"></script>
+  <script src="config.js" onerror="/* local override optional */"></script>
+  <script src="projects-data.js?v=20261203-yelp-card-metrics"></script>
+  <script src="dui-goal-data.js?v=20261207-auto-60"></script>
+  <script src="goals-data.js?v=20261203-proposed-goals"></script>
+  <script src="kpi-report.js?v=20261207-dec-dl"></script>
+  <script>window.KPI_REPORT.renderStaging(document.getElementById("kpi-report-staging"));</script>
+</body>
+</html>

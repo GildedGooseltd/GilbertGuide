@@ -7,6 +7,39 @@ import path from "path";
 const DL = path.join(process.env.HOME || "", "Downloads");
 const PAV = path.join(process.env.HOME || "", "Documents/Pav Law/HubSpot Data Upload");
 
+function newestDownload(regex) {
+  if (!fs.existsSync(DL)) return null;
+  const hits = fs
+    .readdirSync(DL)
+    .filter(name => regex.test(name))
+    .map(name => {
+      const fp = path.join(DL, name);
+      return { name, fp, mtime: fs.statSync(fp).mtimeMs };
+    })
+    .sort((a, b) => b.mtime - a.mtime);
+  return hits[0] || null;
+}
+
+function parseAsOfFromStem(name, prefix) {
+  const m = String(name || "").match(new RegExp(`^${prefix}_(\\d{2})-(\\d{2})-(\\d{4})`));
+  if (!m) return null;
+  return `${m[3]}-${m[1]}-${m[2]}`;
+}
+
+function listCallDetailFiles() {
+  if (!fs.existsSync(DL)) return [];
+  return fs
+    .readdirSync(DL)
+    .map(name => {
+      const m = name.match(/^Call details \((\d+)\)\.csv$/);
+      if (!m) return null;
+      const fp = path.join(DL, name);
+      return { name, fp, n: Number(m[1]), mtime: fs.statSync(fp).mtimeMs };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.n - b.n);
+}
+
 function parseCsv(text) {
   const rows = [];
   let i = 0;
@@ -203,8 +236,20 @@ function aggSlice(clients) {
   };
 }
 
+const contactHit = newestDownload(/^Contact_\d{2}-\d{2}-\d{4}.*\.csv$/i);
+const caseBalHit = newestDownload(/^Case_balance_summary_\d{2}-\d{2}-\d{4}.*\.csv$/i);
+const leadsHit = newestDownload(/^Leads_referral_\d{2}-\d{2}-\d{4}.*\.csv$/i);
+if (!contactHit || !caseBalHit || !leadsHit) {
+  console.error("Missing Contact, Case_balance_summary, or Leads_referral in Downloads");
+  process.exit(1);
+}
+const pullAsOf =
+  parseAsOfFromStem(contactHit.name, "Contact") ||
+  parseAsOfFromStem(leadsHit.name, "Leads_referral") ||
+  "unknown";
+
 // Contacts
-const cRows = readRows(path.join(DL, "Contact_12-03-2026.csv"));
+const cRows = readRows(contactHit.fp);
 const cHdr = cRows[0];
 const contacts = [];
 const phoneToContactIds = new Map();
@@ -276,7 +321,7 @@ function markEmails(emails, flag) {
 }
 
 // Fees
-const balRows = readRows(path.join(DL, "Case_balance_summary_12-03-2026.csv"));
+const balRows = readRows(caseBalHit.fp);
 const bHdr = balRows[0];
 const biName = hidx(bHdr, ["Billing Contact"]);
 const biTotal = hidx(bHdr, ["Total"]);
@@ -305,7 +350,7 @@ for (const c of contacts) {
 }
 
 // Leads
-const lRows = readRows(path.join(DL, "Leads_referral_12-03-2026.csv"));
+const lRows = readRows(leadsHit.fp);
 const lHdr = lRows[0];
 const liPh = hidx(lHdr, ["Phone number"]);
 const liRef = hidx(lHdr, ["Referral source"]);
@@ -345,11 +390,10 @@ for (let r = 1; r < ppcRows.length; r++) {
 markPhones(ppcPackPhones, "ppcPack");
 markEmails(ppcEmails, "ppcPack");
 
-// Call details 35-38
+// Call details · all numbered exports on disk
 const callPhones = new Set();
-for (const n of ["35", "36", "37", "38"]) {
-  const fp = path.join(DL, `Call details (${n}).csv`);
-  if (!fs.existsSync(fp)) continue;
+const callDetailFiles = listCallDetailFiles().filter(f => f.n >= 35);
+for (const { fp } of callDetailFiles) {
   const rows = readRows(fp);
   let hdrIdx = rows.findIndex(r =>
     r.some(c => String(c).trim() === "Campaign")
@@ -430,8 +474,27 @@ function pathSlice(pred) {
   return aggSlice([...byId.values()].filter(pred));
 }
 
+let active2026TrustClients = 0;
+let active2026TrustSum = 0;
+for (const c of contacts) {
+  if (c.ytd2026) {
+    active2026TrustClients += 1;
+    active2026TrustSum += c.trust;
+  }
+}
+
 const out = {
-  asOf: "2026-12-03",
+  asOf: pullAsOf,
+  pullMeta: {
+    contact: contactHit.name,
+    caseBalance: caseBalHit.name,
+    leadsReferral: leadsHit.name,
+    callDetails: callDetailFiles.map(f => f.name)
+  },
+  active2026Trust: {
+    clients: active2026TrustClients,
+    trustSum: Math.round(active2026TrustSum)
+  },
   displayName: "Search",
   searchPpc: aggSlice(searchClients),
   searchPpcPaidCaptureOnly: aggSlice(searchClients),
