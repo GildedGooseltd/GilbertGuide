@@ -2272,45 +2272,72 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-auto-thermostat .kpi-auto-thermostat-chart {
   display: block;
   width: 100%;
-  max-width: 5.75rem;
+  max-width: 6.35rem;
   height: auto;
-  max-height: calc(var(--kpi-goal-visual-h) - 1.5rem);
+  max-height: calc(var(--kpi-goal-visual-h) - 0.25rem);
   margin: 0 auto;
 }
 .kpi-auto-thermostat-chart .kpi-auto-thermo-shell {
-  fill: var(--gg-paper, #fffcf7);
-  stroke: color-mix(in srgb, var(--pav-shield-blue) 42%, var(--gg-royal-border));
-  stroke-width: 2.5;
+  fill: #ffffff;
+  stroke: #9e9e9e;
+  stroke-width: 2.75;
+}
+.kpi-auto-thermostat-chart .kpi-auto-thermo-shine {
+  fill: #ffffff;
+  pointer-events: none;
 }
 .kpi-auto-thermostat-chart .kpi-auto-thermo-fill {
   stroke: none;
 }
-.kpi-auto-thermostat-chart .kpi-auto-thermo-goal-line {
-  stroke: var(--gg-royal-deep, #2d1454);
+.kpi-auto-thermostat-chart .kpi-auto-thermo-goal-banner {
+  fill: #ffffff;
+  stroke: #9e9e9e;
   stroke-width: 2;
-  stroke-dasharray: 4 3;
 }
-.kpi-auto-thermostat-chart .kpi-auto-thermo-goal-label {
-  fill: var(--gg-royal-deep, #2d1454);
-  font-size: 13px;
+.kpi-auto-thermostat-chart .kpi-auto-thermo-goal-banner-text {
+  fill: #c62828;
+  font-size: 11px;
   font-weight: 800;
   font-family: inherit;
+  letter-spacing: 0.04em;
+}
+.kpi-auto-thermostat-chart .kpi-auto-thermo-star {
+  fill: #f4b942;
+  stroke: #e6a020;
+  stroke-width: 0.6;
+}
+.kpi-auto-thermostat-chart .kpi-auto-thermo-star-hit {
+  fill: #ffc107;
+  stroke: #f59e0b;
+}
+.kpi-auto-thermostat-chart .kpi-auto-thermo-tick {
+  stroke: #424242;
+  stroke-width: 1.25;
+}
+.kpi-auto-thermostat-chart .kpi-auto-thermo-tick-goal {
+  stroke-width: 1.75;
+}
+.kpi-auto-thermostat-chart .kpi-auto-thermo-tick-label {
+  fill: var(--gg-brown-muted, #5c4f45);
+  font-size: 8px;
+  font-weight: 700;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-auto-thermostat-chart .kpi-auto-thermo-tick-label-goal {
+  fill: var(--gg-royal-deep, #2d1454);
+  font-size: 9px;
+  font-weight: 800;
 }
 .kpi-auto-thermostat-chart .kpi-auto-thermo-val {
   fill: var(--gg-royal-deep, #2d1454);
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 800;
   font-family: var(--gg-serif, "Libre Baskerville", Georgia, serif);
   font-variant-numeric: tabular-nums;
 }
 .kpi-auto-thermostat-chart .kpi-auto-thermo-val-on-fill {
   fill: #ffffff;
-}
-.kpi-auto-thermostat-chart .kpi-auto-thermo-zero {
-  fill: var(--gg-brown-muted, #5c4f45);
-  font-size: 11px;
-  font-weight: 700;
-  font-family: inherit;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-pace-status,
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-team-goal-tile-foot .kpi-mom-change {
@@ -2778,12 +2805,24 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   word-break: normal;
   line-height: 1.12;
   font-size: 0.66rem;
+  text-align: left;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(2) .kpi-sort-btn {
+  justify-content: flex-start;
+  text-align: left;
+  padding-left: 0.12rem;
+  padding-right: 0.22rem;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(2),
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td:nth-child(2) {
+  padding-left: 0.1rem;
+  padding-right: 0.28rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-priority {
-  width: 3.35rem;
+  width: 3.1rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-area {
-  width: 12%;
+  width: 6.75rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-cases {
   width: 5%;
@@ -2795,9 +2834,11 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   width: 7%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-avg-fee,
-.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-est,
-.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-overdue {
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-est {
   width: 11%;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-overdue {
+  width: 12%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-pct-fee {
   width: 9%;
@@ -2851,13 +2892,13 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 .kpi-mom-up { color: var(--gg-contrast-dark, #111); font-size: 0.875rem; font-weight: 400; }
 .kpi-mom-flat { color: var(--gg-contrast-dark, #111); font-size: 0.875rem; font-weight: 400; }
 .kpi-section-digital-goals .kpi-mom-change.kpi-mom-cost-good,
-.kpi-goal-card.ls-lsa-cpa-compact .kpi-mom-change.kpi-mom-cost-good,
-.kpi-goal-card[data-kpi-focus="lsa-cpa-merged"] .kpi-mom-change.kpi-mom-cost-good {
+.kpi-goal-card.ls-client-acq-cost-compact .kpi-mom-change.kpi-mom-cost-good,
+.kpi-goal-card[data-kpi-focus="client-acq-cost-ribbon"] .kpi-mom-change.kpi-mom-cost-good {
   color: var(--gg-positive, #1f8a65) !important;
 }
 .kpi-section-digital-goals .kpi-mom-change.kpi-mom-cost-bad,
-.kpi-goal-card.ls-lsa-cpa-compact .kpi-mom-change.kpi-mom-cost-bad,
-.kpi-goal-card[data-kpi-focus="lsa-cpa-merged"] .kpi-mom-change.kpi-mom-cost-bad {
+.kpi-goal-card.ls-client-acq-cost-compact .kpi-mom-change.kpi-mom-cost-bad,
+.kpi-goal-card[data-kpi-focus="client-acq-cost-ribbon"] .kpi-mom-change.kpi-mom-cost-bad {
   color: var(--gg-negative, #cf2d56) !important;
 }
 .kpi-goal-card[data-kpi-focus="collections-goals"] .kpi-mom-change.kpi-collection-rate-trend.kpi-mom-up,
@@ -4067,6 +4108,14 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
   margin: 0 auto;
   display: block;
 }
+.data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-pie-svg {
+  max-width: 13rem;
+  aspect-ratio: 268 / 228;
+}
+.data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-pie-slice-pct {
+  fill: #000000;
+  font-weight: 700;
+}
 .data-chart-channel-funnel-row .kpi-chart-card-lead-share .kpi-chart-desc {
   flex: 1 1 auto;
   justify-content: flex-start;
@@ -4187,22 +4236,25 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
   min-width: 0;
   text-align: left;
 }
+.data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-table thead th.kpi-th-stacked {
+  white-space: nowrap;
+}
 .kpi-funnel-stage-transition {
   min-width: 0;
   max-width: 100%;
 }
 .kpi-funnel-stage-transition-title {
-  display: flex;
-  flex-direction: column;
-  gap: 0.06rem;
+  display: block;
   font-weight: 700;
   font-size: 0.74rem;
   line-height: 1.2;
-  overflow-wrap: normal;
-  word-break: normal;
+  white-space: nowrap;
+}
+.data-chart-channel-funnel-row .kpi-chart-card-sales-funnel .kpi-funnel-stage-transition-title {
+  font-size: 0.7rem;
 }
 .kpi-funnel-stage-line {
-  display: block;
+  display: inline;
   min-width: 0;
 }
 .kpi-funnel-stage-arrow {
@@ -4233,10 +4285,11 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
   font-size: 0.72rem;
   line-height: 1.15;
 }
-.kpi-funnel-rank-table col.kpi-funnel-rank-col-rank { width: 13%; }
-.kpi-funnel-rank-table col.kpi-funnel-rank-col-channel { width: 34%; }
-.kpi-funnel-rank-table col.kpi-funnel-rank-col-rate { width: 16%; }
-.kpi-funnel-rank-table col.kpi-funnel-rank-col-counts { width: 37%; }
+.kpi-funnel-rank-table col.kpi-funnel-rank-col-rank { width: 11%; }
+.kpi-funnel-rank-table col.kpi-funnel-rank-col-channel { width: 28%; }
+.kpi-funnel-rank-table col.kpi-funnel-rank-col-rate { width: 14%; }
+.kpi-funnel-rank-table col.kpi-funnel-rank-col-lower { width: 23%; }
+.kpi-funnel-rank-table col.kpi-funnel-rank-col-upper { width: 24%; }
 .kpi-funnel-rank-table th,
 .kpi-funnel-rank-table td {
   padding: 0.14rem 0.2rem;
@@ -4261,8 +4314,8 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
 }
 .kpi-funnel-rank-th-rate,
 .kpi-funnel-rank-td-rate,
-.kpi-funnel-rank-th-counts,
-.kpi-funnel-rank-td-counts {
+.kpi-funnel-rank-th-stage,
+.kpi-funnel-rank-td-stage {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -4270,7 +4323,7 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
   font-weight: 600;
   color: var(--gg-brown, #3d3028);
 }
-.kpi-funnel-rank-td-counts {
+.kpi-funnel-rank-td-stage {
   color: var(--gg-brown-muted, #5c4f45);
   font-size: 0.68rem;
 }
