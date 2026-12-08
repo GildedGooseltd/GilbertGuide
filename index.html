@@ -4740,28 +4740,47 @@
       font-weight: inherit;
       color: inherit;
     }
-    .kpi-team-goal-drivers-campaign {
-      margin: 0 0 0.38rem;
-      padding: 0 0 0.32rem;
-      border-bottom: 1px solid color-mix(in srgb, var(--kpi-period-pill-active, #ff1493) 22%, rgba(45, 20, 84, 0.14));
+    .kpi-team-goal-drivers {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.35rem;
+      min-height: 3.25rem;
+    }
+    .kpi-team-goal-drivers-marketing {
+      margin-top: auto;
+      padding-top: 0.35rem;
+      border-top: 1px solid color-mix(in srgb, var(--kpi-period-pill-active, #ff1493) 22%, rgba(45, 20, 84, 0.14));
+    }
+    .kpi-team-goal-drivers-marketing-title {
+      margin: 0 0 0.28rem;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--gg-royal, #3a1a6e);
+    }
+    .kpi-team-goal-drivers-campaign-list {
+      margin: 0;
+      padding: 0 0 0 1.05rem;
       font-size: 0.62rem;
       font-weight: 700;
       line-height: 1.35;
       color: var(--data-ink, #201813);
       text-align: left;
     }
-    .kpi-team-goal-drivers-placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 3.25rem;
-      padding: 0.55rem 0.45rem;
+    .kpi-team-goal-drivers-campaign-list li + li {
+      margin-top: 0.12rem;
     }
-    .kpi-team-goal-drivers-placeholder .kpi-team-goal-drivers-campaign {
-      margin: 0;
-      padding: 0;
-      border-bottom: 0;
-      text-align: center;
+    .kpi-team-goal-drivers-placeholder {
+      justify-content: flex-end;
+      padding: 0.45rem 0.5rem 0.5rem;
+    }
+    .kpi-team-goal-drivers-placeholder .kpi-team-goal-drivers-marketing {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+      width: 100%;
     }
     .ls-yelp-ribbon-group-title {
       margin: 0.35rem 0 0;
@@ -8378,7 +8397,15 @@
       font-weight: 800;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile.kpi-stat-auto-thermostat > .kpi-goal-visual {
-      padding: 0.4rem 0.4rem 0.45rem;
+      justify-content: center;
+      align-items: center;
+      padding: 0.35rem 0.4rem 0.45rem;
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-auto-thermostat.kpi-team-goal-tile > .kpi-goal-visual > .kpi-metric-with-delta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
     }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-auto-thermostat .kpi-auto-thermostat-chart {
       display: block;
@@ -8427,6 +8454,9 @@
     }
     .kpi-auto-thermostat-chart .kpi-auto-thermo-tick-goal {
       stroke-width: 1.75;
+    }
+    .kpi-top-team-goals-group .kpi-auto-thermostat-chart .kpi-auto-thermo-tick-label {
+      font-size: 10px;
     }
     .kpi-auto-thermostat-chart .kpi-auto-thermo-tick-label {
       fill: var(--gg-brown-muted, #5c4f45);
@@ -8496,7 +8526,34 @@
       max-height: calc(var(--kpi-team-goal-visual-h) - 0.2rem);
       width: 100%;
     }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-collection-rate.kpi-team-goal-tile > .kpi-goal-visual {
+      justify-content: center;
+      align-items: center;
+      padding: 0.2rem 0.25rem 0.25rem;
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-collection-rate.kpi-team-goal-tile > .kpi-goal-visual > .kpi-metric-with-delta {
+      flex: 1 1 auto;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 0;
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-collection-rate.kpi-team-goal-tile .kpi-gauge-svg {
+      max-width: 10.75rem;
+      width: 100%;
+      max-height: calc(var(--kpi-team-goal-visual-h) - 0.15rem);
+      margin: 0 auto;
+    }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-collection-rate.kpi-team-goal-tile .kpi-goal-visual .kpi-half-moon-gauge {
+      margin: 0 auto;
+      max-height: calc(var(--kpi-team-goal-visual-h) - 0.2rem);
+      width: 100%;
+    }
     .kpi-team-goal-drivers {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.35rem;
       flex: 0 0 auto;
       width: 100%;
       margin: 0;
@@ -9190,9 +9247,21 @@
       font-size: 1.15rem;
       font-weight: 800;
       color: #fff;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
+      text-transform: none;
+      letter-spacing: 0.02em;
       line-height: 1.25;
+    }
+    #kpi-report-kpis .kpi-chart-shield-title-case .kpi-section-title {
+      text-transform: none;
+      letter-spacing: 0.02em;
+    }
+    #kpi-report-kpis .kpi-section-summary-static .kpi-section-title {
+      text-transform: none;
+      letter-spacing: 0.02em;
+    }
+    .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-subrow .kpi-practice-bucket-subname {
+      padding-left: 0.35rem;
+      font-weight: 600;
     }
     #kpi-report-kpis .kpi-chart-card[data-kpi-focus="practice-area-pay-timing"] > .kpi-help {
       top: 0.55rem;
@@ -12273,7 +12342,7 @@
   <script src="recommendations-data.js?v=20260727-hubspot-casey-r1"></script>
   <script src="dui-goal-data.js?v=20261207-auto-60"></script>
   <script src="goals-data.js?v=20261203-proposed-goals"></script>
-  <script src="kpi-report.js?v=20261208-team-drivers-recs"></script>
+  <script src="kpi-report.js?v=20261208-team-goals-polish"></script>
   <script src="metrics-feedback.js?v=20260715-comments-off"></script>
   <script src="app.js?v=20261104-platform-parens"></script>
 </body>
