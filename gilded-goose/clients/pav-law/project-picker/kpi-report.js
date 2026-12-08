@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261208-kpi-polish-practice";
+  const RENDER_VER = "20261208-team-drivers-recs";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -201,7 +201,7 @@
     },
     "dg-contact-case": {
       file: "Same May–Nov window as sales-cost-funnel: channelMonths direct contacts and casesLeadsSpend Client creates, recheck 12/03/2026",
-      fields: "All channels signed ÷ direct contacts. May–Nov totals match Sales Funnel. Rolling 6 Mo uses the newest six channelMonths before Dec* divided by casesLeadsSpend cases. Team goal 18% from 12/08/2026."
+      fields: "All channels signed ÷ direct contacts. May–Nov totals match Sales Funnel. Rolling 6 Mo uses the newest six channelMonths before Dec* divided by casesLeadsSpend cases. Team goal 20% from 12/08/2026."
     },
     "spend-goal-nov": {
       file: "account_activities_202611 (2) Nov 1–27, Yelp Ad Analytics Nov 3–30, channelMonths Nov*, recheck 12/03/2026",
@@ -369,7 +369,7 @@
     "practice-area-pay-timing": {
       title: "Practice Area Pay Timing",
       desc: "Lead Source table for how long payers take to finish on Guide practice buckets. Uses case_list_report (18) and ledger_account_activity_report (32) case-linked trust credits. Other Criminal uses charge-type subrows under its summary. Traffic is one rolled-up row. Blank Case Link credits are excluded.",
-      formula: "Avg Collected = mean trust credits per paying matter. Pay window = median days from first to last trust payment when the matter has 2+ payments. Paid full ≤90d = among cases that fully paid listed flat fee only, percent who completed payment within 90 days of open. Denominator is full-fee completions, not the Payers or Cases column. Not % Of Fee Paid or firm collection rate."
+      formula: "Avg Collected = mean trust credits per paying matter. Of Payers % Paid In Full w/in 90d = of matters that paid their full listed flat fee, the share that finished within 90 days of open. Denominator is full-fee completions only, not the Payers or Cases count. Pay window = median days from first to last trust payment when the matter has 2+ payments. Not % Of Fee Paid or firm collection rate."
     },
     "cases-leads-spend": {
       title: "#05 Key Channel Activity",
@@ -454,7 +454,7 @@
     "dg-contact-case": {
       title: "Contact → Case",
       desc: "Health Metrics team metric to improve. May through November all-channel conversion from Direct Contacts to Signed Cases. Same numerator and denominator as the Sales Funnel stage table. Rolling 6 Mo on the tile is the newest six months on channelMonths before Dec* against casesLeadsSpend Client creates. MyCase 2023 benchmark cites about 24% lead-to-paying-client across firms logging leads in MyCase, and about 18% for website intake-form leads. Pav direct contacts are colder than a warm referral call, so the team goal stays below the 24% pool average. Intake and follow-up move this rate without more ad spend.",
-      formula: "Signed Cases ÷ Direct Contacts × 100 for the May–Nov on-file window. Rolling 6 Mo = sum of cases ÷ sum of direct contacts for Jun–Nov 2026 on file. Goal ≥ 18% from 12/08/2026. Prior goal was 16%. Counts match Sales Funnel All channels on the Direct Contacts → Signed Cases row."
+      formula: "Signed Cases ÷ Direct Contacts × 100 for the May–Nov on-file window. Rolling 6 Mo = sum of cases ÷ sum of direct contacts for Jun–Nov 2026 on file. Goal ≥ 20% from 12/08/2026. Prior goal was 18%. Counts match Sales Funnel All channels on the Direct Contacts → Signed Cases row."
     },
     "financial": {
       title: "#09 Financials",
@@ -785,7 +785,7 @@
       clickToCall: 15,
       costPerPhone: 175,
       costPerClient: 650,
-      contactToCase: 18,
+      contactToCase: 20,
       /* Baseline tracked share for hidden-phone estimate. Kate 10/19/2026 · 15% across the account. */
       clickToCallBaseline: 15
     },
@@ -1269,7 +1269,13 @@
       openUnpaidAccounts: 73,
       openUnpaidOutstanding: 228080,
       openUnpaidSource: "COLLECTIONS-GROUP-4-OPEN-ON-TRACK-12-07-2026.csv",
-      placeholderFocusKeys: ["#03", "answer-rate"]
+      placeholderFocusKeys: ["#03", "answer-rate"],
+      campaignByFocus: {
+        "cash-pace": "Early payment & Affirm offers",
+        "collections-goals": "Collections Calling Campaign",
+        "#03": "Insurance Postcard Mailers - Winter Emergency Campaign (EOM)",
+        "answer-rate": "Assigned Call Schedules - Coaching Workshop/ 1:1s"
+      }
     },
     /* Aggregates only from PAV-COLLECTIBLE-ACCOUNTS-12-03-2026.csv, blacklist excluded */
     collectionTiers: {
@@ -1418,7 +1424,9 @@
     /* MyCase case_list_report (15).csv + ledger_account_activity_report (29).csv through 11/23/2026 + Accounts_receivable_11-19-2026.csv overdue accounts, aggregates only */
     practiceBucketBreakdown: {
       asOf: "2026-11-23",
-      label: "All-Time, 672 Cases",
+      label: "2026 opens, paying or expected to pay",
+      scopeNote:
+        "Table rows below still use the 11/23/2026 all-time practice bucket rebuild on 672 cases until case_list_report plus ledger and AR are recomputed for 2026 opens and active payers.",
       closeDaysSource:
         "Priced flat-fee closed cases only. Average days from Open Date to Closed Date on case_list_report (15).csv through 11/23/2026. Bucket names follow the same eight Guide practice buckets.",
       rows: [
@@ -1432,7 +1440,7 @@
         { area: "Probation Revocation", cases: 18, priced: 16, paying: 7, overdue: 3, overdueAr: 10500, listedFee: 69000, netTrustPaid: 19700, trustBalance: 19700, avgCloseDays: 101, closeDaysN: 18 }
       ]
     },
-    /* Practice pay timing: case_list_report (18) + ledger_account_activity_report (32) through 12/05/2026. Avg Collected = mean case-linked trust credits per paying matter. Plan Span in days. ≤90d Full = priced payers reaching listed flat fee within 90 days of open. Other Criminal is a subsection with Case Type charge rows. Traffic is one row. openToLast kept in source rows only, not shown on table. Aggregates only. */
+    /* Practice pay timing: case_list_report (18) + ledger_account_activity_report (32) through 12/05/2026. Avg Collected = mean case-linked trust credits per paying matter. Plan Span in days. full90Pct = share of full-fee completions that finished within 90 days of open. Other Criminal is a subsection with Case Type charge rows. Traffic is one row. openToLast kept in source rows only, not shown on table. Aggregates only. */
     practiceAreaPayTiming: {
       asOf: "2026-12-08",
       rows: [
@@ -4198,6 +4206,10 @@
    */
   function chartHeadHtml(title) {
     return `<div class="kpi-chart-title-large"><strong>${escapeHtml(title)}</strong></div>`;
+  }
+
+  function chartShieldSubheadHtml(title) {
+    return `<div class="kpi-chart-shield-subhead"><span class="kpi-section-title">${escapeHtml(title)}</span></div>`;
   }
 
   function chartBlock(opts) {
@@ -9926,9 +9938,9 @@
       `data-sort-0="${escapeHtml(area)}"`,
       `data-sort-1="${matters}"`,
       `data-sort-2="${payers}"`,
-      `data-sort-3="${Number.isFinite(avgCol) && avgCol > 0 ? avgCol : ""}"`,
-      `data-sort-4="${Number.isFinite(planSpan) ? planSpan : ""}"`,
-      `data-sort-5="${Number.isFinite(full90) ? full90 : ""}"`
+      `data-sort-3="${Number.isFinite(full90) ? full90 : ""}"`,
+      `data-sort-4="${Number.isFinite(avgCol) && avgCol > 0 ? avgCol : ""}"`,
+      `data-sort-5="${Number.isFinite(planSpan) ? planSpan : ""}"`
     ].join(" ");
   }
 
@@ -9961,9 +9973,9 @@
       </td>
       <td class="ls-practice-pay-num">${Number(row.matters || 0).toLocaleString("en-US")}</td>
       <td class="ls-practice-pay-num">${Number(row.payers || 0).toLocaleString("en-US")}</td>
+      <td class="ls-practice-pay-num">${escapeHtml(practicePayTimingPctCell(row.full90Pct))}</td>
       <td class="ls-practice-pay-num">${escapeHtml(practicePayTimingMoneyCell(row.avgCollected))}</td>
       <td class="ls-practice-pay-num">${escapeHtml(practicePayTimingDaysCell(row.planSpan))}</td>
-      <td class="ls-practice-pay-num">${escapeHtml(practicePayTimingPctCell(row.full90Pct))}</td>
     </tr>`;
   }
 
@@ -9994,11 +10006,11 @@
     );
     const asOfLabel = formatPulledMd(pack.asOf) || "12/08/2026";
     const note =
-      "Rows use case-linked trust credits on matters that paid at least once. Pay Window is median days from first to last trust payment when the matter has 2 or more payments, not how long the case stayed open. Paid Full ≤90d counts only cases that fully paid listed flat fee. The percent is how many of those full pays finished within 90 days of open, not Payers divided by Cases and not percent of fee collected on the collections table below. Compare Payers to Cases when you read a row. Other Criminal subrows are charge-type detail under the Other Criminal section head only, with no rollup summary row. Level of Charge is mostly blank in the export, so those segments use Case Type plus case name. Traffic is one rolled-up row.";
+      "Rows use case-linked trust credits on matters that paid at least once. Of Payers % Paid In Full w/in 90d is the share of matters that paid their full listed flat fee where payment finished within 90 days of open. Denominator is full-fee completions only, not the Payers or Cases count. Pay Window is median days from first to last trust payment when the matter has 2 or more payments, not how long the case stayed open. Not % Of Fee Paid on the collections table above. Other Criminal subrows are charge-type detail under the Other Criminal section head only, with no rollup summary row. Level of Charge is mostly blank in the export, so those segments use Case Type plus case name. Traffic is one rolled-up row.";
     return chartBlock({
       focus: "practice-area-pay-timing",
       helpId: "practice-area-pay-timing",
-      title: "Practice Area Pay Timing",
+      head: chartShieldSubheadHtml("Practice Area Pay Timing"),
       table: `<div class="kpi-chart-detail kpi-practice-pay-timing-detail">
         <table class="kpi-table kpi-chart-table kpi-sortable-table ls-channel-practice-table ls-practice-pay-table" aria-label="Practice area pay timing">
           <thead>
@@ -10006,22 +10018,22 @@
               ${practicePayTimingSortTh(0, "Practice Area", "text", "")}
               ${practicePayTimingSortTh(1, "Cases", "num", "ls-practice-pay-num")}
               ${practicePayTimingSortTh(2, "Payers", "num", "ls-practice-pay-num")}
-              ${practicePayTimingSortTh(3, "Avg Collected", "num", "ls-practice-pay-num", "Avg<br>Collected")}
               ${practicePayTimingSortTh(
-                4,
+                3,
+                "Of Payers percent paid in full within 90 days",
+                "num",
+                "ls-practice-pay-num",
+                "Of Payers<br>% Paid In Full<br>w/in 90d",
+                "Of matters that paid their full listed flat fee, the share that finished within 90 days of open. Full-fee completions only, not the Payers or Cases count."
+              )}
+              ${practicePayTimingSortTh(4, "Avg Collected", "num", "ls-practice-pay-num", "Avg<br>Collected")}
+              ${practicePayTimingSortTh(
+                5,
                 "Pay window",
                 "num",
                 "ls-practice-pay-num",
                 "Pay<br>Window",
                 "Median days from first to last trust payment when the matter has 2 or more payments."
-              )}
-              ${practicePayTimingSortTh(
-                5,
-                "Paid full within 90 days of open",
-                "num",
-                "ls-practice-pay-num",
-                "Paid Full<br>≤90d",
-                "Among cases that fully paid listed flat fee only: percent who completed payment within 90 days of open. Denominator is full-fee completions, not the Payers or Cases count."
               )}
             </tr>
           </thead>
@@ -10037,12 +10049,12 @@
       <h5 class="ls-practice-pay-recs-title">Recommendations</h5>
       <ul class="ls-practice-pay-recs-ul">
         <li class="ls-practice-rec-item">
-          <span class="ls-practice-rec-topic">Traffic</span>
-          Traffic pays on a steady cadence. Put Traffic back on LSA as a core category. It is a strong channel performer and dependable income.
+          <span class="ls-practice-rec-topic ls-practice-rec-topic-bold">Target Audience - Traffic</span>
+          Add Traffic back to LSAs and keep as a priority on the NtGuilt campaign. This is the most stable revenue stream of all practice areas. It is boring, easy, and pays well, a great option for someone with other heavy cases or needing a break.
         </li>
         <li class="ls-practice-rec-item">
-          <span class="ls-practice-rec-topic">Payment rules</span>
-          Update payment rules so Probation Revocations and Sex Assault / Sex Offense matters must pay 50% up front.
+          <span class="ls-practice-rec-topic ls-practice-rec-topic-bold">Revised Payment Rule</span>
+          Update to require Probation Revocations and Sex Assault / Sex Offense must pay 50% up front.
         </li>
       </ul>
     </section>`;
@@ -13028,7 +13040,8 @@
       totPriced > 0 ? practiceBucketTableMoneyHtml(Math.round(totNet / totPriced)) : "$0";
     const totalRow = `<tr class="kpi-table-total"><td>—</td><td>Total</td><td>${totCases}</td><td>${totPaying} / ${totOverdue}</td><td>${totOdRate != null ? fmtPct(totOverdue, totPriced) : "N/A"}</td><td>${totAvgFee}</td><td class="kpi-col-avg-fee-collected">${totAvgFeeCollected}</td><td>${totPctText}</td><td>${practiceBucketTableMoneyHtml(totOverdueAr)}</td></tr>`;
     const pctFieldsNote = `% Of Fee Paid = Trust Paid Net ÷ Listed Fee. Listed Fee is the sum of MyCase listed flat fees for cases in the bucket. Trust Paid Net is case-link trust credits plus single-case blank-link credits minus client refunds and rejected eChecks from ledger_account_activity_report (29). % Overdue = Overdue accounts ÷ Priced cases. Overdue accounts are distinct matched accounts with Invoice Status Overdue on the 672-case export. Priced cases are matters in the bucket with listed flat fee above $0. Avg Fee Collected = Trust Paid Net ÷ Priced cases. Priority # uses the same paid and overdue inputs plus close speed, not shown as a percent column.`;
-    const sourceNote = `Source: case_list_report (15) and ledger (29) through 11/23/2026, plus Accounts_receivable_11-19-2026. Paying / Overdue counts cases with Trust Paid Net greater than $0 and overdue account count, not a percent. Total Overdue is overdue AR dollars on matched AR rows by bucket, pull 11/19/2026. Avg Fee = Listed Fee ÷ Priced cases. Avg Fee Collected = Trust Paid Net ÷ Priced cases. Heat on % Of Fee Paid and Total Overdue is background color only.`;
+    const scopeNote = pack.scopeNote ? `${pack.scopeNote} ` : "";
+    const sourceNote = `${scopeNote}Source: case_list_report (15) and ledger (29) through 11/23/2026, plus Accounts_receivable_11-19-2026. Paying / Overdue counts cases with Trust Paid Net greater than $0 and overdue account count, not a percent. Total Overdue is overdue AR dollars on matched AR rows by bucket, pull 11/19/2026. Avg Fee = Listed Fee ÷ Priced cases. Avg Fee Collected = Trust Paid Net ÷ Priced cases. Heat on % Of Fee Paid and Total Overdue is background color only.`;
     const cols = [
       { label: "Priority", type: "practice-priority", initial: "none" },
       { label: "Practice Area", labelHtml: "Practice<br>Area", type: "text" },
@@ -13074,7 +13087,7 @@
   function practiceBucketBreakdownSectionHeadHtml() {
     return kpiSectionStaticHead(
       "Practice Area x Collections",
-      "MyCase practice buckets: realization, overdue share, and collection score on all-time cases"
+      "Realization, overdue share, and collection score on all-time cases"
     );
   }
 
@@ -13750,7 +13763,7 @@
     const pack = salesFunnelContactsToSignedPack();
     const roll = contactToCaseRolling6MoPack();
     const g = DATA.digitalGoals || {};
-    const goal = Number(g.contactToCase) || 18;
+    const goal = Number(g.contactToCase) || 20;
     const ready = pack.ready && pack.pct != null && Number.isFinite(pack.pct);
     const value = ready ? pack.label : "—";
     const goalPct = `${goal}%`;
@@ -14181,7 +14194,7 @@
     const leads = kpiDataStat("#01");
     const cases = kpiDataStat("#02");
     const ctc = contactToCaseRolling6MoPack();
-    const goal = Number(DATA.digitalGoals && DATA.digitalGoals.contactToCase) || 18;
+    const goal = Number(DATA.digitalGoals && DATA.digitalGoals.contactToCase) || 20;
     const rows = [];
     if (ctc.ready) {
       rows.push(teamGoalDriverRow("Contact → Case Close Rate", actualGoalCell(ctc.label, `${goal}%`)));
@@ -14275,14 +14288,29 @@
     return "";
   }
 
+  function teamGoalDriverCampaignLabel(focusKey) {
+    const map = (DATA.teamGoalDrivers && DATA.teamGoalDrivers.campaignByFocus) || {};
+    const key = String(focusKey || "");
+    return map[key] || map[focusKey] || "";
+  }
+
+  function teamGoalDriverCampaignHtml(focusKey) {
+    const label = teamGoalDriverCampaignLabel(focusKey);
+    if (!label) return "";
+    return `<div class="kpi-team-goal-drivers-campaign">${escapeHtml(label)}</div>`;
+  }
+
   function teamGoalDriversBoxHtml(focusKey) {
     const body = teamGoalDriversBodyHtml(focusKey);
     const placeholder = teamGoalDriverPlaceholderOnly(focusKey);
-    if (!body && !placeholder) return "";
+    const campaignHtml = teamGoalDriverCampaignHtml(focusKey);
+    if (!body && !placeholder && !campaignHtml) return "";
     if (!body && placeholder) {
-      return `<div class="kpi-team-goal-drivers kpi-team-goal-drivers-placeholder" data-kpi-drivers-for="${escapeHtml(focusKey)}" aria-hidden="true"></div>`;
+      return `<div class="kpi-team-goal-drivers kpi-team-goal-drivers-placeholder" data-kpi-drivers-for="${escapeHtml(focusKey)}">${campaignHtml}</div>`;
     }
+    if (!body) return "";
     return `<div class="kpi-team-goal-drivers" data-kpi-drivers-for="${escapeHtml(focusKey)}">
+      ${campaignHtml}
       <table class="kpi-goal-track kpi-team-goal-drivers-track"><tbody>${body}</tbody></table>
     </div>`;
   }
