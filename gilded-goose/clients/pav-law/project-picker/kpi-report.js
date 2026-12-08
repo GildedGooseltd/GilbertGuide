@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261208-team-drivers-recs";
+  const RENDER_VER = "20261208-team-goals-polish";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -1271,10 +1271,10 @@
       openUnpaidSource: "COLLECTIONS-GROUP-4-OPEN-ON-TRACK-12-07-2026.csv",
       placeholderFocusKeys: ["#03", "answer-rate"],
       campaignByFocus: {
-        "cash-pace": "Early payment & Affirm offers",
-        "collections-goals": "Collections Calling Campaign",
-        "#03": "Insurance Postcard Mailers - Winter Emergency Campaign (EOM)",
-        "answer-rate": "Assigned Call Schedules - Coaching Workshop/ 1:1s"
+        "cash-pace": ["Early payment & Affirm offers"],
+        "collections-goals": ["Collections Calling Campaign"],
+        "#03": ["Insurance Postcard Mailers", "Winter Emergency Campaign (EOM)"],
+        "answer-rate": ["Assigned Call Schedules", "Coaching Workshop / 1:1s"]
       }
     },
     /* Aggregates only from PAV-COLLECTIBLE-ACCOUNTS-12-03-2026.csv, blacklist excluded */
@@ -1423,10 +1423,11 @@
     },
     /* MyCase case_list_report (15).csv + ledger_account_activity_report (29).csv through 11/23/2026 + Accounts_receivable_11-19-2026.csv overdue accounts, aggregates only */
     practiceBucketBreakdown: {
-      asOf: "2026-11-23",
+      asOf: "2026-12-07",
+      window: "01/01/2026 through 12/07/2026",
       label: "2026 opens, paying or expected to pay",
       scopeNote:
-        "Table rows below still use the 11/23/2026 all-time practice bucket rebuild on 672 cases until case_list_report plus ledger and AR are recomputed for 2026 opens and active payers.",
+        "Collection dollars and overdue AR still use the 11/23/2026 practice bucket rebuild on 672 cases until ledger and AR are recomputed for 2026 opens. Other Criminal charge-type rows match Practice Area Pay Timing segments; Cases and Payers follow that table until the collections rebuild lands.",
       closeDaysSource:
         "Priced flat-fee closed cases only. Average days from Open Date to Closed Date on case_list_report (15).csv through 11/23/2026. Bucket names follow the same eight Guide practice buckets.",
       rows: [
@@ -4209,7 +4210,7 @@
   }
 
   function chartShieldSubheadHtml(title) {
-    return `<div class="kpi-chart-shield-subhead"><span class="kpi-section-title">${escapeHtml(title)}</span></div>`;
+    return `<div class="kpi-chart-shield-subhead kpi-chart-shield-title-case"><span class="kpi-section-title">${escapeHtml(title)}</span></div>`;
   }
 
   function chartBlock(opts) {
@@ -9982,10 +9983,10 @@
   function practicePayTimingSubsectionBlockHtml(sectionKey, label, colorArea, section) {
     const segmentRows = section && Array.isArray(section.rows) ? section.rows : [];
     if (!segmentRows.length) return "";
-    let html = `<tr class="ls-practice-pay-section-head" data-subsection="${escapeHtml(sectionKey)}"><th scope="colgroup" colspan="6">${escapeHtml(label)}</th></tr>`;
+  let html = "";
     segmentRows.forEach(r => {
       html += practicePayTimingTableRowHtml(
-        Object.assign({}, r, { area: colorArea }),
+        Object.assign({}, r, { area: r.segment || label }),
         { subsegment: true, subsectionId: sectionKey }
       );
     });
@@ -10006,7 +10007,7 @@
     );
     const asOfLabel = formatPulledMd(pack.asOf) || "12/08/2026";
     const note =
-      "Rows use case-linked trust credits on matters that paid at least once. Of Payers % Paid In Full w/in 90d is the share of matters that paid their full listed flat fee where payment finished within 90 days of open. Denominator is full-fee completions only, not the Payers or Cases count. Pay Window is median days from first to last trust payment when the matter has 2 or more payments, not how long the case stayed open. Not % Of Fee Paid on the collections table above. Other Criminal subrows are charge-type detail under the Other Criminal section head only, with no rollup summary row. Level of Charge is mostly blank in the export, so those segments use Case Type plus case name. Traffic is one rolled-up row.";
+      "Rows use case-linked trust credits on matters that paid at least once. Of Payers % Paid In Full w/in 90d is the share of matters that paid their full listed flat fee where payment finished within 90 days of open. Denominator is full-fee completions only, not the Payers or Cases count. Pay Window is median days from first to last trust payment when the matter has 2 or more payments, not how long the case stayed open. Not % Of Fee Paid on the collections table above. Other Criminal charge-type rows use Case Type plus case name with no separate section header. Traffic is one rolled-up row.";
     return chartBlock({
       focus: "practice-area-pay-timing",
       helpId: "practice-area-pay-timing",
@@ -10023,7 +10024,7 @@
                 "Of Payers percent paid in full within 90 days",
                 "num",
                 "ls-practice-pay-num",
-                "Of Payers<br>% Paid In Full<br>w/in 90d",
+                "Of Payers<br>% Paid In Full w/in 90d",
                 "Of matters that paid their full listed flat fee, the share that finished within 90 days of open. Full-fee completions only, not the Payers or Cases count."
               )}
               ${practicePayTimingSortTh(4, "Avg Collected", "num", "ls-practice-pay-num", "Avg<br>Collected")}
@@ -11253,11 +11254,13 @@
     const tickLabelX = stemX + stemW + 14;
     let tickMarks = "";
     let tickLabels = "";
-    for (let i = 1; i <= 9; i++) {
-      const y = mercuryTop + (mercuryH * i) / 10;
+    const tickStep = 10;
+    const tickCount = Math.max(1, Math.round(target / tickStep));
+    for (let i = 1; i <= tickCount; i++) {
+      const y = mercuryBottom - (mercuryH * i) / tickCount;
       tickMarks += `<line x1="${tickX0}" y1="${y}" x2="${tickX1}" y2="${y}" class="kpi-auto-thermo-tick"/>`;
-      const val = Math.round((target * i) / 10);
-      tickLabels += `<text x="${tickLabelX}" y="${y + 3.5}" class="kpi-auto-thermo-tick-label">${val}</text>`;
+      const val = i * tickStep;
+      tickLabels += `<text x="${tickLabelX}" y="${y + 4}" class="kpi-auto-thermo-tick-label">${val}</text>`;
     }
     const goalY = mercuryTop;
     return `<svg class="kpi-chart-svg kpi-auto-thermostat-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="DUI and DWAI cases ${total} of ${target} annual goal, ${Math.round(ratio * 100)} percent fill">
@@ -12969,56 +12972,98 @@
     </section>`;
   }
 
+  function practiceBucketOtherCriminalDisplayRows() {
+    const oc = (DATA.practiceAreaPayTiming && DATA.practiceAreaPayTiming.otherCriminalSection) || {};
+    const segmentRows = Array.isArray(oc.rows) ? oc.rows : [];
+    return segmentRows.map(seg => ({
+      area: seg.segment,
+      subsegment: true,
+      subsectionColor: "Other Criminal",
+      cases: Number(seg.matters) || 0,
+      priced: null,
+      paying: Number(seg.payers) || 0,
+      overdue: null,
+      overdueAr: null,
+      listedFee: null,
+      netTrustPaid: null,
+      trustBalance: null,
+      avgCloseDays: null,
+      closeDaysN: null
+    }));
+  }
+
   function practiceBucketBreakdownCardHtml() {
     const pack = DATA.practiceBucketBreakdown || {};
     const rawRows = Array.isArray(pack.rows) ? pack.rows : [];
     if (!rawRows.length) return "";
-    const rows = [...rawRows];
-    const closeNorms = practiceBucketCloseDayNorms(rows);
+    const rows = [];
+    rawRows.forEach(r => {
+      if (String(r.area || "") === "Other Criminal") {
+        practiceBucketOtherCriminalDisplayRows().forEach(sub => rows.push(sub));
+        return;
+      }
+      rows.push(r);
+    });
+    const rollupRows = [...rawRows];
+    const closeNorms = practiceBucketCloseDayNorms(rollupRows);
     const priorityRankByArea = practiceBucketRankBy(
-      rows,
+      rollupRows,
       r => practiceBucketPriorityScore(r, closeNorms),
       true
     );
+    const practiceBucketSortRank = r => {
+      if (r.subsegment) return priorityRankByArea.get(r.subsectionColor || "Other Criminal") || 999;
+      return priorityRankByArea.get(r.area) || 999;
+    };
     rows.sort((a, b) => {
-      const pa = priorityRankByArea.get(a.area) || 999;
-      const pb = priorityRankByArea.get(b.area) || 999;
+      const pa = practiceBucketSortRank(a);
+      const pb = practiceBucketSortRank(b);
       if (pa !== pb) return pa - pb;
+      if (a.subsegment !== b.subsegment) return a.subsegment ? 1 : -1;
       return String(a.area || "").localeCompare(String(b.area || ""), "en-US", { sensitivity: "base" });
     });
     const fmtPct = (num, den) => (den > 0 ? `${((num / den) * 100).toFixed(1)}%` : "N/A");
-    const totCases = rows.reduce((s, r) => s + (Number(r.cases) || 0), 0);
-    const totPriced = rows.reduce((s, r) => s + (Number(r.priced) || 0), 0);
-    const totPaying = rows.reduce((s, r) => s + (Number(r.paying) || 0), 0);
-    const totOverdue = rows.reduce((s, r) => s + (Number(r.overdue) || 0), 0);
-    const totFee = rows.reduce((s, r) => s + (Number(r.listedFee) || 0), 0);
-    const totNet = rows.reduce((s, r) => s + (Number(r.netTrustPaid) || 0), 0);
-    const totOverdueAr = rows.reduce((s, r) => s + practiceBucketOverdueArDollars(r), 0);
-    const maxOverdueAr = Math.max(1, ...rows.map(practiceBucketOverdueArDollars));
+    const totCases = rollupRows.reduce((s, r) => s + (Number(r.cases) || 0), 0);
+    const totPriced = rollupRows.reduce((s, r) => s + (Number(r.priced) || 0), 0);
+    const totPaying = rollupRows.reduce((s, r) => s + (Number(r.paying) || 0), 0);
+    const totOverdue = rollupRows.reduce((s, r) => s + (Number(r.overdue) || 0), 0);
+    const totFee = rollupRows.reduce((s, r) => s + (Number(r.listedFee) || 0), 0);
+    const totNet = rollupRows.reduce((s, r) => s + (Number(r.netTrustPaid) || 0), 0);
+    const totOverdueAr = rollupRows.reduce((s, r) => s + practiceBucketOverdueArDollars(r), 0);
+    const maxOverdueAr = Math.max(1, ...rollupRows.map(practiceBucketOverdueArDollars));
     const body = rows.map(r => {
+      const isSub = !!r.subsegment;
       const cases = Number(r.cases) || 0;
-      const priced = Number(r.priced) || 0;
+      const priced = r.priced == null ? null : Number(r.priced) || 0;
       const paying = Number(r.paying) || 0;
-      const overdue = Number(r.overdue) || 0;
-      const fee = Number(r.listedFee) || 0;
-      const net = Number(r.netTrustPaid) || 0;
-      const overdueAr = practiceBucketOverdueArDollars(r);
-      const overdueArCell = practiceBucketOverdueArMoneyCell(overdueAr, maxOverdueAr);
-      const avgFeeVal = priced > 0 ? fee / priced : "";
-      const avgFee = priced > 0 ? practiceBucketTableMoneyHtml(Math.round(fee / priced)) : "$0";
-      const avgFeeCollectedVal = priced > 0 ? net / priced : "";
-      const avgFeeCollected = priced > 0
-        ? `<span title="Avg Fee Collected: Trust Paid Net ${escapeHtml(fmtMoney(net))} ÷ ${priced.toLocaleString("en-US")} priced cases.">${practiceBucketTableMoneyHtml(Math.round(net / priced))}</span>`
-        : "$0";
+      const overdue = r.overdue == null ? null : Number(r.overdue) || 0;
+      const fee = r.listedFee == null ? null : Number(r.listedFee) || 0;
+      const net = r.netTrustPaid == null ? null : Number(r.netTrustPaid) || 0;
+      const overdueAr = isSub ? 0 : practiceBucketOverdueArDollars(r);
+      const overdueArCell = isSub ? "—" : practiceBucketOverdueArMoneyCell(overdueAr, maxOverdueAr);
+      const pricedPos = priced != null && priced > 0;
+      const avgFeeVal = pricedPos ? fee / priced : "";
+      const avgFee = isSub ? "—" : (pricedPos ? practiceBucketTableMoneyHtml(Math.round(fee / priced)) : "$0");
+      const avgFeeCollectedVal = pricedPos ? net / priced : "";
+      const avgFeeCollected = isSub
+        ? "—"
+        : (pricedPos
+          ? `<span title="Avg Fee Collected: Trust Paid Net ${escapeHtml(fmtMoney(net))} ÷ ${priced.toLocaleString("en-US")} priced cases.">${practiceBucketTableMoneyHtml(Math.round(net / priced))}</span>`
+          : "$0");
       const ratio = fee > 0 ? net / fee : null;
       const pctText = fmtPct(net, fee);
-      const pctCell = practiceBucketFeePctCell(ratio, pctText);
+      const pctCell = isSub ? "—" : practiceBucketFeePctCell(ratio, pctText);
       const odRate = practiceBucketOverdueRate(overdue, priced);
-      const priorityRank = priorityRankByArea.get(r.area);
-      const priorityScore = practiceBucketPriorityScore(r, closeNorms);
-      const priorityCell = practiceBucketPriorityCell(priorityRank);
-      const overdueHtml = overdue > 0 ? `<span class="kpi-negative-value">${overdue}</span>` : String(overdue);
-      const payingOverdueSort = overdue + paying / 100000;
+      const priorityRank = isSub ? null : priorityRankByArea.get(r.area);
+      const priorityScore = isSub ? null : practiceBucketPriorityScore(r, closeNorms);
+      const priorityCell = isSub ? "—" : practiceBucketPriorityCell(priorityRank);
+      const overdueHtml = overdue == null
+        ? "—"
+        : (overdue > 0 ? `<span class="kpi-negative-value">${overdue}</span>` : String(overdue));
+      const payingOverdueCell = isSub
+        ? `${paying} / —`
+        : `${paying} / ${overdueHtml}`;
+      const payingOverdueSort = (overdue != null ? overdue : 0) + paying / 100000;
       const sortAttrs = [
         `data-sort-rank="${priorityRank != null ? priorityRank : ""}"`,
         `data-sort-score="${priorityScore != null ? priorityScore : ""}"`,
@@ -13031,7 +13076,13 @@
         `data-sort-7="${ratio != null ? ratio : ""}"`,
         `data-sort-8="${overdueAr}"`
       ].join(" ");
-      return `<tr ${sortAttrs}><td>${priorityCell}</td><td class="kpi-col-practice-area">${escapeHtml(r.area)}</td><td>${cases}</td><td>${paying} / ${overdueHtml}</td><td>${odRate != null ? fmtPct(overdue, priced) : "N/A"}</td><td>${avgFee}</td><td class="kpi-col-avg-fee-collected">${avgFeeCollected}</td><td>${pctCell}</td><td>${overdueArCell}</td></tr>`;
+      const rowClass = isSub ? ` class="kpi-practice-bucket-subrow"` : "";
+      const swatchColor = PRACTICE_AREA_COLORS[r.subsectionColor || r.area] || PRACTICE_AREA_COLORS["Other Criminal"];
+      const areaName = isSub
+        ? `<span class="kpi-stack-swatch ls-channel-practice-swatch" style="background:${swatchColor}" aria-hidden="true"></span><span class="kpi-practice-bucket-subname">${escapeHtml(r.area)}</span>`
+        : escapeHtml(r.area);
+      const odPctCell = isSub ? "—" : (odRate != null ? fmtPct(overdue, priced) : "N/A");
+      return `<tr${rowClass} ${sortAttrs}><td>${priorityCell}</td><td class="kpi-col-practice-area">${areaName}</td><td>${cases}</td><td>${payingOverdueCell}</td><td>${odPctCell}</td><td>${avgFee}</td><td class="kpi-col-avg-fee-collected">${avgFeeCollected}</td><td>${pctCell}</td><td>${overdueArCell}</td></tr>`;
     }).join("");
     const totAvgFee = totPriced > 0 ? practiceBucketTableMoneyHtml(Math.round(totFee / totPriced)) : "$0";
     const totPctText = fmtPct(totNet, totFee);
@@ -13085,10 +13136,13 @@
   }
 
   function practiceBucketBreakdownSectionHeadHtml() {
-    return kpiSectionStaticHead(
-      "Practice Area x Collections",
-      "Realization, overdue share, and collection score on all-time cases"
-    );
+    const pack = DATA.practiceBucketBreakdown || {};
+    const label = pack.label || "2026 opens, paying or expected to pay";
+    const windowLabel = pack.window || (pack.asOf ? `through ${formatPulledMd(pack.asOf)}` : "");
+    const hint = windowLabel
+      ? `Realization, overdue share, and collection score on ${label}, ${windowLabel}`
+      : `Realization, overdue share, and collection score on ${label}`;
+    return kpiSectionStaticHead("Practice Area x Collections", hint);
   }
 
   function practiceBucketKpiSectionHtml() {
@@ -14288,30 +14342,41 @@
     return "";
   }
 
-  function teamGoalDriverCampaignLabel(focusKey) {
+  function teamGoalDriverCampaignItems(focusKey) {
     const map = (DATA.teamGoalDrivers && DATA.teamGoalDrivers.campaignByFocus) || {};
     const key = String(focusKey || "");
-    return map[key] || map[focusKey] || "";
+    const raw = map[key] || map[focusKey] || "";
+    if (Array.isArray(raw)) return raw.map(s => String(s || "").trim()).filter(Boolean);
+    if (!raw) return [];
+    return String(raw)
+      .split(/\s+-\s+/)
+      .map(s => s.trim())
+      .filter(Boolean);
   }
 
-  function teamGoalDriverCampaignHtml(focusKey) {
-    const label = teamGoalDriverCampaignLabel(focusKey);
-    if (!label) return "";
-    return `<div class="kpi-team-goal-drivers-campaign">${escapeHtml(label)}</div>`;
+  function teamGoalDriverMarketingHtml(focusKey) {
+    const items = teamGoalDriverCampaignItems(focusKey);
+    if (!items.length) return "";
+    const lis = items.map(line => `<li>${escapeHtml(line)}</li>`).join("");
+    return `<div class="kpi-team-goal-drivers-marketing">
+      <p class="kpi-team-goal-drivers-marketing-title">Marketing Support</p>
+      <ul class="kpi-team-goal-drivers-campaign-list">${lis}</ul>
+    </div>`;
   }
 
   function teamGoalDriversBoxHtml(focusKey) {
     const body = teamGoalDriversBodyHtml(focusKey);
     const placeholder = teamGoalDriverPlaceholderOnly(focusKey);
-    const campaignHtml = teamGoalDriverCampaignHtml(focusKey);
-    if (!body && !placeholder && !campaignHtml) return "";
-    if (!body && placeholder) {
-      return `<div class="kpi-team-goal-drivers kpi-team-goal-drivers-placeholder" data-kpi-drivers-for="${escapeHtml(focusKey)}">${campaignHtml}</div>`;
-    }
-    if (!body) return "";
-    return `<div class="kpi-team-goal-drivers" data-kpi-drivers-for="${escapeHtml(focusKey)}">
-      ${campaignHtml}
-      <table class="kpi-goal-track kpi-team-goal-drivers-track"><tbody>${body}</tbody></table>
+    const marketingHtml = teamGoalDriverMarketingHtml(focusKey);
+    if (!body && !placeholder && !marketingHtml) return "";
+    const track = body
+      ? `<table class="kpi-goal-track kpi-team-goal-drivers-track"><tbody>${body}</tbody></table>`
+      : "";
+    const placeholderClass = !body && placeholder ? " kpi-team-goal-drivers-placeholder" : "";
+    if (!track && !marketingHtml) return "";
+    return `<div class="kpi-team-goal-drivers${placeholderClass}" data-kpi-drivers-for="${escapeHtml(focusKey)}">
+      ${track}
+      ${marketingHtml}
     </div>`;
   }
 
@@ -14379,7 +14444,11 @@
       const box = fk ? teamGoalDriversBoxHtml(fk) : "";
       driverCells.push(`<div class="kpi-top-team-drivers-cell">${box}</div>`);
     }
-    const hasDrivers = keys.some(fk => teamGoalDriversBodyHtml(fk) || teamGoalDriverPlaceholderOnly(fk));
+    const hasDrivers = keys.some(
+      fk => teamGoalDriversBodyHtml(fk)
+        || teamGoalDriverPlaceholderOnly(fk)
+        || teamGoalDriverCampaignItems(fk).length
+    );
     const driversBand = hasDrivers
       ? `<div class="kpi-top-team-drivers-band">
       <p class="kpi-top-team-drivers-title">Key Drivers</p>
