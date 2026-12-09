@@ -2961,11 +2961,17 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   border-top: 0;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table {
-  table-layout: auto;
-  width: auto;
+  table-layout: fixed;
+  width: 100%;
   max-width: 100%;
   min-width: 0;
-  font-size: 0.7rem;
+  font-size: 12pt;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-nowrap {
+  white-space: nowrap;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-pay-od {
+  min-width: 4.5rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-area-pay-timing"] .ls-practice-pay-table {
   table-layout: auto;
@@ -2984,7 +2990,7 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   overflow-wrap: anywhere;
   word-break: normal;
   line-height: 1.12;
-  font-size: 0.66rem;
+  font-size: 12pt;
   text-align: left;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(2) .kpi-sort-btn {
@@ -2995,29 +3001,94 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(2),
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td:nth-child(2) {
-  width: 4rem;
-  max-width: 4rem;
+  width: 17%;
+  max-width: none;
   padding-left: 0.08rem;
   padding-right: 0.14rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(2) .kpi-sort-label {
-  max-width: 3.35rem;
+  max-width: none;
   line-height: 1.08;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table col.kpi-pb-col-priority {
-  width: 2.2rem;
+  width: 4%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table col.kpi-pb-col-area {
-  width: 6.25rem;
+  width: 17%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-priority {
-  width: 2.2rem;
+  width: 4%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-area {
-  width: 6.25rem;
+  width: 17%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td.kpi-col-practice-area {
+  white-space: normal;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-subrow .kpi-practice-bucket-subname {
+  padding-left: 0.35rem;
+  font-size: 12pt;
+  font-weight: 400;
+  color: var(--gg-brown-muted, #5c4f45);
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table tr.kpi-practice-bucket-subrow td.kpi-col-practice-area {
+  overflow-wrap: anywhere;
+  font-size: 12pt;
+  font-weight: 400;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table thead th {
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-sort-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 0.06rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.18rem 0.1rem;
+  text-align: left;
+  font-size: 9pt;
+  line-height: 1.1;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table thead .kpi-sort-label {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-size: 9pt;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-head-word {
   white-space: nowrap;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-sort-ind {
+  align-self: flex-end;
+  font-size: 0.62em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(n + 3) .kpi-sort-btn {
+  text-align: right;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(n + 3) .kpi-sort-label {
+  text-align: right;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table tbody td {
+  font-size: 12pt;
+  font-weight: 400;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table tbody .kpi-practice-priority-rank {
+  font-weight: 800;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-cases {
   width: 5%;
@@ -3026,19 +3097,19 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   width: 11%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-pct-od {
-  width: 7%;
+  width: 8%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-avg-fee {
-  width: 6.5%;
+  width: 7%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-avg-coll {
-  width: 8.5%;
+  width: 10%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-overdue {
-  width: 12%;
+  width: 11%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-pct-fee {
-  width: 9%;
+  width: 11%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td:nth-child(n + 3) {
   font-variant-numeric: tabular-nums lining-nums;
@@ -3047,15 +3118,12 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td:last-child {
   white-space: nowrap;
 }
-.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(7) .kpi-sort-btn {
-  justify-content: flex-start;
-  text-align: left;
-  padding-left: 0.1rem;
-  padding-right: 0.12rem;
-}
-.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(7) .kpi-sort-label {
-  max-width: 3.1rem;
-  line-height: 1.08;
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-sort-label .kpi-fee-pct-scale,
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-sort-label .kpi-overdue-ar-scale {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0.1rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td.kpi-col-avg-fee-collected {
   text-align: left;
@@ -3063,7 +3131,6 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   padding-right: 0.1rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-sort-label {
-  font-size: 0.64rem;
   line-height: 1.1;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-sort-label .kpi-fee-pct-scale {
