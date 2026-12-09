@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261208-team-goals-polish";
+  const RENDER_VER = "20261208-practice-bucket-fix6";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -157,7 +157,7 @@
     },
     "practice-bucket-fees": {
       file: "Downloads/case_list_report (15).csv, Downloads/ledger_account_activity_report (29).csv through 11/23/2026, and Downloads/Accounts_receivable_11-19-2026.csv",
-      fields: "All-Time 672 matters grouped into 8 practice buckets. Default table order is Priority # from a weighted composite: 50% % Of Fee Paid, 35% low % Overdue on priced cases, 15% faster Avg Close Days. Overdue counts distinct accounts with Invoice Status = Overdue matched to the 672 cases, 54 total across 56 overdue invoices; 6 older overdue AR invoices outside the 672-case export sit outside bucket counts. Excludes $59,730 in multi-case blank-link deposits and $92,765 in unmatched legacy or third-party contacts from case totals."
+      fields: "All-Time 672 matters grouped into 8 practice buckets. Default table order is Priority # from a collection score: 60% fee realization capped at 100%, 32% low % Overdue on priced cases, 8% faster Avg Close Days. Overdue counts distinct accounts with Invoice Status = Overdue matched to the 672 cases, 54 total across 56 overdue invoices; 6 older overdue AR invoices outside the 672-case export sit outside bucket counts. Excludes $59,730 in multi-case blank-link deposits and $92,765 in unmatched legacy or third-party contacts from case totals."
     },
     "practice-area-pay-timing": {
       file: "Downloads/case_list_report (18).csv and ledger_account_activity_report (32).csv through 12/05/2026",
@@ -363,8 +363,8 @@
     },
     "practice-bucket-fees": {
       title: "Practice Area x Collections",
-      desc: "Compares MyCase Listed Flat Fee and overdue AR dollars across all 672 matters through 11/23/2026. Default sort is Priority #: a weighted blend of highest % Of Fee Paid, lowest % Overdue on priced cases, and faster Avg Close Days, with close speed capped so short weak buckets do not outrank strong collection. Overdue account counts are distinct accounts with Invoice Status = Overdue in Accounts_receivable_11-19-2026.csv matched to the 672-case list. Total Overdue is overdue AR balance on those matched export rows by practice bucket. Trust Paid Net equals Case-Link plus single-case blank-link trust credits minus client refunds and rejected eChecks.",
-      formula: "Paying / Overdue = cases with Trust Paid Net > $0 and distinct accounts with Invoice Status = Overdue. Avg Close Days = mean Open Date to Closed Date on priced flat-fee closed cases in the bucket from case_list (15). Avg Fee = Listed Fee divided by Priced cases. Avg Fee Collected = Trust Paid Net divided by Priced cases. Total Overdue = sum of overdue AR on matched Accounts_receivable rows in the bucket. % Of Fee = Trust Paid Net divided by Listed Fee. Est. Collected = Listed Fee × current firm collection rate (Rolling 6 Mo). Priority composite = 50% % Of Fee Paid + 35% (1 − Overdue ÷ Priced) + 15% relative close speed within buckets with Avg Close Days. Heat on % Of Fee Paid and Total Overdue is background only."
+      desc: "Compares MyCase Listed Flat Fee and overdue AR dollars across all 672 matters through 11/23/2026. Default sort is Priority # from a collection score: fee realization capped at 100%, low % Overdue on priced cases, and light weight on Avg Close Days. Overdue account counts are distinct accounts with Invoice Status = Overdue in Accounts_receivable_11-19-2026.csv matched to the 672-case list. Total Overdue is overdue AR balance on those matched export rows by practice bucket. Trust Paid Net equals Case-Link plus single-case blank-link trust credits minus client refunds and rejected eChecks.",
+      formula: "Paying / Overdue = cases with Trust Paid Net > $0 and distinct accounts with Invoice Status = Overdue. Avg Close Days = mean Open Date to Closed Date on priced flat-fee closed cases in the bucket from case_list (15). Avg Fee = Listed Fee divided by Priced cases. Avg Fee Collected = Trust Paid Net divided by Priced cases. Total Overdue = sum of overdue AR on matched Accounts_receivable rows in the bucket. % Of Fee = Trust Paid Net divided by Listed Fee. Est. Collected = Listed Fee × current firm collection rate (Rolling 6 Mo). Priority collection score on each rollup bucket and Other Criminal charge row = 60% fee realization capped at 100%, 32% (1 − Overdue ÷ Priced), 8% relative close speed. When trust paid net exceeds listed fee on a row, priority realization uses Listed Fee ÷ Trust Paid Net. Heat on % Of Fee Paid and Total Overdue is background only."
     },
     "practice-area-pay-timing": {
       title: "Practice Area Pay Timing",
@@ -1424,10 +1424,17 @@
     /* MyCase case_list_report (15).csv + ledger_account_activity_report (29).csv through 11/23/2026 + Accounts_receivable_11-19-2026.csv overdue accounts, aggregates only */
     practiceBucketBreakdown: {
       asOf: "2026-12-07",
-      window: "01/01/2026 through 12/07/2026",
-      label: "2026 opens, paying or expected to pay",
+      window: "01/01/26 - 12/07/26",
+      label: "opens, paying or expected",
       scopeNote:
-        "Collection dollars and overdue AR still use the 11/23/2026 practice bucket rebuild on 672 cases until ledger and AR are recomputed for 2026 opens. Other Criminal charge-type rows match Practice Area Pay Timing segments; Cases and Payers follow that table until the collections rebuild lands.",
+        "Other Criminal charge-type rows match Practice Area Pay Timing segment names. Cases and Paying on those rows follow pay timing matters and payers. Listed fees, trust paid net, overdue counts, and overdue AR on charge rows sum pay-timing Other Criminal matters matched to case_list_report (15) and ledger (29) on the 672-case rebuild.",
+      otherCriminalSegments: [
+        { segment: "Drug charges", priced: 7, paying: 6, overdue: 0, overdueAr: 0, listedFee: 37000, netTrustPaid: 31500, trustBalance: 31500 },
+        { segment: "Child abuse", priced: 7, paying: 7, overdue: 1, overdueAr: 2000, listedFee: 50500, netTrustPaid: 25800, trustBalance: 25300 },
+        { segment: "Weapons", priced: 6, paying: 6, overdue: 1, overdueAr: 2150, listedFee: 31500, netTrustPaid: 20550, trustBalance: 13250 },
+        { segment: "Divorce", priced: 1, paying: 5, overdue: 0, overdueAr: 0, listedFee: 200, netTrustPaid: 23067, trustBalance: 23067 },
+        { segment: "Other criminal charge", priced: 120, paying: 114, overdue: 4, overdueAr: 14000, listedFee: 532300, netTrustPaid: 417674, trustBalance: 394674 }
+      ],
       closeDaysSource:
         "Priced flat-fee closed cases only. Average days from Open Date to Closed Date on case_list_report (15).csv through 11/23/2026. Bucket names follow the same eight Guide practice buckets.",
       rows: [
@@ -9955,7 +9962,10 @@
   function practicePayTimingTableRowHtml(row, opts) {
     const o = opts || {};
     const area = o.subsegment ? String(row.segment || row.area || "") : String(row.area || row.segment || "");
-    const color = PRACTICE_AREA_COLORS[row.area] || PRACTICE_AREA_COLORS.Traffic || "#64748b";
+    const colorKey = o.subsegment
+      ? "Other Criminal"
+      : String(row.area || row.segment || "");
+    const color = PRACTICE_AREA_COLORS[colorKey] || "#64748b";
     const nameClass = o.subsegment
       ? "ls-channel-practice-area-name ls-practice-pay-subname"
       : "ls-channel-practice-area-name";
@@ -10024,7 +10034,7 @@
                 "Of Payers percent paid in full within 90 days",
                 "num",
                 "ls-practice-pay-num",
-                "Of Payers<br>% Paid In Full w/in 90d",
+                "Of Payers % Paid<br>In Full w/in 90d",
                 "Of matters that paid their full listed flat fee, the share that finished within 90 days of open. Full-fee completions only, not the Payers or Cases count."
               )}
               ${practicePayTimingSortTh(4, "Avg Collected", "num", "ls-practice-pay-num", "Avg<br>Collected")}
@@ -10050,12 +10060,10 @@
       <h5 class="ls-practice-pay-recs-title">Recommendations</h5>
       <ul class="ls-practice-pay-recs-ul">
         <li class="ls-practice-rec-item">
-          <span class="ls-practice-rec-topic ls-practice-rec-topic-bold">Target Audience - Traffic</span>
-          Add Traffic back to LSAs and keep as a priority on the NtGuilt campaign. This is the most stable revenue stream of all practice areas. It is boring, easy, and pays well, a great option for someone with other heavy cases or needing a break.
+          <span class="ls-practice-rec-topic ls-practice-rec-topic-bold">Target Audience - Traffic</span><span class="ls-practice-rec-body">Add Traffic back to LSAs and keep as a priority on the NtGuilt campaign. This is the most stable revenue stream of all practice areas. It is boring, easy, and pays well, a great option for someone with other heavy cases or needing a break.</span>
         </li>
         <li class="ls-practice-rec-item">
-          <span class="ls-practice-rec-topic ls-practice-rec-topic-bold">Revised Payment Rule</span>
-          Update to require Probation Revocations and Sex Assault / Sex Offense must pay 50% up front.
+          <span class="ls-practice-rec-topic ls-practice-rec-topic-bold">Payment Experiment</span><span class="ls-practice-rec-body">Currently average payment for traffic is about $1.5k, indicating many are taking advantage of $500 off. Test offering $300 off and see if collections decrease.</span>
         </li>
       </ul>
     </section>`;
@@ -10814,6 +10822,15 @@
   }
 
   /** Overdue accounts ÷ priced cases in the bucket, 0–1. */
+  function practiceBucketListedFeePct(net, fee) {
+    const listed = Number(fee) || 0;
+    const paidNet = Number(net) || 0;
+    if (listed <= 0) return { text: "N/A", ratio: null };
+    if (paidNet > listed * 1.001) return { text: "N/A", ratio: null };
+    const ratio = paidNet / listed;
+    return { text: `${(ratio * 100).toFixed(1)}%`, ratio };
+  }
+
   function practiceBucketOverdueRate(overdue, priced) {
     const p = Number(priced) || 0;
     if (p <= 0) return null;
@@ -10831,8 +10848,8 @@
   }
 
   /**
-   * 0–100 composite for priority rank: highest % Of Fee Paid, lowest % Overdue, faster closes.
-   * Weights: 50% paid / 35% low overdue / 15% close speed. Speed is capped so short weak buckets do not outrank strong collection.
+   * 0–100 collection score for priority rank: capped fee realization, low % Overdue, light close speed.
+   * Weights: 60% realization / 32% low overdue / 8% close speed.
    */
   function practiceBucketPriorityScore(row, norms) {
     const fee = Number(row && row.listedFee) || 0;
@@ -10840,7 +10857,10 @@
     const priced = Number(row && row.priced) || 0;
     const overdue = Number(row && row.overdue) || 0;
     if (!(fee > 0)) return null;
-    const paidRatio = Math.max(0, Math.min(1, net / fee));
+    let paidRatio = Math.max(0, Math.min(1, net / fee));
+    if (net > fee * 1.001) {
+      paidRatio = Math.max(0, Math.min(1, fee / net));
+    }
     const odRate = practiceBucketOverdueRate(overdue, priced);
     if (odRate == null) return null;
     const collHealth = 1 - odRate;
@@ -10850,7 +10870,7 @@
       speed = 1 - (closeDays - norms.closeMin) / norms.closeSpan;
       speed = Math.max(0, Math.min(1, speed));
     }
-    const raw = 0.5 * paidRatio + 0.35 * collHealth + 0.15 * speed;
+    const raw = 0.6 * paidRatio + 0.32 * collHealth + 0.08 * speed;
     return Math.round(raw * 1000) / 10;
   }
 
@@ -10872,7 +10892,7 @@
 
   function practiceBucketPriorityCell(priorityRank) {
     if (priorityRank == null) return "—";
-    const tip = "Priority # ranks buckets by a weighted blend: 50% % Of Fee Paid, 35% low % Overdue on priced cases, 15% faster Avg Close Days. Short cycle time does not outweigh weak collection.";
+    const tip = "Priority # ranks each rollup bucket and Other Criminal charge row by a collection score: 60% fee realization, 32% low % Overdue on priced cases, 8% faster Avg Close Days. When trust paid net exceeds listed fee, realization uses listed fee ÷ trust paid net.";
     return `<span class="kpi-practice-priority-wrap" title="${escapeHtml(tip)}"><span class="kpi-practice-priority-rank">#${priorityRank}</span></span>`;
   }
 
@@ -12973,23 +12993,34 @@
   }
 
   function practiceBucketOtherCriminalDisplayRows() {
+    const pack = DATA.practiceBucketBreakdown || {};
     const oc = (DATA.practiceAreaPayTiming && DATA.practiceAreaPayTiming.otherCriminalSection) || {};
     const segmentRows = Array.isArray(oc.rows) ? oc.rows : [];
-    return segmentRows.map(seg => ({
-      area: seg.segment,
-      subsegment: true,
-      subsectionColor: "Other Criminal",
-      cases: Number(seg.matters) || 0,
-      priced: null,
-      paying: Number(seg.payers) || 0,
-      overdue: null,
-      overdueAr: null,
-      listedFee: null,
-      netTrustPaid: null,
-      trustBalance: null,
-      avgCloseDays: null,
-      closeDaysN: null
-    }));
+    const collBySegment = new Map();
+    (Array.isArray(pack.otherCriminalSegments) ? pack.otherCriminalSegments : []).forEach(seg => {
+      const key = String(seg.segment || "");
+      if (key) collBySegment.set(key, seg);
+    });
+    return segmentRows.map(seg => {
+      const coll = collBySegment.get(String(seg.segment || "")) || {};
+      const priced = coll.priced == null ? null : Number(coll.priced) || 0;
+      const overdue = coll.overdue == null ? null : Number(coll.overdue) || 0;
+      return {
+        area: seg.segment,
+        subsegment: true,
+        subsectionColor: "Other Criminal",
+        cases: Number(seg.matters) || 0,
+        priced,
+        paying: Number(seg.payers) || 0,
+        overdue,
+        overdueAr: coll.overdueAr == null ? null : Number(coll.overdueAr) || 0,
+        listedFee: coll.listedFee == null ? null : Number(coll.listedFee) || 0,
+        netTrustPaid: coll.netTrustPaid == null ? null : Number(coll.netTrustPaid) || 0,
+        trustBalance: coll.trustBalance == null ? null : Number(coll.trustBalance) || 0,
+        avgCloseDays: null,
+        closeDaysN: null
+      };
+    });
   }
 
   function practiceBucketBreakdownCardHtml() {
@@ -13006,15 +13037,16 @@
     });
     const rollupRows = [...rawRows];
     const closeNorms = practiceBucketCloseDayNorms(rollupRows);
+    const priorityPool = [
+      ...rollupRows.filter(r => String(r.area || "") !== "Other Criminal"),
+      ...rows.filter(r => r.subsegment && r.priced != null)
+    ];
     const priorityRankByArea = practiceBucketRankBy(
-      rollupRows,
+      priorityPool,
       r => practiceBucketPriorityScore(r, closeNorms),
       true
     );
-    const practiceBucketSortRank = r => {
-      if (r.subsegment) return priorityRankByArea.get(r.subsectionColor || "Other Criminal") || 999;
-      return priorityRankByArea.get(r.area) || 999;
-    };
+    const practiceBucketSortRank = r => priorityRankByArea.get(r.area) || 999;
     rows.sort((a, b) => {
       const pa = practiceBucketSortRank(a);
       const pb = practiceBucketSortRank(b);
@@ -13030,37 +13062,50 @@
     const totFee = rollupRows.reduce((s, r) => s + (Number(r.listedFee) || 0), 0);
     const totNet = rollupRows.reduce((s, r) => s + (Number(r.netTrustPaid) || 0), 0);
     const totOverdueAr = rollupRows.reduce((s, r) => s + practiceBucketOverdueArDollars(r), 0);
-    const maxOverdueAr = Math.max(1, ...rollupRows.map(practiceBucketOverdueArDollars));
+    const maxOverdueAr = Math.max(
+      1,
+      ...rollupRows.map(practiceBucketOverdueArDollars),
+      ...rows.filter(r => r.subsegment && r.overdueAr != null).map(r => Number(r.overdueAr) || 0)
+    );
     const body = rows.map(r => {
       const isSub = !!r.subsegment;
+      const subMetrics = isSub && r.priced != null;
       const cases = Number(r.cases) || 0;
       const priced = r.priced == null ? null : Number(r.priced) || 0;
       const paying = Number(r.paying) || 0;
       const overdue = r.overdue == null ? null : Number(r.overdue) || 0;
       const fee = r.listedFee == null ? null : Number(r.listedFee) || 0;
       const net = r.netTrustPaid == null ? null : Number(r.netTrustPaid) || 0;
-      const overdueAr = isSub ? 0 : practiceBucketOverdueArDollars(r);
-      const overdueArCell = isSub ? "—" : practiceBucketOverdueArMoneyCell(overdueAr, maxOverdueAr);
+      const overdueAr = subMetrics ? (Number(r.overdueAr) || 0) : (isSub ? 0 : practiceBucketOverdueArDollars(r));
+      const overdueArCell = isSub && !subMetrics
+        ? "—"
+        : practiceBucketOverdueArMoneyCell(overdueAr, maxOverdueAr);
       const pricedPos = priced != null && priced > 0;
       const avgFeeVal = pricedPos ? fee / priced : "";
-      const avgFee = isSub ? "—" : (pricedPos ? practiceBucketTableMoneyHtml(Math.round(fee / priced)) : "$0");
-      const avgFeeCollectedVal = pricedPos ? net / priced : "";
-      const avgFeeCollected = isSub
+      const avgFee = isSub && !subMetrics
         ? "—"
-        : (pricedPos
-          ? `<span title="Avg Fee Collected: Trust Paid Net ${escapeHtml(fmtMoney(net))} ÷ ${priced.toLocaleString("en-US")} priced cases.">${practiceBucketTableMoneyHtml(Math.round(net / priced))}</span>`
+        : (pricedPos ? practiceBucketTableMoneyHtml(Math.round(fee / priced)) : "$0");
+      const feeExceedsListed = fee > 0 && net > fee * 1.001;
+      const avgCollDenom = subMetrics && feeExceedsListed && paying > 0 ? paying : priced;
+      const avgCollPos = avgCollDenom != null && avgCollDenom > 0;
+      const avgFeeCollectedVal = avgCollPos ? net / avgCollDenom : "";
+      const avgFeeCollected = isSub && !subMetrics
+        ? "—"
+        : (avgCollPos
+          ? `<span title="Avg Fee Collected: Trust Paid Net ${escapeHtml(fmtMoney(net))} ÷ ${Number(avgCollDenom).toLocaleString("en-US")} ${feeExceedsListed && subMetrics ? "payers" : "priced cases"}.">${practiceBucketTableMoneyHtml(Math.round(net / avgCollDenom))}</span>`
           : "$0");
-      const ratio = fee > 0 ? net / fee : null;
-      const pctText = fmtPct(net, fee);
-      const pctCell = isSub ? "—" : practiceBucketFeePctCell(ratio, pctText);
+      const pctPack = practiceBucketListedFeePct(net, fee);
+      const ratio = pctPack.ratio;
+      const pctText = pctPack.text;
+      const pctCell = isSub && !subMetrics ? "—" : practiceBucketFeePctCell(ratio, pctText);
       const odRate = practiceBucketOverdueRate(overdue, priced);
-      const priorityRank = isSub ? null : priorityRankByArea.get(r.area);
-      const priorityScore = isSub ? null : practiceBucketPriorityScore(r, closeNorms);
-      const priorityCell = isSub ? "—" : practiceBucketPriorityCell(priorityRank);
+      const priorityScore = subMetrics || !isSub ? practiceBucketPriorityScore(r, closeNorms) : null;
+      const priorityRank = priorityScore != null ? priorityRankByArea.get(r.area) : null;
+      const priorityCell = priorityRank != null ? practiceBucketPriorityCell(priorityRank) : "—";
       const overdueHtml = overdue == null
         ? "—"
         : (overdue > 0 ? `<span class="kpi-negative-value">${overdue}</span>` : String(overdue));
-      const payingOverdueCell = isSub
+      const payingOverdueCell = isSub && !subMetrics
         ? `${paying} / —`
         : `${paying} / ${overdueHtml}`;
       const payingOverdueSort = (overdue != null ? overdue : 0) + paying / 100000;
@@ -13081,28 +13126,28 @@
       const areaName = isSub
         ? `<span class="kpi-stack-swatch ls-channel-practice-swatch" style="background:${swatchColor}" aria-hidden="true"></span><span class="kpi-practice-bucket-subname">${escapeHtml(r.area)}</span>`
         : escapeHtml(r.area);
-      const odPctCell = isSub ? "—" : (odRate != null ? fmtPct(overdue, priced) : "N/A");
-      return `<tr${rowClass} ${sortAttrs}><td>${priorityCell}</td><td class="kpi-col-practice-area">${areaName}</td><td>${cases}</td><td>${payingOverdueCell}</td><td>${odPctCell}</td><td>${avgFee}</td><td class="kpi-col-avg-fee-collected">${avgFeeCollected}</td><td>${pctCell}</td><td>${overdueArCell}</td></tr>`;
+      const odPctCell = isSub && !subMetrics ? "—" : (odRate != null ? fmtPct(overdue, priced) : "N/A");
+      return `<tr${rowClass} ${sortAttrs}><td>${priorityCell}</td><td class="kpi-col-practice-area">${areaName}</td><td class="kpi-pb-nowrap">${cases}</td><td class="kpi-pb-nowrap kpi-pb-pay-od">${payingOverdueCell}</td><td class="kpi-pb-nowrap">${odPctCell}</td><td class="kpi-pb-nowrap">${avgFee}</td><td class="kpi-col-avg-fee-collected kpi-pb-nowrap">${avgFeeCollected}</td><td class="kpi-pb-nowrap">${pctCell}</td><td class="kpi-pb-nowrap">${overdueArCell}</td></tr>`;
     }).join("");
     const totAvgFee = totPriced > 0 ? practiceBucketTableMoneyHtml(Math.round(totFee / totPriced)) : "$0";
     const totPctText = fmtPct(totNet, totFee);
     const totOdRate = practiceBucketOverdueRate(totOverdue, totPriced);
     const totAvgFeeCollected =
       totPriced > 0 ? practiceBucketTableMoneyHtml(Math.round(totNet / totPriced)) : "$0";
-    const totalRow = `<tr class="kpi-table-total"><td>—</td><td>Total</td><td>${totCases}</td><td>${totPaying} / ${totOverdue}</td><td>${totOdRate != null ? fmtPct(totOverdue, totPriced) : "N/A"}</td><td>${totAvgFee}</td><td class="kpi-col-avg-fee-collected">${totAvgFeeCollected}</td><td>${totPctText}</td><td>${practiceBucketTableMoneyHtml(totOverdueAr)}</td></tr>`;
-    const pctFieldsNote = `% Of Fee Paid = Trust Paid Net ÷ Listed Fee. Listed Fee is the sum of MyCase listed flat fees for cases in the bucket. Trust Paid Net is case-link trust credits plus single-case blank-link credits minus client refunds and rejected eChecks from ledger_account_activity_report (29). % Overdue = Overdue accounts ÷ Priced cases. Overdue accounts are distinct matched accounts with Invoice Status Overdue on the 672-case export. Priced cases are matters in the bucket with listed flat fee above $0. Avg Fee Collected = Trust Paid Net ÷ Priced cases. Priority # uses the same paid and overdue inputs plus close speed, not shown as a percent column.`;
+    const totalRow = `<tr class="kpi-table-total"><td>—</td><td>Total</td><td class="kpi-pb-nowrap">${totCases}</td><td class="kpi-pb-nowrap kpi-pb-pay-od">${totPaying} / ${totOverdue}</td><td class="kpi-pb-nowrap">${totOdRate != null ? fmtPct(totOverdue, totPriced) : "N/A"}</td><td class="kpi-pb-nowrap">${totAvgFee}</td><td class="kpi-col-avg-fee-collected kpi-pb-nowrap">${totAvgFeeCollected}</td><td class="kpi-pb-nowrap">${totPctText}</td><td class="kpi-pb-nowrap">${practiceBucketTableMoneyHtml(totOverdueAr)}</td></tr>`;
+    const pctFieldsNote = `% Of Fee Paid = Trust Paid Net ÷ Listed Fee. Listed Fee is the sum of MyCase listed flat fees for cases in the bucket. Trust Paid Net is case-link trust credits plus single-case blank-link credits minus client refunds and rejected eChecks from ledger_account_activity_report (29). % Overdue = Overdue accounts ÷ Priced cases. Overdue accounts are distinct matched accounts with Invoice Status Overdue on the 672-case export. Priced cases are matters in the bucket with listed flat fee above $0. Avg Fee Collected = Trust Paid Net ÷ Priced cases. Priority # collection score = 60% fee realization capped at 100%, 32% low % Overdue, 8% relative close speed, on each rollup bucket and Other Criminal charge row. When trust paid net exceeds listed fee on a row, priority realization uses listed fee ÷ trust paid net instead of a ratio above 100%.`;
     const scopeNote = pack.scopeNote ? `${pack.scopeNote} ` : "";
     const sourceNote = `${scopeNote}Source: case_list_report (15) and ledger (29) through 11/23/2026, plus Accounts_receivable_11-19-2026. Paying / Overdue counts cases with Trust Paid Net greater than $0 and overdue account count, not a percent. Total Overdue is overdue AR dollars on matched AR rows by bucket, pull 11/19/2026. Avg Fee = Listed Fee ÷ Priced cases. Avg Fee Collected = Trust Paid Net ÷ Priced cases. Heat on % Of Fee Paid and Total Overdue is background color only.`;
     const cols = [
       { label: "Priority", type: "practice-priority", initial: "none" },
-      { label: "Practice Area", labelHtml: "Practice<br>Area", type: "text" },
+      { label: "Practice Area", labelHtml: "<span class=\"kpi-pb-head-word\">Practice</span><br><span class=\"kpi-pb-head-word\">Area</span>", type: "text" },
       { label: "Cases", type: "num" },
-      { label: "Paying / Overdue", labelHtml: `Paying /<br><span class="kpi-negative-value">Overdue</span>`, type: "num" },
-      { label: "% Overdue", labelHtml: `%<br>Overdue`, type: "num" },
+      { label: "Paying / Overdue", labelHtml: `Paying<br>/<br><span class="kpi-pb-head-word kpi-negative-value">Overdue</span>`, type: "num" },
+      { label: "% Overdue", labelHtml: `%<br><span class="kpi-pb-head-word">Overdue</span>`, type: "num" },
       { label: "Avg Fee", labelHtml: `Avg<br>Fee`, type: "num" },
-      { label: "Avg Fee Collected", labelHtml: `Avg Fee<br>Collected`, type: "num" },
-      { label: "% Of Fee", labelHtml: `% Of<br>Fee Paid${feePaidPctHeatScaleHtml()}`, type: "num" },
-      { label: "Total Overdue", labelHtml: `Total<br>Overdue${practiceBucketOverdueArHeatScaleHtml()}`, type: "num" }
+      { label: "Avg Fee Collected", labelHtml: `<span class="kpi-pb-head-word">Avg Fee</span><br><span class="kpi-pb-head-word">Collected</span>`, type: "num" },
+      { label: "% Of Fee Paid", labelHtml: `<span class="kpi-pb-head-word">% Of Fee</span><br><span class="kpi-pb-head-word">Paid</span>${feePaidPctHeatScaleHtml()}`, type: "num" },
+      { label: "Total Overdue", labelHtml: `<span class="kpi-pb-head-word">Total</span><br><span class="kpi-pb-head-word">Overdue</span>${practiceBucketOverdueArHeatScaleHtml()}`, type: "num" }
     ];
     const headCells = cols.map((c, idx) => {
       const sortState = c.initial || "none";
@@ -13137,7 +13182,7 @@
 
   function practiceBucketBreakdownSectionHeadHtml() {
     const pack = DATA.practiceBucketBreakdown || {};
-    const label = pack.label || "2026 opens, paying or expected to pay";
+    const label = pack.label || "opens, paying or expected";
     const windowLabel = pack.window || (pack.asOf ? `through ${formatPulledMd(pack.asOf)}` : "");
     const hint = windowLabel
       ? `Realization, overdue share, and collection score on ${label}, ${windowLabel}`
