@@ -2160,6 +2160,16 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   color: var(--gg-royal);
   border-bottom-color: color-mix(in srgb, var(--gg-royal) 10%, transparent);
 }
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-goal-track tr.kpi-revenue-track-current th,
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-goal-track tr.kpi-revenue-track-current td,
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-goal-track tr.kpi-revenue-track-current .kpi-track-actual {
+  color: #86198f;
+}
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-goal-track tr.kpi-revenue-track-new th,
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-goal-track tr.kpi-revenue-track-new td,
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-goal-track tr.kpi-revenue-track-new .kpi-track-actual {
+  color: #9a7b2f;
+}
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-goal-track .kpi-mom-change.kpi-team-goal-pace-delta.kpi-mom-up {
   color: var(--gg-positive) !important;
   font-weight: 700;
