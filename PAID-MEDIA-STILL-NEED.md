@@ -2,7 +2,31 @@
 
 Simple name list for LSA + Search staging. Aggregates only. Do not file Contact, Call details caller rows, or LSA inbox Customer names into the repo.
 
-Last Downloads scan: 12/03/2026 2:06 PM. Guide RENDER_VER `20261203-dl-refresh`.
+Last Downloads scan: 12/11/2026 ~3:48 PM. Guide RENDER_VER `20261211-ledger-33`.
+
+## 12/11/2026 Refresh · PM ledger
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Trust Credits | ledger_account_activity_report (33).csv | Dec* $65,855 through 12/11 · 2026 YTD $1,082,074 | W1 $32,525 · W2 $33,330 on Revenue tile. New vs collections split scaled from (32) until Contact after 12/05 |
+| Trust snapshot | Trust_account_summary_12-11-2026.csv | Open balance $1,947,152 · 418 clients with balance | Replaces 12/05 snapshot on trust pack |
+| LSA inbox | leads-inbox (38).csv | Dec* 12 received, 4 charged through 12/08 | Lead Calls stack 19 |
+| Search + LSA billing | account_activities_202612.csv | Unchanged Search $2,417.58, LSA $856.42 | Through 12/07 billing pull |
+| Search phones | Call details (41).csv | Unchanged Dec 4 HS phones | No (42) in DL |
+| New cases | Contact_12-05-2026 (1).csv | Still 3 Dec creates on tile | No Contact export after 12/05 in DL |
+
+Held until newer pulls: Contact after 12/05 for New Cases and revenue new vs collections re-tag. Call details and account_activities through 12/11. HubSpot December forms. Yelp Ad Analytics past Dec 2.
+
+## 12/07/2026 Refresh
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Search + LSA billing | account_activities_202612.csv | Dec* MTD Search $2,417.58, LSA $856.42 | Through 12/07 billing pull in kpi-report Dec* channelMonths and casesLeadsSpend |
+| Search phones | Call details (41).csv | Dec 4 Ad calls, 1 Received, 3 Missed | Nov calendar unchanged at 22 HS phones |
+| LSA inbox | leads-inbox (37).csv | Dec 7 received, 3 charged | Nov 93 / 38 charged unchanged |
+| Campaign | Campaign report (70).csv | Not wired to tiles | All time only |
+
+Held until newer pulls: Contact and ledger after 12/05, HubSpot December forms, Yelp analytics past Dec 2, Dec calendar Campaign Impr, Trust summary after 12/05.
 
 ## 12/03/2026 Refresh
 
@@ -11,19 +35,24 @@ Last Downloads scan: 12/03/2026 2:06 PM. Guide RENDER_VER `20261203-dl-refresh`.
 | Ledger Credits | ledger_account_activity_report (31).csv | Nov $92,343, W4 $12,500, 2026 YTD $1,031,719 | Through 11/30, last credit 11/30, up $6,750 W4 from ledger (30) |
 | Trust snapshot | Trust_account_summary_12-03-2026.csv | Open 409, balance $1,891,972 | Through 12/03 |
 | New cases | Contact_12-03-2026.csv | Nov 20 Client creates | Through Created date in November |
-| LSA Inbox | leads-inbox (35).csv | Nov 93 leads, 38 Charged, 54 Not charged, 1 Credited | Nov calendar month, Lead Calls stack 152 with held Search 20 and Forms 32 |
+| LSA Inbox | leads-inbox (35).csv | Nov 93 leads, 38 Charged, 54 Not charged, 1 Credited | Nov calendar month. Lead Calls stack 155 with Search 22, Forms 32, Yelp 2, FindLaw 6 |
+| Search phones | Call details (38).csv | Nov 22 Ad calls, 10 Received, 12 Missed | Nov calendar. NTGUILT 11, Military 10, Protection Order 1. Replaces Call details (37) count 20 |
+| GA4 YTD pull | Engagement_overview (6), Landing_page (10), Traffic_acquisition (10), User attributes (4), Events (10) | CTR tile Website Oct/Nov + website baseline | `gaWebsiteFunnel` Oct/Nov from Engagement (6) weekly views and month-end 30-day users, hack week 0013 excluded. US scrub stack in [website-data.html](website-data.html) and [WEBSITE-DATA-BASELINE.md](WEBSITE-DATA-BASELINE.md). Sales Funnel still needs calendar-month US channel exports per SITE-TRAFFIC-DATA-DRAFT |
 
-Held from 11/27: account_activities_202611 (2) Search $10,242.72 and LSA $9,381.23, Call details (37) phones 20, Campaign (67) Impr 12,759, HubSpot Forms 32, Yelp spend $2,808.09, FindLaw 6, Auto and #28 from Contact_11-19, case_list_report (15).
+Held from 11/27: account_activities_202611 (2) Search $10,242.72 and LSA $9,381.23, Campaign (67) Impr 12,759, HubSpot Forms 32. Campaign report (68) on disk 12/03 is All-time only, not Nov 1–30 calendar. Yelp Nov 3–30 spend $4,723.98 wired 12/03 from Yelp Ad Analytics CSV, FindLaw 6, Auto and #28 from Contact_11-19, case_list_report (15).
 
 ## Still Need
 
-1. HubSpot form-submit exports past 11/19 for December tile work
-4. Calendar Nov 1 through 11/30 Campaign report when month closes to drop Oct 31 from Impr
-5. Yelp Ad Analytics past 11/18 and Leads breakdown past 11/08 once Yelp resumes on 11/28
-6. FindLaw INSIGHT export past 11/19
-7. Newer Justia Profile Stats past 09/18
-8. Newer Client Referrals QR scan counts once cards are handed out
-9. GA4 Engagement Overview CSV for Pav Law - GA4 covering 10/01/2026 through 11/27/2026 for October and November Website views and active users in Sales Funnel
+1. Contact, ledger, and Trust_account_summary newer than 12/05 for Dec cases, cash pace, and trust balance tiles
+2. HubSpot form-submit exports for December
+3. Calendar Nov 1 through Nov 30 Campaign report to confirm November Impr and CTR after month close
+4. FindLaw INSIGHT export past 11/19
+5. Newer Justia Profile Stats past 09/18
+6. Newer Client Referrals QR scan counts once cards are handed out
+7. GA4 monthly sessions by channel, United States floor, hack and spam scrubbed, through 11/30/2026 for Sales Funnel website leg. CTR Website row uses unscrubbed Engagement (6) monthly views and users until those US channel month files land.
+8. case_list_report (16) and Leads_referral_12-03-2026 when Data fee and Lead Source follow-up is in scope
+
+November Search phones and Lead Calls stack use Call details (38). Search spend and Campaign Impr still held from 11/27 until a November calendar Campaign export and fresher account_activities_202611 land. Yelp Nov 3 through 30 spend is wired from the 12/03 Yelp Ad Analytics CSV.
 
 ## Older history
 
