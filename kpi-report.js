@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261211-revenue-track-colors";
+  const RENDER_VER = "20261213-dl-refresh";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -715,17 +715,17 @@
 
   const DATA = {
     period: "December 2026",
-    asOf: "2026-12-11",
-    lastUpdated: "2026-12-11",
+    asOf: "2026-12-13",
+    lastUpdated: "2026-12-13",
     updateLabel: "December 2026",
-    updateScope: "DL 12/11 PM: ledger (33) Dec* Trust Credits $65,855 through 12/11. Trust_account_summary_12-11-2026 open balance $1,947,152. Revenue W1 $32,525 · W2 $33,330 on file. New cases still Contact_12-05. LSA inbox (38) through 12/08.",
-    source: "ledger_account_activity_report (33), Trust_account_summary_12-11-2026.csv, hubspot-crm-exports-all-calls-2026-12-08.csv, account_activities_202612, Call details (41), leads-inbox (38), Contact_12-05-2026 (1).",
+    updateScope: "DL 12/13: Contact_12-13-2026 Dec Client creates 10. Revenue mix New $22,500 · Collections $43,355 on ledger (33) through 12/11. Pace day 13 of 31. Search/LSA/Call details unchanged since 12/08 pull. No newer ledger or Trust summary in DL.",
+    source: "ledger_account_activity_report (33), Trust_account_summary_12-11-2026.csv, Contact_12-13-2026.csv, account_activities_202612, Call details (41), leads-inbox (38), hubspot-crm-exports-all-calls-2026-12-08.csv.",
     /* Per Monthly KPI tile · source export date · shown next to the corner checkbox */
     tileAsOf: {
       "#01": "2026-12-08",
-      "#02": "2026-12-05",
-      "#03": "2026-12-05",
-      "#04": "2026-12-05",
+      "#02": "2026-12-13",
+      "#03": "2026-12-13",
+      "#04": "2026-12-13",
       "cash-pace": "2026-12-11",
       "yelp": "2026-12-08",
       "yelp-leads": "2026-12-08",
@@ -964,7 +964,7 @@
     kpis: [
       /* #01/#02 hydrated by applyTileMonth from channelMonths + casesLeadsSpend */
       { id: "#01", label: "Lead Calls", value: "19", target: "≥ 160", mom: null, count: 19, verified: true, hit: false, alert: true, gauge: true, augUpdated: true, updatedAsOf: "2026-12-08" },
-      { id: "#02", label: "New Cases", value: "3", target: "≥ 23", mom: null, count: 3, verified: true, hit: false, alert: true, gauge: true, augUpdated: true, updatedAsOf: "2026-12-05" },
+      { id: "#02", label: "New Cases", value: "10", target: "≥ 23", mom: null, count: 10, verified: true, hit: false, alert: true, gauge: true, augUpdated: true, updatedAsOf: "2026-12-13" },
       /* staging — restore by removing archived: true · work doc DASHBOARD-STAGING.md · Missed Opportunity */
       { id: "#19", label: "Missed Opportunity", value: "—", target: "$0", mom: null, verified: false, alert: false, lostTracker: true, augUpdated: false, archived: true },
       { id: "#21", label: "Answered Calls", value: "—", target: "≥ 90%", mom: null, verified: false, alert: false, gauge: true, goal: true, archived: true },
@@ -1678,7 +1678,7 @@
       { month: "Sep", cases: 16, leads: 101, spend: 19083.93, lsaSpend: 5432.71, adsSpend: 13651.22, adsLeads: 41, websiteLeads: 4 },
       { month: "Oct*", cases: 22, leads: 109, spend: 13874.46, lsaSpend: 4319.02, adsSpend: 9555.44, adsLeads: 19, websiteLeads: 18 },
       { month: "Nov", cases: 20, leads: 160, spend: 19623.95, lsaSpend: 9381.23, adsSpend: 10242.72, adsLeads: 22, websiteLeads: 32 },
-      { month: "Dec*", cases: 3, leads: 19, spend: 3680.67, lsaSpend: 856.42, adsSpend: 2417.58, adsLeads: 4, websiteLeads: 0 }
+      { month: "Dec*", cases: 10, leads: 19, spend: 3680.67, lsaSpend: 856.42, adsSpend: 2417.58, adsLeads: 4, websiteLeads: 0 }
     ],
     /**
      * Justia Profile Stats · Kate 09/18/2026.
@@ -2215,12 +2215,12 @@
       {
         month: "Dec*",
         credit: 65855,
-        newCases: 3,
-        daysElapsed: 11,
-        creditNewClients: 24315,
-        creditCollections: 41540,
-        revenueSplitAsOf: "2026-12-11",
-        revenueSplitNote: "ledger (33) Dec 1–11 Trust Credits $65,855. New vs collections scaled from the ledger (32) Dec 1–5 split on Contact_12-05 until a newer Contact export lands. W1 $32,525 · W2 $33,330 from ledger week buckets. Aggregates only.",
+        newCases: 10,
+        daysElapsed: 13,
+        creditNewClients: 22500,
+        creditCollections: 43355,
+        revenueSplitAsOf: "2026-12-13",
+        revenueSplitNote: "ledger (33) Dec 1–11 Trust Credits $65,855 joined to Contact_12-13-2026 Created date. Same calendar month = New $22,500. Earlier Created = Collections $43,355. W1 $32,525 · W2 $33,330 from ledger. Pace day 13 of 31. Aggregates only.",
         creditByPracticeAsOf: "2026-12-03",
         creditByPracticeNote:
           "ledger (31) Dec 1–3 Trust Credits joined to case_list_report (16) and Contact_12-03 Case Type / practice tags. Guide practice buckets. Aggregates only.",
@@ -2241,14 +2241,14 @@
       yearLabel: "2025",
       asOf: "2026-12-11",
       partialMonthKey: "Dec",
-      partialDaysElapsed: 11,
+      partialDaysElapsed: 13,
       partialDaysInMonth: 31,
       paceHolidayDaysOff: 3,
       paceHolidayDays: [24, 25, 26],
       cashGoalMonthly: 130000,
       revenueGaugeGoal: 100000,
       revenueGaugeStretch: 120000,
-      rangeNote: "Jan through Nov complete Trust activity Credits, Nov $92,343 through 11/30, Dec* $65,855 Dec 1–11 from ledger (33), 2026 YTD Credits $1,082,074 from ledger (33), Dec Contact_12-05 three new cases, Trust open balance $1,947,152 from Trust_account_summary_12-11-2026"
+      rangeNote: "Jan through Nov complete Trust activity Credits, Nov $92,343 through 11/30, Dec* $65,855 Dec 1–11 from ledger (33), 2026 YTD Credits $1,082,074 from ledger (33), Dec Contact_12-13-2026 ten Client creates, Trust open balance $1,947,152 from Trust_account_summary_12-11-2026"
     },
     /**
      * Sales Funnel money stages after Signed cases · Kate 10/10/2026.
@@ -3365,7 +3365,7 @@
     if (key === "Aug") return "August 2026 full month · revenue $104,545 · 20 cases · Justia 0 · ads paused";
     if (key === "Sep") return "September 2026 · Search 41 · LSA 44 · Billing Search $13,651 · LSA $5,433 · revenue $113,985 · cases Contact_10-02 · 16 cases · weekday answer 46%";
     if (key === "Nov") return "November 2026 through 11/30 ledger, revenue $92,343, LSA 93 / 38 charged through leads-inbox (35), Search phones 22 through Call details (38), Search spend $10,243, LSA $9,381 through account_activities_202611 (2), HubSpot Forms 32, FindLaw 6, Yelp contacts 7 implied, Yelp spend $4,724 (Nov 3–30), Lead Calls 160, Search $/phone ~$466, cases 20 from Contact_12-03, Trust balance $1,891,972 through 12/03.";
-    if (key === "Dec") return "December 2026 MTD. Revenue $65,855 Trust Credits through ledger (33) 12/11. W1 $32,525 · W2 $33,330. Trust balance $1,947,152 on Trust_account_summary_12-11. leads-inbox (38) LSA 12, 4 charged. Lead Calls 19. New cases 3 still Contact_12-05.";
+    if (key === "Dec") return "December 2026 MTD. Revenue $65,855 through ledger (33) 12/11. New $22,500 · Collections $43,355 from Contact_12-13 join. Contact_12-13-2026 ten Dec Client creates. Pace day 13. leads-inbox (38) LSA 12. Lead Calls 19. No newer billing or Call details in DL since 12/08.";
     return "October 2026: Search 19, LSA 64 inbox / 19 charged, HubSpot Forms 18, Yelp 7, Lead Calls 109, Search $9,555, LSA $4,319, Yelp $1,500 Oct 1–31, revenue $120,470 including $15,000 cashier's check and $500 cash, cases 22, CTR 7.22%, Search $/phone ~$503. November Lead Calls 160, cases 20, revenue $92,343 through 11/30.";
   }
 

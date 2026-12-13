@@ -2,7 +2,21 @@
 
 Simple name list for LSA + Search staging. Aggregates only. Do not file Contact, Call details caller rows, or LSA inbox Customer names into the repo.
 
-Last Downloads scan: 12/11/2026 ~3:48 PM. Guide RENDER_VER `20261211-ledger-33`.
+Last Downloads scan: 12/13/2026. Guide RENDER_VER `20261213-dl-refresh`.
+
+## 12/13/2026 Refresh
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| New cases | Contact_12-13-2026.csv | Dec* 10 Client creates | Was 3 on Contact_12-05. Created date uses ISO in this export |
+| Revenue mix | ledger (33) + Contact_12-13 | New $22,500 · Collections $43,355 | MTD Credits still $65,855 through 12/11. Pace day 13 |
+| LSA inbox | leads-inbox (38).csv | Unchanged 12 / 4 charged | Lead Calls 19 |
+| Trust Credits | ledger (33) | Unchanged through 12/11 | No ledger (34) in DL |
+| Trust snapshot | Trust_account_summary_12-11-2026.csv | Unchanged | No 12/13 trust summary in DL |
+| Search + LSA billing | account_activities_202612.csv | Unchanged | Through 12/07 |
+| Search phones | Call details (41).csv | Unchanged | No (42) in DL |
+
+Held until newer pulls: ledger after 12/11, Trust_account_summary after 12/11, Call details and account_activities through 12/13, HubSpot December forms, Yelp analytics past Dec 2.
 
 ## 12/11/2026 Refresh · PM ledger
 
