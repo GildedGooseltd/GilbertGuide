@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261214-publish";
+  const RENDER_VER = "20261214-answer-gauge-labels";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -72,7 +72,7 @@
   /** Export-backed source footnotes — file path + fields for quick re-pull. */
   const KPI_SOURCES = {
     "#01": {
-      file: "Call details (42) through 12/13/2026, leads-inbox (39) through 12/13/2026, account_activities_202612 Dec MTD billing through 12/07, HubSpot CH-YELP hubspot-crm-exports-all-calls-2026-12-08.csv, FindLaw INSIGHT 11/19/2026, Yelp Ad Analytics through Dec 2",
+      file: "Call details (43) through 12/14/2026, leads-inbox (41) through 12/14/2026, account_activities_202612 Dec MTD billing through 12/07, HubSpot CH-YELP hubspot-crm-exports-all-calls-2026-12-08.csv, FindLaw INSIGHT 11/19/2026, Yelp Ad Analytics through Dec 2",
       fields: "Jun 228, Jul 289, Aug 111, Sep 101, Oct* 109, Nov 160, Dec* MTD 40 = Search 6 + LSA 31 + Yelp 3"
     },
     "yelp": {
@@ -84,7 +84,7 @@
       fields: "Listing DID 719-530-7464 · 27 HubSpot inbound To CH-YELP through 12/07 (Nov 18 · Dec 3). Messages + inbox contacts unchanged. Nov contacts 7 implied. Dec* contacts 3 from HubSpot CH-YELP MTD. Spend Nov $4,723.98 · Dec 1–2 $406.67. Import HubSpot-Lead-Source-Update-YELP-CH-YELP-12-08-2026.csv · 3 emails."
     },
     "#02": {
-      file: "Downloads/Contact_12-13-2026.csv, export 12/13/2026, Dec Created 10, Nov Created 22 through 11/30",
+      file: "Downloads/Contact_12-14-2026.csv, export 12/14/2026, Dec Created 10, Nov Created 22 through 11/30",
       fields: "Contact group=Client, Created date, practice mix fuzzy: Jun 36, Jul 35, Aug 20, Sep 16, Oct 22 (DV 4, Traffic/DUI 6, PPO 1, Other 11), Nov 22 through 11/30 Created"
     },
     "#03": {
@@ -92,7 +92,7 @@
       fields: "Tile = DUI/DWAI 24 / goal 50. Traffic 36 tracked in dui-goal-data only. Est Col row = quoted fee on DUI/DWAI cohort × Rolling 6 Mo collection rate."
     },
     "#04": {
-      file: "Downloads/Contact_12-13-2026.csv, Contact group Client by Created date, casesMom newCases, recheck 12/13/2026",
+      file: "Downloads/Contact_12-14-2026.csv, Contact group Client by Created date, casesMom newCases, recheck 12/14/2026",
       fields: "New cases MoM: Apr 15, May 22, Jun 36, Jul 35, Aug 20, Sep 16, Oct 22, Nov 22, Sep vs Aug −20%. Closed and red accounts not on file."
     },
     "#07": {
@@ -282,13 +282,13 @@
     },
     "#21": {
       title: "Answer Rate",
-      desc: "Data chart shows one bar per month: mean of available Search weekday answer, LSA % charged, and Yelp call answer from Ads Leads screenshots. Search uses weekday Call details only. Weekend Search calls are excluded. Target 90%. Monthly KPI tile is Search weekday-only.",
-      formula: "Avg % = mean of channel rates on file that month. Search: weekday answered ÷ weekday calls. LSA: Charged ÷ Leads. Yelp: answeredCalls ÷ calls from yelpBaseline.byMonth."
+      desc: "Monthly hero and Data tab use on-file dial and answer fields. Yelp Nov+ CH-YELP uses hubspot-custom-report-yelp-call-log inbound to 719-530-7464. Answered = HubSpot call duration greater than 0. Rolling 6 Mo may use Yelp platform answerRate fallback on older months only. Search weekday Call details. Search excludes weekends. Team goal ≥ 80% from 12/08/2026.",
+      formula: "Monthly combined = mean of channel rates on file. Yelp CH-YELP = answered ÷ inbound dials from HubSpot Yelp call log. Rolling 6 Mo = newest six monthly combined values with platform fallback on history months. Search: weekday answered ÷ weekday calls. LSA: Charged ÷ Leads."
     },
     "answer-rate": {
       title: "Answer Rate",
-      desc: "Detail table: Month · Avg % · Search % · LSA % · Yelp %. Avg is the mean of channels on file that month. Search excludes weekends from Call details. LSA and Yelp stay full-week. Yelp from Ads Leads screenshots via yelpBaseline.byMonth. KPI tile is Search weekday only.",
-      formula: "Search: weekday answered ÷ weekday calls. LSA: Charged ÷ Leads. Yelp: answeredCalls ÷ calls. Avg % = mean of available channel percentages. Team goal ≥ 80% from 12/08/2026. Prior team goal was 90%."
+      desc: "Team Goals hero = combined mean for the tile month from dial and answer data on file. Yelp listing uses HubSpot Yelp call log when platform calls are zero. Rolling 6 Mo foot may use Yelp platform answerRate on history months only. Outdated when dials exist without an answered count. Search excludes weekends from Call details.",
+      formula: "Tile combined = mean of Search weekday %, LSA %, Yelp % on file. Yelp answered ÷ dials from platform log or HubSpot CH-YELP report. Rolling 6 Mo allows platform answerRate fallback on history months only. Team goal ≥ 80% from 12/08/2026."
     },
     "#03": {
       title: "#03 Auto Cases",
@@ -298,7 +298,7 @@
     },
     "#04": {
       title: "#04 Cases MoM",
-      desc: "New Client creates by month from Contact_12-13-2026. Apr 15, May 22, Jun 36, Jul 35, Aug 20, Sep 16, Oct 22, Nov 22. Sep vs Aug new cases −20%. Closed cases and red accounts are not on this export. Last updated 12/13/2026.",
+      desc: "New Client creates by month from Contact_12-14-2026. Apr 15, May 22, Jun 36, Jul 35, Aug 20, Sep 16, Oct 22, Nov 22. Sep vs Aug new cases −20%. Closed cases and red accounts are not on this export. Last updated 12/14/2026.",
       formula: "New cases = Contact group Client, Created date in month. MoM % = current ÷ prior − 1."
     },
     "#08": {
@@ -718,24 +718,24 @@
     asOf: "2026-12-14",
     lastUpdated: "2026-12-14",
     updateLabel: "December 2026",
-    updateScope: "DL 12/13 PM: ledger (34) Dec Trust Credits $69,855 through 12/13. New $23,500 · Collections $46,355. leads-inbox (39) Dec 31 received, 12 charged. Call details (42) Dec 6 Search phones through 12/13. Lead Calls 40. Dec cases 10. Billing still account_activities_202612 through 12/07.",
-    source: "ledger_account_activity_report (34), Trust_account_summary_12-11-2026.csv, Contact_12-13-2026.csv, account_activities_202612, Call details (42), leads-inbox (39), hubspot-crm-exports-all-calls-2026-12-08.csv.",
+    updateScope: "DL 12/14: hubspot-custom-report-yelp-call-log-2026-12-14 wired Nov 14 Dec 7 CH-YELP dials, 0% answered on duration rule. Answer Rate Dec 23% with Yelp 0%. Lead Calls 47. LSA (41) 34. Call details (43) unchanged.",
+    source: "ledger_account_activity_report (34), Trust_account_summary_12-11-2026.csv, Contact_12-14-2026.csv, account_activities_202612, Call details (43), leads-inbox (41), hubspot-custom-report-yelp-call-log-2026-12-14.zip.",
     /* Per Monthly KPI tile · source export date · shown next to the corner checkbox */
     tileAsOf: {
-      "#01": "2026-12-13",
-      "#02": "2026-12-13",
-      "#03": "2026-12-13",
-      "#04": "2026-12-13",
+      "#01": "2026-12-14",
+      "#02": "2026-12-14",
+      "#03": "2026-12-14",
+      "#04": "2026-12-14",
       "cash-pace": "2026-12-13",
-      "yelp": "2026-12-08",
-      "yelp-leads": "2026-12-08",
+      "yelp": "2026-12-14",
+      "yelp-leads": "2026-12-14",
       "justia": "2026-09-18",
-      "answer-rate": "2026-12-13",
+      "answer-rate": "2026-12-14",
       "ad-spend-by-channel": "2026-12-07",
       "spend-goal-nov": "2026-12-03",
       "dg-ctr": "2026-12-03",
-      "dg-click-call": "2026-12-13",
-      "dg-phone-cost": "2026-12-13",
+      "dg-click-call": "2026-12-14",
+      "dg-phone-cost": "2026-12-14",
       "dg-case-cost": "2026-12-13",
       "dg-contact-case": "2026-12-13",
       "click-call-monitor": "2026-12-13",
@@ -963,8 +963,8 @@
     ],
     kpis: [
       /* #01/#02 hydrated by applyTileMonth from channelMonths + casesLeadsSpend */
-      { id: "#01", label: "Lead Calls", value: "40", target: "≥ 160", mom: null, count: 40, verified: true, hit: false, alert: true, gauge: true, augUpdated: true, updatedAsOf: "2026-12-13" },
-      { id: "#02", label: "New Cases", value: "10", target: "≥ 23", mom: null, count: 10, verified: true, hit: false, alert: true, gauge: true, augUpdated: true, updatedAsOf: "2026-12-13" },
+      { id: "#01", label: "Lead Calls", value: "47", target: "≥ 160", mom: null, count: 47, verified: true, hit: false, alert: true, gauge: true, augUpdated: true, updatedAsOf: "2026-12-14" },
+      { id: "#02", label: "New Cases", value: "10", target: "≥ 23", mom: null, count: 10, verified: true, hit: false, alert: true, gauge: true, augUpdated: true, updatedAsOf: "2026-12-14" },
       /* staging — restore by removing archived: true · work doc DASHBOARD-STAGING.md · Missed Opportunity */
       { id: "#19", label: "Missed Opportunity", value: "—", target: "$0", mom: null, verified: false, alert: false, lostTracker: true, augUpdated: false, archived: true },
       { id: "#21", label: "Answered Calls", value: "—", target: "≥ 90%", mom: null, verified: false, alert: false, gauge: true, goal: true, archived: true },
@@ -1100,10 +1100,10 @@
       {
         month: "Dec*",
         search: 6,
-        lsa: 31,
+        lsa: 34,
         hubspot: 0,
         hubspotForms: 0,
-        yelp: 3,
+        yelp: 7,
         yelpSpend: 406.67,
         justia: 0,
         justiaSpend: 0,
@@ -1111,7 +1111,7 @@
         findlawSpend: 0,
         searchSpend: 2417.58,
         lsaSpend: 856.42,
-        note: "Dec* MTD through 12/13/2026. leads-inbox (39) Dec 31 received, 12 charged. Call details (42) Search phones 6 through 12/13. Yelp contacts 3 = HubSpot CH-YELP hubspot-crm-exports-all-calls-2026-12-08.csv through 12/07. account_activities_202612 Search $2,417.58, LSA $856.42 through 12/07 billing. Lead Calls stack 40."
+        note: "Dec* MTD through 12/14/2026. leads-inbox (41) Dec 34 received, 12 charged. Call details (43) Search phones 6. Yelp 7 = hubspot-custom-report-yelp-call-log-2026-12-14 inbound to 719-530-7464. account_activities_202612 billing through 12/07. Lead Calls stack 47."
       }
     ],
     /** Search Campaign Impr/Clicks/Phone calls by tile month. */
@@ -1170,7 +1170,7 @@
         clicks: 206,
         phoneCalls: 6,
         searchSpendLock: 2417.58,
-        windowNote: "Dec* through 12/13/2026. Call details (42) Dec 6 Search phones, 2 Received, 4 Missed. Spend account_activities_202612 live HS $2,417.58 across 206 clicks through 12/07 billing. $/phone ~$403. Impr null until Dec calendar Campaign export."
+        windowNote: "Dec* through 12/14/2026. Call details (43) Dec 6 Search phones, 2 Received, 4 Missed. Spend account_activities_202612 live HS $2,417.58 across 206 clicks through 12/07 billing. $/phone ~$403. Impr null until Dec calendar Campaign export."
       }
     },
     searchClickConversion: {
@@ -1678,7 +1678,7 @@
       { month: "Sep", cases: 16, leads: 101, spend: 19083.93, lsaSpend: 5432.71, adsSpend: 13651.22, adsLeads: 41, websiteLeads: 4 },
       { month: "Oct*", cases: 22, leads: 109, spend: 13874.46, lsaSpend: 4319.02, adsSpend: 9555.44, adsLeads: 19, websiteLeads: 18 },
       { month: "Nov", cases: 22, leads: 160, spend: 19623.95, lsaSpend: 9381.23, adsSpend: 10242.72, adsLeads: 22, websiteLeads: 32 },
-      { month: "Dec*", cases: 10, leads: 40, spend: 3680.67, lsaSpend: 856.42, adsSpend: 2417.58, adsLeads: 6, websiteLeads: 0 }
+      { month: "Dec*", cases: 10, leads: 47, spend: 3680.67, lsaSpend: 856.42, adsSpend: 2417.58, adsLeads: 6, websiteLeads: 0 }
     ],
     /**
      * Justia Profile Stats · Kate 09/18/2026.
@@ -1728,20 +1728,21 @@
       reviewsAsOf: "2026-12-03",
       messagesAsOf: "2026-12-03",
       spendAsOf: "2026-12-03",
-      phoneTrackingAsOf: "2026-12-08",
-      window: "Reviews 13 total from 12/03 screenshots. Listing phone 719-530-7464 CH-YELP forwards to HubSpot Kate 12/08/2026. hubspot-crm-exports-all-calls-2026-12-08.csv: 27 inbound To 719-530-7464 through 12/07. Nov contacts 7 implied inbox. Dec* contacts 3 HubSpot CH-YELP MTD. Spend Oct $1,500 · Nov $4,723.98 · Dec 1–2 $406.67.",
+      phoneTrackingAsOf: "2026-12-14",
+      window: "Reviews 13 total from 12/03 screenshots. Listing phone 719-530-7464 CH-YELP forwards to HubSpot. hubspot-custom-report-yelp-call-log-2026-12-14.zip: inbound to 719-530-7464 Nov 14 · Dec 7 through 12/14. Answered = duration greater than 0. Nov contacts 7 implied inbox unchanged. Spend Oct $1,500 · Nov $4,723.98 · Dec 1–2 $406.67.",
       phoneTracking: {
         listingDid: "719-530-7464",
         hubspotLabel: "CH-YELP",
         firmPublicLine: "719-888-7888",
-        source: "hubspot-crm-exports-all-calls-2026-12-08.csv · Yelp listing forwards to HubSpot · not Yelp platform call analytics",
-        inboundToListingDid: { May: 4, Jun: 1, Jul: 2, Oct: 6, Nov: 18, Dec: 3 },
+        source: "hubspot-custom-report-yelp-call-log-2026-12-14.zip · inbound to listing DID · answered = call duration greater than 0",
+        inboundToListingDid: { May: 4, Jun: 1, Jul: 2, Oct: 6, Nov: 14, Dec: 7 },
         mycasePhoneMatchCalls: 7,
         hubspotCallsWithContact: 3,
         leadSourceImport: "Documents/Pav Law/HubSpot Data Upload/HubSpot-Lead-Source-Update-YELP-CH-YELP-12-08-2026.csv · 3 emails · CH-YELP phone match · test rows excluded"
       },
       answerRate: 0.46,
-      answerRateNote: "Yelp platform Answered 46% through 10/08 call log. Jun–Oct answer rate only. Nov+ listing uses CH-YELP; HubSpot inbound counts on phoneTracking.inboundToListingDid until connect quality is logged.",
+      answerRateNote: "Jun–Oct platform answeredCalls ÷ calls. Nov+ CH-YELP uses hubspot-custom-report-yelp-call-log-2026-12-14.zip inbound to 719-530-7464. Answered = HubSpot call duration greater than 0.",
+      hubspotYelpCallLogAsOf: "2026-12-14",
       contactFormula: "Through Oct: Messages + round(Calls × answerRate). November uses Ads + Organic inbox when higher. Dec* uses HubSpot CH-YELP inbound when Yelp platform leads are zero.",
       byMonth: {
         Jun: { messages: 2, calls: 2, website: 0, directions: 0, cta: 0, total: 4, answeredCalls: 1, contacts: 3 },
@@ -1749,8 +1750,8 @@
         Aug: { messages: 8, calls: 4, website: 4, directions: 0, cta: 0, total: 16, answeredCalls: 2, contacts: 10 },
         Sep: { messages: 6, calls: 5, website: 6, directions: 0, cta: 0, total: 17, answeredCalls: 2, contacts: 8 },
         Oct: { messages: 5, calls: 4, website: 8, directions: 2, cta: 0, total: 19, answeredCalls: 2, contacts: 7, adsLeads: null, organicLeads: null, hubspotInboundCalls: 6 },
-        Nov: { messages: 2, calls: 0, website: 3, directions: 1, cta: 0, total: 7, answeredCalls: 0, contacts: 7, contactsStrict: 2, contactsImplied: true, adsLeads: 5, organicLeads: 2, hubspotInboundCalls: 18 },
-        Dec: { messages: 0, calls: 0, contacts: 3, contactsHubspotChYelp: true, hubspotInboundCalls: 3, contactsNote: "Dec 1–7 HubSpot CH-YELP inbound · Yelp Ad Analytics 0 leads through 12/02" }
+        Nov: { messages: 2, calls: 14, website: 3, directions: 1, cta: 0, total: 7, answeredCalls: 0, contacts: 7, contactsStrict: 2, contactsImplied: true, adsLeads: 5, organicLeads: 2, hubspotInboundCalls: 14, answerSource: "hubspot-custom-report-yelp-call-log-2026-12-14" },
+        Dec: { messages: 0, calls: 7, contacts: 7, contactsHubspotChYelp: true, answeredCalls: 0, hubspotInboundCalls: 7, answerSource: "hubspot-custom-report-yelp-call-log-2026-12-14", contactsNote: "Dec HubSpot CH-YELP inbound through 12/14 · 7 dials · 0 answered on duration rule" }
       },
       impressions: 15400,
       impressionsFromAds: 15000,
@@ -2219,8 +2220,8 @@
         daysElapsed: 14,
         creditNewClients: 23500,
         creditCollections: 46355,
-        revenueSplitAsOf: "2026-12-13",
-        revenueSplitNote: "ledger (34) Dec 1–13 Trust Credits $69,855 joined to Contact_12-13-2026 Created date. Matched same-month creates = New $23,500. Earlier creates plus billing-contact rows = Collections $46,355. W1 $32,525 · W2 $37,330. Pace day 14 of 31. Revenue as-of 12/13 export. Aggregates only.",
+        revenueSplitAsOf: "2026-12-14",
+        revenueSplitNote: "ledger (34) Dec 1–11 Trust Credits $69,855 joined to Contact_12-14-2026 Created date. Matched same-month creates = New $23,500. Earlier creates plus billing-contact rows = Collections $46,355. W1 $32,525 · W2 $37,330. Pace day 14 of 31. Last ledger credit 12/11. Aggregates only.",
         creditByPracticeAsOf: "2026-12-03",
         creditByPracticeNote:
           "ledger (31) Dec 1–3 Trust Credits joined to case_list_report (16) and Contact_12-03 Case Type / practice tags. Guide practice buckets. Aggregates only.",
@@ -2247,7 +2248,7 @@
       cashGoalMonthly: 130000,
       revenueGaugeGoal: 100000,
       revenueGaugeStretch: 120000,
-      rangeNote: "Jan through Nov complete Trust activity Credits, Nov $92,343 through 11/30, Dec* $69,855 Dec 1–13 from ledger (34), 2026 YTD Credits $1,086,074 from ledger (34), Dec Contact_12-13-2026 ten Client creates, Trust open balance $1,947,152 from Trust_account_summary_12-11-2026",
+      rangeNote: "Jan through Nov complete Trust activity Credits, Nov $92,343 through 11/30, Dec* $69,855 Dec 1–11 from ledger (34), 2026 YTD Credits $1,086,074 from ledger (34), Dec Contact_12-14-2026 ten Client creates, Trust open balance $1,947,152 from Trust_account_summary_12-11-2026",
       asOf: "2026-12-14"
     },
     /**
@@ -2349,7 +2350,7 @@
       { month: "Sep", leads: 44, charged: 20, notCharged: 24, lsaSpend: 5432.71 },
       { month: "Oct*", leads: 64, charged: 19, notCharged: 45, lsaSpend: 4319.02 },
       { month: "Nov*", leads: 93, charged: 38, notCharged: 54, lsaSpend: 9381.23 },
-      { month: "Dec*", leads: 31, charged: 12, notCharged: 17, lsaSpend: 856.42 }
+      { month: "Dec*", leads: 34, charged: 12, notCharged: 22, lsaSpend: 856.42 }
     ],
     lsaChargeRateOverall: { charged: 217, leads: 542, pct: 40.0 },
     /* LSA inbox phones and names matched to Contact_11-19-2026 and Case_balance_summary_11-27-2026. Kate 10/08: Trust = client signal. No person fields. */
@@ -3365,7 +3366,7 @@
     if (key === "Aug") return "August 2026 full month · revenue $104,545 · 20 cases · Justia 0 · ads paused";
     if (key === "Sep") return "September 2026 · Search 41 · LSA 44 · Billing Search $13,651 · LSA $5,433 · revenue $113,985 · cases Contact_10-02 · 16 cases · weekday answer 46%";
     if (key === "Nov") return "November 2026 through 11/30 ledger, revenue $92,343, LSA 93 / 38 charged through leads-inbox (35), Search phones 22 through Call details (38), Search spend $10,243, LSA $9,381 through account_activities_202611 (2), HubSpot Forms 32, FindLaw 6, Yelp contacts 7 implied, Yelp spend $4,724 (Nov 3–30), Lead Calls 160, Search $/phone ~$466, cases 22 from Contact_12-13-2026, Trust balance $1,947,152 through 12/11.";
-    if (key === "Dec") return "December 2026 MTD. Revenue $69,855 through ledger (34) 12/13. New $23,500 · Collections $46,355 from Contact_12-13 join. Ten Dec Client creates. Pace day 14 of 31. leads-inbox (39) LSA 31 received, 12 charged. Call details (42) six Search phones. Lead Calls 40. Search and LSA billing still account_activities_202612 through 12/07.";
+    if (key === "Dec") return "December 2026 MTD. Revenue $69,855 through ledger (34) last credit 12/11. Ten Dec Client creates. Answer Rate Dec 23% Search 33 LSA 35 Yelp 0 on HubSpot Yelp call log. Lead Calls 47. HubSpot yelp-call-log Dec 7 inbound. Pace day 14 of 31.";
     return "October 2026: Search 19, LSA 64 inbox / 19 charged, HubSpot Forms 18, Yelp 7, Lead Calls 109, Search $9,555, LSA $4,319, Yelp $1,500 Oct 1–31, revenue $120,470 including $15,000 cashier's check and $500 cash, cases 22, CTR 7.22%, Search $/phone ~$503. November Lead Calls 160, cases 22, revenue $92,343 through 11/30.";
   }
 
@@ -13312,41 +13313,172 @@
     };
   }
 
-  function answerRateYearAvgPct() {
-    const phone = DATA.phoneByMonth || {};
-    let calls = 0;
-    let answered = 0;
-    Object.keys(phone).forEach(k => {
-      const row = phone[k] || {};
-      if (row.weekdayCalls != null) {
-        const wd = Number(row.weekdayCalls) || 0;
-        const missed = Number(row.weekdayMissed) || 0;
-        calls += wd;
-        answered += Math.max(0, wd - missed);
-        return;
-      }
-      calls += Number(row.calls) || 0;
-      answered += Number(row.received) || 0;
+  function lsaAnswerPctForMonth(key) {
+    const lsa = findLsaEfficiencyMonth(key);
+    if (!lsa) return null;
+    const leads = Number(lsa.leads) || 0;
+    if (leads <= 0) return null;
+    return Math.round(((Number(lsa.charged) || 0) / leads) * 100);
+  }
+
+  function answerRateChannelMonthRow(key) {
+    const want = String(key || "").replace(/\*$/, "");
+    return (DATA.channelMonths || []).find(r => {
+      const m = String(r.month || "").replace(/\*$/, "");
+      return m === want;
+    }) || null;
+  }
+
+  function yelpMonthDialCounts(y) {
+    if (!y) return { calls: 0, answered: null };
+    const platformCalls = Number(y.calls) || 0;
+    const hubspotCalls = Number(y.hubspotInboundCalls) || 0;
+    const calls = platformCalls > 0 ? platformCalls : hubspotCalls;
+    const answered = y.answeredCalls != null && Number.isFinite(Number(y.answeredCalls))
+      ? Number(y.answeredCalls)
+      : null;
+    return { calls, answered };
+  }
+
+  function yelpAnswerPctForMonth(key, opts) {
+    const allowFallback = !!(opts && opts.allowFallback);
+    const want = String(key || "").replace(/\*$/, "");
+    const yelpBy = (DATA.yelpBaseline && DATA.yelpBaseline.byMonth) || {};
+    const y = yelpBy[want] || yelpBy[String(want).toLowerCase()] || null;
+    const yelpFallbackPct =
+      DATA.yelpBaseline && DATA.yelpBaseline.answerRate != null
+        ? Math.round(Number(DATA.yelpBaseline.answerRate) * 100)
+        : null;
+    const { calls, answered } = yelpMonthDialCounts(y);
+    if (calls > 0 && answered != null) {
+      return Math.round((answered / calls) * 100);
+    }
+    if (allowFallback && calls > 0 && yelpFallbackPct != null) return yelpFallbackPct;
+    return null;
+  }
+
+  function answerRateTrackLabel(status) {
+    const st = status || {};
+    if (st.state === "ready" && st.pct != null && Number.isFinite(st.pct)) return `${st.pct}%`;
+    if (st.state === "outdated") return "Outdated";
+    return "—";
+  }
+
+  function answerRateSearchStatus(key) {
+    const want = String(key || "").replace(/\*$/, "");
+    const cur = (DATA.phoneByMonth || {})[want];
+    const pct = cur ? searchWeekdayAnswerPct(cur) : null;
+    if (pct != null && Number.isFinite(pct)) return { pct, state: "ready" };
+    const cm = answerRateChannelMonthRow(key);
+    const phones = cur
+      ? (cur.weekdayCalls != null ? Number(cur.weekdayCalls) : Number(cur.calls)) || 0
+      : cm && Number(cm.search) > 0
+        ? Number(cm.search)
+        : 0;
+    if (phones > 0) return { pct: null, state: "outdated" };
+    return { pct: null, state: "missing" };
+  }
+
+  function answerRateLsaStatus(key) {
+    const pct = lsaAnswerPctForMonth(key);
+    if (pct != null && Number.isFinite(pct)) return { pct, state: "ready" };
+    const lsa = findLsaEfficiencyMonth(key);
+    const leads = lsa ? Number(lsa.leads) || 0 : 0;
+    const cm = answerRateChannelMonthRow(key);
+    const cmLeads = cm && Number(cm.lsa) > 0 ? Number(cm.lsa) : 0;
+    if (leads > 0 || cmLeads > 0) return { pct: null, state: "outdated" };
+    return { pct: null, state: "missing" };
+  }
+
+  function answerRateYelpStatus(key) {
+    const want = String(key || "").replace(/\*$/, "");
+    const yelpBy = (DATA.yelpBaseline && DATA.yelpBaseline.byMonth) || {};
+    const y = yelpBy[want] || yelpBy[String(want).toLowerCase()] || null;
+    const pct = yelpAnswerPctForMonth(key);
+    if (pct != null && Number.isFinite(pct)) return { pct, state: "ready" };
+    const dial = yelpMonthDialCounts(y);
+    const calls = dial.calls;
+    const answered = dial.answered;
+    const contacts = y ? Number(y.contacts) || 0 : 0;
+    const hubspot = y ? Number(y.hubspotInboundCalls) || 0 : 0;
+    const cm = answerRateChannelMonthRow(key);
+    const cmYelp = cm && Number(cm.yelp) > 0 ? Number(cm.yelp) : 0;
+    if (calls > 0 && answered == null) return { pct: null, state: "outdated" };
+    if (hubspot > 0 || contacts > 0 || cmYelp > 0 || (y && y.contactsImplied)) {
+      return { pct: null, state: "outdated" };
+    }
+    return { pct: null, state: "missing" };
+  }
+
+  /** Team Goals answer tile month: mean of Search, LSA, and Yelp when each has dial + answer data. No Yelp platform fallback unless opts.allowFallback. */
+  function answerRateTileCombinedPct(key, opts) {
+    const want = String(key || "").replace(/\*$/, "");
+    const phone = (DATA.phoneByMonth || {})[want];
+    const parts = [];
+    if (phone) {
+      const searchPct = searchWeekdayAnswerPct(phone);
+      if (searchPct != null && Number.isFinite(searchPct)) parts.push(searchPct);
+    }
+    const lsaPct = lsaAnswerPctForMonth(want);
+    if (lsaPct != null && Number.isFinite(lsaPct)) parts.push(lsaPct);
+    const yelpPct = yelpAnswerPctForMonth(want, opts);
+    if (yelpPct != null && Number.isFinite(yelpPct)) parts.push(yelpPct);
+    if (!parts.length) return null;
+    return Math.round(parts.reduce((sum, v) => sum + v, 0) / parts.length);
+  }
+
+  function answerRateRollingMonthKeys(endKey) {
+    const order = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const end = String(endKey || "").replace(/\*$/, "");
+    const endIdx = order.indexOf(end);
+    if (endIdx < 0) return [];
+    const startIdx = Math.max(0, endIdx - 5);
+    return order.slice(startIdx, endIdx + 1);
+  }
+
+  /** Rolling 6 Mo ending tile month. Yelp platform fallback allowed on history months. */
+  function answerRateRolling6Pct(endKey) {
+    const keys = answerRateRollingMonthKeys(endKey);
+    const combined = [];
+    keys.forEach(k => {
+      const pct = answerRateTileCombinedPct(k, { allowFallback: true });
+      if (pct != null && Number.isFinite(pct)) combined.push(pct);
     });
-    if (!calls) return null;
-    return Math.round((answered / calls) * 100);
+    if (!combined.length) return null;
+    return Math.round(combined.reduce((sum, v) => sum + v, 0) / combined.length);
+  }
+
+  function answerRateYearAvgPct() {
+    return answerRateRolling6Pct(periodToChannelMonth(DATA.period));
   }
 
   function answerRateGoalCardHtml(variant) {
     const topTeam = variant === "top-team";
     const key = periodToChannelMonth(DATA.period);
-    const monthNames = { May: "May", Jun: "June", Jul: "July", Aug: "August", Sep: "September", Oct: "October", Nov: "November" };
-    const monthName = monthNames[key] || key || "Month";
     const phone = DATA.phoneByMonth || {};
     const cur = phone[key];
     const target = (DATA.phoneIntake && DATA.phoneIntake.targetPct) || 80;
-    const pct = cur ? searchWeekdayAnswerPct(cur) : null;
-    const yearAvg = answerRateYearAvgPct();
+    const searchSt = answerRateSearchStatus(key);
+    const lsaSt = answerRateLsaStatus(key);
+    const yelpSt = answerRateYelpStatus(key);
+    const pct = answerRateTileCombinedPct(key);
+    const roll6 = answerRateRolling6Pct(key);
     const ready = pct != null && Number.isFinite(pct);
-    const yearReady = yearAvg != null && Number.isFinite(yearAvg);
-    const displayPct = ready ? pct : yearAvg;
+    const roll6Ready = roll6 != null && Number.isFinite(roll6);
+    const displayPct = ready ? pct : null;
     const displayReady = displayPct != null && Number.isFinite(displayPct);
     const hit = displayReady && displayPct >= target;
+    const outdatedNames = [
+      searchSt.state === "outdated" ? "Search" : null,
+      lsaSt.state === "outdated" ? "LSA" : null,
+      yelpSt.state === "outdated" ? "Yelp" : null
+    ].filter(Boolean);
+    const outdatedNote = outdatedNames.length
+      ? `<p class="kpi-work-goal-note">Outdated: ${outdatedNames.join(", ")}. Pull dial and answer fields before using a combined %.</p>`
+      : "";
+    const heroMissingNote = !displayReady
+      ? `<p class="kpi-work-goal-note">No combined % on file for this month. Refresh Search Call details, LSA inbox, and Yelp answered ÷ calls when those channels ran.</p>`
+      : "";
     const monthCalls = cur
       ? (cur.weekdayCalls != null ? Number(cur.weekdayCalls) : Number(cur.calls))
       : null;
@@ -13356,13 +13488,16 @@
     const missedReady = missed != null && Number.isFinite(missed) && monthCalls > 0;
     const answerValue = displayReady ? `${displayPct}%` : "—";
     const answerAsOf = resolveTileAsOf("answer-rate");
-    const ariaMissed = missedReady ? `${missed} missed` : "missed unavailable";
+    const ariaMissed = missedReady ? `${missed} Search weekday missed` : "Search missed unavailable";
+    const gaugeScalePct = 100;
     const gauge = displayReady
-      ? halfMoonGauge(Math.min(1, displayPct / Math.max(displayPct, target, 1)), "answer-rate", {
+      ? halfMoonGauge(Math.min(1, displayPct / gaugeScalePct), "answer-rate", {
           valueLabel: `${displayPct}%`,
-          endLabel: `${target}%`,
-          goalMark: target / Math.max(displayPct, target, 1),
+          endLabel: "100%",
+          goalMark: target / gaugeScalePct,
           goalLabel: `${target}%`,
+          warmUntilPct: target,
+          scaleEndPct: gaugeScalePct,
           celebrate: hit
         })
       : `<span class="kpi-stat-val">—</span>`;
@@ -13370,11 +13505,13 @@
     const freshMark = periodFreshMark(true, true, answerValue, answerAsOf, null, "answer-rate");
     const help = kpiHelpBtn("answer-rate");
     const track = goalTrackRows([
-      ["Year avg", actualGoalCell(yearReady ? `${yearAvg}%` : "—", `${target}%`)],
-      [monthName, actualGoalCell(ready ? `${pct}%` : "—", `${target}%`)]
+      ["Rolling 6 Mo", actualGoalCell(roll6Ready ? `${roll6}%` : "—", `${target}%`)],
+      ["Search", actualGoalCell(answerRateTrackLabel(searchSt), `${target}%`)],
+      ["LSA", actualGoalCell(answerRateTrackLabel(lsaSt), `${target}%`)],
+      ["Yelp", actualGoalCell(answerRateTrackLabel(yelpSt), `${target}%`)]
     ]);
     const hitHtml = hit ? '<span class="kpi-target-hit">Target reached</span>' : "";
-    const aria = `Weekday answer rate ${ready ? pct + "%" : "unavailable"} · ${ariaMissed} · year avg ${yearReady ? yearAvg + "%" : "—"} · goal ${target}%`;
+    const aria = `Answer rate combined ${ready ? pct + "%" : "not on file"} · Search ${answerRateTrackLabel(searchSt)} · LSA ${answerRateTrackLabel(lsaSt)} · Yelp ${answerRateTrackLabel(yelpSt)} · ${ariaMissed} · rolling 6 Mo ${roll6Ready ? roll6 + "%" : "—"} · goal ${target}%`;
     if (topTeam) {
       return `<button type="button" class="kpi-goal-card kpi-stat-answer-rate kpi-team-goal-tile${freshClass}${!hit && displayReady ? " kpi-stat-attention" : ""}" data-kpi-focus="answer-rate" aria-label="${aria}">
       ${kpiTeamGoalCardTitle("Answer Rate")}
@@ -13383,6 +13520,8 @@
         ${heroActualGoalLabel(answerValue, `${target}%`)}
       </div>
       ${track}
+      ${outdatedNote}
+      ${heroMissingNote}
       ${hitHtml}
       ${kpiTeamGoalTileFoot(freshMark, help)}
       ${kpiRefMark("#21")}
@@ -13397,6 +13536,8 @@
         ${heroActualGoalLabel(answerValue, `${target}%`)}
       </div>
       ${track}
+      ${outdatedNote}
+      ${heroMissingNote}
       ${hitHtml}
       ${kpiRefMark("#21")}
     </button>`;
@@ -15212,10 +15353,6 @@
   function answerRateRows() {
     const phone = DATA.phoneByMonth || {};
     const yelpBy = (DATA.yelpBaseline && DATA.yelpBaseline.byMonth) || {};
-    const yelpFallbackPct =
-      DATA.yelpBaseline && DATA.yelpBaseline.answerRate != null
-        ? Math.round(Number(DATA.yelpBaseline.answerRate) * 100)
-        : null;
     const target = (DATA.phoneIntake && DATA.phoneIntake.targetPct) || 80;
     const order = ["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
     const partial = { Nov: true };
@@ -15239,12 +15376,7 @@
       const y = yelpBy[k] || yelpBy[String(k).toLowerCase()] || null;
       const yelpCalls = y ? Number(y.calls) || 0 : null;
       const yelpAnswered = y && y.answeredCalls != null ? Number(y.answeredCalls) : null;
-      let yelpPct = null;
-      if (yelpCalls > 0 && yelpAnswered != null && Number.isFinite(yelpAnswered)) {
-        yelpPct = Math.round((yelpAnswered / yelpCalls) * 100);
-      } else if (yelpCalls > 0 && yelpFallbackPct != null) {
-        yelpPct = yelpFallbackPct;
-      }
+      const yelpPct = yelpAnswerPctForMonth(k);
       const channelPcts = [searchPct, lsaPct, yelpPct].filter(v => v != null && Number.isFinite(v));
       const avgPct = channelPcts.length
         ? Math.round(channelPcts.reduce((sum, v) => sum + v, 0) / channelPcts.length)
@@ -15325,13 +15457,16 @@
         "LSA %",
         "Yelp %"
       ],
-      newestFirst(rows || []).map(r => [
-        escapeHtml(r.month),
-        r.avgPct == null ? "—" : `${r.avgPct}%`,
-        r.searchPct == null ? "—" : `${r.searchPct}%`,
-        r.lsaPct == null ? "—" : `${r.lsaPct}%`,
-        r.yelpPct == null ? "—" : `${r.yelpPct}%`
-      ])
+      newestFirst(rows || []).map(r => {
+        const key = r.key || String(r.month || "").replace(/\*$/, "");
+        return [
+          escapeHtml(r.month),
+          r.avgPct == null ? "—" : `${r.avgPct}%`,
+          answerRateTrackLabel(answerRateSearchStatus(key)),
+          answerRateTrackLabel(answerRateLsaStatus(key)),
+          answerRateTrackLabel(answerRateYelpStatus(key))
+        ];
+      })
     );
   }
 
