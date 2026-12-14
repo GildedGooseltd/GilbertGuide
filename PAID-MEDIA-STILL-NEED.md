@@ -2,7 +2,30 @@
 
 Simple name list for LSA + Search staging. Aggregates only. Do not file Contact, Call details caller rows, or LSA inbox Customer names into the repo.
 
-Last Downloads scan: 12/13/2026. Guide RENDER_VER `20261213-dl-refresh`.
+Last Downloads scan: 12/13/2026 night. Guide RENDER_VER `20261214-publish` · dash as-of 12/14/2026.
+
+## 12/13/2026 Night Pull
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Trust Credits | ledger_account_activity_report (34).csv | Dec* $69,855 through 12/13 · YTD $1,086,074 | New $23,500 · Collections $46,355 on Contact_12-13 join |
+| LSA inbox | leads-inbox (39).csv | Dec 31 received · 12 charged | Was 12 / 4 on (38) |
+| Search phones | Call details (42).csv | Dec 6 HS phones through 12/13 | 2 Received · 4 Missed |
+| Lead Calls | stack above + Yelp 3 | 40 | #01 tile |
+| Contact | Contact_12-13-2026 (1).csv | Dec 10 · Nov 22 | Same counts as earlier 12-13 export |
+| Search + LSA billing | account_activities_202612.csv | Unchanged through 12/07 | Spend tiles still 12/07 billing |
+
+Held: Trust_account_summary after 12/11, HubSpot December forms, Yelp analytics past 12/2, account_activities billing through 12/13.
+
+## 12/13/2026 PM Recheck
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Contact | Contact_12-13-2026.csv | Dec* 10 · Nov 22 full month | Nov was still 20 on casesMoM from older export. Aligned to 12-13 file |
+| Revenue | ledger (33) | Unchanged through 12/11 | New $22,500 · Collections $43,355 |
+| LSA / Search / billing | (38), (41), account_activities_202612 | Unchanged | No newer pulls |
+
+No new files since 12/13 AM refresh.
 
 ## 12/13/2026 Refresh
 
