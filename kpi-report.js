@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261214-answer-gauge-labels";
+  const RENDER_VER = "20261214-dl-audit";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -73,7 +73,7 @@
   const KPI_SOURCES = {
     "#01": {
       file: "Call details (43) through 12/14/2026, leads-inbox (41) through 12/14/2026, account_activities_202612 Dec MTD billing through 12/07, HubSpot CH-YELP hubspot-crm-exports-all-calls-2026-12-08.csv, FindLaw INSIGHT 11/19/2026, Yelp Ad Analytics through Dec 2",
-      fields: "Jun 228, Jul 289, Aug 111, Sep 101, Oct* 109, Nov 160, Dec* MTD 40 = Search 6 + LSA 31 + Yelp 3"
+      fields: "Jun 228, Jul 289, Aug 111, Sep 101, Oct* 109, Nov 160, Dec* MTD 47 = Search 6 + LSA 34 + Yelp 7"
     },
     "yelp": {
       file: "Desktop Yelp review screenshots 12/03/2026, Google Maps live scrape 11/23/2026, DATA.reviews profiles",
@@ -81,7 +81,7 @@
     },
     "yelp-leads": {
       file: "Yelp listing CH-YELP 719-530-7464 forwarded to HubSpot · hubspot-crm-exports-all-calls-2026-12-08.csv · Yelp Ad Analytics through Dec 2 · Contact_12-05-2026",
-      fields: "Listing DID 719-530-7464 · 27 HubSpot inbound To CH-YELP through 12/07 (Nov 18 · Dec 3). Messages + inbox contacts unchanged. Nov contacts 7 implied. Dec* contacts 3 from HubSpot CH-YELP MTD. Spend Nov $4,723.98 · Dec 1–2 $406.67. Import HubSpot-Lead-Source-Update-YELP-CH-YELP-12-08-2026.csv · 3 emails."
+      fields: "Listing DID 719-530-7464 · hubspot-custom-report-yelp-call-log-2026-12-14.zip. Nov 14 inbound · 2 answered. Dec* 7 inbound through 12/14 · 0 answered on duration. Nov contacts 7 implied. Dec* contacts 7 on channelMonths. Spend Nov $4,723.98 · Dec 1–2 $406.67 on Yelp billing panel."
     },
     "#02": {
       file: "Downloads/Contact_12-14-2026.csv, export 12/14/2026, Dec Created 10, Nov Created 22 through 11/30",
@@ -128,7 +128,7 @@
       fields: "Search weekday answer · LSA % charged · Yelp Jun–Oct answeredCalls÷platform calls · Nov+ HubSpot inbound count on 719-530-7464 without Yelp answer % until HubSpot connect logging is reliable"
     },
     "answer-rate": {
-      file: "Call details (41) Dec MTD and Nov calendar, Call details (28) Oct 1–31, Call details (13) prior months, leads-inbox (38) Charged÷Leads, yelpBaseline.byMonth and phoneTracking inbound, recheck 12/11/2026",
+      file: "Call details (43) Dec MTD through 12/14, Call details (38) Nov calendar, leads-inbox (41) Dec charged÷leads, yelpBaseline.byMonth and hubspot-custom-report-yelp-call-log-2026-12-14.zip, recheck 12/14/2026",
       fields: "Search weekday May–Dec*, LSA May–Dec*, Yelp Jun–Oct platform answer rate · Nov–Dec CH-YELP HubSpot inbound logged · team goal ≥ 80% from 12/08/2026"
     },
     "#28": {
@@ -236,8 +236,8 @@
       fields: "QR scans start at 0 until cards go out; client review targets are 2 / month, 6 / quarter, 24 / year per attorney and 6 / month, 18 / quarter, 72 / year for Team"
     },
     "collections-goals": {
-      file: "Downloads/case_list_report (15).csv, Downloads/ledger_account_activity_report (29).csv through 11/23/2026, Accounts_receivable_11-19-2026.csv, COLLECTIONS-FLOW-THRESHOLDS.md",
-      fields: "672 cases, $2,860,510 listed fees, $2,077,630 Trust Paid Net at 72.6% realization, 121 unpriced at 18.0%, 194 unpaid at 28.9%, 54 active overdue accounts, $782,880 collection gap. 90+ day overdue MyCase contracts cancelled."
+      file: "Downloads/case_list_report (18).csv and ledger_account_activity_report (34).csv through 12/14/2026, flatFeeByAttorney Q3+Q4 for rolling six months",
+      fields: "Team tile track: 6mo rolling avg netTrustPaid ÷ listed on open priced 2026-Q3+Q4. Closed cases row = % Of Fee Paid on priced matters with Closed Date in calendar 2026: Case Link trust credits minus refunds ÷ listed, capped per matter. 201 closed priced in 2026, 60.1% DL 12/14. YTD opens when net lands on flatFeeByAttorney.ytd2026Opens."
     },
     "lead-response-goals": {
       file: "Call details (38).csv, leads-inbox (35).csv, HubSpot Forms 11/19/2026, Contact_12-03-2026.csv, recheck 12/03/2026",
@@ -488,8 +488,8 @@
     },
     "collections-goals": {
       title: "Collections Rate",
-      desc: "Team Goals tile shows Rolling 6 Mo on open priced Q3 and Q4 2026 snapshots and the latest flatFee quarter only. Gauge and target line still use the 80% team goal for hit styling. All-time fee realization stays on Work Goals and Health metrics. Guide collectible estimates use Rolling 6 Mo, not the 80% goal rate.",
-      formula: "Rolling 6 Mo = Q3+Q4 2026 net trust paid ÷ listed flat fees on open priced matters. Current Quarter = latest 2026-Q flatFee quarter only. All-Time = firm Trust Paid Net ÷ Listed Fee from practiceBucketBreakdown. Team goal = collectionGoals.targetPct default 80% on the gauge only."
+      desc: "Team Goals tile track: six-month rolling avg, closed in 2026 % Of Fee Paid, and YTD. Rolling avg = Σ netTrustPaid ÷ Σ listed on open priced 2026-Q3+Q4 from flatFeeByAttorney. Closed cases row = % Of Fee Paid on priced matters with Closed Date in calendar 2026 from case_list (18) and Case Link ledger (34) credits minus refunds, per-matter capped at listed. YTD = 2026 priced opens when net is on flatFeeByAttorney.ytd2026Opens. Gauge uses six-month rolling avg. Goal = 80%.",
+      formula: "Six-month rolling avg = firm Σ netTrustPaid ÷ Σ listed on 2026-Q3 and Q4 flat-fee quarter rows. Closed cases % = Σ net trust paid ÷ Σ listed flat fee on priced matters closed in calendar 2026. YTD % = Σ netTrustPaid ÷ Σ listed on 2026 priced opens when on file from case_list DL."
     },
     "lead-response-goals": {
       title: "Lead Response And December Conversion",
@@ -718,7 +718,7 @@
     asOf: "2026-12-14",
     lastUpdated: "2026-12-14",
     updateLabel: "December 2026",
-    updateScope: "DL 12/14: hubspot-custom-report-yelp-call-log-2026-12-14 wired Nov 14 Dec 7 CH-YELP dials, 0% answered on duration rule. Answer Rate Dec 23% with Yelp 0%. Lead Calls 47. LSA (41) 34. Call details (43) unchanged.",
+    updateScope: "DL 12/14: ledger (34) through 12/13 $69,855. Contact_12-14 ten Dec Clients. Lead Calls 47. Answer Rate Dec 23%. Collections closed 2026 60.1% on 201 priced closed in calendar 2026 from case_list (18) and ledger Case Link credits.",
     source: "ledger_account_activity_report (34), Trust_account_summary_12-11-2026.csv, Contact_12-14-2026.csv, account_activities_202612, Call details (43), leads-inbox (41), hubspot-custom-report-yelp-call-log-2026-12-14.zip.",
     /* Per Monthly KPI tile · source export date · shown next to the corner checkbox */
     tileAsOf: {
@@ -726,7 +726,7 @@
       "#02": "2026-12-14",
       "#03": "2026-12-14",
       "#04": "2026-12-14",
-      "cash-pace": "2026-12-13",
+      "cash-pace": "2026-12-14",
       "yelp": "2026-12-14",
       "yelp-leads": "2026-12-14",
       "justia": "2026-09-18",
@@ -740,7 +740,7 @@
       "dg-contact-case": "2026-12-13",
       "click-call-monitor": "2026-12-13",
       "client-referrals-review": "2026-11-23",
-      "collections-goals": "2026-12-03",
+      "collections-goals": "2026-12-14",
       "lead-response-goals": "2026-12-03",
       "#19": "2026-10-02",
       "#21": "2026-10-02",
@@ -931,7 +931,7 @@
         phones: 2,
         spend: 697.28,
         color: "#3a1a6e",
-        windowNote: "account_activities_202612 Dec MTD Military 73 clicks, Call details (41) Dec calendar phones 2"
+        windowNote: "account_activities_202612 Dec MTD Military 73 clicks, Call details (43) Dec calendar phones 2"
       },
       {
         month: "Dec*",
@@ -940,7 +940,7 @@
         phones: 2,
         spend: 503.02,
         color: "#b23a78",
-        windowNote: "account_activities_202612 Dec MTD NTGUILT 70 clicks, Call details (41) Dec calendar phones 2"
+        windowNote: "account_activities_202612 Dec MTD NTGUILT 70 clicks, Call details (43) Dec calendar phones 2"
       },
       {
         month: "Dec*",
@@ -949,7 +949,7 @@
         phones: 0,
         spend: 611.10,
         color: "#1e3a8a",
-        windowNote: "account_activities_202612 Dec MTD Protection Order 39 clicks, Call details (41) Dec phones 0"
+        windowNote: "account_activities_202612 Dec MTD Protection Order 39 clicks, Call details (43) Dec phones 0"
       },
       {
         month: "Dec*",
@@ -958,7 +958,7 @@
         phones: 0,
         spend: 606.18,
         color: "#c45c26",
-        windowNote: "account_activities_202612 Dec MTD DV Defense 24 clicks, Call details (41) Dec phones 0"
+        windowNote: "account_activities_202612 Dec MTD DV Defense 24 clicks, Call details (43) Dec phones 0"
       }
     ],
     kpis: [
@@ -1259,9 +1259,23 @@
     },
     collectionGoals: {
       targetPct: 80,
-      asOf: "2026-12-03",
+      asOf: "2026-12-14",
       rolling6Pct: null,
-      currentQuarterId: "2026-Q4"
+      currentQuarterId: "2026-Q4",
+      ytdOpensPct: null,
+      ytdOpensListedSource: "case_list_report (18).csv 2026 priced opens via flatFeeByAttorney refresh",
+      closedCasesPct: 60.1
+    },
+    /* Priced flat-fee matters with Closed Date in calendar 2026 · % Of Fee Paid · case_list (18) + ledger (34) · aggregates only */
+    closedPricedCases: {
+      asOf: "2026-12-14",
+      window: "Closed Date in calendar 2026",
+      pricedCases: 201,
+      matchedWithTrustCredits: 158,
+      listedFee: 994750,
+      netTrustPaid: 598305,
+      feeRealizationPct: 60.1,
+      source: "case_list_report (18).csv Flat Fee > 0 and Closed Date in 2026; ledger_account_activity_report (34).csv Case Link credits minus refund or rejection rows; per matter paid capped at listed flat fee"
     },
     /* Team Goals Key Drivers · open unpaid from 12/07 calling-group blend */
     teamGoalDrivers: {
@@ -1729,19 +1743,19 @@
       messagesAsOf: "2026-12-03",
       spendAsOf: "2026-12-03",
       phoneTrackingAsOf: "2026-12-14",
-      window: "Reviews 13 total from 12/03 screenshots. Listing phone 719-530-7464 CH-YELP forwards to HubSpot. hubspot-custom-report-yelp-call-log-2026-12-14.zip: inbound to 719-530-7464 Nov 14 · Dec 7 through 12/14. Answered = duration greater than 0. Nov contacts 7 implied inbox unchanged. Spend Oct $1,500 · Nov $4,723.98 · Dec 1–2 $406.67.",
+      window: "Reviews 13 total from 12/03 screenshots. Listing phone 719-530-7464 CH-YELP forwards to HubSpot. hubspot-custom-report-yelp-call-log-2026-12-14.zip: inbound to 719-530-7464 Nov 14 · Dec 7 through 12/14. Answered = Call duration greater than 0 on rows tied to listing DID on To or From. Dec inbound 7 all 00:00:00 in zip. Nov 2 connected rows with duration on From 719-530-7464. Spend Oct $1,500 · Nov $4,723.98 · Dec 1–2 $406.67.",
       phoneTracking: {
         listingDid: "719-530-7464",
         hubspotLabel: "CH-YELP",
         firmPublicLine: "719-888-7888",
-        source: "hubspot-custom-report-yelp-call-log-2026-12-14.zip · inbound to listing DID · answered = call duration greater than 0",
+        source: "hubspot-custom-report-yelp-call-log-2026-12-14.zip · inbound to listing DID · answered = call duration greater than 0 on To or From listing DID",
         inboundToListingDid: { May: 4, Jun: 1, Jul: 2, Oct: 6, Nov: 14, Dec: 7 },
         mycasePhoneMatchCalls: 7,
         hubspotCallsWithContact: 3,
         leadSourceImport: "Documents/Pav Law/HubSpot Data Upload/HubSpot-Lead-Source-Update-YELP-CH-YELP-12-08-2026.csv · 3 emails · CH-YELP phone match · test rows excluded"
       },
       answerRate: 0.46,
-      answerRateNote: "Jun–Oct platform answeredCalls ÷ calls. Nov+ CH-YELP uses hubspot-custom-report-yelp-call-log-2026-12-14.zip inbound to 719-530-7464. Answered = HubSpot call duration greater than 0.",
+      answerRateNote: "Jun–Oct platform answeredCalls ÷ calls. Nov+ CH-YELP: dials = inbound to 719-530-7464. Answered = rows in hubspot-custom-report-yelp-call-log with listing DID on To or From and Call duration greater than 0.",
       hubspotYelpCallLogAsOf: "2026-12-14",
       contactFormula: "Through Oct: Messages + round(Calls × answerRate). November uses Ads + Organic inbox when higher. Dec* uses HubSpot CH-YELP inbound when Yelp platform leads are zero.",
       byMonth: {
@@ -1750,8 +1764,8 @@
         Aug: { messages: 8, calls: 4, website: 4, directions: 0, cta: 0, total: 16, answeredCalls: 2, contacts: 10 },
         Sep: { messages: 6, calls: 5, website: 6, directions: 0, cta: 0, total: 17, answeredCalls: 2, contacts: 8 },
         Oct: { messages: 5, calls: 4, website: 8, directions: 2, cta: 0, total: 19, answeredCalls: 2, contacts: 7, adsLeads: null, organicLeads: null, hubspotInboundCalls: 6 },
-        Nov: { messages: 2, calls: 14, website: 3, directions: 1, cta: 0, total: 7, answeredCalls: 0, contacts: 7, contactsStrict: 2, contactsImplied: true, adsLeads: 5, organicLeads: 2, hubspotInboundCalls: 14, answerSource: "hubspot-custom-report-yelp-call-log-2026-12-14" },
-        Dec: { messages: 0, calls: 7, contacts: 7, contactsHubspotChYelp: true, answeredCalls: 0, hubspotInboundCalls: 7, answerSource: "hubspot-custom-report-yelp-call-log-2026-12-14", contactsNote: "Dec HubSpot CH-YELP inbound through 12/14 · 7 dials · 0 answered on duration rule" }
+        Nov: { messages: 2, calls: 14, website: 3, directions: 1, cta: 0, total: 7, answeredCalls: 2, contacts: 7, contactsStrict: 2, contactsImplied: true, adsLeads: 5, organicLeads: 2, hubspotInboundCalls: 14, answerSource: "hubspot-custom-report-yelp-call-log-2026-12-14", contactsNote: "Nov CH-YELP 14 inbound · 2 with duration greater than 0 on listing From rows in HS zip" },
+        Dec: { messages: 0, calls: 7, contacts: 7, contactsHubspotChYelp: true, answeredCalls: 0, hubspotInboundCalls: 7, answerSource: "hubspot-custom-report-yelp-call-log-2026-12-14", contactsNote: "Dec CH-YELP 7 inbound through 12/14 · all Call duration 00:00:00 in hubspot-custom-report-yelp-call-log-2026-12-14.zip" }
       },
       impressions: 15400,
       impressionsFromAds: 15000,
@@ -2216,12 +2230,15 @@
       {
         month: "Dec*",
         credit: 69855,
+        monthCollected: 69855,
+        monthCollectedAsOf: "2026-12-14",
+        monthCollectedSource: "ledger_account_activity_report (34).csv Dec 2026 collected through 12/13/2026",
         newCases: 10,
         daysElapsed: 14,
         creditNewClients: 23500,
         creditCollections: 46355,
         revenueSplitAsOf: "2026-12-14",
-        revenueSplitNote: "ledger (34) Dec 1–11 Trust Credits $69,855 joined to Contact_12-14-2026 Created date. Matched same-month creates = New $23,500. Earlier creates plus billing-contact rows = Collections $46,355. W1 $32,525 · W2 $37,330. Pace day 14 of 31. Last ledger credit 12/11. Aggregates only.",
+        revenueSplitNote: "ledger (34) Dec 1–13 collected $69,855. Revenue Current/New split from Contact_12-14-2026 is for the Revenue tile only. W1 cumulative $32,525 · W2 cumulative $69,855 through 12/13. Pace day 14 of 31. Aggregates only.",
         creditByPracticeAsOf: "2026-12-03",
         creditByPracticeNote:
           "ledger (31) Dec 1–3 Trust Credits joined to case_list_report (16) and Contact_12-03 Case Type / practice tags. Guide practice buckets. Aggregates only.",
@@ -2236,7 +2253,7 @@
     ],
     cashCollectedTotals: {
       total2025: 945436,
-      total2026ToDate: 1086074,
+      total2026ToDate: 1101574,
       allCredits: 1970405,
       contractedMean: 5661,
       yearLabel: "2025",
@@ -2248,7 +2265,7 @@
       cashGoalMonthly: 130000,
       revenueGaugeGoal: 100000,
       revenueGaugeStretch: 120000,
-      rangeNote: "Jan through Nov complete Trust activity Credits, Nov $92,343 through 11/30, Dec* $69,855 Dec 1–11 from ledger (34), 2026 YTD Credits $1,086,074 from ledger (34), Dec Contact_12-14-2026 ten Client creates, Trust open balance $1,947,152 from Trust_account_summary_12-11-2026",
+      rangeNote: "Jan through Nov complete Trust activity Credits, Nov $92,343 through 11/30, Dec* $69,855 Dec 1–13 from ledger (34), 2026 YTD Credits $1,101,574 from ledger (34), Dec Contact_12-14-2026 ten Client creates, Trust open balance $1,947,152 from Trust_account_summary_12-11-2026",
       asOf: "2026-12-14"
     },
     /**
@@ -2339,7 +2356,7 @@
       Sep: { W1: 28565, W2: 30900, W3: 27000, W4: 27520 },
       Oct: { W1: 24200, W2: 17000, W3: 31600, W4: 47670 },
       Nov: { W1: 14775, W2: 36368, W3: 28700, W4: 12500 },
-      Dec: { W1: 32525, W2: 37330 }
+      Dec: { W1: 32525, W2: 69855 }
     },
     /* NEW-C / NEW-D — LSA efficiency · inbox lead volume · billed leads + spend from Billing activity (1) Aug–Oct */
     lsaEfficiency: [
@@ -3179,7 +3196,7 @@
         } else if (key === "Jul") {
           leads.cashGoalNote = "Jul complete stack · HubSpot forms report 10/02";
         } else if (key === "Dec") {
-          leads.cashGoalNote = "Dec* MTD through 12/13 · Search 6 · LSA 31 · Yelp 3";
+          leads.cashGoalNote = "Dec* MTD through 12/14 · Search 6 · LSA 34 · Yelp 7 · Lead Calls 47";
         } else {
           leads.cashGoalNote = `${key} complete stack`;
         }
@@ -3366,7 +3383,7 @@
     if (key === "Aug") return "August 2026 full month · revenue $104,545 · 20 cases · Justia 0 · ads paused";
     if (key === "Sep") return "September 2026 · Search 41 · LSA 44 · Billing Search $13,651 · LSA $5,433 · revenue $113,985 · cases Contact_10-02 · 16 cases · weekday answer 46%";
     if (key === "Nov") return "November 2026 through 11/30 ledger, revenue $92,343, LSA 93 / 38 charged through leads-inbox (35), Search phones 22 through Call details (38), Search spend $10,243, LSA $9,381 through account_activities_202611 (2), HubSpot Forms 32, FindLaw 6, Yelp contacts 7 implied, Yelp spend $4,724 (Nov 3–30), Lead Calls 160, Search $/phone ~$466, cases 22 from Contact_12-13-2026, Trust balance $1,947,152 through 12/11.";
-    if (key === "Dec") return "December 2026 MTD. Revenue $69,855 through ledger (34) last credit 12/11. Ten Dec Client creates. Answer Rate Dec 23% Search 33 LSA 35 Yelp 0 on HubSpot Yelp call log. Lead Calls 47. HubSpot yelp-call-log Dec 7 inbound. Pace day 14 of 31.";
+    if (key === "Dec") return "December 2026 MTD through 12/14 pulls. Collected $69,855 through ledger (34) last credit 12/13. Ten Dec Client creates. Answer Rate Dec 23% Search 33 LSA 35 Yelp 0 on HubSpot Yelp call log. Lead Calls 47 = Search 6 + LSA 34 + Yelp 7. Pace day 14 of 31.";
     return "October 2026: Search 19, LSA 64 inbox / 19 charged, HubSpot Forms 18, Yelp 7, Lead Calls 109, Search $9,555, LSA $4,319, Yelp $1,500 Oct 1–31, revenue $120,470 including $15,000 cashier's check and $500 cash, cases 22, CTR 7.22%, Search $/phone ~$503. November Lead Calls 160, cases 22, revenue $92,343 through 11/30.";
   }
 
@@ -11022,9 +11039,14 @@
       const atEnd = g >= 0.97 || g <= 0.03;
       const sameAsEnd = goalLabel !== "" && endLabel !== "" && goalLabel === String(endLabel);
       if (goalLabel && !atEnd && !sameAsEnd) {
-        const labelPt = halfMoonPoint(cx, cy, r + strokeW / 2 + 18, g);
-        const anchor = g < 0.4 ? "end" : g > 0.6 ? "start" : "middle";
-        goalSvg += `<text x="${labelPt.x.toFixed(1)}" y="${labelPt.y.toFixed(1)}" class="kpi-gauge-goal-label" text-anchor="${anchor}" dominant-baseline="middle">${escapeHtml(goalLabel)}</text>`;
+        const labelR = r + strokeW / 2 + (g >= 0.7 ? 20 : 18);
+        const labelPt = halfMoonPoint(cx, cy, labelR, g);
+        let anchor = "middle";
+        if (g < 0.38) anchor = "end";
+        else if (g > 0.72) anchor = "end";
+        else if (g > 0.62) anchor = "start";
+        const dy = g >= 0.72 ? 5 : 0;
+        goalSvg += `<text x="${labelPt.x.toFixed(1)}" y="${(labelPt.y + dy).toFixed(1)}" class="kpi-gauge-goal-label" text-anchor="${anchor}" dominant-baseline="middle">${escapeHtml(goalLabel)}</text>`;
       }
     }
     /* Optional end-of-scale tick · same stroke as goal mark · sits on the stretch end. */
@@ -11040,7 +11062,7 @@
         stroke-dasharray="${dashLen.toFixed(2)} ${(arcLen + 1).toFixed(2)}"/>
       ${goalSvg}
       <text x="28" y="126" class="kpi-gauge-tick">0</text>
-      ${endLabel !== "" ? `<text x="160" y="126" class="kpi-gauge-tick" text-anchor="end">${endLabel}</text>` : ""}
+      ${endLabel !== "" ? `<text x="156" y="128" class="kpi-gauge-tick kpi-gauge-tick-end" text-anchor="end">${endLabel}</text>` : ""}
       ${valueLabel !== "" ? `<text x="${cx}" y="${cy - 4}" class="${centerClass}" text-anchor="middle">${escapeHtml(valueLabel)}</text>` : ""}
     </svg>`;
   }
@@ -11146,15 +11168,21 @@
     ];
   }
 
-  function revenueMixHalfTankSvg(side, fillPct, cx, cy, r, clipId, bg, fill, tip) {
+  const REVENUE_MIX_OVERFLOW_FILL = { Current: "#5c9627", New: "#b8860b" };
+
+  function revenueMixHalfTankSvg(side, fillPct, overflowPct, cx, cy, r, clipId, bg, fill, overflowFill, tip) {
     const pct = Math.max(0, Math.min(100, Number(fillPct) || 0));
+    const over = Math.max(0, Math.min(100, Number(overflowPct) || 0));
     const top = cy - r;
     const waterY = cy + r - (2 * r * pct) / 100;
     const x0 = side === "left" ? cx - r : cx;
     const hFill = Math.max(0, cy + r - waterY);
+    const overWaterY = cy + r - (2 * r * over) / 100;
+    const hOver = Math.max(0, cy + r - overWaterY);
     return `<g clip-path="url(#${clipId})">
       <rect x="${x0}" y="${top}" width="${r}" height="${2 * r}" fill="${bg}"/>
       ${pct > 0 ? `<rect x="${x0}" y="${waterY}" width="${r}" height="${hFill}" fill="${fill}"><title>${escapeHtml(tip)}</title></rect>` : ""}
+      ${over > 0 ? `<rect x="${x0}" y="${overWaterY}" width="${r}" height="${hOver}" fill="${overflowFill}" class="kpi-revenue-mix-overflow-fill"><title>${escapeHtml(tip)}</title></rect>` : ""}
     </g>`;
   }
 
@@ -11169,8 +11197,14 @@
     const collAmt = split ? split.collections : credit;
     const newAmt = split ? split.newClients : 0;
     const halfGoal = Math.max(1, Math.round(revenueGaugeGoals().goal / 2));
-    const collFill = Math.min(100, Math.round((collAmt / halfGoal) * 100));
-    const newFill = Math.min(100, Math.round((newAmt / halfGoal) * 100));
+    const collRaw = (collAmt / halfGoal) * 100;
+    const newRaw = (newAmt / halfGoal) * 100;
+    const collFill = Math.min(100, Math.round(collRaw));
+    const newFill = Math.min(100, Math.round(newRaw));
+    const collOver = Math.max(0, Math.min(100, Math.round(collRaw - 100)));
+    const newOver = Math.max(0, Math.min(100, Math.round(newRaw - 100)));
+    const collLabel = Math.round(collRaw);
+    const newLabel = Math.round(newRaw);
     const w = 200;
     const h = 200;
     const cx = w / 2;
@@ -11180,21 +11214,21 @@
     const clipR = "kpi-rev-mix-clip-right";
     const leftHalf = `M ${cx} ${cy - r} A ${r} ${r} 0 0 0 ${cx} ${cy + r} L ${cx} ${cy - r} Z`;
     const rightHalf = `M ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx} ${cy + r} L ${cx} ${cy - r} Z`;
-    const collTip = `Current clients: ${fmtMoney(collAmt)} · ${collFill}% of ${fmtMoney(halfGoal)} half-goal · ${collShare}% of month mix`;
-    const newTip = `New clients: ${fmtMoney(newAmt)} · ${newFill}% of ${fmtMoney(halfGoal)} half-goal · ${newShare}% of month mix`;
+    const collTip = `Current clients: ${fmtMoney(collAmt)} · ${collLabel}% of ${fmtMoney(halfGoal)} half-goal · ${collShare}% of month mix`;
+    const newTip = `New clients: ${fmtMoney(newAmt)} · ${newLabel}% of ${fmtMoney(halfGoal)} half-goal · ${newShare}% of month mix`;
     const splitNote = split ? "" : " Month split pending ledger tags.";
     return `<div class="kpi-revenue-mix-pie-wrap">
-      <svg class="kpi-chart-svg kpi-revenue-collected-mix-chart kpi-revenue-mix-dual-gauge" viewBox="0 0 ${w} ${h}" role="img" aria-label="Trust Credits ${fmtMoney(total)} · Current ${collFill}% of ${fmtMoney(halfGoal)} · New ${newFill}% of ${fmtMoney(halfGoal)}${splitNote}">
+      <svg class="kpi-chart-svg kpi-revenue-collected-mix-chart kpi-revenue-mix-dual-gauge" viewBox="0 0 ${w} ${h}" role="img" aria-label="Trust Credits ${fmtMoney(total)} · Current ${collLabel}% of ${fmtMoney(halfGoal)} · New ${newLabel}% of ${fmtMoney(halfGoal)}${splitNote}">
         <defs>
           <clipPath id="${clipL}"><path d="${leftHalf}"/></clipPath>
           <clipPath id="${clipR}"><path d="${rightHalf}"/></clipPath>
         </defs>
         <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--gg-royal-deep,#2d1454)" stroke-width="2"/>
         <line x1="${cx}" y1="${cy - r}" x2="${cx}" y2="${cy + r}" stroke="var(--gg-royal-deep,#2d1454)" stroke-width="1.5"/>
-        ${revenueMixHalfTankSvg("left", collFill, cx, cy, r, clipL, REVENUE_MIX_HALF_BG.Current, REVENUE_COLLECTED_MIX_COLORS.Current, collTip)}
-        ${revenueMixHalfTankSvg("right", newFill, cx, cy, r, clipR, REVENUE_MIX_HALF_BG.New, REVENUE_COLLECTED_MIX_COLORS.New, newTip)}
-        <text x="${cx - r / 2}" y="${cy + 5}" text-anchor="middle" class="kpi-revenue-mix-dual-label" style="fill:${collFill >= 40 ? "#ffffff" : "var(--gg-royal-deep,#2d1454)"}">${collFill}%</text>
-        <text x="${cx + r / 2}" y="${cy + 5}" text-anchor="middle" class="kpi-revenue-mix-dual-label" style="fill:${newFill >= 40 ? "#ffffff" : "var(--gg-royal-deep,#2d1454)"}">${newFill}%</text>
+        ${revenueMixHalfTankSvg("left", collFill, collOver, cx, cy, r, clipL, REVENUE_MIX_HALF_BG.Current, REVENUE_COLLECTED_MIX_COLORS.Current, REVENUE_MIX_OVERFLOW_FILL.Current, collTip)}
+        ${revenueMixHalfTankSvg("right", newFill, newOver, cx, cy, r, clipR, REVENUE_MIX_HALF_BG.New, REVENUE_COLLECTED_MIX_COLORS.New, REVENUE_MIX_OVERFLOW_FILL.New, newTip)}
+        <text x="${cx - r / 2}" y="${cy + 5}" text-anchor="middle" class="kpi-revenue-mix-dual-label${collLabel > 100 ? " kpi-revenue-mix-dual-label-over" : ""}">${collLabel}%</text>
+        <text x="${cx + r / 2}" y="${cy + 5}" text-anchor="middle" class="kpi-revenue-mix-dual-label${newLabel > 100 ? " kpi-revenue-mix-dual-label-over" : ""}">${newLabel}%</text>
       </svg>
     </div>`;
   }
@@ -13544,49 +13578,45 @@
   }
 
   function collectionsRateGoalCardHtml() {
-    const allTime = firmFeeRealizationPct();
     const rolling = firmFeeRealizationRolling6Pct();
-    const quarterId = currentFlatFeeQuarterId();
-    const quarterPct = firmFeeRealizationQuarterPct(quarterId);
-    const quarterShort = flatFeeQuarterLabel(quarterId) || "Qtr";
+    const ytdPct = firmFeeRealizationYtdDlPct();
+    const closedPct = firmFeeRealizationClosedPricedPct();
     const target = collectionRateGoalPct();
     const rollReady = rolling != null && Number.isFinite(rolling);
-    const allReady = allTime != null && Number.isFinite(allTime);
     const ready = rollReady;
     const hit = rollReady && rolling >= target;
     const value = rollReady ? `${rolling}%` : "—";
     const asOf = resolveTileAsOf("collections-goals")
       || (DATA.collectionGoals && DATA.collectionGoals.asOf)
-      || (DATA.practiceBucketBreakdown && DATA.practiceBucketBreakdown.asOf)
+      || (DATA.flatFeeByAttorney && DATA.flatFeeByAttorney.asOf)
       || "";
-    const pack = DATA.practiceBucketBreakdown || {};
-    const cohort = pack.label ? String(pack.label) : "All-time fee realization";
     const freshClass = periodFreshClass(true, ready, value, "collections-goals", asOf);
-    const gaugeMax = Math.max(rolling, target, 1);
+    const gaugeScalePct = 100;
     const gauge = rollReady
-      ? halfMoonGauge(Math.min(1, rolling / gaugeMax), "collection-rate", {
+      ? halfMoonGauge(Math.min(1, rolling / gaugeScalePct), "collection-rate", {
           valueLabel: `${rolling}%`,
-          endLabel: `${target}%`,
-          goalMark: target / gaugeMax,
+          endLabel: "100%",
+          goalMark: target / gaugeScalePct,
           goalLabel: `${target}%`,
           celebrate: hit,
           warmUntilPct: 75,
-          scaleEndPct: target
+          scaleEndPct: gaugeScalePct
         })
       : `<span class="kpi-stat-val">—</span>`;
-    const rollMom = rollReady && allReady ? collectionRateVsRollingMomHtml(allTime, rolling) : "";
-    const rollTrack = rollReady
-      ? `${formatActualPart(`${rolling}%`)}${rollMom ? ` ${rollMom}` : ""}`
-      : "—";
+    const rollTrack = rollReady ? formatActualPart(`${rolling}%`) : "—";
+    const closedTrack =
+      closedPct != null && Number.isFinite(closedPct) ? formatActualPart(`${closedPct}%`) : "—";
+    const ytdTrack = ytdPct != null && Number.isFinite(ytdPct) ? formatActualPart(`${ytdPct}%`) : "—";
     const collFreshMark = periodFreshMark(true, ready, value, asOf, null, "collections-goals");
-    return `<button type="button" class="kpi-goal-card kpi-stat-collection-rate kpi-team-goal-tile${freshClass}${!hit && ready ? " kpi-stat-attention" : ""}" data-kpi-focus="collections-goals" aria-label="Collections rate rolling 6 months ${value} · goal ${target} percent · ${cohort}">
+    return `<button type="button" class="kpi-goal-card kpi-stat-collection-rate kpi-team-goal-tile${freshClass}${!hit && ready ? " kpi-stat-attention" : ""}" data-kpi-focus="collections-goals" aria-label="Collections rate six month rolling average ${value} · goal ${target} percent">
       ${kpiTeamGoalCardTitle("Collections Rate")}
       <div class="kpi-goal-visual">
         ${metricWithDeltaHtml(gauge, null)}
       </div>
       ${goalTrackRows([
-        ["6 Mo roll", rollTrack, "actual"],
-        [quarterShort, quarterPct != null && Number.isFinite(quarterPct) ? formatActualPart(`${quarterPct}%`) : "—", "actual"]
+        ["6mo rolling avg", rollTrack, "actual"],
+        ["Closed 2026", closedTrack, "actual"],
+        ["YTD", ytdTrack, "actual"]
       ])}
       ${hit ? '<span class="kpi-target-hit">Target reached</span>' : ""}
       ${kpiTeamGoalTileFoot(collFreshMark, kpiHelpBtn("collections-goals"))}
@@ -16068,14 +16098,29 @@
     });
   }
 
+  function firmCollectiveFeeRealizationPct(net, listed) {
+    const n = Number(net);
+    const l = Number(listed);
+    if (!(l > 0) || !Number.isFinite(n)) return null;
+    return Math.round((n / l) * 1000) / 10;
+  }
+
+  function firmCollectiveSumRows(rows, netKey, listedKey) {
+    let net = 0;
+    let listed = 0;
+    (rows || []).forEach(r => {
+      net += Number(r[netKey]) || 0;
+      listed += Number(r[listedKey]) || 0;
+    });
+    return { net, listed };
+  }
+
   function firmFeeRealizationPct() {
     const pack = DATA.practiceBucketBreakdown;
     const rows = pack && Array.isArray(pack.rows) ? pack.rows : [];
     if (!rows.length) return null;
-    const totalListed = rows.reduce((s, r) => s + (Number(r.listedFee) || 0), 0);
-    const totalNet = rows.reduce((s, r) => s + (Number(r.netTrustPaid) || 0), 0);
-    if (totalListed <= 0) return null;
-    return Math.round((totalNet / totalListed) * 1000) / 10;
+    const { net, listed } = firmCollectiveSumRows(rows, "netTrustPaid", "listedFee");
+    return firmCollectiveFeeRealizationPct(net, listed);
   }
 
   /** Open priced caseload Q3+Q4 2026 unless collectionGoals.rolling6Pct is set. */
@@ -16093,6 +16138,7 @@
     return listed > 0 ? listed : null;
   }
 
+  /** Firm collective Σ collected ÷ Σ quoted on 2026-Q3+Q4 open priced rows. Per matter collected ≤ quoted; over-quote is a data error on refresh. */
   function firmFeeRealizationRolling6Pct() {
     const stored = DATA.collectionGoals && Number(DATA.collectionGoals.rolling6Pct);
     if (Number.isFinite(stored) && stored > 0) {
@@ -16105,13 +16151,11 @@
     let net = 0;
     let listed = 0;
     recent.forEach(q => {
-      (q.rows || []).forEach(r => {
-        net += Number(r.netTrustPaid) || 0;
-        listed += Number(r.total) || 0;
-      });
+      const sums = firmCollectiveSumRows(q.rows, "netTrustPaid", "total");
+      net += sums.net;
+      listed += sums.listed;
     });
-    if (listed <= 0) return null;
-    return Math.round((net / listed) * 1000) / 10;
+    return firmCollectiveFeeRealizationPct(net, listed);
   }
 
   function estimateCollectibleAtRatePct(listedOrQuotedFee, pct) {
@@ -16206,14 +16250,45 @@
     if (!quarterId) return null;
     const q = (DATA.flatFeeByAttorney?.quarters || []).find(x => x.id === quarterId);
     if (!q || !Array.isArray(q.rows)) return null;
-    let net = 0;
-    let listed = 0;
-    q.rows.forEach(r => {
-      net += Number(r.netTrustPaid) || 0;
-      listed += Number(r.total) || 0;
-    });
-    if (listed <= 0) return null;
-    return Math.round((net / listed) * 1000) / 10;
+    const { net, listed } = firmCollectiveSumRows(q.rows, "netTrustPaid", "total");
+    return firmCollectiveFeeRealizationPct(net, listed);
+  }
+
+  /** % Of Fee Paid on priced flat-fee matters with Closed Date in calendar 2026 · case_list + Case Link ledger credits. */
+  function firmFeeRealizationClosedPricedPct() {
+    const goals = DATA.collectionGoals || {};
+    const stored = Number(goals.closedCasesPct);
+    if (Number.isFinite(stored) && stored > 0) {
+      return stored <= 1 ? Math.round(stored * 1000) / 10 : Math.round(stored * 10) / 10;
+    }
+    const pack = DATA.closedPricedCases || {};
+    const locked = Number(pack.feeRealizationPct);
+    if (Number.isFinite(locked) && locked > 0) {
+      return locked <= 1 ? Math.round(locked * 1000) / 10 : Math.round(locked * 10) / 10;
+    }
+    const listed = Number(pack.listedFee);
+    const net = Number(pack.netTrustPaid);
+    if (listed > 0 && Number.isFinite(net) && net >= 0) {
+      return firmCollectiveFeeRealizationPct(net, listed);
+    }
+    return null;
+  }
+
+  /** 2026 priced opens from case_list via flatFeeByAttorney. Practice buckets not used. */
+  function firmFeeRealizationYtdDlPct() {
+    const goals = DATA.collectionGoals || {};
+    const stored = Number(goals.ytdOpensPct);
+    if (Number.isFinite(stored) && stored > 0) {
+      return stored <= 1 ? Math.round(stored * 1000) / 10 : Math.round(stored * 10) / 10;
+    }
+    const pack = DATA.flatFeeByAttorney || {};
+    const ytd = pack.ytd2026Opens || {};
+    const listed = parseFlatFeeYtd2026Listed();
+    const net = Number(ytd.netTrustPaid);
+    if (listed > 0 && Number.isFinite(net) && net >= 0 && !ytd.estimateUsesRolling6) {
+      return firmCollectiveFeeRealizationPct(net, listed);
+    }
+    return null;
   }
 
   function formatCollectionRatePct(pct) {
@@ -16271,6 +16346,8 @@
   function goalsCollectionRateMonitorCardHtml() {
     const target = collectionRateGoalPct();
     const rollingPct = firmFeeRealizationRolling6Pct();
+    const ytdPct = firmFeeRealizationYtdDlPct();
+    const closedPct = firmFeeRealizationClosedPricedPct();
     const ready = rollingPct != null && Number.isFinite(rollingPct);
     const value = formatCollectionRatePct(rollingPct);
     const ytdPack = (DATA.flatFeeByAttorney && DATA.flatFeeByAttorney.ytd2026Opens) || {};
@@ -16283,13 +16360,15 @@
     const rollLabel = formatCollectionRatePct(rollingPct);
     const ytdNote = ytdCases && estNet != null
       ? `2026 opens: ${ytdCases} priced, ${fmtMoney(parseFlatFeeYtd2026Listed())} listed through ${ytdAsOfLabel}. Est. collectible ${fmtMoney(estNet)} at ${rollLabel} Rolling 6 Mo.`
-      : "Open priced Q3 and Q4 2026 snapshots combined for Rolling 6 Mo.";
+      : "Firm collective rollup on open priced Q3 and Q4 2026 caseload for Rolling 6 Mo.";
     return goalsWorkCardHtml({
       title: "Collection Rate",
       focus: "collections-goals",
-      statsAria: "Rolling six month collection rate",
+      statsAria: "Rolling six month collection rate, closed cases percent of fee paid, and YTD opens percent",
       stats: [
-        { label: "Rolling 6 Mo", value }
+        { label: "Rolling 6 Mo", value },
+        { label: "Closed 2026", value: formatCollectionRatePct(closedPct) },
+        { label: "YTD", value: formatCollectionRatePct(ytdPct) }
       ],
       note: ytdNote,
       help: kpiHelpBtn("collections-goals"),
@@ -16300,7 +16379,7 @@
         {
           who: "Team",
           kind: "team",
-          text: `Next goal ${target}% fee realization. Trust Paid Net ÷ Listed Fee.`,
+          text: `Next goal ${target}% fee realization. One collected bucket ÷ contract fee. Tracker Total Paid and contract fee win when matched.`,
           state: ready ? (rollingPct >= target ? "met" : "short") : ""
         },
         {

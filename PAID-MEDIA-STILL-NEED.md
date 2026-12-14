@@ -2,7 +2,60 @@
 
 Simple name list for LSA + Search staging. Aggregates only. Do not file Contact, Call details caller rows, or LSA inbox Customer names into the repo.
 
-Last Downloads scan: 12/13/2026 night. Guide RENDER_VER `20261214-publish` · dash as-of 12/14/2026.
+Last Downloads scan: 12/14/2026 evening · full tile audit. Guide RENDER_VER `20261214-dl-audit` · dash as-of 12/14/2026.
+
+## 12/14/2026 DL audit · all KPI tiles
+
+| Tile / source | Newest on disk | On file | Match |
+|---|---|---|---|
+| #01 Lead Calls | leads-inbox (41) · Call details (43) · hubspot yelp zip | 47 = 6 + 34 + 7 | Yes |
+| #02 New cases | Contact_12-14-2026.csv | Dec 10 Client | Yes |
+| Cash / Revenue | ledger (34) through 12/13 | $69,855 MTD | Yes |
+| Answer Rate | same as Lead Calls + yelp zip | 23% · Search 33 LSA 35 Yelp 0 | Yes |
+| Yelp Nov answer | yelp-call-log zip | 2 of 14 · 14% | Yes |
+| LSA | leads-inbox (41) | Dec 34 received · 12 charged | Yes |
+| Collections | case_list (18) + ledger (34) | Closed 2026 60.1% on 201 priced | Yes |
+| Ad spend | account_activities_202612 | Through 12/07 billing | Unchanged · no newer billing in DL |
+| HubSpot forms | form-submits zip 12/14 | Not wired to a Monthly KPI hero | Parked |
+| Trust summary | Trust_account_summary_12-11 | Open balance | No 12/14 trust summary in DL |
+
+Held: ledger after 12/13, account_activities past 12/07, Trust summary after 12/11, Yelp Ad Analytics past 12/2.
+
+## 12/14/2026 HubSpot Yelp call log
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Yelp CH-YELP dials | hubspot-custom-report-yelp-call-log-2026-12-14.zip | Nov 14 · Dec 7 inbound | Answered = duration greater than 0 on listing To or From · Nov 14% · Dec 0% all 00:00:00 inbound in zip |
+| Lead Calls | stack | 47 | Yelp Dec 7 replaces prior 3-count |
+| Answer Rate Dec | Search 33 · LSA 35 · Yelp 0% | Hero 23% | Dec Yelp still 0 on zip · Nov Yelp 2 of 14 answered |
+
+Held: HubSpot Call outcome or connect logging if duration stays 00:00:00 on answered calls.
+
+## 12/14/2026 PM Pull
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| LSA inbox | leads-inbox (41).csv | Dec 34 received · 12 charged | Was 31 on (39). LSA answer 35% |
+| Search phones | Call details (43).csv | Unchanged 6 HS phones · 33% weekday | Same counts as (42) |
+| Lead Calls | stack 6 + 34 + 3 Yelp | 43 | Was 40 |
+| Answer Rate Dec | Search 33 · LSA 35 | Combined hero 34% | Yelp monthly Outdated · Rolling 6 Mo uses history fallback |
+| Contact | Contact_12-14-2026.csv | Dec 10 · Nov 22 | Unchanged |
+| Trust Credits | ledger (34) | Unchanged through 12/11 | No newer ledger in DL |
+
+Held: ledger after 12/11, billing account_activities past 12/07, Trust summary after 12/11, HubSpot Dec forms, Yelp analytics past 12/2.
+
+## 12/14/2026 Recheck
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Contact | Contact_12-14-2026.csv | Dec 10 · Nov 22 | Same counts as Contact_12-13. Source refs bumped to 12/14 export |
+| Trust Credits | ledger_account_activity_report (34).csv | Unchanged $69,855 · last credit 12/11 | No ledger (35) in DL |
+| LSA inbox | leads-inbox (39).csv | Unchanged 31 received · 12 charged | Answer LSA 39% |
+| Search phones | Call details (42).csv | Unchanged 6 HS phones · 33% weekday | Answer Search 33% · combined 36% no Dec Yelp answer |
+| Lead Calls | stack | 40 | Unchanged |
+| Search + LSA billing | account_activities_202612.csv | Through 12/07 | Still need billing through 12/14 |
+
+Held: ledger after 12/11, Trust_account_summary after 12/11, Call details / LSA if MTD grows, HubSpot Dec forms, Yelp analytics past 12/2.
 
 ## 12/13/2026 Night Pull
 
