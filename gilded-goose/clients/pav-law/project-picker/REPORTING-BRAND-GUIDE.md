@@ -7,7 +7,7 @@ Companion to [BRANDING-LAYOUT.md](BRANDING-LAYOUT.md) (canonical token hub). Thi
 - Charts & tables: `kpi-report.js` (`chartBlock()`, `kpiDetailTable()`)
 - Value icons: `index.html` `:root` `--vi-*`
 
-**Rule:** GGL brand is the source of truth for Pav reporting. **No teal/cyan.** When the live Guide palette changes, edit `index.html` tokens + [BRANDING-LAYOUT.md](BRANDING-LAYOUT.md) + `.cursor/rules/pav-law-kpi-charts.mdc` in the same PR, then reflect here.
+**Rule:** GGL brand is the source of truth for Pav reporting. When the live Guide palette changes, edit `index.html` tokens + [BRANDING-LAYOUT.md](BRANDING-LAYOUT.md) + `.cursor/rules/pav-law-kpi-charts.mdc` in the same PR, then reflect here. Teal is allowed when it fits · Kate 11/09/2026.
 
 ---
 
@@ -32,6 +32,25 @@ The locked meaning for each color. Same series keeps the same color in every cha
 
 **Percentage-change labels:** use black, regular-weight text in the consistent `↑ +N%` / `↓ −N%` format. Do not color or bold percentage-change labels.
 
+**Trust Return ROI column (Lead Source):** show the signed percent, then a small directional tab arrow only. Do not spell Gain or Loss after the percent. Positive return: percent plus green `↑` in `.kpi-ls-return-trend-up` / `--gg-positive`. Negative return: percent in `--gg-negative` on the cell plus red `↓` in `.kpi-ls-return-trend-down`. Zero: percent only, no arrow. Renderer: `lsReturnRoiTrendCell()` in `kpi-report.js`. Keep `aria-label` on the trend span for screen readers.
+
+### Locked Channel Color Map
+
+Every marketing channel keeps the exact same hex across every chart, funnel, donut, bar, line, legend, and table swatch. Single source of truth in `kpi-report.js` is `CHANNEL_COLORS`, mirrored as `--gg-channel-*` tokens in `index.html` and `metrics.css`. Locked 11/28/2026.
+
+| Channel | Color Name | Hex | Token |
+|---|---|---|---|
+| Search / Paid Search / PPC / Google Ads | Burnt Orange | `#c45c26` | `--gg-channel-search` |
+| LSA | Royal Blue | `#1e3a8a` | `--gg-channel-lsa` |
+| Websites / HubSpot Forms | Rose | `#b23a78` | `--gg-channel-websites` |
+| Yelp | Violet | `#7c3aed` | `--gg-channel-yelp` |
+| Justia | Peacock Blue | `#0284c7` | `--gg-channel-justia` |
+| FindLaw | Burgundy | `#7f234f` | `--gg-channel-findlaw` |
+| Referral | Light blue | `#48cae4` | `--gg-channel-referral` |
+| Other | Slate | `#64748b` | `--gg-channel-other` |
+
+Never assign a different hex to a channel inside an individual chart or donut. Cases stay royal `#3a1a6e` and marketing spend stays plum `#6a5acd`.
+
 ### Surface contrast
 
 Paper must read as a card placed **on** the cream panel, not as the same color.
@@ -49,7 +68,7 @@ Paper must read as a card placed **on** the cream panel, not as the same color.
 
 ## 2. Expanded shade ramp (more colors, same families)
 
-For charts with **more than 4 series**, extend each brand family into tints/darks instead of introducing new hues. This keeps "more colors and shades" on‑brand and teal‑free.
+For charts with **more than 4 series**, extend each brand family into tints/darks instead of inventing unrelated hues. This keeps "more colors and shades" on brand.
 
 ![Pav Law reporting color palette — names and hex values](reporting-color-palette.svg)
 
@@ -102,9 +121,22 @@ Practice areas keep one fixed color in every chart and matching table swatch:
 | Theft / Property | Slate Dark | `#334155` |
 | Assault / Menacing | Burnt Orange | `#c45c26` |
 | Domestic Violence / DV | Rose | `#b23a78` |
+| Other Criminal | Royal Mid | `#4c1d95` |
 | Criminal Defense (other) | Royal | `#3a1a6e` |
 | Probation Revocation | Slate | `#64748b` |
-| DUI / DWAI / Traffic | Royal Blue | `#1e3a8a` |
+| DUI / DWAI | Royal Blue | `#1e3a8a` |
+| Traffic | Cyan | `#0891b2` |
+
+Guide practice-bucket tables use the eight bucket names above. `#29` fee-by-practice may still group DUI / DWAI / Traffic on one row; that row keeps Royal Blue `#1e3a8a`.
+
+### Auto charge buckets (Team Goal, Auto Cases tile only)
+
+Signed-case split on the **Auto Cases** goal tile only. Bars use the same DUI / DWAI and Traffic practice-area hex as the table above so charge types read as siblings under the Auto grouping. Canonical map: `AUTO_CHARGE_COLORS` in `kpi-report.js` points at `PRACTICE_AREA_COLORS`.
+
+| Charge bucket | Color | Hex |
+|---|---|---|
+| DUI/DWAI | Royal Blue | `#1e3a8a` |
+| Traffic | Cyan | `#0891b2` |
 
 ---
 
@@ -161,7 +193,7 @@ One map only — filter tiles + Project Outlines ICONS share `.value-icon.icon-{
 - Keep the existing **KPIs / Data / Guide** tabs and current tile grid.
 - Active tab = royal fill; inactive tabs remain paper with dark text.
 - KPI tile hierarchy: ID/label → large value → target/context → status.
-- Section heads: solid Pav shield blue background, white title, mist hint. No left gold rule. Do not use pale washes or teal/cyan for KPI section headers. Gap under the head before tiles or charts is `--gg-section-body-pad-top` (`1.25rem` / 20px) on every Guide tab and on metrics.html. Do not ship a goals-only override or a zero top pad on `.kpi-section-summary-static` bodies.
+- Section heads: solid Pav shield blue background, white title, mist hint. No left gold rule. Do not use pale washes for KPI section headers. Gap under the head before tiles or charts is `--gg-section-body-pad-top` (`1.25rem` / 20px) on every Guide tab and on metrics.html. Do not ship a goals-only override or a zero top pad on `.kpi-section-summary-static` bodies.
 - Rank / project-score columns and sort controls: royal purple (`--gg-royal`), not gold or forest green.
 - Callouts use a semantic left rule, light wash, aged-brass double outer line, and thin royal inner line; no diamond corner ornaments; no full-layout recolor.
 - Default shadow: `0 1px 4px rgba(45,20,84,.08)`. No heavy floating-card shadows.
@@ -174,7 +206,6 @@ Gold is intentionally rare. In the live Guide it is limited to:
 
 - The primary **Review Plan / continue** CTA.
 - Completion or celebration milestones (completed badge, thank-you state, success confetti).
-- The premium **Why Gilded Goose** frame.
 - The critical **Solutions** recommendation callout.
 
 Everything else — default cards, chart categories, ranks, scores, selected rows, form focus, table totals, headings, and ordinary badges — uses royal purple or the applicable semantic color.
@@ -218,7 +249,7 @@ Do not redesign the tile layout; future changes are color, typography, border, o
 - **Every chart card:** **required header title** in `.kpi-chart-head` via `chartBlock({ title })` — one clear title, no subtitle or period/source subhead. Section/panel titles are not a substitute. Then plot + detail table. **Never put a color key under the plot** — series swatches live in the detail table only. Opacity-only forecast states belong in the table or ? help.
 - **2-column lock · KPIs / Recommendations:** graph rows use `.data-chart-table-grid` / `chartPairGridHtml()` — two chart cards side by side, each with its breakdown table under the graph. Do not leave orphan full-width charts when a pair belongs in the section.
 - **Data tab split:** full-width cards in `.data-chart-table-stack`. Inside each card, `.kpi-chart-split` places the graph on the left and the descriptive detail table on the right. Graph SVGs must stay inside the plot column (`max-width: 100%`; long cash charts do not use the 70rem override here). Table column has its own paper background and left rule so nothing paints over it. Stacks to one column under 480px.
-- **Plot area · LOCKED Kate 10/18/2026:** `--gg-chart-plot` = `color-mix(#3a1a6e 15%, #fffcf7)` behind every graph and every KPI `.kpi-goal-visual` panel. Do not change opacity. Stacked segments use one royal-deep outline — never white/paper hairlines. Keep the surrounding chart card paper `#fffcf7`.
+- **Plot area · LOCKED Kate 12/03/2026:** `--gg-chart-plot` = `color-mix(#3a1a6e 10%, #fffcf7)` behind every graph and every KPI `.kpi-goal-visual` panel. Do not change opacity. Stacked segments use one royal-deep outline — never white/paper hairlines. Keep the surrounding chart card paper `#fffcf7`.
 - **Chart border:** thin royal inner line plus aged-brass accent details; ornament must not compete with labels or data.
 - **Time axis direction:** every chart month or period axis reads **oldest → newest, left to right**, so the most recent period is the rightmost bar or point. Caption the direction as `oldest → newest`. Detail-table month rows use current month first. Chart order and table row order are intentionally different.
 - **Forecast periods:** extend to the right of the last actual period, separated by a dashed divider, drawn at reduced opacity, with the actual and forecast spans captioned above the plot.
@@ -226,12 +257,15 @@ Do not redesign the tile layout; future changes are color, typography, border, o
 - **Y-scale headroom:** the top of the numeric scale must always be **at least one integer above** the highest plotted data point. Bars and lines must not touch or clip the top tick. Use `axisMaxAboveData()` / `niceAxisMax()` in `kpi-report.js`. Financial Breakdown is the explicit exception: 300 contacts and $40k spend while every plotted value remains below those tops.
 - **Y-axis title clearance:** leave clear space between the rotated axis title and the numeric tick labels. Use left plot pad ≥ **84** when the title is a multi-word phrase (e.g. “Cost per response ($)”). Title sits near the outer edge (~18px); tick labels sit just left of the plot (~pad.l − 10). Do not let the title overlap `$` ticks.
 - **No overlapping text or marks:** value labels, category labels, reference-line captions, target ticks, and legend text must never sit on top of each other or on bar fills. Put dashed-line / target captions in the top pad via `chartTopAnnoY()`. Never place that caption on the line next to a bar top. Clamp bar totals with `barLabelY()`. If a bar already equals a reference line such as Avg $/client, show the amount once in the top annotation and skip the duplicate on that bar.
-- **Channel lock:** LSA = blue; Digital/Search = burnt orange; Website/HubSpot = rose; Spend = plum.
+- **Channel lock:** Every channel uses `CHANNEL_COLORS` across all charts, donuts, funnels, and tables: Search `#c45c26`, LSA `#1e3a8a`, Websites `#b23a78`, Yelp `#7c3aed`, Justia `#0284c7`, FindLaw `#7f234f`, Referral `#48cae4`, Other `#64748b`. Spend stays plum `#6a5acd`.
 - **Unavailable data:** slate/gray with a written “No data” label — never red.
 - **Target lines:** every plotted number below its applicable target or minimum line is red (`--gg-negative`); values on or above the line use ink `--gg-brown` (`#3d3028`) unless a series color is already required for a line. Keep the number visible so color is not the only signal.
 - **Monthly Revenue cash labels (locked · 10/09/2026):** bar totals use `cashBarLabelFill()`. Any collected amount **≥ $100k** is green (`--gg-positive` / `#1f8a65`), even when still under the $150k goal line. Below $100k and under the month target stays red. On or above the month target and under $100k uses brown ink. Do not paint $100k+ months red solely because they miss $150k.
+- **Revenue week rows (locked · 12/03/2026):** on the Revenue tile, a W1–W4 amount is green only when that running total is at or above the $130,000 month goal from `cashGoalMonthly`. Under that goal the amount is red. A forecast is not a reason to paint the row green.
 - **Chart number labels:** ink `--gg-brown` (`#3d3028`) or `#111` by default. Never white, `#fff`, or `#ffffff`. Monthly Revenue cash totals may use green or red per the cash-label rule above. Place counts outside the bar fill, above or beside the bar, on the plot field. Short goal-tile bars must not put the count inside the fill. Combo charts: sit count and spend labels above the series — never on the line.
+- **Chart category labels (locked · 12/04/2026):** DUI / Traffic and other target-bar category text uses ink only: `--gg-brown`, `#111`, or `--gg-royal-deep` on light plot fields. White is allowed only when the label sits on a dark plot fill. Never paint category labels with bar color, channel color, or inline `style="fill:…"` tied to the series. Bars keep `CHANNEL_COLORS` / practice colors; labels do not.
 - **Goal-tile chart box:** every target-bar chart inside a `.kpi-goal-card` uses the same drawing box so tiles in one row read at the same scale — viewBox `320 × 210`, pad `l 36 · r 10 · t 18 · b 28`, bar width up to `88`. Auto Cases is the reference and any new goal tile matches it. Pass `width` / `height` / `pad` / `barWidth` to `barWithTargetChart()` rather than letting the compact defaults shrink one tile.
+- **Goal-tile plot typography (locked · 12/04/2026):** on `.kpi-goal-card.kpi-stat-target-bar` and Team Bonus goal tiles, SVG value labels use **24px** user units, category labels **22px**, goal tick **19px**, all ink on the plot field. Pace and MoM text under the chart use `--font-min-rem` (14px UI minimum). Team Auto Cases must not cap the chart below **7.25rem** rendered height or scaled SVG text drops under the readable floor.
 - **Unverified method notes:** when a formula is directional only, say so in the tile note. Do not force a red freshness mark solely for method caveats if the export numbers are on file.
 - **Period freshness on Monthly KPIs and Data Financial Breakdown:** green check = period source on file and value filled (`0` counts). Red check = value is `—` or source missing. Do not use UPDATED / OUTDATED text badges. Never mark green when the value is `—`. Avg Case Value turns green only when the current tile month is inside its complete-month stack. A May–Aug average during September stays red. Cost per Case #30 and Missed Opportunity #19 are staged off the Data tab.
 - **One green check only:** each tile, panel, or Data section gets at most one `.kpi-verified-mark`. Never put a check on both a parent `.kpi-split-panel` / `.kpi-section` and a nested `.kpi-chart-card`. Nested chart-card checks inside a verified section or split panel are hidden in CSS. Do not restore a second check for “emphasis.”
@@ -316,15 +350,17 @@ Every table rendered by `kpiDetailTable()` / section in `kpi-report.js`, with it
 - **Categorical cells:** royal, blue, burnt orange, rose, plum, or slate only. Gold is reserved for critical highlights, never an ordinary category.
 - **Fees and totals:** plum or royal; do not use green unless the value explicitly means cash received or a positive result.
 - **Missing/unavailable:** slate/gray; red is reserved for an actual error, gap, loss, or below-target state.
-- **Lead Source · no lateral scroll (locked · 10/09/2026):** tables and charts on the Lead Source tab must fit the canvas width with no horizontal scrollbar. Prefer `table-layout: fixed`, stacked heads, and split wide month detail into paired tables (`.ls-card-pair.ls-month-detail-tables`) instead of one 10+ column row. Do not ship `overflow-x: auto` as the fix for too many columns.
+- No horizontal scroll on reporting tables, locked 11/28/2026, reinforced 12/04/2026: reporting tables across KPIs, Goals, Data, and Lead Source must fit their container width with no lateral scrollbar. Never hide clipped copy behind `overflow-x: auto` on a detail table wrapper. Stack multi-word or slash-separated headers onto 2 lines using stacked header markup and `white-space: normal`, tighten cell horizontal padding, keep numeric cells tabular and right-aligned, and let the first text column wrap cleanly when narrow. Keep sort indicators pinned beside stacked labels via `.kpi-sort-label` and `.kpi-sort-ind`. On Lead Source, also split wide month detail into paired tables instead of one 10+ column row. Do not rely on `overflow-x: auto` to hide wide unwrapped headers.
+- Sales Funnel stage table, locked 12/04/2026: `.kpi-chart-card-sales-funnel .kpi-chart-table-stacked` uses `table-layout: fixed`, `width: 100%`, `min-width: 0`, and a 34% / 66% column split. No `min-width` floors on stage or ranking columns. Stage transition copy stacks on two lines via `funnelStageTransitionCellHtml()`. Detail wrappers use `overflow-x: visible`. Channel rank grid columns stay tight so Rank and Channel never overlap.
+- Trust Return By Channel, locked 11/28/2026: `.ls-return-table-wrap` uses `overflow-x: visible` and full width. `.ls-return-list.ls-return-table` stays `table-layout: fixed` with `min-width: 0`, no `min-width: 42rem`. Stack Date Range and Trust Balance headers on two lines. Date Range cells may wrap. Channel column uses `overflow-wrap: break-word`. Horizontal padding on return rows is `0.32rem`, not `0.55rem`. Return column uses `lsReturnRoiTrendCell()`: signed ROI percent plus colored tab arrow, never the words Gain or Loss.
 
 ---
 
 ## 10. Example
 
-Golden Goose KPI → recommended projects screen (headline hierarchy + on‑brand palette):
+KPI recommended projects screen. Headline hierarchy and the locked palette:
 
-![Gilbert Guide KPI project mockup](gilbert-guide-kpi-project-mockup-headlines.png)
+![KPI project mockup](gilbert-guide-kpi-project-mockup-headlines.png)
 
 ---
 
@@ -337,7 +373,12 @@ Golden Goose KPI → recommended projects screen (headline hierarchy + on‑bran
 - Keep gold for **critical** highlights only (primary CTA, rare milestone). Default ranks, scores, and table accents use royal purple.
 
 **Don't**
-- Introduce teal/cyan (`#00d4c4`, `#2dd4bf`, peacock teal).
 - Put two near‑identical purples on adjacent stack segments.
 - Use semantic red/yellow/green as arbitrary chart categories.
 - Fork a second palette in `app.js`, `projects-data.js`, or markdown.
+
+---
+
+## 12. Tableau alignment
+
+Layout, spacing, color discipline, and analysis habits from Tableau Help are summarized for agents in [TABLEAU-DASHBOARD-PRACTICES.md](TABLEAU-DASHBOARD-PRACTICES.md). Pav tokens and locks in this guide and in [BRANDING-LAYOUT.md](BRANDING-LAYOUT.md) override generic Tableau defaults when they differ.

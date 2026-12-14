@@ -8,6 +8,7 @@ Rule: [`.cursor/rules/guide-data-refresh-audit.mdc`](../../../.cursor/rules/guid
 
 ## Same-turn checklist
 
+0. From `project-picker`, run `npm run verify:guide` after any `kpi-report.js` edit and before publish. Fix syntax and cache-bust mismatches first.
 1. List newest matching files in `~/Downloads` by mtime. Open twins. Confirm in-file date range.
 2. For each file: File · Window · Guide surfaces · DATA fields · Already wired? · Action.
 3. Patch every surface that shares that aggregate. Update `tileAsOf` / source notes. Bump `RENDER_VER` + `kpi-report.js?v=` in `index.html` and `metrics.html`.
@@ -31,11 +32,12 @@ Rule: [`.cursor/rules/guide-data-refresh-audit.mdc`](../../../.cursor/rules/guid
 | Search / Billing | Campaign calendar report · Billing activity | CTR · impressions · funnelAds clicks/Impr · not All-time for Search $/phone |
 | Search keyword / Ad / AG | keyword · Ad · Ad group reports | Editor packs · quality diagnosis · not always tile numbers |
 | HubSpot forms | form-submit exports | HubSpot tile · funnel forms · channelMonths.hubspot · not CRM Contacts export |
-| Yelp ads / inbox | `Yelp Ad Analytics*.csv` · screenshots | yelpBaseline · Reviews · Lead Cost Yelp · directory Yelp card |
+| Yelp ads / inbox | `Yelp Ad Analytics*.csv` · screenshots | yelpBaseline · Reviews · Lead Cost Yelp · directory Yelp card · [CHANNEL-ACQUIRED-COST-SNAPSHOT.csv](CHANNEL-ACQUIRED-COST-SNAPSHOT.csv) when any paid channel month moves |
 | Justia Profile Stats | pull / screenshot pack | justiaBaseline · directory Justia · Lead Cost Justia |
 | FindLaw order / Lead-Source | Order PDF · `FindLaw-Lead-Source-*.csv` · matches | findlawPackage · directory FindLaw · Confirmed |
 | LSA Lead-Source join | `LSA-Lead-Source-*.csv` | lsaMatchedCases · Lead Source LSA charts · Confirmed · Clients w/$ when fee-joined |
 | PPC Lead-Source join | `PPC-Lead-Source-*.csv` | leadSourceConfirmed.ppc · PPC Matches · future PPC month card |
+| Search PPC bucket | Contact · Leads_referral · Call details · HubSpot forms · Case_balance_summary | [`SEARCH-LEAD-SOURCE-RESEARCH.md`](SEARCH-LEAD-SOURCE-RESEARCH.md) · `referralSourceContacts.searchPpc` · Lead Source Search PPC row |
 | Leads referral | `Leads_referral_*.csv` | Referral source may fill a blank Contact Lead Source. When both are filled, keep Contact Lead Source. Kate 10/18/2026 |
 | Change history | Change history report | Ads post verify · not KPI tiles |
 
@@ -83,6 +85,32 @@ Follow pav-kpi-month-update: period label matches values · green when filled ·
 
 | Date | Note |
 |---|---|
+| 12/03/2026 | Website Organic one group: rollup with Confirmed organic and Soft ADV cohort sub-rows. Organic ADV 29 / $168,575 no longer a separate organic row. RENDER_VER 20261203-organic-soft-group. |
+| 12/03/2026 | Search one paid group: Trust Return Search rollup with Paid capture and Soft ADV cohort sub-rows. Soft Google Ads 91 / $375,700 no longer a separate paid channel. Organic ADV 29 still on Organic. RENDER_VER 20261203-search-paid-group. |
+| 12/03/2026 | Search and Organic publish: paid Search only on Search row 15 YTD $34,568. ADV cohort pending rows Organic 29 / $168,575 and Google Ads 91 / $375,700 separate, not merged into Search. Advertisement phone join audit-only off Guide. RENDER_VER 20261203-leadsource-relabel-table. |
+| 12/03/2026 | Search refresh: Call details (38) phones in channelMonths, phoneByMonth, casesLeadsSpend Jun to Aug. Trust Return Search PPC soft match 144 clients $622,688. RENDER_VER 20261203-search-soft-match. |
+| 12/03/2026 | Evening DL: Call details (38) Nov calendar Search phones 22, 10 Received, 12 Missed, Military 10, Lead Calls 155, Search $/phone ~$466, click to call 2.7%. Held 11/27 Search spend and Campaign (67) Impr. RENDER_VER 20261203-dl-call38. |
+| 12/03/2026 | Trust Return table refresh: compute sync, Search YTD 15 clients $34,568, paid-only footnote, as-of 12/03/2026. RENDER_VER 20261203-trust-table-refresh. |
+| 12/03/2026 | Lead Source crossref: Leads_referral_12-03-2026 plus compute script. Trust Return Search = paid capture YTD 15 clients $34,568 plus legacy sub-row 65 / $214,315. Channel comparison Search uses paid capture all-time 19 / $66,568. googleAds pack aligned. LEAD-SOURCE-CHANNEL-CROSSREF-12-03-2026.md. RENDER_VER 20261203-ls-crossref. |
+| 12/03/2026 | Trust Return By Channel: Contact_12-03 Yelp Trust $14,720 and FindLaw $4,700, active 2026 Trust 219 clients $794,811. Spend legs unchanged from 12/03 channel stack. Google Ads and LSA trust still Leads_referral_11-27 and HubSpot 11/20 joins. RENDER_VER 20261203-trust-return. |
+| 12/03/2026 | Nov close refresh: ledger (31) Nov revenue $92,343 through 11/30, W4 $12,500, 2026 YTD $1,031,719, Trust_account_summary_12-03 open 409 at $1,891,972, Contact_12-03 Nov cases 20, leads-inbox (35) LSA Nov 93 with 38 charged, Lead Calls 152. Held 11/27 Search, LSA spend, Call details, Campaign Impr, HubSpot Forms, Yelp, FindLaw. RENDER_VER 20261203-dl-refresh. |
+| 11/23/2026 | Midday DL refresh: ledger_account_activity_report 29 through 11/23 (last credit 11/20) moved Nov* revenue from $73,493 to $79,843 (+$6,350 in W3 to $28,700), 2026 YTD to $1,019,219, and trust_account_activity_report 3 confirmed Trust balance $1,868,797 through 11/23. Yelp reviews confirmed at 11 total, Nov new 3 as of 11/23. RENDER_VER 20261123-ledger29. |
+| 11/23/2026 | Search keyword report 70 Nov 1 through 11/19: Total Search Impr 7,322, clicks 513, CTR 7.01% (replacing Nov 1 through 16 Time_series 5,834). Click to call 10 / 513 = 1.9%. Synced yelpBaseline.reviewsAsOf to 2026-11-21 and lsaEfficiency Nov notCharged to 35 (1 in review). Verified case_list_report 15 Nov opens match Flat Fee By Lead Attorney. Published live with 11/21 LSA 60/24 and Yelp reviews 11. RENDER_VER 20261123-dl-refresh. |
+| 11/21/2026 | Yelp reviews 11 · Nov new 3 Kate 11/21. RENDER_VER 20261121-yelp11. |
+| 11/21/2026 | LSA only. leads-inbox (33) Nov 1–21: 60 received, 24 charged, 35 not charged, 1 in review. Lead Calls 109. LSA spend held $5,015.93 from activities 11/19. Campaign (66) Nov 14–20 week only, not applied to MTD Impr/clicks. No newer Call details, Contact, ledger, HubSpot forms, or activities. RENDER_VER 20261121-lsa-inbox33. |
+| 11/19/2026 | Full 11/19 refresh: Auto Cases YTD 55/50 (DUI/DWAI 22, Traffic 33, Trust $112,120) fresh, #28 fee mean $5,661 (n=139) fresh, Flat Fee By Lead Attorney table added from case_list_report(1), Lead Source website/HubSpot aggregates refreshed post-11/19 uploads. RENDER_VER 20261119-refresh12. |
+| 11/19/2026 | Yelp reviews 10 · Nov new 2. Nov contacts 1 from Desktop 11/08 Leads breakdown. Lead Calls 101. RENDER_VER 20261119-yelp10. |
+| 11/19/2026 | Yelp Ad Analytics Nov 1–18 $2,808.09 · 120 clicks · Oct 1–31 $1,500 · 115 clicks. Call details (34)/(35) phones still 10. Lead Calls 100. RENDER_VER 20261119-yelp-pub. |
+| 11/19/2026 | HubSpot form submits 11/19: Nov Forms 32 = ntguilt 24 + primary-intake 8. Lead Calls 100. Call details (33) same 10 phones as (32). RENDER_VER 20261119-hsforms. |
+| 11/19/2026 | Evening Call details (32) Nov 1–19 phones 10 · 4 Received · 6 Missed · NTGUILT 7 · Military 3. FindLaw Contacts Nov 6. Lead Calls 73. Search $/phone ~$532. Click → call ~2.0%. RENDER_VER 20261119-call32. |
+| 11/19/2026 | Nov* DL. Contact_11-19 cases 17 · Oct 22 · ledger (4) $73,493 · Trust 406 · $1,862,447 · LSA 52 / 16 charged · Search $5,321 · phones 5 · Lead Calls 62 · spend goal ~$10,765 · HubSpot/Yelp/Reviews/Auto/#28/Justia/Client Referrals marked stale red. RENDER_VER 20261119-nov-dl. |
+| 11/08/2026 | Evening MyCase + Yelp. Contact_11-08 Nov* cases 4 · ledger (21) $15,775 · Trust 390 · $1,804,729 · Case_balance Nov contracted 3 · Yelp Nov 1–7 $427.21 · spend goal $4,374.37 · Lead Calls 26 held · Search $/phone ~$1,003 held · Oct* cash $120,470 held. RENDER_VER 20261108-nov-mycase-yelp. |
+| 11/08/2026 | Nov* DL. leads-inbox (31) 19 / 8 charged. account_activities_202611 Search $2,006.37 · LSA $1,940.79. Call details (30) 2 phones. Lead Calls 26. Search $/phone ~$1,003. Spend goal $4,175.22. Oct* stack held. RENDER_VER 20261108-nov-dl. |
+| 11/05/2026 | October revenue tile $120,470. Ledger (20)/(19) $104,970 through 10/30, plus $15,000 cashier's check and $500 cash. W4 $47,670. YTD $949,176. RENDER_VER 20261105-cash500. |
+| 11/05/2026 | Full DL refresh. Campaign (63) Account Oct 1–31 Impr 10,203 · clicks 737 · CTR 7.22%. Statement Search $/phone $9,555.44 ÷ 19 ≈ $503. Oct practice DV 4 · Traffic/DUI 8 · PPO 1 · Other 8. Nov* channel Lead Calls 9 · cash $9,800 · cases 2 · Campaign (60) $1,023.97. YTD cash $933,676. RENDER_VER 20261105-full. |
+| 11/05/2026 | Oct close refresh. ledger (20)/(19) Oct* Credits $104,970 through 10/30 · W4 $32,170 · YTD $923,876. Call details (28) Oct 1–31 · 19 phones. Campaign (63) Oct 1–31 Military+NTGUILT $7,982. Statement Search $9,555.44 · LSA $4,319.02 held. Lead Calls 108. Search $/phone ~$503. HubSpot Forms 18. RENDER_VER 20261105-octclose. |
+| 11/05/2026 | Call details (27) October rows 19. Includes every call in Call details (25) plus one Military received call on 10/30. Lead Calls 108. Search $/phone about $503. RENDER_VER 20261105-calls19. |
+| 11/05/2026 | Call details (25) Oct 1–30 Search 18. leads-inbox (30) Oct 64 received, 19 charged. Statement 10/31 live HS Search $9,555.44, LSA $4,319.02. HubSpot form submits 11/05: NTGUILT 16 in October from 10/08, Intake 2. Lead Calls 107. Search $/phone about $531. Avg cost per case about $722. CTR stays Campaign (59). Cash stays ledger (17). RENDER_VER 20261105-octtiles. |
 | 10/29/2026 | ledger (17) Oct* Credits $100,220 through 10/29. 88 credit rows. W1 $24,200, W2 $17,000, W3 $31,600, W4 $27,420. Jan–Sep credits unchanged. YTD $919,126. RENDER_VER 20261029-cash. |
 | 10/29/2026 | Trust_account_summary_10-29. Open trust 383, balance $1,784,204. Lifetime credits on that file rose $14,700 since the 10/28 snapshot. No new ledger activity export. October revenue stays $81,470 through 10/26 from ledger (16). RENDER_VER 20261029-trust. |
 | 10/29/2026 | September marked complete. Lead Calls goal is the last 3 complete months: Jul 281, Aug 101, Sep 97, round to 160. October stays partial. RENDER_VER 20261029-sep. |
@@ -101,3 +129,4 @@ Follow pav-kpi-month-update: period label matches values · green when filled ·
 | 10/17/2026 | Morning DL · Call details (19) Oct Search 14 · leads-inbox (26) LSA 19 · account_activities_202610 (2) Search $6,533.46 · LSA $1,339.56 · Time_series Oct Impr 7,023 · Lead Calls 49 · Campaign (48) All-time skipped. |
 | 10/09/2026 | DL refresh · Call details (17) Oct Search 8 · Contact_10-09 Oct cases 7 · Lead Calls 26. LSA inbox / Billing / ledger / Campaign calendar Impr unchanged. Campaign (47) All-time skipped for Oct Impr. |
 | 10/08/2026 | Process locked Guide-wide. Lead Source Confirmed pack partial. Full Can update / Blocked list in that day’s chat audit. |
+| 11/27/2026 | Refreshed Nov* revenue to $85,593, W4 $5,750, YTD $1,024,969, Trust balance $1,874,547, Search spend $10,242.72 across 823 clicks, Search calls 20 with 9 Received and 11 Missed at 45%, Impr 12,759, LSA 86 leads with 33 Charged and $9,381.23 spend, Lead Calls 145, Spend/Goal $22,432.04, and all refreshed tileAsOf dates to 2026-11-27. RENDER_VER `20261127-dl-refresh`. |

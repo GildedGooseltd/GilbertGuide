@@ -2,91 +2,72 @@
 
 Simple name list for LSA + Search staging. Aggregates only. Do not file Contact, Call details caller rows, or LSA inbox Customer names into the repo.
 
-Last Downloads scan: 10/18/2026 · Yelp Ads Desktop screenshots + Ad Analytics Oct 1–17 wired. Gaps below still block full Oct MTD.
+Last Downloads scan: 12/13/2026. Guide RENDER_VER `20261213-dl-refresh`.
 
-## Oct* · wired 10/17 · still need for full MTD
+## 12/13/2026 Refresh
 
-| Source | Newest file | Status |
-|---|---|---|
-| Search Call details | Call details (19).csv | Wired · Oct 1–17 · 14 phones · 9 received / 5 missed |
-| Contact | Contact_10-17-2026.csv | Wired · Oct Client Created 9 through 10/13 · Lead Source tags rechecked |
-| Trust snapshot | Trust_account_summary_10-17-2026.csv | Wired · 375 with balance · $1,742,034 |
-| Case balance | Case_balance_summary_10-17-2026.csv | Wired · Oct contracted 8 of 9 · Yelp fee pack rechecked |
-| Search Impr / spend | Time_series_chart · account_activities_202610 (2).csv | Wired · Oct Impr 7,023 · Search $6,533.46 · LSA $1,339.56 · Campaign (48) All-time skipped |
-| LSA inbox | leads-inbox (26).csv | Wired · 19 Oct received Oct 2–9 · 5 charged / 14 not charged |
-| LSA spend | account_activities_202610 (2).csv | Home Services $1,339.56 on 5 billed leads · Lead Cost uses charged · Lead Calls uses inbox 19 |
-| Ledger Credits | ledger_account_activity_report (12).csv | Wired · Oct* $58,050 through 10/17 · Jul restated $112,350 |
-| HubSpot forms | hubspot-custom-report-form-submits-2026-10-18.zip | Opened 10/18 · lifetime Number of Form Submissions 28 · no Conversion Date · cannot count Oct MTD · need form-submissions export with Conversion Date like Jul 16 files |
-| Yelp contacts | Desktop screenshots 10/18 6:19–6:21 PM · Yelp Ad Analytics Oct 1–17 CSV | Wired · Oct by-type 11 · contacts 4 · Ads 10 · spend $927.48 · CPC $13.25 · CPL $92.75 · Guide Yelp Leads fresh · Yelp Reviews 8 confirmed 10/18 |
-
-## Sep* snapshot from 09/28 pull
-
-| Source | Newest file | Window / note |
-|---|---|---|
-| Search Campaign | Campaign report (41).csv | Sep 1–28 · live HS cost $13,713.63 · Phone calls 39 · Interactions 157 · Impr 3,224 |
-| Search Call details | Call details (11).csv | Sep 1–28 · 39 calls · Received 17 · Missed 22 · answer 44% · ≥60s 10 · Thu busiest |
-| LSA activities | account_activities_202609 (3).csv | Home Services Ads activity $4,882.56 · line says 18 leads · Sep 1–30 rows |
-| LSA inbox | leads-inbox (22).csv | Sep 1–27 · 44 leads · Charged 15 · Not charged 26 · In review 2 · Credited 1 |
-| Yelp spend | Yelp Ad Analytics for Sep 1, 2026 - Sep 27, 2026.csv | Ad spend $432.67 · 62 clicks · no leads-by-type breakout in this CSV |
-| Contact | Contact_09-28-2026.csv · 6:35 PM | Client Created Sep* 14 through 09/23 · no new Client creates 09/24–09/28 · on dash |
-| Ledger / Trust | ledger_account_activity_report (9).csv · 6:37 PM | Sep* Credits $100,010 through 09/25 · on dash · W4 week $13,545 |
-| HubSpot forms | Sep still from 10/02 monthly · 4 | 10/18 zip is lifetime only · re-pull Sep/Oct with Conversion Date if Sep needs a recheck |
-
-Case List / Trust Summary still on disk from earlier tonight · not used for #02 or Revenue.
-
-Live HS Campaign (41) detail · Sep 1–28:
-
-| Campaign | Cost | Phone calls | Status |
+| Source | Newest on disk | Wired | Note |
 |---|---|---|---|
-| HS: Military | $5,931.93 | 31 | Eligible · Limited by search volume · learning · some ads policy |
-| HS: DV | $4,150.30 | 2 | Eligible · Limited by search volume · some ads policy |
-| HS: NTGUILT | $3,631.40 | 6 | Eligible · Limited by search volume · learning |
+| New cases | Contact_12-13-2026.csv | Dec* 10 Client creates | Was 3 on Contact_12-05. Created date uses ISO in this export |
+| Revenue mix | ledger (33) + Contact_12-13 | New $22,500 · Collections $43,355 | MTD Credits still $65,855 through 12/11. Pace day 13 |
+| LSA inbox | leads-inbox (38).csv | Unchanged 12 / 4 charged | Lead Calls 19 |
+| Trust Credits | ledger (33) | Unchanged through 12/11 | No ledger (34) in DL |
+| Trust snapshot | Trust_account_summary_12-11-2026.csv | Unchanged | No 12/13 trust summary in DL |
+| Search + LSA billing | account_activities_202612.csv | Unchanged | Through 12/07 |
+| Search phones | Call details (41).csv | Unchanged | No (42) in DL |
 
-LSA note: inbox Sep lead count 44 vs activities rollup “18 leads.” Tile lead stack uses inbox count. LSA spend uses Home Services Ads activity $4,882.56. Sep 27 threshold charge declined once · insufficient funds · then charged on alternate card.
+Held until newer pulls: ledger after 12/11, Trust_account_summary after 12/11, Call details and account_activities through 12/13, HubSpot December forms, Yelp analytics past Dec 2.
 
-Also pulled 09/28 for Editor / account work · not tile blockers: Ad group · Ad · Search keyword · Location · Asset association · Ad schedule · Change history · Campaign (41).
+## 12/11/2026 Refresh · PM ledger
 
----
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Trust Credits | ledger_account_activity_report (33).csv | Dec* $65,855 through 12/11 · 2026 YTD $1,082,074 | W1 $32,525 · W2 $33,330 on Revenue tile. New vs collections split scaled from (32) until Contact after 12/05 |
+| Trust snapshot | Trust_account_summary_12-11-2026.csv | Open balance $1,947,152 · 418 clients with balance | Replaces 12/05 snapshot on trust pack |
+| LSA inbox | leads-inbox (38).csv | Dec* 12 received, 4 charged through 12/08 | Lead Calls stack 19 |
+| Search + LSA billing | account_activities_202612.csv | Unchanged Search $2,417.58, LSA $856.42 | Through 12/07 billing pull |
+| Search phones | Call details (41).csv | Unchanged Dec 4 HS phones | No (42) in DL |
+| New cases | Contact_12-05-2026 (1).csv | Still 3 Dec creates on tile | No Contact export after 12/05 in DL |
 
-## On disk · use these for Sep*
+Held until newer pulls: Contact after 12/05 for New Cases and revenue new vs collections re-tag. Call details and account_activities through 12/11. HubSpot December forms. Yelp Ad Analytics past Dec 2.
 
-LSA activities
+## 12/07/2026 Refresh
 
-- account_activities_202609 (3).csv · newest · Home Services Ads activity $4,882.56
-- older twins (2)/(1)/base kept for history only
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Search + LSA billing | account_activities_202612.csv | Dec* MTD Search $2,417.58, LSA $856.42 | Through 12/07 billing pull in kpi-report Dec* channelMonths and casesLeadsSpend |
+| Search phones | Call details (41).csv | Dec 4 Ad calls, 1 Received, 3 Missed | Nov calendar unchanged at 22 HS phones |
+| LSA inbox | leads-inbox (37).csv | Dec 7 received, 3 charged | Nov 93 / 38 charged unchanged |
+| Campaign | Campaign report (70).csv | Not wired to tiles | All time only |
 
-LSA inbox
+Held until newer pulls: Contact and ledger after 12/05, HubSpot December forms, Yelp analytics past Dec 2, Dec calendar Campaign Impr, Trust summary after 12/05.
 
-- leads-inbox (22).csv · Sep calendar through Sep 27
-- prior locks: (12) May+Jun · (3) Jul+Aug* · do not overwrite Jul/Aug from newer multi-month files without checking
+## 12/03/2026 Refresh
 
-Search Call details
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Ledger Credits | ledger_account_activity_report (31).csv | Nov $92,343, W4 $12,500, 2026 YTD $1,031,719 | Through 11/30, last credit 11/30, up $6,750 W4 from ledger (30) |
+| Trust snapshot | Trust_account_summary_12-03-2026.csv | Open 409, balance $1,891,972 | Through 12/03 |
+| New cases | Contact_12-03-2026.csv | Nov 20 Client creates | Through Created date in November |
+| LSA Inbox | leads-inbox (35).csv | Nov 93 leads, 38 Charged, 54 Not charged, 1 Credited | Nov calendar month. Lead Calls stack 155 with Search 22, Forms 32, Yelp 2, FindLaw 6 |
+| Search phones | Call details (38).csv | Nov 22 Ad calls, 10 Received, 12 Missed | Nov calendar. NTGUILT 11, Military 10, Protection Order 1. Replaces Call details (37) count 20 |
+| GA4 YTD pull | Engagement_overview (6), Landing_page (10), Traffic_acquisition (10), User attributes (4), Events (10) | CTR tile Website Oct/Nov + website baseline | `gaWebsiteFunnel` Oct/Nov from Engagement (6) weekly views and month-end 30-day users, hack week 0013 excluded. US scrub stack in [website-data.html](website-data.html) and [WEBSITE-DATA-BASELINE.md](WEBSITE-DATA-BASELINE.md). Sales Funnel still needs calendar-month US channel exports per SITE-TRAFFIC-DATA-DRAFT |
 
-- Call details (11).csv · Sep 1–28 · newest answer-rate / ≥60s pull
-- Call details (10).csv · same window twin
+Held from 11/27: account_activities_202611 (2) Search $10,242.72 and LSA $9,381.23, Campaign (67) Impr 12,759, HubSpot Forms 32. Campaign report (68) on disk 12/03 is All-time only, not Nov 1–30 calendar. Yelp Nov 3–30 spend $4,723.98 wired 12/03 from Yelp Ad Analytics CSV, FindLaw 6, Auto and #28 from Contact_11-19, case_list_report (15).
 
-Search Campaign
+## Still Need
 
-- Campaign report (41).csv · September 1–28, 2026 · live HS Military / DV / NTGUILT
+1. Contact, ledger, and Trust_account_summary newer than 12/05 for Dec cases, cash pace, and trust balance tiles
+2. HubSpot form-submit exports for December
+3. Calendar Nov 1 through Nov 30 Campaign report to confirm November Impr and CTR after month close
+4. FindLaw INSIGHT export past 11/19
+5. Newer Justia Profile Stats past 09/18
+6. Newer Client Referrals QR scan counts once cards are handed out
+7. GA4 monthly sessions by channel, United States floor, hack and spam scrubbed, through 11/30/2026 for Sales Funnel website leg. CTR Website row uses unscrubbed Engagement (6) monthly views and users until those US channel month files land.
+8. case_list_report (16) and Leads_referral_12-03-2026 when Data fee and Lead Source follow-up is in scope
 
-Yelp
+November Search phones and Lead Calls stack use Call details (38). Search spend and Campaign Impr still held from 11/27 until a November calendar Campaign export and fresher account_activities_202611 land. Yelp Nov 3 through 30 spend is wired from the 12/03 Yelp Ad Analytics CSV.
 
-- Desktop screenshots 10/18 6:19–6:21 PM · Oct by-type + Ads/Organic + last-30 clicks + billing spend wired
-- Yelp Ad Analytics for Oct 1, 2026 - Oct 17, 2026.csv · spend $927.48 · 70 clicks · CPC $13.25
-- Reviews still from 10/01/2026 PDF · need fresh Reviews pull for Yelp Reviews tile
-- Sep Ad Analytics for Sep 1–27 still on file for Sep spend $432.67
+## Older history
 
-MyCase
-
-- Contact_09-28-2026.csv · Client Created · Sep* 14 through 09/23 · #02 source
-- ledger_account_activity_report (9).csv · Credits Sep* $100,010 through 09/25
-- Trust_account_summary_09-28-2026.csv · balance snapshot only · not Revenue tile
-- case_list_report (10).csv · Open Date · not #02
-
----
-
-## Later refreshes · not blockers for tonight’s Contact + ledger update
-
-- HubSpot September form-submit export
-- Yelp Leads by type for Sep 1–27
-- Call details / Campaign / Contact / ledger through Sep 30 when the month closes
+11/23 refresh, 11/19 full refresh, and earlier pulls stay as archive. Prefer the 11/27 table above for the live still-need list.
