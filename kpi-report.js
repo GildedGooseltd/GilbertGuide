@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261214-dl-audit";
+  const RENDER_VER = "20261214-collections-ytd";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -488,7 +488,7 @@
     },
     "collections-goals": {
       title: "Collections Rate",
-      desc: "Team Goals tile track: six-month rolling avg, closed in 2026 % Of Fee Paid, and YTD. Rolling avg = Σ netTrustPaid ÷ Σ listed on open priced 2026-Q3+Q4 from flatFeeByAttorney. Closed cases row = % Of Fee Paid on priced matters with Closed Date in calendar 2026 from case_list (18) and Case Link ledger (34) credits minus refunds, per-matter capped at listed. YTD = 2026 priced opens when net is on flatFeeByAttorney.ytd2026Opens. Gauge uses six-month rolling avg. Goal = 80%.",
+      desc: "Team Goals tile track: six-month rolling avg, Closed Cases % Of Fee Paid, and YTD avg collection rate. Rolling avg = Σ netTrustPaid ÷ Σ listed on open priced 2026-Q3+Q4 from flatFeeByAttorney. Closed Cases = priced matters with Closed Date in calendar 2026 from case_list (18) and Case Link ledger (34) credits minus refunds, per-matter capped at listed. YTD = same % Of Fee Paid logic on priced matters with Open Date in calendar 2026. Gauge uses six-month rolling avg. Goal = 80%.",
       formula: "Six-month rolling avg = firm Σ netTrustPaid ÷ Σ listed on 2026-Q3 and Q4 flat-fee quarter rows. Closed cases % = Σ net trust paid ÷ Σ listed flat fee on priced matters closed in calendar 2026. YTD % = Σ netTrustPaid ÷ Σ listed on 2026 priced opens when on file from case_list DL."
     },
     "lead-response-goals": {
@@ -1262,8 +1262,8 @@
       asOf: "2026-12-14",
       rolling6Pct: null,
       currentQuarterId: "2026-Q4",
-      ytdOpensPct: null,
-      ytdOpensListedSource: "case_list_report (18).csv 2026 priced opens via flatFeeByAttorney refresh",
+      ytdOpensPct: 57.9,
+      ytdOpensListedSource: "case_list_report (18).csv Open Date in calendar 2026 priced opens + ledger (34) Case Link credits",
       closedCasesPct: 60.1
     },
     /* Priced flat-fee matters with Closed Date in calendar 2026 · % Of Fee Paid · case_list (18) + ledger (34) · aggregates only */
@@ -1376,10 +1376,14 @@
       nonPricedSummary: "61 flat-fee at $0, 23 hourly, 23 blank fee structure, 9 pro bono, 4 contingency, and 1 mixed at $0",
       ytd2026Summary: "2026 YTD through 11/19/2026 covers 291 opened cases and 251 priced cases totaling $1,180,950: Andrew Brown 136 cases / 113 priced / $645,600, Cassandra Dinaro 100 cases / 91 priced / $334,750, Jack Strong 51 cases / 44 priced / $187,600, and Unassigned 4 cases / 3 priced / $13,000.",
       ytd2026Opens: {
-        asOf: "2026-11-23",
-        pricedCases: 251,
-        listedFee: 1180950,
-        estimateUsesRolling6: true
+        asOf: "2026-12-14",
+        window: "Open Date in calendar 2026",
+        pricedCases: 259,
+        matchedWithTrustCredits: 224,
+        listedFee: 1204950,
+        netTrustPaid: 698125,
+        feeRealizationPct: 57.9,
+        source: "case_list_report (18).csv Flat Fee greater than 0 and Open Date in 2026; ledger_account_activity_report (34).csv Case Link credits minus refund or rejection rows; per matter paid capped at listed flat fee"
       },
       rows: [
         { attorney: "Andrew Brown", totalCases: 462, cases: 370, total: 2035660, avg: 5501.78 },
@@ -13615,7 +13619,7 @@
       </div>
       ${goalTrackRows([
         ["6mo rolling avg", rollTrack, "actual"],
-        ["Closed 2026", closedTrack, "actual"],
+        ["Closed Cases", closedTrack, "actual"],
         ["YTD", ytdTrack, "actual"]
       ])}
       ${hit ? '<span class="kpi-target-hit">Target reached</span>' : ""}
@@ -16283,6 +16287,10 @@
     }
     const pack = DATA.flatFeeByAttorney || {};
     const ytd = pack.ytd2026Opens || {};
+    const locked = Number(ytd.feeRealizationPct);
+    if (Number.isFinite(locked) && locked > 0) {
+      return locked <= 1 ? Math.round(locked * 1000) / 10 : Math.round(locked * 10) / 10;
+    }
     const listed = parseFlatFeeYtd2026Listed();
     const net = Number(ytd.netTrustPaid);
     if (listed > 0 && Number.isFinite(net) && net >= 0 && !ytd.estimateUsesRolling6) {
@@ -16367,7 +16375,7 @@
       statsAria: "Rolling six month collection rate, closed cases percent of fee paid, and YTD opens percent",
       stats: [
         { label: "Rolling 6 Mo", value },
-        { label: "Closed 2026", value: formatCollectionRatePct(closedPct) },
+        { label: "Closed Cases", value: formatCollectionRatePct(closedPct) },
         { label: "YTD", value: formatCollectionRatePct(ytdPct) }
       ],
       note: ytdNote,
