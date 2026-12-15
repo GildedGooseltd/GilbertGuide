@@ -295,9 +295,66 @@ body {
   font-weight: 700;
   color: var(--pav-shield-blue);
 }
+.kpi-rollup-body { display: flex; flex-direction: column; gap: 0.15rem; }
+.kpi-rollup-glance {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+  margin: 0 0 0.85rem;
+  padding: 0.85rem 1rem;
+  background: var(--gg-paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+@media (max-width: 900px) {
+  .kpi-rollup-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .kpi-rollup-glance { grid-template-columns: 1fr; }
+}
+.kpi-rollup-glance-stat { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.kpi-rollup-glance-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.kpi-rollup-glance-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--pav-shield-blue);
+  line-height: 1.15;
+}
+.kpi-rollup-glance-note { font-size: 0.78rem; color: var(--secondary); line-height: 1.35; }
+.kpi-rollup-subhead-first { margin-top: 0; }
+.kpi-rollup-insights-wrap { margin-bottom: 0.5rem; }
+.kpi-rollup-insights {
+  margin: 0;
+  padding: 0.65rem 0.85rem 0.65rem 1.35rem;
+  background: color-mix(in srgb, var(--gg-paper) 88%, #fff);
+  border-left: 4px solid var(--gg-positive, #1f8a65);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+.kpi-rollup-insights li + li { margin-top: 0.45rem; }
+.kpi-rollup-growth-lead {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  color: var(--secondary);
+  line-height: 1.45;
+}
 .kpi-rollup-growth-table .kpi-rollup-pos {
   color: var(--gg-positive, #1f8a65);
   font-weight: 700;
+}
+.kpi-rollup-growth-table .kpi-rollup-growth-total th,
+.kpi-rollup-growth-table .kpi-rollup-growth-total td {
+  font-weight: 800;
+  border-top: 2px solid var(--border);
+  background: color-mix(in srgb, var(--gg-paper) 70%, #fff);
 }
 .kpi-feedback-mode-toggle {
   display: inline-flex; align-items: center; gap: 0.4rem;
@@ -2292,6 +2349,15 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   font-size: 15px;
   font-weight: 800;
   fill: var(--gg-royal-deep, #2d1454);
+  stroke: #ffffff;
+  stroke-width: 3px;
+  paint-order: stroke fill;
+}
+.kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label-over {
+  fill: #5a4010;
+}
+.kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-gauge-svg.kpi-half-moon-gauge {
+  overflow: visible;
 }
 .kpi-revenue-mix-pie-legend {
   display: flex;
@@ -3136,9 +3202,9 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   margin-top: 0.1rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td.kpi-col-avg-fee-collected {
-  text-align: left;
-  padding-left: 0.14rem;
-  padding-right: 0.1rem;
+  text-align: right;
+  padding-left: 0.1rem;
+  padding-right: 0.14rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-sort-label {
   line-height: 1.1;

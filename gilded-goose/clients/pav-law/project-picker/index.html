@@ -3242,6 +3242,26 @@
       overflow: hidden;
       max-width: 100%;
     }
+    #kpi-report-kpis .kpi-section-rollup .kpi-chart-split-table-left,
+    #kpi-report-kpis .kpi-section-rollup-annual .kpi-chart-split-table-left,
+    #kpi-report-kpis .data-chart-table-stack .kpi-chart-split-table-left {
+      grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.12fr);
+    }
+    #kpi-report-kpis .kpi-section-rollup .kpi-chart-split-table-left .kpi-chart-desc,
+    #kpi-report-kpis .kpi-section-rollup-annual .kpi-chart-split-table-left .kpi-chart-desc,
+    #kpi-report-kpis .data-chart-table-stack .kpi-chart-split-table-left .kpi-chart-desc {
+      border-left: 0;
+      border-right: 1px solid var(--gg-royal-border);
+      padding: 0.15rem 0.85rem 0.15rem 0;
+    }
+    @media (max-width: 960px) {
+      #kpi-report-kpis .kpi-chart-split-table-left .kpi-chart-desc {
+        border-right: 0;
+        border-top: 1px solid var(--gg-royal-border);
+        padding: 0 0 0.75rem;
+      }
+    }
+    .kpi-rollup-growth-stack .kpi-chart-card { width: 100%; }
     #kpi-report-kpis .kpi-chart-card-sales-funnel .kpi-chart-plot,
     #kpi-report-data .kpi-chart-card-sales-funnel .kpi-chart-plot {
       overflow-x: auto;
@@ -5968,10 +5988,67 @@
       font-weight: 700;
       color: var(--pav-shield-blue);
     }
+    .kpi-rollup-body { display: flex; flex-direction: column; gap: 0.15rem; }
+    .kpi-rollup-glance {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem 1rem;
+      margin: 0 0 0.85rem;
+      padding: 0.85rem 1rem;
+      background: var(--gg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    @media (max-width: 900px) {
+      .kpi-rollup-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .kpi-rollup-glance { grid-template-columns: 1fr; }
+    }
+    .kpi-rollup-glance-stat { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+    .kpi-rollup-glance-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .kpi-rollup-glance-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--pav-shield-blue);
+      line-height: 1.15;
+    }
+    .kpi-rollup-glance-note { font-size: 0.78rem; color: var(--secondary); line-height: 1.35; }
+    .kpi-rollup-subhead-first { margin-top: 0; }
+    .kpi-rollup-insights-wrap { margin-bottom: 0.5rem; }
+    .kpi-rollup-insights {
+      margin: 0;
+      padding: 0.65rem 0.85rem 0.65rem 1.35rem;
+      background: color-mix(in srgb, var(--gg-paper) 88%, #fff);
+      border-left: 4px solid var(--gg-positive, #1f8a65);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .kpi-rollup-insights li + li { margin-top: 0.45rem; }
+    .kpi-rollup-growth-lead {
+      margin: 0 0 0.5rem;
+      font-size: 0.82rem;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
     .kpi-rollup-growth-wrap { margin-top: 0.25rem; }
     .kpi-rollup-growth-table .kpi-rollup-pos {
       color: var(--gg-positive, #1f8a65);
       font-weight: 700;
+    }
+    .kpi-rollup-growth-table .kpi-rollup-growth-total th,
+    .kpi-rollup-growth-table .kpi-rollup-growth-total td {
+      font-weight: 800;
+      border-top: 2px solid var(--border);
+      background: color-mix(in srgb, var(--gg-paper) 70%, #fff);
     }
     .kpi-rollup-roi-body { padding-top: 0.25rem; }
     .kpi-rating-bar {
@@ -12440,7 +12517,7 @@
   <script src="recommendations-data.js?v=20260727-hubspot-casey-r1"></script>
   <script src="dui-goal-data.js?v=20261207-auto-60"></script>
   <script src="goals-data.js?v=20261203-proposed-goals"></script>
-  <script src="kpi-report.js?v=20261214-collections-ytd"></script>
+  <script src="kpi-report.js?v=20261215-rollup-mom-charts"></script>
   <script src="metrics-feedback.js?v=20260715-comments-off"></script>
   <script src="app.js?v=20261104-platform-parens"></script>
 </body>
