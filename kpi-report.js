@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261215-rollup-chart-stack";
+  const RENDER_VER = "20261215-dec-revenue-trustpdf";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -164,8 +164,8 @@
       fields: "Guide practice buckets on Lead Source. Median days and avg collected from case-linked trust credits. Other Criminal is a table subsection with Case Type charge rows. Traffic is one summary row. Blank Case Link ledger credits excluded. Not operating AR aging."
     },
     "cash-pace": {
-      file: "ledger_account_activity_report (31).csv export 12/03/2026, Credits Sep $113,985 through 09/30/2026, Oct ledger $104,970 through 10/30/2026 plus $15,000 cashier's check and $500 cash, Jul restated $112,350, Contact_12-03 cases, Trust balance $1,891,972 through 12/03",
-      fields: "Follows tile month. Pace percent and ahead/behind use revenueGaugeGoal $100k, projected ÷ $100k. Sep–Nov ledger Credits on file. Nov pace month = 25 days after Nov 23–27 off. Dec* pace month = 28 days after Dec 24–26 off. W1–W4 = same linear pace through collection days, not Nov lead-forecast uplift."
+      file: "ledger_account_activity_report (34).csv through 12/13/2026 Credits plus Trust payments.pdf 12/15/2026 for 12/14–12/15 trust inflows until ledger (35)",
+      fields: "Follows tile month. Pace percent and ahead/behind use revenueGaugeGoal $100k, projected ÷ $100k. Dec* $94,305 MTD pace day 15. Nov pace month = 25 days after Nov 23–27 off. Dec* pace month = 28 days after Dec 24–26 off. W1–W4 week amounts incremental on cashCreditsByWeek."
     },
     "cases-leads-spend": {
       file: "Contact_12-03, account_activities_202611 (2), Call details (38), leads-inbox (35), HubSpot form submits 11/19, Yelp Ad Analytics Nov 3–Dec 2, ledger (31), recheck 12/03/2026",
@@ -718,15 +718,15 @@
     asOf: "2026-12-15",
     lastUpdated: "2026-12-15",
     updateLabel: "December 2026",
-    updateScope: "Yelp 12/15 screenshots plus Nov 15–Dec 14 Ad Analytics $661.13. MyCase Contact_12-14: ten Dec Clients, nine trust-positive, zero Yelp Lead Source tags in Dec. Two Dec LSA inbox phones match trust-positive Clients. Historic Yelp signed with fee still three.",
-    source: "ledger_account_activity_report (34), Contact_12-14-2026.csv, leads-inbox (42), Call details (44), account_activities_202612 (1), hubspot yelp-call-log 12/14, Yelp Ad Analytics Nov 15–Dec 14, Yelp dashboard screenshots 12/15/2026.",
+    updateScope: "Dec* Revenue $94,305: ledger (34) Credits through 12/13/2026 plus Trust payments.pdf Completed 12/14 and Authorized 12/15 pending ledger post. Pace day 15 of 31. Re-export Trust account activity CSV when (35) lands.",
+    source: "ledger_account_activity_report (34), Trust payments.pdf 12/15/2026, Contact_12-14-2026.csv, leads-inbox (42), Call details (44), account_activities_202612 (1), hubspot yelp-call-log 12/14, Yelp Ad Analytics Nov 15–Dec 14, Yelp dashboard screenshots 12/15/2026.",
     /* Per Monthly KPI tile · source export date · shown next to the corner checkbox */
     tileAsOf: {
       "#01": "2026-12-14",
       "#02": "2026-12-14",
       "#03": "2026-12-14",
       "#04": "2026-12-14",
-      "cash-pace": "2026-12-14",
+      "cash-pace": "2026-12-15",
       "yelp": "2026-12-15",
       "yelp-leads": "2026-12-15",
       "justia": "2026-09-18",
@@ -2263,16 +2263,16 @@
       { month: "Nov", credit: 92343, newCases: 22 },
       {
         month: "Dec*",
-        credit: 69855,
-        monthCollected: 69855,
-        monthCollectedAsOf: "2026-12-14",
-        monthCollectedSource: "ledger_account_activity_report (34).csv Dec 2026 collected through 12/13/2026",
+        credit: 94305,
+        monthCollected: 94305,
+        monthCollectedAsOf: "2026-12-15",
+        monthCollectedSource: "ledger_account_activity_report (34).csv Credits through 12/13/2026 $69,855; Trust payments.pdf Completed trust inflows 12/14/2026 $19,450; Authorized 12/15/2026 $5,000 pending ledger post",
         newCases: 10,
-        daysElapsed: 14,
-        creditNewClients: 23500,
-        creditCollections: 46355,
+        daysElapsed: 15,
+        creditNewClients: 31750,
+        creditCollections: 62555,
         revenueSplitAsOf: "2026-12-14",
-        revenueSplitNote: "ledger (34) Dec 1–13 collected $69,855. Revenue Current/New split from Contact_12-14-2026 is for the Revenue tile only. W1 cumulative $32,525 · W2 cumulative $69,855 through 12/13. Pace day 14 of 31. Aggregates only.",
+        revenueSplitNote: "Ledger through 12/13 unchanged. Dec 14–15 trust inflows from Trust payments.pdf until ledger (35) export. New vs collections split scaled from prior Contact_12-14 join ratio. W1 $32,525 · W2 running $89,305 through 12/14 · W3 $5,000 on 12/15 authorized only. Pace day 15 of 31. Aggregates only.",
         creditByPracticeAsOf: "2026-12-03",
         creditByPracticeNote:
           "ledger (31) Dec 1–3 Trust Credits joined to case_list_report (16) and Contact_12-03 Case Type / practice tags. Guide practice buckets. Aggregates only.",
@@ -2287,20 +2287,20 @@
     ],
     cashCollectedTotals: {
       total2025: 945436,
-      total2026ToDate: 1101574,
+      total2026ToDate: 1127024,
       allCredits: 1970405,
       contractedMean: 5661,
       yearLabel: "2025",
       partialMonthKey: "Dec",
-      partialDaysElapsed: 14,
+      partialDaysElapsed: 15,
       partialDaysInMonth: 31,
       paceHolidayDaysOff: 3,
       paceHolidayDays: [24, 25, 26],
       cashGoalMonthly: 130000,
       revenueGaugeGoal: 100000,
       revenueGaugeStretch: 120000,
-      rangeNote: "Jan through Nov complete Trust activity Credits, Nov $92,343 through 11/30, Dec* $69,855 Dec 1–13 from ledger (34), 2026 YTD Credits $1,101,574 from ledger (34), Dec Contact_12-14-2026 ten Client creates, Trust open balance $1,947,152 from Trust_account_summary_12-11-2026",
-      asOf: "2026-12-14"
+      rangeNote: "Jan through Nov complete Trust activity Credits, Nov $92,343 through 11/30, Dec* $94,305 ledger (34) through 12/13 plus Trust payments.pdf 12/14–12/15, 2026 YTD Credits $1,127,024, Dec Contact_12-14-2026 ten Client creates, Trust open balance $1,947,152 from Trust_account_summary_12-11-2026",
+      asOf: "2026-12-15"
     },
     /**
      * Sales Funnel money stages after Signed cases · Kate 10/10/2026.
@@ -2390,7 +2390,7 @@
       Sep: { W1: 28565, W2: 30900, W3: 27000, W4: 27520 },
       Oct: { W1: 24200, W2: 17000, W3: 31600, W4: 47670 },
       Nov: { W1: 14775, W2: 36368, W3: 28700, W4: 12500 },
-      Dec: { W1: 32525, W2: 69855 }
+      Dec: { W1: 32525, W2: 56780, W3: 5000 }
     },
     /* NEW-C / NEW-D — LSA efficiency · inbox lead volume · billed leads + spend from Billing activity (1) Aug–Oct */
     lsaEfficiency: [
@@ -3408,7 +3408,7 @@
 
   function keyMetricsPeriodHint() {
     if (isRollupPeriod(DATA.period)) {
-      return "Trust Credits $1,101,574 YTD through Dec* 12/14, 241 new cases, 1,090 paid Lead Calls May-Dec*";
+      return "Trust Credits $1,127,024 YTD through Dec* 12/15, 241 new cases, 1,090 paid Lead Calls May-Dec*";
     }
     const key = periodToChannelMonth(DATA.period);
     if (key === "May") return "May 2026 · Search + LSA + Justia 7 + FindLaw 1 · verified";
@@ -3417,7 +3417,7 @@
     if (key === "Aug") return "August 2026 full month · revenue $104,545 · 20 cases · Justia 0 · ads paused";
     if (key === "Sep") return "September 2026 · Search 41 · LSA 44 · Billing Search $13,651 · LSA $5,433 · revenue $113,985 · cases Contact_10-02 · 16 cases · Search answer 46%";
     if (key === "Nov") return "November 2026 through 11/30 ledger, revenue $92,343, LSA 93 / 38 charged through leads-inbox (35), Search phones 22 through Call details (38), Search spend $10,243, LSA $9,381 through account_activities_202611 (2), HubSpot Forms 32, FindLaw 6, Yelp contacts 7 implied, Yelp spend $4,724 (Nov 3–30), Lead Calls 160, Search $/phone ~$466, cases 22 from Contact_12-13-2026, Trust balance $1,947,152 through 12/11.";
-    if (key === "Dec") return "December 2026 MTD through 12/14 pulls. Collected $69,855 through ledger (34) last credit 12/13. Ten Dec Client creates. Answer Rate Dec 23% Search 33 LSA 35 Yelp 0 on HubSpot Yelp call log. Lead Calls 47 = Search 6 + LSA 34 + Yelp 7. Pace day 14 of 31.";
+    if (key === "Dec") return "December 2026 MTD through 12/15. Collected $94,305: ledger (34) through 12/13 plus Trust payments.pdf 12/14 Completed and 12/15 Authorized pending ledger. Ten Dec Client creates. Answer Rate Dec 23% Search 33 LSA 35 Yelp 0. Lead Calls 47 = Search 6 + LSA 34 + Yelp 7. Pace day 15 of 31.";
     return "October 2026: Search 19, LSA 64 inbox / 19 charged, HubSpot Forms 18, Yelp 7, Lead Calls 109, Search $9,555, LSA $4,319, Yelp $1,500 Oct 1–31, revenue $120,470 including $15,000 cashier's check and $500 cash, cases 22, CTR 7.22%, Search $/phone ~$503. November Lead Calls 160, cases 22, revenue $92,343 through 11/30.";
   }
 
@@ -13678,7 +13678,6 @@
       ${outdatedNote}
       ${heroMissingNote}
       ${hitHtml}
-      ${sourceFootnote("answer-rate")}
       ${kpiTeamGoalTileFoot(freshMark, help)}
       ${kpiRefMark("#21")}
     </button>`;
@@ -13742,7 +13741,6 @@
         ["YTD", ytdTrack, "actual"]
       ])}
       ${hit ? '<span class="kpi-target-hit">Target reached</span>' : ""}
-      ${sourceFootnote("collections-goals")}
       ${kpiTeamGoalTileFoot(collFreshMark, kpiHelpBtn("collections-goals"))}
     </button>`;
   }

@@ -2,7 +2,29 @@
 
 Simple name list for LSA + Search staging. Aggregates only. Do not file Contact, Call details caller rows, or LSA inbox Customer names into the repo.
 
-Last Downloads scan: 12/14/2026 evening · full tile audit. Guide RENDER_VER `20261214-dl-audit` · dash as-of 12/14/2026.
+Last Downloads scan: 12/15/2026 PM. Guide RENDER_VER `20261215-dec-revenue-trustpdf` · dash as-of 12/15/2026.
+
+## 12/15/2026 Revenue · Trust payments.pdf bridge
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Trust Credits | ledger (34) through 12/13 | $69,855 ledger only | No ledger (35) in DL |
+| Trust payments.pdf | 12/15/2026 4:11 PM | Dec* **$94,305** on Revenue tile | +$19,450 Completed 12/14 · +$5,000 Authorized 12/15 until ledger post |
+| 2026 YTD Credits | pack | **$1,127,024** | Reconcile when ledger (35) lands |
+
+Re-export **Reports → Trust account activity** CSV to replace PDF bridge with ledger Credits.
+
+## 12/15/2026 Yelp screenshots + MyCase cross
+
+| Check | Result |
+|---|---|
+| Yelp Ad Analytics Nov 15–Dec 14 | Dec spend **$661.13** · 46 clicks · CPC **$14.37** · wired to `yelpBaseline` |
+| Yelp dashboard screenshots 12/15 | Last 30d **7** ad leads · 12mo **82** leads · listing **16** calls **38%** answered |
+| Dec Yelp signed on Contact_12-14 | **0** new Client with Lead Source=Yelp · historic **3** trust Yelp clients unchanged |
+| Dec LSA → MyCase phone match | **3** Dec Clients share phone with LSA (42) Dec row · **2** trust-positive |
+| Dec Clients overall | **10** creates · **9** trust-positive · Lead Source **blank** on all ten |
+
+Still to wire from 12/15 DL: **leads-inbox (42)** → Lead Calls **48** and LSA Answer **43%** · **account_activities_202612 (1)** → Search + LSA spend tiles.
 
 ## 12/14/2026 DL audit · all KPI tiles
 
