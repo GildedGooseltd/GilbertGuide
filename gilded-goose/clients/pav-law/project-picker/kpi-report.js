@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261215-rollup-mom-charts";
+  const RENDER_VER = "20261215-rollup-chart-stack";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -14770,7 +14770,7 @@
     </ul>`;
     return chartBlock({
       title: "Month-Over-Month Growth",
-      tableLeft: true,
+      splitStack: true,
       help: false,
       chart: rollup2026GrowthTrendChart(rows),
       legend,
@@ -14793,7 +14793,7 @@
       ? chartBlock({
         helpId: "cash-collected",
         title: "Monthly Revenue",
-        tableLeft: true,
+        splitStack: true,
         chart: cashCollectedChart(ytdRows),
         legend: revenueLegend,
         table: cashCollectedTable(ytdRows, "2026")
@@ -14803,7 +14803,7 @@
       ? chartBlock({
         helpId: "cases-leads-spend",
         title: "New Cases, Contacts and Spend",
-        tableLeft: true,
+        splitStack: true,
         chart: dualAxisCasesSpendAnnualChart(spendRows),
         legend: casesLeadsSpendLegend(),
         table: `${casesLeadsSpendAnnualDetailTable(spendRows)}${sourceFootnote("cases-leads-spend")}`
