@@ -20,7 +20,11 @@ MyCase cannot save this report — export CSV each month. That is why it gets mi
 
 ## Dash math
 
-Sum **Credit** column by calendar month. Not Electronic payments. Not Trust account summary balances.
+Sum **Credit** column by calendar month on **Date** in that month. Not Electronic payments. Not Trust account summary balances. Not Trust payments.pdf or Transactions exports on the Revenue Goal tile.
+
+Revenue Goal **incoming** Dec lock · Kate 12/16/2026: include Credit rows whose **Date** is in the calendar month. **Exclude** rows whose Payment Method contains `(Refunded)` or `(Rejected)`. Refund **Debit** rows are already outside the Credit sum. Matches Collections-style net on reversed inflows without subtracting trust-to-invoice Debits.
+
+Refresh protocol: [`pav-kpi-revenue-no-blend.mdc`](pav-kpi-revenue-no-blend.mdc).
 
 ## Sep 1 2026 reference
 

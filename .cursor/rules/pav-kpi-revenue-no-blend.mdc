@@ -1,0 +1,69 @@
+---
+description: Revenue Goal and cashCollected — ledger Credits only; no PDF or transactions blends
+globs: gilded-goose/clients/pav-law/project-picker/kpi-report.js
+alwaysApply: false
+---
+
+# KPI revenue · no source blending (locked · Kate 12/16/2026)
+
+## What went wrong · 12/15–12/16/2026
+
+Kate asked whether the rev tile was updated and said **refresh** after more payments landed. The agent shipped a **hybrid** Dec MTD: ledger (34) through 12/13 plus **Trust payments.pdf** by day (Completed 12/14, Authorized 12/15). That looked like a full refresh and made **$69,855** turn into **$94,305** then **$106,355** without her asking for a bridge method.
+
+Failures:
+
+1. Treated **refresh** as “match payments she knows happened” instead of **update from the canonical export only**.
+2. Labeled a **partial ledger window** as December MTD without **through MM/DD** in the first sentence every time.
+3. Mixed **Transactions PDF** into `cashCollected2026Ytd.credit` and `monthCollectedSource` while the dash lock is **Trust account activity Credits**.
+4. Scaled new/collections split from an old ratio instead of saying split **unchanged until recomputed**.
+5. Said **done** before **ledger (35)** was opened; the correct end state was one ledger sum or **blocked** with the exact pull.
+
+## Priority · not an excuse to go fast
+
+Kate's standing order is **slow and correct over fast and wrong** · `~/.cursor/rules/accuracy-over-speed.mdc`, workspace [`validate-before-claim.mdc`](validate-before-claim.mdc), [`prefer-real-data.mdc`](prefer-real-data.mdc).
+
+[`expert-recommendations.mdc`](expert-recommendations.mdc) means give a clear recommendation inside the ask. It does **not** mean ship a substituted number, blend sources, or publish before the canonical export is opened.
+
+Forbidden agent rationalization: “finish the job / expert / refresh” used to skip waiting for the newest ledger CSV. When ledger is behind, **blocked with through-date** is the correct deliverable.
+
+## Canonical source · no substitutes on the tile
+
+| Surface | Only source | Never on Revenue Goal / Dec* credit |
+| --- | --- | --- |
+| Revenue Goal · `cash-pace` · Dec* `credit` | Newest `ledger_account_activity_report (*.csv)` · **Credit** on **Date** in calendar month · **exclude** Payment Method `(Refunded)` and `(Rejected)` | Trust payments.pdf · gross Credit without that exclude · Case_revenue |
+| Trust snapshot in notes | `Trust_account_summary_*.csv` | Not revenue MTD |
+| LawPay detail | PDF or Transactions for **chat audit only** | Not wired into `DATA` without Kate naming interim bridge in that message |
+
+Locked October exception already on pack: ledger Credits plus **cashier's check and cash** only where that row already documents it. Do not invent new non-ledger adds.
+
+Full path: [`pav-mycase-trust-activity.mdc`](pav-mycase-trust-activity.mdc) · [`prefer-real-data.mdc`](prefer-real-data.mdc).
+
+## Required on refresh / rev tile / check dl
+
+1. List newest `ledger_account_activity_report*` in Downloads by mtime. **Open** it. Sum **Credit** for the tile month. Note **last credit date** in the file.
+2. If newest ledger **last credit date** is before calendar today and Kate said payments landed today:
+   - **Do not** patch `credit` from PDF or Transactions.
+   - Reply: Dec MTD **$X through MM/DD** on ledger (N). Need new Trust account activity CSV for posted Credits after that date.
+3. If ledger matches or extends the pack: patch `credit`, YTD as sum of `cashCollected2026Ytd` month rows, `cashCreditsByWeek` increments, `partialDaysElapsed` from **last credit date** in month, `tileAsOf` cash-pace, single-file `monthCollectedSource`. Remove any PDF bridge text.
+4. Chat and `monthCollectedSource`: one ledger filename and **through date**. No day-by-day source stack unless Kate asks for a reconcile table in chat only.
+
+## Forbidden
+
+- `monthCollectedSource` or `credit` that concatenates ledger + PDF + Authorized pending post
+- Calling refresh **done** when Dec* credit includes any non-ledger line without Kate explicitly requesting a **labeled interim bridge** in that message
+- Quoting **$69,855** as “December revenue” without **through 12/13** (or whatever last credit date is)
+- Using **Case_revenue** Collected columns for Revenue Goal
+- Inferring end state from “more payments today” or from thread summary after compaction
+
+## When Kate wants interim visiblity before ledger exports
+
+She must say **bridge** or **show PDF in chat only**. Then:
+
+- Chat may show PDF aggregate **through date** beside ledger through date. **Do not** write PDF amounts into `kpi-report.js` unless she says put bridge on the dash.
+
+## Related
+
+- [`guide-data-refresh-audit.mdc`](guide-data-refresh-audit.mdc)
+- [`pav-kpi-month-update.mdc`](pav-kpi-month-update.mdc)
+- [`validate-before-claim.mdc`](validate-before-claim.mdc)
+- [`answer-the-ask.mdc`](answer-the-ask.mdc)
