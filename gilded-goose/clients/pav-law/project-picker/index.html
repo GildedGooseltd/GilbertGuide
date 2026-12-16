@@ -5996,7 +5996,7 @@
     .kpi-rollup-body { display: flex; flex-direction: column; gap: 0.15rem; }
     .kpi-rollup-glance {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
       gap: 0.65rem 1rem;
       margin: 0 0 0.85rem;
       padding: 0.85rem 1rem;
@@ -6055,6 +6055,14 @@
       border-top: 2px solid var(--border);
       background: color-mix(in srgb, var(--gg-paper) 70%, #fff);
     }
+    .kpi-rollup-reviews-wrap { margin: 0 0 0.75rem; }
+    .kpi-rollup-reviews-table-wrap,
+    .kpi-rollup-growth-table-wrap.kpi-rollup-growth-table-wide {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .kpi-rollup-growth-table-wide { min-width: 52rem; }
+    .kpi-rollup-reviews-table { min-width: 36rem; }
     .kpi-rollup-roi-body { padding-top: 0.25rem; }
     .kpi-rating-bar {
       display: flex; flex-direction: column; gap: 0.35rem;
@@ -12518,11 +12526,11 @@
 
   <script src="pages-config.js?v=20260717-toc3col-r2"></script>
   <script src="config.js" onerror="/* local override optional */"></script>
-  <script src="projects-data.js?v=20261203-yelp-card-metrics"></script>
+  <script src="projects-data.js?v=20261216-picker"></script>
   <script src="recommendations-data.js?v=20260727-hubspot-casey-r1"></script>
   <script src="dui-goal-data.js?v=20261207-auto-60"></script>
   <script src="goals-data.js?v=20261203-proposed-goals"></script>
-  <script src="kpi-report.js?v=20261215-dec-revenue-trustpdf"></script>
+  <script src="kpi-report.js?v=20261216-ledger35-tiles"></script>
   <script src="metrics-feedback.js?v=20260715-comments-off"></script>
   <script src="app.js?v=20261104-platform-parens"></script>
 </body>

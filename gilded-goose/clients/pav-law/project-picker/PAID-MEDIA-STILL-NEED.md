@@ -2,7 +2,17 @@
 
 Simple name list for LSA + Search staging. Aggregates only. Do not file Contact, Call details caller rows, or LSA inbox Customer names into the repo.
 
-Last Downloads scan: 12/15/2026 PM. Guide RENDER_VER `20261215-dec-revenue-trustpdf` · dash as-of 12/15/2026.
+Last Downloads scan: 12/16/2026 PM. Guide RENDER_VER `20261216-ledger35-tiles` · dash as-of 12/16/2026.
+
+## 12/16/2026 DL · ledger (35) + trust summary
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Trust Credits | ledger_account_activity_report (35).csv | Dec* **$106,355** through **12/16** · YTD **$1,138,074** | PDF bridge removed |
+| Trust open balance | Trust_account_summary_12-16-2026.csv | **$1,977,652** in rangeNote | Replaces 12/11 summary on pack |
+| Contact | Contact_12-14-2026.csv | Dec 10 creates | No 12/16 Contact in DL |
+| Lead Calls / Answer | leads-inbox (42) · Call details (44) | Unchanged 47 / 23% | Still 12/15 DL |
+| Ad billing | account_activities_202612 (1) | Through 12/07 | No newer billing CSV |
 
 ## 12/15/2026 Revenue · Trust payments.pdf bridge
 
