@@ -363,6 +363,11 @@
       object-position: center;
       background: #fff;
     }
+    /* Launched tile body rgba(31, 138, 101, 0.15) · media 20% lighter → ~0.12 on white */
+    #project-Yelp .project-tile-media,
+    #project-Yelp .project-tile-image-brand {
+      background: #e4f1ed;
+    }
     .project-tile-brand-logo {
       position: absolute;
       right: 0.55rem;
@@ -1875,6 +1880,18 @@
       text-transform: uppercase;
       color: var(--gg-royal-deep, #2d1454);
       font-weight: 800;
+    }
+    .project-overview-section h4.project-overview-major-title {
+      margin: 1.35rem 0 0.6rem;
+      font-size: 1.08rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--gg-royal-deep, #2d1454);
+      line-height: 1.2;
+    }
+    .project-overview-section h4.project-overview-major-title:first-child {
+      margin-top: 0.15rem;
     }
     .project-overview-section h5.project-overview-category {
       display: block;

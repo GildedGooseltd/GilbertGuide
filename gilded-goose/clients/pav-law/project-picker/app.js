@@ -629,6 +629,7 @@
     "PerfPay",
     "DataMgmt",
     "InsMailer",
+    "StatusAdHoc",
     "WasteAud",
     "CaseWins",
     "TwistWrnch",
@@ -3726,7 +3727,7 @@
           ? "Progress set on project card"
           : "Add checklist items or a Progress field on the project file";
     return `<div class="project-overview-section project-overview-wip">
-      <h4>WIP status</h4>
+      <h4 class="project-overview-major-title">WIP Status</h4>
       ${wipProgressRingHtml(pack.pct, pack.remaining)}
       <div class="project-overview-wip-top">
         <p class="project-overview-wip-counts">${escapeHtml(countsNote)}</p>
@@ -5097,13 +5098,7 @@
         "Calling · new-lane calls on the shared phone inbound dashboard",
         "Landing pages · HubSpot-tracked URLs for practice-area pilots"
       ],
-      Yelp: [
-        "CRM · Yelp lead, message, and call records in one place",
-        "Calling · channel inbound line and mobile call logging",
-        "Tasks and workflows · automatic follow-up tasks and ownership",
-        "Marketing Hub · Yelp as a distinct lead source for channel ROI",
-        "Reporting · Yelp volume on the shared phone inbound dashboard"
-      ],
+      Yelp: [],
       LegalDirs: [
         "CRM · Optional fields on contact or company records for Justia, FindLaw, and Avvo profile URLs so the team can open the live listing from HubSpot.",
         "Lead source and ROI · Tracks which directory drove a lead and supports simple ROI views once tracking links are in place. No HubSpot CMS or Service Hub build in this project."
@@ -5293,11 +5288,11 @@
 
   function overviewBulletStatusChipHtml(row) {
     if (!row) return "";
-    const emoji = String(row.emoji || "").trim();
-    const pct =
-      row.pct != null && Number.isFinite(Number(row.pct))
-        ? `${Math.round(Number(row.pct))}%`
-        : "";
+    const pctNum =
+      row.pct != null && Number.isFinite(Number(row.pct)) ? Math.round(Number(row.pct)) : null;
+    const pct = pctNum != null ? `${pctNum}%` : "";
+    let emoji = String(row.emoji || "").trim();
+    if (pctNum === 100) emoji = "🏁";
     /* % in the emoji cell, or a stored pct with no icon = percent pill and the disc bullet */
     const percentOnly = emoji === "%";
     const statusName = String(row.status || "").trim().toLowerCase();
@@ -5386,7 +5381,7 @@
       })
       .join("");
     return `<div class="project-overview-section">
-      <h4>Payment Options</h4>
+      <h4 class="project-overview-major-title">Payment Options</h4>
       <div class="project-overview-pay-scroll"><table class="project-overview-pay"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
     </div>`;
   }
@@ -5452,10 +5447,8 @@
           } else if (i > 0) html += "</li>";
           const next = list[i + 1];
           const hasKids = !!(next && next.depth > 0);
-          /* Parent group headers · no summary % chip · only nested bullets carry status · Kate 10/10/2026 */
-          const chip = hasKids
-            ? ""
-            : overviewBulletStatusChipHtml(matchOverviewBulletStatus(b.text, lookup));
+          /* Parent rows with Results children still show status chip when matched · Kate 12/16/2026 */
+          const chip = overviewBulletStatusChipHtml(matchOverviewBulletStatus(b.text, lookup));
           html += `<li class="overview-bullet-row overview-bullet-row-plain"><div class="overview-bullet-copy">${
             chip ? `${chip} ` : ""
           }${overviewBulletCopyHtml(b.text)}`;
@@ -5486,13 +5479,33 @@
         flushList();
         continue;
       }
+      if (/^ROI:\s*$/i.test(line.trim())) {
+        flushPara();
+        flushList();
+        parts.push('<h4 class="project-overview-major-title">ROI</h4>');
+        continue;
+      }
+      const majorHead = line.trim().match(/^([A-Za-z][A-Za-z0-9 /&+-]{1,48}):\s*$/);
+      if (majorHead) {
+        const label = String(majorHead[1] || "").trim();
+        if (label && !/^results$/i.test(label)) {
+          flushPara();
+          flushList();
+          parts.push(
+            `<h4 class="project-overview-major-title">${escapeHtml(label)}</h4>`
+          );
+          continue;
+        }
+      }
       const catHead = line.trim().match(/^\*\*(.+?)\*\*:?\s*$/);
       if (catHead) {
         flushPara();
         flushList();
         let label = String(catHead[1] || "").replace(/:\s*$/, "").trim();
         if (/^hubspot$/i.test(label)) label = "HubSpot";
-        if (label) {
+        if (/^roi$/i.test(label)) {
+          parts.push('<h4 class="project-overview-major-title">ROI</h4>');
+        } else if (label) {
           parts.push(`<h5 class="project-overview-category">${escapeHtml(label)}</h5>`);
         }
         continue;
@@ -5571,7 +5584,7 @@
     const hub = projectHubSpotParts(item);
     const hubSection = hasHubSpotApplication(hub)
       ? `<div class="project-overview-section">
-        <h4>HubSpot Application</h4>
+        <h4 class="project-overview-major-title">HubSpot Application</h4>
         ${hubSpotApplicationHtml(hub)}
       </div>`
       : "";
@@ -5596,7 +5609,7 @@
       ${inactiveNote}
       ${projectWipOverviewHtml(item)}
       <div class="project-overview-section">
-        <h4>Project Overview</h4>
+        <h4 class="project-overview-major-title">Project Overview</h4>
         ${projectOverviewBodyHtml(item)}
       </div>
       ${paymentOptionsSectionHtml(item)}
@@ -5613,7 +5626,7 @@
       RETAINER: "assets/gigi-thinking.png",
       retainer: "assets/gigi-thinking.png",
       AdEnhance: "assets/google-ads-tile.svg?v=gads-plus-hs-7",
-      Yelp: "assets/yelp-ads-tile.svg?v=yelp-plus-hs-7",
+      Yelp: "assets/yelp-ads-tile.svg?v=yelp-plus-hs-8",
       LegalDirs: "assets/network-internet.svg",
       HolidayAds: "assets/gigi-celebrating.png",
       WinterAds: "assets/gigi-celebrating.png",
@@ -5625,9 +5638,30 @@
       TsMgmt: "assets/systems-admin-tile.svg",
       AdultAds: "assets/gigi-lightbulb-idea.png",
       SwagPrint: "assets/swag-print-collage.jpg?v=20260923-collage2",
-      HubSpotSetup: "assets/hubspot-setup-tile.png?v=20261021-crm"
+      HubSpotSetup: "assets/hubspot-setup-tile.png?v=20261021-crm",
+      StatusAdHoc: "assets/gigi-lightbulb-idea.png"
     };
     return byId[item?.id] || "assets/gg-shield-emblem.png";
+  }
+
+  /** Status Updates · Project Overviews · Kate 12/16/2026 */
+  const STATUS_UPDATES_IN_FLIGHT_IDS = [
+    "Yelp",
+    "AdEnhance",
+    "LegalDirs",
+    "TsMgmt",
+    "HsWebRebuild",
+    "DigProf"
+  ];
+  const STATUS_UPDATES_ADHOC_IDS = ["StatusAdHoc"];
+
+  function statusUpdatesOverviewBuckets(working) {
+    const byId = new Map(working.map(p => [p.id, p]));
+    const allowed = new Set([...STATUS_UPDATES_IN_FLIGHT_IDS, ...STATUS_UPDATES_ADHOC_IDS]);
+    const inFlight = STATUS_UPDATES_IN_FLIGHT_IDS.map(id => byId.get(id)).filter(Boolean);
+    const adHoc = STATUS_UPDATES_ADHOC_IDS.map(id => byId.get(id)).filter(Boolean);
+    const hidden = working.filter(p => p && !allowed.has(p.id));
+    return { inFlight, adHoc, hidden };
   }
 
   function projectTileBrandLogoSrc(item) {
@@ -5818,41 +5852,39 @@
       }
       return;
     }
-    const working = calculatorWorkingProjects()
-      .slice()
-      .sort((a, b) => {
-        /* Kate 10/18/2026 · Platform Management last among calculator tiles */
-        if (a.id === "TsMgmt") return 1;
-        if (b.id === "TsMgmt") return -1;
-        /* Kate 10/10/2026 · SwagPrint next-to-last */
-        if (a.id === "SwagPrint") return 1;
-        if (b.id === "SwagPrint") return -1;
-        const rank = item => {
-          if (isActiveWorkStatus(item)) return 0;
-          if (isPlanningProject(item)) return 1;
-          if (isInactiveProject(item)) return 2;
-          return 3;
-        };
-        const aProg = rank(a);
-        const bProg = rank(b);
-        if (aProg !== bProg) return aProg - bProg;
-        return 0;
-      });
+    const working = calculatorWorkingProjects();
+    const { inFlight, adHoc } = statusUpdatesOverviewBuckets(working);
     const controls = document.querySelector(".project-list-controls");
     if (controls) controls.hidden = true;
     let markedFirst = false;
-    const tiles = working.map(item => {
-      const sel = isItemSelected(item);
-      const isFirst = sel && !markedFirst;
-      if (isFirst) markedFirst = true;
-      return projectTileHtml(item, isFirst);
-    }).join("");
-    list.innerHTML = working.length
-      ? `<div class="project-tile-grid-head">
-           <h3 class="project-tile-grid-title">Project Overviews</h3>
-         </div>
-         <div class="project-tile-grid" role="list">${tiles}</div>`
-      : `<p class="project-tile-empty">No calculator projects yet. Check projects in the Quote Calculator above.</p>`;
+    function tileRows(items) {
+      return items
+        .map(item => {
+          const sel = isItemSelected(item);
+          const isFirst = sel && !markedFirst;
+          if (isFirst) markedFirst = true;
+          return projectTileHtml(item, isFirst);
+        })
+        .join("");
+    }
+    const flightHtml =
+      inFlight.length > 0
+        ? `<div class="project-tile-grid-head">
+             <h3 class="project-tile-grid-title">Projects in flight</h3>
+           </div>
+           <div class="project-tile-grid" role="list">${tileRows(inFlight)}</div>`
+        : "";
+    const adHocHtml =
+      adHoc.length > 0
+        ? `<div class="project-tile-grid-head project-tile-grid-head-adhoc">
+             <h3 class="project-tile-grid-title">Ad hoc · not yet on a project card</h3>
+           </div>
+           <div class="project-tile-grid project-tile-grid-adhoc" role="list">${tileRows(adHoc)}</div>`
+        : "";
+    list.innerHTML =
+      flightHtml || adHocHtml
+        ? `${flightHtml}${adHocHtml}`
+        : `<p class="project-tile-empty">No in-flight projects on file. Check INDEX Show and status-chips.csv.</p>`;
     syncExpandAllCheckbox();
     attachProjectListListeners(list);
     attachProjectListListeners(document.getElementById("research-section-wrap"));

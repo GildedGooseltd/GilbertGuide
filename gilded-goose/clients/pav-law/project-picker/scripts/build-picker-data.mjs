@@ -12,12 +12,18 @@ import {
   applyIndexOverrides
 } from "./markdown-project.mjs";
 import { parseRecommendationsMarkdown } from "./parse-recommendations.mjs";
+import { parseGoalsMarkdown } from "./parse-goals.mjs";
 import { applyFeeEstimate } from "./estimate-project-fee.mjs";
+import {
+  loadStatusChipsCsv,
+  applyStatusChipsFromCsv,
+} from "./apply-status-chips-from-csv.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = path.join(ROOT, "content");
 const OUT = path.join(ROOT, "projects-data.js");
 const REC_OUT = path.join(ROOT, "recommendations-data.js");
+const GOALS_OUT = path.join(ROOT, "goals-data.js");
 
 function loadProjects() {
   const dir = path.join(CONTENT, "projects");
@@ -53,6 +59,9 @@ function build() {
     ({ retainer, projects } = applyIndexOverrides(projects, retainer, existingIndex));
   }
 
+  const chips = loadStatusChipsCsv(CONTENT);
+  if (chips) applyStatusChipsFromCsv(projects, chips);
+
   /* Market estimates from local + national bands × project scope (tasks / value / info). Does not change Fee. */
   applyFeeEstimate(retainer);
   projects.forEach(applyFeeEstimate);
@@ -84,6 +93,7 @@ function build() {
 window.PROJECT_DATA = `;
 
   fs.writeFileSync(OUT, header + JSON.stringify(data, null, 2) + ";\n", "utf8");
+  bumpProjectsDataCacheQuery(ROOT);
   console.log(`Built ${OUT} (${projects.length} projects)`);
 
   const recPath = path.join(CONTENT, "recommendations.md");
@@ -97,14 +107,40 @@ window.RECOMMENDATIONS_CONTENT = `;
     fs.writeFileSync(REC_OUT, recHeader + JSON.stringify(recommendations, null, 2) + ";\n", "utf8");
     console.log(`Built ${REC_OUT} (${recommendations.recs.length} recommendations)`);
   }
+
+  const goalsPath = path.join(CONTENT, "goals.md");
+  if (fs.existsSync(goalsPath)) {
+    const goals = parseGoalsMarkdown(fs.readFileSync(goalsPath, "utf8"));
+    const goalsHeader = `/**
+ * AUTO-GENERATED — do not edit. Source: content/goals.md
+ * Rebuild: npm run build
+ */
+window.GOALS_CONTENT = `;
+    fs.writeFileSync(GOALS_OUT, goalsHeader + JSON.stringify(goals, null, 2) + ";\n", "utf8");
+    console.log(`Built ${GOALS_OUT} (${goals.sections.length} sections)`);
+  }
+}
+
+function bumpProjectsDataCacheQuery(root) {
+  const d = new Date();
+  const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-picker`;
+  for (const f of ["index.html", "metrics.html", "guide-staging-dashboard.html"]) {
+    const fp = path.join(root, f);
+    if (!fs.existsSync(fp)) continue;
+    const html = fs.readFileSync(fp, "utf8");
+    const next = html.replace(/projects-data\.js\?v=[^"']+/g, `projects-data.js?v=${stamp}`);
+    if (next !== html) fs.writeFileSync(fp, next, "utf8");
+  }
 }
 
 function contentMarkdownPaths() {
   const paths = [
     path.join(CONTENT, "INDEX.md"),
+    path.join(CONTENT, "status-chips.csv"),
     path.join(CONTENT, "settings.md"),
     path.join(CONTENT, "retainer.md"),
-    path.join(CONTENT, "recommendations.md")
+    path.join(CONTENT, "recommendations.md"),
+    path.join(CONTENT, "goals.md")
   ];
   const projectsDir = path.join(CONTENT, "projects");
   if (fs.existsSync(projectsDir)) {

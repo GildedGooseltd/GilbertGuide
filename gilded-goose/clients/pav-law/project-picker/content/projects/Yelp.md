@@ -1,4 +1,4 @@
-# Yelp Ads + HubSpot Routing
+# Yelp Lead Channel Establishment
 
 
 | Field             | Value                    |
@@ -19,24 +19,21 @@
 
 ## Project Overview
 
-Yelp page and ads were tested over the last month on a low budget with solid lead flow. Strong channel with a few upgrades left.
+- Phone Routing & Tracking: HubSpot direct phone number was added for better reporting and calls are currently forwarded to 719-888-7888.
+- Yelp Messaging and Content: All content has been refreshed (projects, Connect announcements, images, text, etc.), all messages were answered, and 2 negative reviews were removed.
+  - Results: Accurate and recent content improves credibility, reachability, branding, and traffic.
+- Tracking & Dashboards: Wire Yelp messages, calls, Lead Source, and spend to the Dashboard. Tracking with Yelp is limited because it does not integrate, and UTM parameters seem to flag their spam gates.
+  - Results: Completed manual syncs for the dashboard; worth looking into automation if volume grows.
+- Insurance Envelope and Handout: Mailed roughly 250 insurance-card postcards to current and past clients.
+  - Results: Positive word-of-mouth ROI, but physical mailers will not have metrics like digital campaigns. This is a longer-tail campaign aimed at keeping Pav Law's phone number in the car before accidents occur.
+- Email Nurture Campaign: Launched with a Yelp-focused email and recently updated to Yelp + Google content. The nurture campaign distributes emails to clients nominated by Gabriel/America over a few weeks to prevent clusters that may be flagged.
+  - Results: Yelp nurture emails added at least 7 new reviews to the account, but many were flagged due to the UTM/URL. Content was refreshed and A/B testing continues.
 
-- HubSpot:
-  - Phone Routing & Tracking: Route Yelp to a HubSpot number that rings Jack. He logs leads in the HubSpot mobile app.
-  - Email Nurture Campaign: Expand past-client review nurture over about two months so reviews arrive in a steady drip. Add closings as they land; light A/B and copy tweaks.
-  - Tracking & Dashboards: Yelp Messages, Calls, spend, and CPC next to the shared phone inbound dashboard.
-- Yelp Messaging and Content: Clear owner-reply backlog. Refresh announcements, portfolio, and FAQ for boosted practice lanes. Later phase: short video clips and recordings into Yelp Updates and Projects after the source videos are reviewed.
-- Yelp Projects portfolio: Improve the best matching pav.law pages for SEO first, then publish Domestic Violence · Protection Orders · Assault / Menacing Projects that deep-link out to those pages with UTM tracking. Ads are $9/day. Kate 10/29/2026.
-- Yelp ↔ website tracking: Shared UTM + HubSpot source map so Yelp clicks, messages, and calls can be compared to organic and paid site landings for the same practice lanes.
-- Insurance Envelope and Handout: Design an insert for insurance card holders that asks for a Yelp review and lists contact info. Casey, Jack, and Andrew hand these out.
-
-## HubSpot Application
-
-- CRM · Yelp lead, message, and call records in one place
-- Calling · CH-YELP inbound line rings Jack with mobile call logging
-- Tasks and workflows · automatic follow-up tasks and ownership
-- Marketing Hub · Yelp as a distinct lead source for channel ROI
-- Reporting · Yelp Messages, Calls, and volume on the shared phone inbound dashboard
+ROI:
+- Cases attributed with Yelp Lead Source: homicide (2 matters), menacing (1), traffic DL restriction (1), plus 1 potential matter still in intake.
+- 2.00x on collected Trust cash through 12/2/2026, +100% net on spend, 5.91x on listed flat fees.
+- 3 clients signed with fee, 4 influenced contacts in intake or potential, $14,720 Trust collected, $43,500 listed flat fees. Direct Yelp messages: 35 inbox messages, 16 listing calls, and 34 inbound dials.
+- 19 reviews: 12 visible and 7 not visible.
 
 ---
 
@@ -49,16 +46,13 @@ Yelp page and ads were tested over the last month on a low budget with solid lea
 Locked set: 🚧 wip · 📌 active · 🚀 launched · 💰 LeadGen · 🏁 done · Remove clears chip. Launched = live but not finished.
 
 
-| Bullet                         | Emoji | Status   | Pct |
-| ------------------------------ | ----- | -------- | --- |
-| Tracking & Dashboards          | 📌    | active   | 70  |
-| Insurance Envelope and Handout | 🚀    | launched | 90  |
-| Yelp Messaging and Content     | 📌    | active   | 95  |
-| Email Nurture Campaign         | 📌    | active   | 100 |
-| Yelp ↔ website tracking        | 🚧    | wip      | 80  |
-| Phone Routing & Tracking       | 🚧    | wip      | 70  |
-| Yelp Projects portfolio        | 🚧    | wip      | 30  |
-
+| Bullet | Emoji | Status | Pct |
+| --- | --- | --- | --- |
+| Phone Routing & Tracking | 🏁 | done | 100 |
+| Yelp Messaging and Content | 🏁 | done | 100 |
+| Tracking & Dashboards | 🏁 | done | 100 |
+| Insurance Envelope and Handout | 🏁 | done | 100 |
+| Email Nurture Campaign | 🏁 | done | 100 |
 
 ### Completion checklist
 
@@ -66,30 +60,49 @@ Locked set: 🚧 wip · 📌 active · 🚀 launched · 💰 LeadGen · 🏁 don
 - [x] Enrolled 7 more past clients into the Yelp drip campaign for reviews
 - [x] HubSpot MyCase Yelp process doc written
 - [x] Set up Jack on HubSpot
-- [ ] Revise Yelp call number to a HubSpot intake number for better tracking
-- [x] Ads pace $9/day · set 10/29/2026
-- [x] Live Yelp Projects · Military · DUI/DWAI · License
-- [ ] SEO-improve pav.law DV page · then publish Yelp DV Project + UTM link
-- [ ] SEO-improve pav.law PPO page · then publish Yelp PPO Project + UTM link
-- [ ] SEO-improve pav.law assault page · then publish Yelp Assault Project + UTM link
-- [ ] Respond to all reviews
+- [x] HubSpot Yelp DID on listing and ads · live 12/11/2026 · forwards to 719-888-7888 · can switch to Lawyer On Call ring group
+- [x] Prove HubSpot call logging on Yelp line · test call on contact timeline
+- [x] Ads pace $9/day · $100/day · $200/day tested · $20/day · Kate 12/03/2026 · live $45/day for now · ~$1,350 monthly max · Kate 12/15/2026
+- [x] Live Yelp Projects on listing · Military · DUI/DWAI · License · DV · seasonal NTGUILT emergency · 12/15/2026
+- [x] Updated copy and photos on 4 Yelp Portfolio projects · 12/15/2026
+- [x] Publish Yelp Connect Update · Emergency campaign active window · [periods pack](../../enablement/yelp-training/YELP-CONNECT-HEAT-IS-ON-PERIODS-12-11-2026.md) · 12/15/2026
+- [x] Publish Yelp Portfolio · DUI emergency holiday season · NTGUILT CTA · [pack](../../enablement/yelp-training/YELP-PORTFOLIO-DUI-EMERGENCY-SEASON-12-14-2026.md) · 12/15/2026
+- [x] Publish Yelp Connect · DV family-fight post · pav.law domestic violence intake · [connect pack](../../enablement/yelp-training/YELP-CONNECT-DV-12-14-2026.md) · 12/15/2026
+- [x] Publish Yelp Portfolio · DV · same page + UTM · [portfolio pack](../../enablement/yelp-training/YELP-PORTFOLIO-PROJECTS-DV-PPO-ASSAULT-12-14-2026.md) Project 1 · 12/15/2026
+- [x] Respond to all reviews · owner replies posted 12/15/2026
+- [x] Emergency campaign Connect body matches [Holiday Parties pack](../../enablement/yelp-training/YELP-CONNECT-HEAT-IS-ON-PERIODS-12-11-2026.md)
+- [x] Spot-check NTGUILT seasonal Portfolio visible on public listing carousel
 - [x] Specialties / FAQ / Connect refresh
 - [x] Insurance-card postcard mailer · Winter Warning + Yelp review request
+- [x] Client Referrals review brand kit · `Documents/Pav Law/Review Media Kit/` · six da.gd short links + QR images + Andrew / Casey / Jack Your Feedback Helps 4-ups
+- [x] Print pack ready · `Documents/Pav Law/Review Media Kit/print-11-07-2026/` · 3 pages × 4 cards each · 12 per attorney · 36 team · hand out by 12/31/2026
+- [x] Guide Goals tile · Client Referrals Review QRs · da.gd hits by attorney + cards out
+- [x] Andrew case-close review 4-up · `CASE-CLOSE-REVIEW-ANDREW-YOUR-FEEDBACK-HELPS-4UP-11-06-2026.html`
+- [x] Casey case-close review 4-up · `CASE-CLOSE-REVIEW-CASEY-YOUR-FEEDBACK-HELPS-4UP-11-06-2026.html`
+- [x] Jack case-close review 4-up · `CASE-CLOSE-REVIEW-JACK-YOUR-FEEDBACK-HELPS-4UP-11-06-2026.html`
+- [x] Design · review stickers · Yelp + Google
+- [x] Design · review email footers for HubSpot / Outlook
+- [x] Design · review desk cards for reception / close desk
 - [x] Andrew notified to bonus America for matched review win
-- [ ] Coordinate with HsWebRebuild Sprint so practice-page internal links and Yelp deep links use the same practice slug map
 
 
 
-### Tasks · Yelp Projects to publish · SEO first then Projects
+### Tasks · Yelp Projects to publish · after website SEO
 
-Live already: Military · DUI & DWAI · License. Do not add another DUI/license Project until the lanes below are live.
+Practice-page SEO for these URLs lives on [HsWebRebuild.md](HsWebRebuild.md) and [SiteSEO.md](SiteSEO.md). Kate 12/11/2026.
 
+Live on listing 12/15/2026: Military, DUI and DWAI, License, DV, seasonal NTGUILT emergency. PPO and Assault Yelp Projects: [HsWebRebuild.md](HsWebRebuild.md) Yelp and Directories section.
 
-| Order | Yelp Project              | Deep link on pav.law                                                                                                                        | Why                                                              |
-| ----- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| 1     | Domestic Violence Defense | `/areas-of-practice/domestic-violence/`                                                                                                     | Top non-home organic landing · ~15k sessions in 10/01 GA4 export |
-| 2     | Protection Orders         | `/areas-of-practice/protection-orders/` · supporting `/understanding-protection-orders-in-colorado-types-process-and-how-pav-law-can-help/` | Next lane after DV · strong organic                              |
-|       | Assault / Menacing        | `/areas-of-practice/assault/` · link menacing / harassment pages when used                                                                  | Yelp boost lane · site pages exist                               |
+Edit live Portfolio copy: [YELP-PORTFOLIO-DUI-DWAI-12-15-2026.md](../../enablement/yelp-training/YELP-PORTFOLIO-DUI-DWAI-12-15-2026.md), [YELP-PORTFOLIO-MILITARY-12-15-2026.md](../../enablement/yelp-training/YELP-PORTFOLIO-MILITARY-12-15-2026.md).
+
+Emergency campaign: short Connect updates in [YELP-CONNECT-HEAT-IS-ON-PERIODS-12-11-2026.md](../../enablement/yelp-training/YELP-CONNECT-HEAT-IS-ON-PERIODS-12-11-2026.md). Seasonal DUI emergency hire path: Portfolio Project → ntguilt.com in [YELP-PORTFOLIO-DUI-EMERGENCY-SEASON-12-14-2026.md](../../enablement/yelp-training/YELP-PORTFOLIO-DUI-EMERGENCY-SEASON-12-14-2026.md).
+
+| Order | Yelp Project              | Deep link                                                                                                                        | Yelp action |
+| ----- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| done  | DUI emergency · party season | ntguilt.com UTM in [seasonal pack](../../enablement/yelp-training/YELP-PORTFOLIO-DUI-EMERGENCY-SEASON-12-14-2026.md) | Published 12/15/2026 · confirm public carousel |
+| done  | Domestic Violence Defense | `/areas-of-practice/domestic-violence/`                                                                                                     | Published 12/15/2026 |
+| site  | Protection Orders         | `/areas-of-practice/protection-orders/`                                                                                                     | Publish checklist on HsWebRebuild |
+| site  | Assault / Menacing        | `/areas-of-practice/assault/`                                                                                                               | Publish checklist on HsWebRebuild |
 
 
 

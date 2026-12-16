@@ -146,13 +146,14 @@ window.PROJECT_DATA = {
         ]
       },
       "tldr": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.",
-      "description": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.\n\n**HubSpot:**\n\n- Help Desk - Set up a Help Desk ticket for Romina on a form, a call, or another action, and set up task assignment from those tickets.\n- Phone Setup & Routing - Update phone assignments and replace T-Mobile lines with free HubSpot lines where possible. Add dedicated lines for the ads. Set up call routing with HubSpot workflows or Aircall, based on volume and complexity.\n- Lead Source Tracking - Set up automated lead source tracking and build the reports used to allocate budgets.\n- Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.\n\n**Website:**\n\n- Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.\n- SEO/AEO - Optimize hire pages for search and AI answers, and forward each old URL to its new page.\n  - Page Titles And Summaries · HubSpot - One on-page headline, one Google title, and one short search blurb per hire page.\n  - Clean Sitemap · HubSpot - Index only real keep pages. Drop junk and empty category URLs.\n  - Speed And Mobile Load · HubSpot - Fast phone load on the new theme, lighter than the current WordPress stack.\n  - Business Identity Markup · HubSpot - Firm name, phone, address, and attorney identity in page code. Remove Bluehost staging identity.\n  - Forward Old Links · HubSpot Cutover - Old WordPress, Ads, Yelp, and directory links land on the matching new page in one hop.\n  - Secure Main Domain · HubSpot Cutover - www and http both go to https://pav.law.\n  - Search Console · After Launch - Submit the sitemap and watch Coverage for 2 to 4 weeks.\n  - Keep-List Counties Only · HubSpot - County pages for the chosen counties only. No thin city copies.\n  - Website Results On The Guide · After Launch - Organic visits, form submits, and phone taps next to Google Ads results.\n  - Directories To Hire Pages · HubSpot Then Directories - Update Yelp, Justia, FindLaw, and similar only after that page has a form and the firm phone.\n  - Trusted Links To Hire Pages · After Convert - Ask partners and real sites you already work with to link the exact hire page. Log who and which URL. Not paid links.\n  - Question And Short Answer · HubSpot - Question heading plus a plain short answer so search and AI can quote the firm cleanly.\n  - FAQs Plus Video And Social · HubSpot - FAQs on Domestic Violence, DUI, protection orders, and assault. Zach and Andrew videos and posts deep-link to the matching hire page with the same charge language, form, and phone.\n  - FAQ Markup · HubSpot - Structured FAQ code so search and AI can read the Q&As.\n  - Author Tiles · HubSpot - Name, role, and firm identity for attorneys and team members on the content.\n  - Captions And Transcripts · HubSpot - Hire-page video follows Zach and Andrew's content plan, with captions and a transcript on the page. YouTube growth stays outside this project.\n- Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additional design support between 2-5k. \n- Directories & Redirects - Update connected channels including Yelp, Justia, FindLaw etc. Point those profiles at the new pages once the pages have a form and the phone.\n- Project Management - Project manage/coordinate with additional contractors as needed for additional graphic design or video creation.",
+      "description": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.\n\n**HubSpot:**\n\n- Help Desk - Set up a Help Desk ticket for Romina on a form, a call, or another action, and set up task assignment from those tickets.\n- Phone Setup & Routing - Update phone assignments and replace T-Mobile lines with free HubSpot lines where possible. Add dedicated lines for the ads. Set up call routing with HubSpot workflows or Aircall, based on volume and complexity.\n- Lead Source Tracking - Set up automated lead source tracking and build the reports used to allocate budgets.\n- Yelp Zapier - Connect Yelp Leads to HubSpot through Zapier so new consumer messages create or update the contact, set Lead source to Yelp, and open the intake task path. Pair with CH-YELP call routing. See HUBSPOT-MYCASE-YELP-PROCESS.md.\n- Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.\n\n**Website:**\n\n- Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.\n- SEO/AEO - Optimize hire pages for search and AI answers, and forward each old URL to its new page.\n  - Page Titles And Summaries · HubSpot - One on-page headline, one Google title, and one short search blurb per hire page.\n  - Clean Sitemap · HubSpot - Index only real keep pages. Drop junk and empty category URLs.\n  - Speed And Mobile Load · HubSpot - Fast phone load on the new theme, lighter than the current WordPress stack.\n  - Business Identity Markup · HubSpot - Firm name, phone, address, and attorney identity in page code. Remove Bluehost staging identity.\n  - Forward Old Links · HubSpot Cutover - Old WordPress, Ads, Yelp, and directory links land on the matching new page in one hop.\n  - Secure Main Domain · HubSpot Cutover - www and http both go to https://pav.law.\n  - Search Console · After Launch - Submit the sitemap and watch Coverage for 2 to 4 weeks.\n  - Keep-List Counties Only · HubSpot - County pages for the chosen counties only. No thin city copies.\n  - Website Results On The Guide · After Launch - Organic visits, form submits, and phone taps next to Google Ads results.\n  - Directories To Hire Pages · HubSpot Then Directories - Update Yelp, Justia, FindLaw, and similar only after that page has a form and the firm phone.\n  - Trusted Links To Hire Pages · After Convert - Ask partners and real sites you already work with to link the exact hire page. Log who and which URL. Not paid links.\n  - Question And Short Answer · HubSpot - Question heading plus a plain short answer so search and AI can quote the firm cleanly.\n  - FAQs Plus Video And Social · HubSpot - FAQs on Domestic Violence, DUI, protection orders, and assault. Zach and Andrew videos and posts deep-link to the matching hire page with the same charge language, form, and phone.\n  - FAQ Markup · HubSpot - Structured FAQ code so search and AI can read the Q&As.\n  - Author Tiles · HubSpot - Name, role, and firm identity for attorneys and team members on the content.\n  - Captions And Transcripts · HubSpot - Hire-page video follows Zach and Andrew's content plan, with captions and a transcript on the page. YouTube growth stays outside this project.\n- Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additional design support between 2-5k. \n- Directories & Redirects - Update connected channels including Yelp, Justia, FindLaw etc. Point those profiles at the new pages once the pages have a form and the phone.\n- Project Management - Project manage/coordinate with additional contractors as needed for additional graphic design or video creation.",
       "valueAdded": [
         "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.",
         "**HubSpot:**",
         "Help Desk - Set up a Help Desk ticket for Romina on a form, a call, or another action, and set up task assignment from those tickets.",
         "Phone Setup & Routing - Update phone assignments and replace T-Mobile lines with free HubSpot lines where possible. Add dedicated lines for the ads. Set up call routing with HubSpot workflows or Aircall, based on volume and complexity.",
         "Lead Source Tracking - Set up automated lead source tracking and build the reports used to allocate budgets.",
+        "Yelp Zapier - Connect Yelp Leads to HubSpot through Zapier so new consumer messages create or update the contact, set Lead source to Yelp, and open the intake task path. Pair with CH-YELP call routing. See HUBSPOT-MYCASE-YELP-PROCESS.md.",
         "Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.",
         "**Website:**",
         "Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.",
@@ -220,6 +221,8 @@ window.PROJECT_DATA = {
         "An answered call records name, phone, issue, and language on the contact before hang-up.",
         "An answered call with no source yet is `Phone call`. If the contact already shows paid search, the source is Google Ads.",
         "The daily queue is incomplete callback tasks due that day.",
+        "Zapier Yelp Leads to HubSpot: on a new Yelp consumer message, create or update the contact, set `pl_lead_source` to Yelp, copy message context, and assign the inbound Yelp message task to `admin@pav.law`. Keep Yelp calls on the existing HubSpot call workflow and CH-YELP routing.",
+        "Test one Yelp message end to end: contact in HubSpot, Lead source Yelp, task visible to intake.",
         "Lock logo, color, type, header, footer, and buttons in the HubSpot theme.",
         "Practice page, Ads landing, team, blog, and video templates use that design.",
         "Andrew reviews the design before pages are public.",
@@ -241,7 +244,11 @@ window.PROJECT_DATA = {
         "Wire HubSpot forms, UTMs, thank-you paths, and notifications on those drafts.",
         "Match the offer and the phone 719-888-7888 on the drafts.",
         "Keep drafts offline until cutover.",
-        "After Domestic Violence SEO, publish Yelp Projects with UTMs. See Yelp.md.",
+        "SEO + hire pass on `/areas-of-practice/domestic-violence/`, then hand off to Yelp for DV Project + UTM",
+        "SEO + hire pass on `/areas-of-practice/protection-orders/`, then publish Yelp Portfolio PPO Project + UTM · YELP-PORTFOLIO-PROJECTS-DV-PPO-ASSAULT-12-14-2026.md Project 2",
+        "SEO + hire pass on `/areas-of-practice/assault/`, then publish Yelp Portfolio Assault Project + UTM · same pack Project 3",
+        "Practice slug map and Yelp deep links stay one map across site, Ads, and Yelp.md",
+        "Zapier Yelp Leads connection live before directory UTMs if Yelp messages are still manual. Same spec as HubSpot Direct Line above and HUBSPOT-MYCASE-YELP-PROCESS.md.",
         "Yelp to site: `utm_source=yelp&utm_medium=profile&utm_campaign={practice}&utm_content={project|update|about}`",
         "Site to Yelp: `utm_source=website&utm_medium=referral&utm_campaign=yelp-listing&utm_content={page-slug}`",
         "Add an in-body Yelp link on Domestic Violence, military, and DUI pages where the tone fits.",
@@ -321,15 +328,75 @@ window.PROJECT_DATA = {
         "Andrew reviewed hire copy before publish, and signed the $27,000 fee. See Payment below."
       ],
       "progressDoneCount": 1,
-      "progressOpenCount": 138,
-      "progressPct": 1,
+      "progressOpenCount": 144,
+      "progressPct": 32,
       "abQuestions": [],
       "kpiRefs": [],
       "publishStatus": "published",
       "shortTitle": "Pav.Law Website",
       "estCostLabel": "$27,000",
-      "paymentPlanLabel": "50%",
-      "depositPct": 0.5,
+      "overviewBulletStatus": [
+        {
+          "bullet": "Help Desk",
+          "emoji": "",
+          "status": "waiting",
+          "pct": 20
+        },
+        {
+          "bullet": "Phone Setup & Routing",
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 40
+        },
+        {
+          "bullet": "Lead Source Tracking",
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 35
+        },
+        {
+          "bullet": "Yelp Zapier",
+          "emoji": "📌",
+          "status": "active",
+          "pct": 70
+        },
+        {
+          "bullet": "Social Hub",
+          "emoji": "",
+          "status": "waiting",
+          "pct": 15
+        },
+        {
+          "bullet": "Pages",
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 25
+        },
+        {
+          "bullet": "SEO/AEO",
+          "emoji": "",
+          "status": "waiting",
+          "pct": 20
+        },
+        {
+          "bullet": "Brand Refresh",
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 30
+        },
+        {
+          "bullet": "Directories & Redirects",
+          "emoji": "",
+          "status": "waiting",
+          "pct": 15
+        },
+        {
+          "bullet": "Project Management",
+          "emoji": "📌",
+          "status": "active",
+          "pct": 50
+        }
+      ],
       "feeEstimate": 4100,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "creative_brand",
@@ -337,9 +404,9 @@ window.PROJECT_DATA = {
       "feeEstimateLocalMid": 2100,
       "feeEstimateNationalMid": 3300,
       "feeEstimateScope": {
-        "raw": 31,
+        "raw": 32,
         "parts": {
-          "valueAdd": 28,
+          "valueAdd": 29,
           "tasks": 0,
           "completed": 0,
           "info": 0,
@@ -352,7 +419,7 @@ window.PROJECT_DATA = {
       "feeEstimateBlend": "55% local / 45% national",
       "feeEstimatePackaged": false,
       "feeEstimateDelta": -22900,
-      "feeEstimateNote": "creative brand lane · local mid $2,100 · national mid $3,250 · scope ×1.41 (31 units) · complexity ×1.1"
+      "feeEstimateNote": "creative brand lane · local mid $2,100 · national mid $3,250 · scope ×1.42 (32 units) · complexity ×1.1"
     },
     {
       "priority": 5,
@@ -378,8 +445,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Adult Site Ads",
       "estCostLabel": "$2,400",
-      "paymentPlanLabel": "30%",
-      "depositPct": 0.3,
       "feeEstimate": 4500,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "display_search_launch",
@@ -429,8 +494,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "NTGUILT Ads Launch",
       "estCostLabel": "$2,900",
-      "paymentPlanLabel": "20%",
-      "depositPct": 0.2,
       "feeEstimate": 4100,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "display_search_launch",
@@ -516,8 +579,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Digital Profiles",
       "estCostLabel": "$3,700",
-      "paymentPlanLabel": "40%",
-      "depositPct": 0.4,
       "feeEstimate": 1700,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "profiles_local",
@@ -571,8 +632,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Holiday & Winter Ads",
       "estCostLabel": "$4,400",
-      "paymentPlanLabel": "20%",
-      "depositPct": 0.2,
       "feeEstimate": 5400,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "display_search_launch",
@@ -624,8 +683,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "HS Marketing Expand",
       "estCostLabel": "$2,200",
-      "paymentPlanLabel": "50%",
-      "depositPct": 0.5,
       "feeEstimate": 4100,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "sprint_general",
@@ -675,8 +732,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Lawyer Referral",
       "estCostLabel": "$1,700",
-      "paymentPlanLabel": "20%",
-      "depositPct": 0.2,
       "feeEstimate": 3000,
       "feeEstimateOngoing": 700,
       "feeEstimateLane": "referral_program",
@@ -732,8 +787,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "HS Client Intake",
       "estCostLabel": "$4,200",
-      "paymentPlanLabel": "50%",
-      "depositPct": 0.5,
       "feeEstimate": 4200,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "sprint_general",
@@ -783,8 +836,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Network Speech Coaching",
       "estCostLabel": "$2,200",
-      "paymentPlanLabel": "20%",
-      "depositPct": 0.2,
       "feeEstimate": 3300,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "sprint_general",
@@ -841,8 +892,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Winter Seasonal",
       "estCostLabel": "$4,900",
-      "paymentPlanLabel": "20%",
-      "depositPct": 0.2,
       "feeEstimate": 3800,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "sprint_general",
@@ -895,8 +944,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "MyCase Data Cleanse",
       "estCostLabel": "$1,500",
-      "paymentPlanLabel": "50%",
-      "depositPct": 0.5,
       "feeEstimate": 3800,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "sprint_general",
@@ -946,8 +993,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "HS Email Nurture Setup",
       "estCostLabel": "$3,500 + design add-on",
-      "paymentPlanLabel": "50%",
-      "depositPct": 0.5,
       "feeEstimate": 1800,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "email_campaign",
@@ -1068,8 +1113,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Client Referral",
       "estCostLabel": "$1,700",
-      "paymentPlanLabel": "20%",
-      "depositPct": 0.2,
       "feeEstimate": 2500,
       "feeEstimateOngoing": 700,
       "feeEstimateLane": "referral_program",
@@ -1120,7 +1163,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Sealing Reengagement",
       "estCostLabel": "merged WinterSeason",
-      "paymentPlanLabel": "—",
       "feeEstimate": 2600,
       "feeEstimateOngoing": 700,
       "feeEstimateLane": "referral_program",
@@ -1170,8 +1212,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Financial Waste Audit",
       "estCostLabel": "$500 + 20% verified savings",
-      "paymentPlanLabel": "50%",
-      "depositPct": 0.5,
       "feeEstimate": 3700,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "audit_finance",
@@ -1221,8 +1261,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Summer Seasonal Ads",
       "estCostLabel": "$2,200",
-      "paymentPlanLabel": "20%",
-      "depositPct": 0.2,
       "feeEstimate": 4300,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "display_search_launch",
@@ -1272,8 +1310,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Case Wins & Testimonials",
       "estCostLabel": "$2,000",
-      "paymentPlanLabel": "50%",
-      "depositPct": 0.5,
       "feeEstimate": 2800,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "creative_brand",
@@ -1323,8 +1359,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Perf Plan Payouts",
       "estCostLabel": "$1,500",
-      "paymentPlanLabel": "20%",
-      "depositPct": 0.2,
       "feeEstimate": 2000,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "performance_comp",
@@ -1375,8 +1409,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Prequote & Booking",
       "estCostLabel": "$1,800",
-      "paymentPlanLabel": "50%",
-      "depositPct": 0.5,
       "feeEstimate": 2800,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "hubspot_sprint",
@@ -1430,8 +1462,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Landing Page Module",
       "estCostLabel": "$1,800",
-      "paymentPlanLabel": "50%",
-      "depositPct": 0.5,
       "feeEstimate": 3000,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "hubspot_sprint",
@@ -1482,7 +1512,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Marketing Contacts",
       "estCostLabel": "incl. HsWebRebuild",
-      "paymentPlanLabel": "—",
       "feeEstimate": 2800,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "hubspot_sprint",
@@ -1532,8 +1561,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Social Campaigns",
       "estCostLabel": "$4,500",
-      "paymentPlanLabel": "30%",
-      "depositPct": 0.3,
       "feeEstimate": 4700,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "social_setup",
@@ -1572,19 +1599,24 @@ window.PROJECT_DATA = {
         "Elevate Casey as a visible Pav Law attorney — appearance, communication, and digital profiles aligned with firm brand and ABA advertising rules. Casey positioned as attorney (not admin-only) on firm and personal profiles — complements DigProf. Consistent wardrobe, grooming, and on-camera / in-person presentation. Casey-only digital presence pass (bios, headshots, CTAs) with Rule 7.2-safe titles."
       ],
       "hubSpotParts": [
-        "No HubSpot build in scope"
+        "No HubSpot build in scope",
+        "---"
       ],
       "progressDoneItems": [],
-      "progressOpenItems": [],
+      "progressOpenItems": [
+        "Casey drafts post on trial advocacy / trial skills school she attended. She names the program, dates, and three client-relevant takeaways.",
+        "Kate edit for CONTENT-WRITING-GUIDE.md and firm voice. Andrew Rule 7.2 pass.",
+        "Publish same core story across channels: Yelp Connect, HubSpot social, LinkedIn Casey plus firm page, GBP post, optional firm blog when CMS is live.",
+        "Slot on PAV-ORGANIC-CONTENT-CALENDAR-2027.md. Target May 2027 until draft date is known."
+      ],
       "progressDoneCount": 0,
-      "progressOpenCount": 0,
+      "progressOpenCount": 4,
+      "progressPct": 0,
       "abQuestions": [],
       "kpiRefs": [],
       "publishStatus": "unpublished",
       "shortTitle": "Casey Rebrand",
       "estCostLabel": "$2,000",
-      "paymentPlanLabel": "20%",
-      "depositPct": 0.2,
       "feeEstimate": 2800,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "creative_brand",
@@ -1683,7 +1715,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Summer Event Activation",
       "estCostLabel": "$2,500",
-      "paymentPlanLabel": "—",
       "feeEstimate": 3200,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "sprint_general",
@@ -1733,7 +1764,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Twisted Wrench",
       "estCostLabel": "$1,000",
-      "paymentPlanLabel": "—",
       "feeEstimate": 3900,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "sprint_general",
@@ -1881,7 +1911,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Affirm Email",
       "estCostLabel": "merged HsSvcExpand",
-      "paymentPlanLabel": "—",
       "feeEstimate": 2700,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "digital_bundle_mo",
@@ -1932,7 +1961,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Gabriel Outbound",
       "estCostLabel": "merged WinterSeason",
-      "paymentPlanLabel": "—",
       "feeEstimate": 1500,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "outbound_enable",
@@ -1982,7 +2010,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "HubSpot Social",
       "estCostLabel": "merged SocialAds",
-      "paymentPlanLabel": "—",
       "feeEstimate": 3600,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "sprint_general",
@@ -2033,7 +2060,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "HubSpot VoIP",
       "estCostLabel": "merged HsSvcExpand",
-      "paymentPlanLabel": "—",
       "feeEstimate": 3000,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "intake_voip",
@@ -2060,54 +2086,74 @@ window.PROJECT_DATA = {
     },
     {
       "priority": 98,
-      "fee": 0,
-      "status": "archived · merged winterseason",
+      "fee": 2200,
+      "status": "wip",
       "category": "Direct Mail",
       "campaignType": "Past Client Mailer",
-      "parentId": "WinterSeason",
       "id": "InsMailer",
       "title": "Insurance Envelope Mailer",
-      "tldr": "Insurance-sleeve mailer and glovebox piece — merged into WinterSeason; keep this file for history only. Phone number in the car at the moment of accident or ticket. Send before first freeze.",
-      "description": "Insurance-sleeve mailer and glovebox piece — merged into WinterSeason; keep this file for history only. Phone number in the car at the moment of accident or ticket. Send before first freeze.",
+      "tldr": "Insurance-sleeve and glovebox utility mail for past clients and local lists. Pav phone and hire path in the car at accident, ticket, or stop. Separate from archived WinterSeason package. Kate 10/02/2026 and 11/28/2026.",
+      "description": "Insurance-sleeve and glovebox utility mail for past clients and local lists. Pav phone and hire path in the car at accident, ticket, or stop. Separate from archived WinterSeason package. Kate 10/02/2026 and 11/28/2026.\n\nLive print pack: `insurance-card-inserts-10-02-2026`. Current PDF list: `INSURANCE-MAILER-CURRENT-PRINT.md`.\n\n- Core insurance sleeve pack: Winter Warning, emergency contacts, pulled-over duplex, and wallet cards in the live folder.\n- Address postcard mail queue: Batched 4-ups and reprint CSV for remaining addresses.\n- Glovebox and QR tracking: HubSpot-tracked glovebox QR on postcard and insert paths.\n- Campus utility promo: Parents and college handout scoped with AdEnhance.md. No dispensary cobrand.\n- Safety First kit insert: Ships when SafetyFirst campaign locks SKU mix.",
       "valueAdded": [
-        "Insurance-sleeve mailer and glovebox piece — merged into WinterSeason; keep this file for history only. Phone number in the car at the moment of accident or ticket. Send before first freeze."
+        "Insurance-sleeve and glovebox utility mail for past clients and local lists. Pav phone and hire path in the car at accident, ticket, or stop. Separate from archived WinterSeason package. Kate 10/02/2026 and 11/28/2026.",
+        "Live print pack: `insurance-card-inserts-10-02-2026`. Current PDF list: `INSURANCE-MAILER-CURRENT-PRINT.md`.",
+        "Core insurance sleeve pack: Winter Warning, emergency contacts, pulled-over duplex, and wallet cards in the live folder.",
+        "Address postcard mail queue: Batched 4-ups and reprint CSV for remaining addresses.",
+        "Glovebox and QR tracking: HubSpot-tracked glovebox QR on postcard and insert paths.",
+        "Campus utility promo: Parents and college handout scoped with AdEnhance.md. No dispensary cobrand.",
+        "Safety First kit insert: Ships when SafetyFirst campaign locks SKU mix."
       ],
       "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
+        "QR and short links use `insurance-glovebox-2026` UTMs on the glovebox pack",
+        "Tracker export: `Insurance-Card-NEW-MAIL-TRACKER.csv` in Downloads when a batch ships",
+        "—— Unpublished below ——"
       ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
+      "progressDoneItems": [
+        "Winter Warning 4-up + no-review variant",
+        "Emergency contacts insert · landscape layout + print PDF",
+        "Got Pulled Over Express back for insurance duplex",
+        "Address postcard batches · CURRENT 8 + 32",
+        "HubSpot-tracked glovebox QR PNG + postcard QR paste",
+        "Wallet Golden Ticket rights card",
+        "Golden Ticket biz card · ride not DUI"
+      ],
+      "progressOpenItems": [
+        "Sync `INSURANCE-MAILER-CURRENT-PRINT.md` with Express pulled-over row",
+        "Mail remaining address queue batches",
+        "Campus utility promo · parents and college magnet or handout · scoped with Ad Expansion · no dispensary cobrand",
+        "Safety First kit insert card when SafetyFirst campaign locks SKU mix"
+      ],
+      "progressDoneCount": 7,
+      "progressOpenCount": 4,
+      "progressPct": 64,
       "abQuestions": [],
       "kpiRefs": [],
       "publishStatus": "unpublished",
       "shortTitle": "Insurance Mailer",
-      "estCostLabel": "merged WinterSeason",
-      "paymentPlanLabel": "—",
-      "feeEstimate": 2400,
+      "estCostLabel": "$2,200",
+      "feeEstimate": 3300,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "mailer",
       "feeEstimateUnit": "setup",
       "feeEstimateLocalMid": 2200,
       "feeEstimateNationalMid": 3000,
       "feeEstimateScope": {
-        "raw": 1.78,
+        "raw": 8.8,
         "parts": {
-          "valueAdd": 1,
+          "valueAdd": 7,
           "tasks": 0,
           "completed": 0,
           "info": 0,
           "ab": 0,
           "kpis": 0,
-          "descUnits": 0.78
+          "descUnits": 1.8
         }
       },
-      "feeEstimateComplexity": 1,
+      "feeEstimateComplexity": 1.1,
       "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": true,
-      "feeEstimateDelta": null,
-      "feeEstimateNote": "mailer lane · local mid $2,150 · national mid $3,000 · scope ×0.97 (1.78 units) · complexity ×1"
+      "feeEstimatePackaged": false,
+      "feeEstimateDelta": 1100,
+      "feeEstimateNote": "mailer lane · local mid $2,150 · national mid $3,000 · scope ×1.20 (8.8 units) · complexity ×1.1"
     },
     {
       "priority": 98,
@@ -2183,7 +2229,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Reddit NTGUILT Ads",
       "estCostLabel": "merged SocialAds",
-      "paymentPlanLabel": "—",
       "feeEstimate": 3300,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "sprint_general",
@@ -2234,7 +2279,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Winter Safety Email",
       "estCostLabel": "merged WinterSeason",
-      "paymentPlanLabel": "—",
       "feeEstimate": 2500,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "hubspot_sprint",
@@ -2285,7 +2329,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Winter Driving Ads",
       "estCostLabel": "merged HolidayAds",
-      "paymentPlanLabel": "—",
       "feeEstimate": 4000,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "display_search_launch",
@@ -2351,22 +2394,28 @@ window.PROJECT_DATA = {
       ],
       "progressDoneCount": 2,
       "progressOpenCount": 9,
-      "progressPct": 10,
+      "progressPct": 11,
       "overviewBulletStatus": [
         {
           "bullet": "Forms & landings",
-          "emoji": "%",
+          "emoji": "",
           "status": "waiting",
           "pct": 30
         },
         {
-          "bullet": "Criminal mischief",
+          "bullet": "Ad 1 · Criminal mischief",
           "emoji": "",
           "status": "waiting",
           "pct": 10
         },
         {
-          "bullet": "College",
+          "bullet": "Ad 2 graphics",
+          "emoji": "",
+          "status": "waiting",
+          "pct": 10
+        },
+        {
+          "bullet": "Ad 2 · College towns / trade schools",
           "emoji": "",
           "status": "waiting",
           "pct": 10
@@ -2381,10 +2430,16 @@ window.PROJECT_DATA = {
           "bullet": "Video inventory review",
           "emoji": "",
           "status": "waiting",
-          "pct": 0
+          "pct": 10
         },
         {
-          "bullet": "Graphic set",
+          "bullet": "Ad 1 graphics",
+          "emoji": "",
+          "status": "waiting",
+          "pct": 5
+        },
+        {
+          "bullet": "Clips after Search live",
           "emoji": "",
           "status": "waiting",
           "pct": 0
@@ -2395,8 +2450,6 @@ window.PROJECT_DATA = {
       "publishStatus": "published",
       "shortTitle": "Ad Expansion",
       "estCostLabel": "$5,600 + $900/mo",
-      "paymentPlanLabel": "20%",
-      "depositPct": 0.2,
       "feeEstimate": 4200,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "ads_campaign",
@@ -2446,8 +2499,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "HubSpot Marketing",
       "estCostLabel": "$5,500",
-      "paymentPlanLabel": "50%",
-      "depositPct": 0.5,
       "feeEstimate": 8200,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "hubspot_foundation",
@@ -2494,7 +2545,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "HubSpot Setup",
       "estCostLabel": "quote",
-      "paymentPlanLabel": "—",
       "feeEstimate": 2900,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "sprint_general",
@@ -2569,7 +2619,7 @@ window.PROJECT_DATA = {
       ],
       "progressDoneCount": 11,
       "progressOpenCount": 5,
-      "progressPct": 69,
+      "progressPct": 81,
       "overviewBulletStatus": [
         {
           "bullet": "Justia refresh",
@@ -2585,26 +2635,26 @@ window.PROJECT_DATA = {
         },
         {
           "bullet": "URL and content tracking",
-          "emoji": "🚀",
+          "emoji": "🏁",
           "status": "launched",
-          "pct": 85
+          "pct": 100
         },
         {
           "bullet": "Lawyer questionnaire",
-          "emoji": "📌",
+          "emoji": "🏁",
           "status": "active",
-          "pct": 50
+          "pct": 100
         },
         {
           "bullet": "Directory Profile(s)",
           "emoji": "📌",
           "status": "active",
-          "pct": 50
+          "pct": 70
         },
         {
-          "bullet": "Dedicated HubSpot phone number",
+          "bullet": "Dedicated HubSpot DID",
           "emoji": "🏁",
-          "status": "done",
+          "status": "waiting",
           "pct": 100
         },
         {
@@ -2619,8 +2669,6 @@ window.PROJECT_DATA = {
       "publishStatus": "published",
       "shortTitle": "Directories & Profiles",
       "estCostLabel": "$1,200",
-      "paymentPlanLabel": "40%",
-      "depositPct": 0.4,
       "feeEstimate": 3000,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "profiles_local",
@@ -2687,8 +2735,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Safety First Kit",
       "estCostLabel": "$2,200",
-      "paymentPlanLabel": "30%",
-      "depositPct": 0.3,
       "feeEstimate": 4200,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "creative_brand",
@@ -2745,8 +2791,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Pav.Law Website",
       "estCostLabel": "$27,000",
-      "paymentPlanLabel": "50%",
-      "depositPct": 0.5,
       "feeEstimate": 3600,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "creative_brand",
@@ -2770,6 +2814,92 @@ window.PROJECT_DATA = {
       "feeEstimatePackaged": false,
       "feeEstimateDelta": -23400,
       "feeEstimateNote": "creative brand lane · local mid $2,100 · national mid $3,250 · scope ×1.26 (13 units) · complexity ×1.1"
+    },
+    {
+      "priority": 99,
+      "fee": 0,
+      "status": "wip",
+      "category": "Ad Hoc",
+      "campaignType": "Internal",
+      "id": "StatusAdHoc",
+      "title": "Ad Hoc · Not Yet Routed",
+      "tldr": "Catch-all on Status Updates for work that is done or in motion but not yet reflected on a named program card. Route each row to Yelp, Ad Expansion, Platform Mgmt, Pav.Law Website, LegalDirs, Swag, or Safety First when scoped.",
+      "description": "Catch-all on Status Updates for work that is done or in motion but not yet reflected on a named program card. Route each row to Yelp, Ad Expansion, Platform Mgmt, pav.law Website, LegalDirs, Swag, or Safety First when scoped.\n\nChips: `content/status-chips.csv` project `StatusAdHoc`. Working doc: `PROJECT-STATUS-WORKING.md` (edit in Cursor Preview or Markdown on the editor tab).",
+      "valueAdded": [
+        "Catch-all on Status Updates for work that is done or in motion but not yet reflected on a named program card. Route each row to Yelp, Ad Expansion, Platform Mgmt, Pav.Law Website, LegalDirs, Swag, or Safety First when scoped.",
+        "Chips: `content/status-chips.csv` project `StatusAdHoc`. Working doc: `PROJECT-STATUS-WORKING.md` (edit in Cursor Preview or Markdown on the editor tab)."
+      ],
+      "progressDoneItems": [],
+      "progressOpenItems": [],
+      "progressDoneCount": 0,
+      "progressOpenCount": 0,
+      "abQuestions": [],
+      "kpiRefs": [],
+      "publishStatus": "published",
+      "shortTitle": "Ad Hoc · unrouted",
+      "estCostLabel": "routing only",
+      "overviewBulletStatus": [
+        {
+          "bullet": "December KPI incoming net revenue all months",
+          "emoji": "🏁",
+          "status": "done",
+          "pct": 100
+        },
+        {
+          "bullet": "KPI revenue no PDF blend agent lock",
+          "emoji": "🏁",
+          "status": "done",
+          "pct": 100
+        },
+        {
+          "bullet": "Insurance mailer solo tile removal",
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 40
+        },
+        {
+          "bullet": "Address postcard queue still on mailer pack",
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 60
+        },
+        {
+          "bullet": "Campus utility promo print",
+          "emoji": "",
+          "status": "waiting",
+          "pct": 10
+        },
+        {
+          "bullet": "Safety First kit insert card",
+          "emoji": "",
+          "status": "waiting",
+          "pct": 0
+        }
+      ],
+      "progressPct": 52,
+      "feeEstimate": 3500,
+      "feeEstimateOngoing": null,
+      "feeEstimateLane": "sprint_general",
+      "feeEstimateUnit": "setup",
+      "feeEstimateLocalMid": 2900,
+      "feeEstimateNationalMid": 3900,
+      "feeEstimateScope": {
+        "raw": 3.19,
+        "parts": {
+          "valueAdd": 2,
+          "tasks": 0,
+          "completed": 0,
+          "info": 0,
+          "ab": 0,
+          "kpis": 0,
+          "descUnits": 1.19
+        }
+      },
+      "feeEstimateComplexity": 1,
+      "feeEstimateBlend": "55% local / 45% national",
+      "feeEstimatePackaged": false,
+      "feeEstimateDelta": null,
+      "feeEstimateNote": "sprint general lane · local mid $2,850 · national mid $3,900 · scope ×1.04 (3.19 units) · complexity ×1"
     },
     {
       "priorityGroup": "AdHoc",
@@ -2820,8 +2950,6 @@ window.PROJECT_DATA = {
       "publishStatus": "unpublished",
       "shortTitle": "Printables & Swag",
       "estCostLabel": "$1,600",
-      "paymentPlanLabel": "20%",
-      "depositPct": 0.2,
       "feeEstimate": 1900,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "swag_consult",
@@ -2879,17 +3007,54 @@ window.PROJECT_DATA = {
         "Cell phone plan admin check when due - Unable to complete until AB adds me to the account",
         "Dropbox / shared-drive - audit storage plan",
         "Log completed month work for invoice support",
-        "Create computer plan for Gabriel's update"
+        "Create computer plan for Gabrial's update"
       ],
       "progressDoneCount": 9,
       "progressOpenCount": 5,
-      "progressPct": 64,
+      "progressPct": 78,
       "abQuestions": [],
       "kpiRefs": [],
       "publishStatus": "published",
       "shortTitle": "Platform Mgmt",
       "estCostLabel": "$500/mo",
-      "paymentPlanLabel": "monthly",
+      "overviewBulletStatus": [
+        {
+          "bullet": "MyCase and KLO hygiene",
+          "emoji": "🏁",
+          "status": "active",
+          "pct": 100
+        },
+        {
+          "bullet": "Google Workspace admin",
+          "emoji": "🏁",
+          "status": "done",
+          "pct": 100
+        },
+        {
+          "bullet": "Bluehost and pav.law hosting",
+          "emoji": "📌",
+          "status": "active",
+          "pct": 70
+        },
+        {
+          "bullet": "Ops Dashboard and KPI source touch",
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 75
+        },
+        {
+          "bullet": "Subscription and tooling cuts",
+          "emoji": "🏁",
+          "status": "done",
+          "pct": 100
+        },
+        {
+          "bullet": "Light IT and Gabriel computer plan",
+          "emoji": "",
+          "status": "waiting",
+          "pct": 25
+        }
+      ],
       "feeEstimate": 3000,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "digital_bundle_mo",
@@ -2925,34 +3090,42 @@ window.PROJECT_DATA = {
       "category": "Paid Media",
       "campaignType": "Reviews & Leads",
       "id": "Yelp",
-      "title": "Yelp Ads",
-      "tldr": "Yelp page and ads were tested over the last month on a low budget with solid lead flow. Strong channel with a few upgrades left.",
-      "description": "Yelp page and ads were tested over the last month on a low budget with solid lead flow. Strong channel with a few upgrades left.\n\n- HubSpot:\n  - Phone Routing & Tracking: Route Yelp to a HubSpot number that rings Jack. He logs leads in the HubSpot mobile app.\n  - Email Nurture Campaign: Expand past-client review nurture over about two months so reviews arrive in a steady drip. Add closings as they land; light A/B and copy tweaks.\n  - Tracking & Dashboards: Yelp Messages, Calls, spend, and CPC next to the shared phone inbound dashboard.\n- Yelp Messaging and Content: Clear owner-reply backlog. Refresh announcements, portfolio, and FAQ for boosted practice lanes. Later phase: short video clips and recordings into Yelp Updates and Projects after the source videos are reviewed.\n- Yelp Projects portfolio: Improve the best matching pav.law pages for SEO first, then publish Domestic Violence · Protection Orders · Assault / Menacing Projects that deep-link out to those pages with UTM tracking. Ads are $200/day · $6,000 monthly max. Kate 11/08/2026 · raised while November leads are behind pace. Pause 11/22 through 11/27 · same daily back on 11/28.\n- Yelp ↔ website tracking: Shared UTM + HubSpot source map so Yelp clicks, messages, and calls can be compared to organic and paid site landings for the same practice lanes.\n- Insurance Envelope and Handout: Design an insert for insurance card holders that asks for a Yelp review and lists contact info. Casey, Jack, and Andrew hand these out. Same design lane also covers Client Referrals review QRs: per-attorney case-close inserts, email footers, desk cards, and stickers so each lawyer can share a scan for more reviews without mixing links.",
+      "title": "Yelp Lead Channel Establishment",
+      "tldr": "Phone Routing & Tracking: HubSpot direct phone number was added for better reporting and calls are currently forwarded to 719-888-7888.",
+      "description": "- Phone Routing & Tracking: HubSpot direct phone number was added for better reporting and calls are currently forwarded to 719-888-7888.\n- Yelp Messaging and Content: All content has been refreshed (projects, Connect announcements, images, text, etc.), all messages were answered, and 2 negative reviews were removed.\n  - Results: Accurate and recent content improves credibility, reachability, branding, and traffic.\n- Tracking & Dashboards: Wire Yelp messages, calls, Lead Source, and spend to the Dashboard. Tracking with Yelp is limited because it does not integrate, and UTM parameters seem to flag their spam gates.\n  - Results: Completed manual syncs for the dashboard; worth looking into automation if volume grows.\n- Insurance Envelope and Handout: Mailed roughly 250 insurance-card postcards to current and past clients.\n  - Results: Positive word-of-mouth ROI, but physical mailers will not have metrics like digital campaigns. This is a longer-tail campaign aimed at keeping Pav Law's phone number in the car before accidents occur.\n- Email Nurture Campaign: Launched with a Yelp-focused email and recently updated to Yelp + Google content. The nurture campaign distributes emails to clients nominated by Gabriel/America over a few weeks to prevent clusters that may be flagged.\n  - Results: Yelp nurture emails added at least 7 new reviews to the account, but many were flagged due to the UTM/URL. Content was refreshed and A/B testing continues.\n\nROI:\n- Cases attributed with Yelp Lead Source: homicide (2 matters), menacing (1), traffic DL restriction (1), plus 1 potential matter still in intake.\n- 2.00x on collected Trust cash through 12/2/2026, +100% net on spend, 5.91x on listed flat fees.\n- 3 clients signed with fee, 4 influenced contacts in intake or potential, $14,720 Trust collected, $43,500 listed flat fees. Direct Yelp messages: 35 inbox messages, 16 listing calls, and 34 inbound dials.\n- 19 reviews: 12 visible and 7 not visible.",
       "valueAdded": [
-        "Yelp page and ads were tested over the last month on a low budget with solid lead flow. Strong channel with a few upgrades left.",
-        "HubSpot:",
-        "- Phone Routing & Tracking: Route Yelp to a HubSpot number that rings Jack. He logs leads in the HubSpot mobile app.",
-        "- Email Nurture Campaign: Expand past-client review nurture over about two months so reviews arrive in a steady drip. Add closings as they land; light A/B and copy tweaks.",
-        "- Tracking & Dashboards: Yelp Messages, Calls, spend, and CPC next to the shared phone inbound dashboard.",
-        "Yelp Messaging and Content: Clear owner-reply backlog. Refresh announcements, portfolio, and FAQ for boosted practice lanes. Later phase: short video clips and recordings into Yelp Updates and Projects after the source videos are reviewed.",
-        "Yelp Projects portfolio: Improve the best matching pav.law pages for SEO first, then publish Domestic Violence · Protection Orders · Assault / Menacing Projects that deep-link out to those pages with UTM tracking. Ads are $200/day · $6,000 monthly max. Kate 11/08/2026 · raised while November leads are behind pace. Pause 11/22 through 11/27 · same daily back on 11/28.",
-        "Yelp ↔ website tracking: Shared UTM + HubSpot source map so Yelp clicks, messages, and calls can be compared to organic and paid site landings for the same practice lanes.",
-        "Insurance Envelope and Handout: Design an insert for insurance card holders that asks for a Yelp review and lists contact info. Casey, Jack, and Andrew hand these out. Same design lane also covers Client Referrals review QRs: per-attorney case-close inserts, email footers, desk cards, and stickers so each lawyer can share a scan for more reviews without mixing links."
-      ],
-      "hubSpotParts": [
-        "CRM · Yelp lead, message, and call records in one place",
-        "Calling · CH-YELP inbound line rings Jack with mobile call logging",
-        "Tasks and workflows · automatic follow-up tasks and ownership",
-        "Marketing Hub · Yelp as a distinct lead source for channel ROI",
-        "Reporting · Yelp Messages, Calls, and volume on the shared phone inbound dashboard"
+        "Phone Routing & Tracking: HubSpot direct phone number was added for better reporting and calls are currently forwarded to 719-888-7888.",
+        "Yelp Messaging and Content: All content has been refreshed (projects, Connect announcements, images, text, etc.), all messages were answered, and 2 negative reviews were removed.",
+        "- Results: Accurate and recent content improves credibility, reachability, branding, and traffic.",
+        "Tracking & Dashboards: Wire Yelp messages, calls, Lead Source, and spend to the Dashboard. Tracking with Yelp is limited because it does not integrate, and UTM parameters seem to flag their spam gates.",
+        "- Results: Completed manual syncs for the dashboard; worth looking into automation if volume grows.",
+        "Insurance Envelope and Handout: Mailed roughly 250 insurance-card postcards to current and past clients.",
+        "- Results: Positive word-of-mouth ROI, but physical mailers will not have metrics like digital campaigns. This is a longer-tail campaign aimed at keeping Pav Law's phone number in the car before accidents occur.",
+        "Email Nurture Campaign: Launched with a Yelp-focused email and recently updated to Yelp + Google content. The nurture campaign distributes emails to clients nominated by Gabriel/America over a few weeks to prevent clusters that may be flagged.",
+        "- Results: Yelp nurture emails added at least 7 new reviews to the account, but many were flagged due to the UTM/URL. Content was refreshed and A/B testing continues.",
+        "ROI:",
+        "Cases attributed with Yelp Lead Source: homicide (2 matters), menacing (1), traffic DL restriction (1), plus 1 potential matter still in intake.",
+        "2.00x on collected Trust cash through 12/2/2026, +100% net on spend, 5.91x on listed flat fees.",
+        "3 clients signed with fee, 4 influenced contacts in intake or potential, $14,720 Trust collected, $43,500 listed flat fees. Direct Yelp messages: 35 inbox messages, 16 listing calls, and 34 inbound dials.",
+        "19 reviews: 12 visible and 7 not visible."
       ],
       "progressDoneItems": [
         "Low-budget Yelp ads test · solid lead flow",
         "Enrolled 7 more past clients into the Yelp drip campaign for reviews",
         "HubSpot MyCase Yelp process doc written",
         "Set up Jack on HubSpot",
-        "Ads pace $9/day · set 10/29/2026 · raised to $100/day while open · then $200/day · $6,000 monthly max · Kate 11/08/2026 · behind on November leads",
-        "Live Yelp Projects · Military · DUI/DWAI · License",
+        "HubSpot Yelp DID on listing and ads · live 12/11/2026 · forwards to 719-888-7888 · can switch to Lawyer On Call ring group",
+        "Prove HubSpot call logging on Yelp line · test call on contact timeline",
+        "Ads pace $9/day · $100/day · $200/day tested · $20/day · Kate 12/03/2026 · live $45/day for now · ~$1,350 monthly max · Kate 12/15/2026",
+        "Live Yelp Projects on listing · Military · DUI/DWAI · License · DV · seasonal NTGUILT emergency · 12/15/2026",
+        "Updated copy and photos on 4 Yelp Portfolio projects · 12/15/2026",
+        "Publish Yelp Connect Update · Emergency campaign active window · periods pack · 12/15/2026",
+        "Publish Yelp Portfolio · DUI emergency holiday season · NTGUILT CTA · pack · 12/15/2026",
+        "Publish Yelp Connect · DV family-fight post · pav.law domestic violence intake · connect pack · 12/15/2026",
+        "Publish Yelp Portfolio · DV · same page + UTM · portfolio pack Project 1 · 12/15/2026",
+        "Respond to all reviews · owner replies posted 12/15/2026",
+        "Emergency campaign Connect body matches Holiday Parties pack",
+        "Spot-check NTGUILT seasonal Portfolio visible on public listing carousel",
         "Specialties / FAQ / Connect refresh",
         "Insurance-card postcard mailer · Winter Warning + Yelp review request",
         "Client Referrals review brand kit · `Documents/Pav Law/Review Media Kit/` · six da.gd short links + QR images + Andrew / Casey / Jack Your Feedback Helps 4-ups",
@@ -2961,66 +3134,45 @@ window.PROJECT_DATA = {
         "Andrew case-close review 4-up · `CASE-CLOSE-REVIEW-ANDREW-YOUR-FEEDBACK-HELPS-4UP-11-06-2026.html`",
         "Casey case-close review 4-up · `CASE-CLOSE-REVIEW-CASEY-YOUR-FEEDBACK-HELPS-4UP-11-06-2026.html`",
         "Jack case-close review 4-up · `CASE-CLOSE-REVIEW-JACK-YOUR-FEEDBACK-HELPS-4UP-11-06-2026.html`",
+        "Design · review stickers · Yelp + Google",
+        "Design · review email footers for HubSpot / Outlook",
+        "Design · review desk cards for reception / close desk",
         "Andrew notified to bonus America for matched review win"
       ],
-      "progressOpenItems": [
-        "Revise Yelp call number to a HubSpot intake number for better tracking",
-        "SEO-improve pav.law DV page · then publish Yelp DV Project + UTM link",
-        "SEO-improve pav.law PPO page · then publish Yelp PPO Project + UTM link",
-        "SEO-improve pav.law assault page · then publish Yelp Assault Project + UTM link",
-        "Respond to all reviews",
-        "Design · per-attorney review stickers · Yelp + Google · Andrew · Casey · Jack",
-        "Design · per-attorney review email footers for HubSpot / Outlook",
-        "Design · per-attorney review desk cards for reception / close desk",
-        "Coordinate with HsWebRebuild Sprint so practice-page internal links and Yelp deep links use the same practice slug map",
-        "Later · new website · Client Referrals review QR hop pages + HubSpot click tracking · parked 11/06/2026 · no redirect pages for this trial · see HsWebRebuild",
-        "Later · auto-pull da.gd Client Referrals QR hits into Guide · tile is live with manual refresh from stats pages · clicks ≠ finished reviews"
-      ],
-      "progressDoneCount": 15,
-      "progressOpenCount": 11,
-      "progressPct": 76,
+      "progressOpenItems": [],
+      "progressDoneCount": 28,
+      "progressOpenCount": 0,
+      "progressPct": 100,
       "overviewBulletStatus": [
         {
-          "bullet": "Tracking & Dashboards",
-          "emoji": "📌",
-          "status": "active",
-          "pct": 70
-        },
-        {
-          "bullet": "Insurance Envelope and Handout",
-          "emoji": "🚀",
-          "status": "launched",
-          "pct": 90
-        },
-        {
-          "bullet": "Yelp Messaging and Content",
-          "emoji": "📌",
-          "status": "active",
-          "pct": 95
-        },
-        {
-          "bullet": "Email Nurture Campaign",
-          "emoji": "📌",
-          "status": "active",
+          "bullet": "Phone Routing & Tracking",
+          "emoji": "🏁",
+          "status": "done",
           "pct": 100
         },
         {
-          "bullet": "Yelp ↔ website tracking",
-          "emoji": "🚧",
-          "status": "wip",
-          "pct": 80
+          "bullet": "Yelp Messaging and Content",
+          "emoji": "🏁",
+          "status": "done",
+          "pct": 100
         },
         {
-          "bullet": "Phone Routing & Tracking",
-          "emoji": "🚧",
-          "status": "wip",
-          "pct": 70
+          "bullet": "Tracking & Dashboards",
+          "emoji": "🏁",
+          "status": "done",
+          "pct": 100
         },
         {
-          "bullet": "Yelp Projects portfolio",
-          "emoji": "🚧",
-          "status": "wip",
-          "pct": 30
+          "bullet": "Insurance Envelope and Handout",
+          "emoji": "🏁",
+          "status": "done",
+          "pct": 100
+        },
+        {
+          "bullet": "Email Nurture Campaign",
+          "emoji": "🏁",
+          "status": "done",
+          "pct": 100
         }
       ],
       "abQuestions": [],
@@ -3028,17 +3180,16 @@ window.PROJECT_DATA = {
       "publishStatus": "published",
       "shortTitle": "Yelp Ads",
       "estCostLabel": "$2,600 + $500/mo",
-      "paymentPlanLabel": "—",
-      "feeEstimate": 2900,
+      "feeEstimate": 3100,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "profiles_local",
       "feeEstimateUnit": "setup",
       "feeEstimateLocalMid": 1900,
       "feeEstimateNationalMid": 2500,
       "feeEstimateScope": {
-        "raw": 12,
+        "raw": 17,
         "parts": {
-          "valueAdd": 9,
+          "valueAdd": 14,
           "tasks": 0,
           "completed": 0,
           "info": 0,
@@ -3050,8 +3201,8 @@ window.PROJECT_DATA = {
       "feeEstimateComplexity": 1.1,
       "feeEstimateBlend": "55% local / 45% national",
       "feeEstimatePackaged": false,
-      "feeEstimateDelta": 300,
-      "feeEstimateNote": "profiles local lane · local mid $1,850 · national mid $2,500 · scope ×1.25 (12 units) · complexity ×1.1"
+      "feeEstimateDelta": 500,
+      "feeEstimateNote": "profiles local lane · local mid $1,850 · national mid $2,500 · scope ×1.31 (17 units) · complexity ×1.1"
     }
   ]
 };
