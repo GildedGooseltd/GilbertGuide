@@ -298,7 +298,7 @@ body {
 .kpi-rollup-body { display: flex; flex-direction: column; gap: 0.15rem; }
 .kpi-rollup-glance {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
   gap: 0.65rem 1rem;
   margin: 0 0 0.85rem;
   padding: 0.85rem 1rem;
@@ -356,6 +356,14 @@ body {
   border-top: 2px solid var(--border);
   background: color-mix(in srgb, var(--gg-paper) 70%, #fff);
 }
+.kpi-rollup-reviews-wrap { margin: 0 0 0.75rem; }
+.kpi-rollup-reviews-table-wrap,
+.kpi-rollup-growth-table-wrap.kpi-rollup-growth-table-wide {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.kpi-rollup-growth-table-wide { min-width: 52rem; }
+.kpi-rollup-reviews-table { min-width: 36rem; }
 .kpi-feedback-mode-toggle {
   display: inline-flex; align-items: center; gap: 0.4rem;
   padding: 0.4rem 0.85rem; border-radius: 999px; border: 2px solid #c02670;
