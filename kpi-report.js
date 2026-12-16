@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261215-dec-revenue-trustpdf";
+  const RENDER_VER = "20261216-ledger35-tiles";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -76,8 +76,8 @@
       fields: "Jun 228, Jul 289, Aug 111, Sep 101, Oct* 109, Nov 160, Dec* MTD 47 = Search 6 + LSA 34 + Yelp 7 CH-YELP. leads-inbox (42) shows LSA 35 received and 15 charged when wired."
     },
     "yelp": {
-      file: "Desktop Yelp review screenshots 12/03/2026, Google Maps live scrape 11/23/2026, DATA.reviews profiles",
-      fields: "Hero Nov new 3, total 13 of 20 (7 recommended + 6 not currently recommended), rating 4.5. Net new 2026 Jun 3, Jul 1, Aug 2, Sep 1, Oct 0, Nov 3. Google total 145 on Google Maps 11/23/2026. Monthly goal 5"
+      file: "Yelp public scrape 12/16/2026, Google Maps live scrape 12/16/2026, DATA.reviews profiles",
+      fields: "Hero Nov new 4, Dec new 5, total 19 (12 recommended + 7 not currently recommended), rating 4.8. Net new 2026 Jun 3, Jul 1, Aug 2, Sep 1, Oct 0, Nov 4, Dec 5. Google total 150 on Google Maps 12/16/2026. Monthly goal 5"
     },
     "yelp-leads": {
       file: "Yelp listing CH-YELP 719-530-7464 · hubspot-custom-report-yelp-call-log-2026-12-14.zip · Yelp Ad Analytics Nov 15–Dec 14 · Yelp dashboard screenshots 12/15/2026 · Contact_12-14-2026",
@@ -116,8 +116,8 @@
       fields: "May 72/27 · Jun 83/39 locked · Jul 132/52 · Aug* 61/19 · Sep 44/15 · Jul LSA $14,555.67 · Aug* LSA $6,285.70 · Sep LSA $4,882.56"
     },
     "#16": {
-      file: "Desktop Yelp review screenshots 12/03/2026, Google Maps live scrape 11/23/2026, 102 S Tejon St",
-      fields: "GBP 4.9, 145 reviews as of 11/23/2026, Yelp 4.5, 13 reviews as of 12/03/2026, FindLaw 0"
+      file: "Yelp public scrape 12/16/2026, Google Maps live scrape 12/16/2026, 102 S Tejon St",
+      fields: "GBP 4.9, 150 reviews as of 12/16/2026, Yelp 4.8, 19 reviews as of 12/16/2026, FindLaw 0"
     },
     "#19": {
       file: "Staging. DASHBOARD-STAGING.md · Missed Opportunity · Call details (9) Sep 1–23 in phoneByMonth",
@@ -164,8 +164,8 @@
       fields: "Guide practice buckets on Lead Source. Median days and avg collected from case-linked trust credits. Other Criminal is a table subsection with Case Type charge rows. Traffic is one summary row. Blank Case Link ledger credits excluded. Not operating AR aging."
     },
     "cash-pace": {
-      file: "ledger_account_activity_report (34).csv through 12/13/2026 Credits plus Trust payments.pdf 12/15/2026 for 12/14–12/15 trust inflows until ledger (35)",
-      fields: "Follows tile month. Pace percent and ahead/behind use revenueGaugeGoal $100k, projected ÷ $100k. Dec* $94,305 MTD pace day 15. Nov pace month = 25 days after Nov 23–27 off. Dec* pace month = 28 days after Dec 24–26 off. W1–W4 week amounts incremental on cashCreditsByWeek."
+      file: "ledger_account_activity_report (35).csv Dec 2026 Credits through 12/16/2026, Trust_account_summary_12-16-2026.csv",
+      fields: "Follows tile month. Pace percent and ahead/behind use revenueGaugeGoal $100k, projected ÷ $100k. Dec* $106,355 MTD pace day 16. Nov pace month = 25 days after Nov 23–27 off. Dec* pace month = 28 days after Dec 24–26 off. W1–W4 week amounts incremental on cashCreditsByWeek."
     },
     "cases-leads-spend": {
       file: "Contact_12-03, account_activities_202611 (2), Call details (38), leads-inbox (35), HubSpot form submits 11/19, Yelp Ad Analytics Nov 3–Dec 2, ledger (31), recheck 12/03/2026",
@@ -313,7 +313,7 @@
     },
     "#16": {
       title: "#16 Reviews by channel",
-      desc: "Public review ratings and counts by directory. Yelp listing 4.5, 13 total reviews as of 12/03/2026 screenshots. November new is 3. Ads and lead funnel baseline lives on the Yelp card on Data and Project Guide DigProf.",
+      desc: "Public review ratings and counts by directory. Yelp listing 4.8, 19 total reviews as of 12/16/2026 scrape. November new 4, December new 5. Ads and lead funnel baseline lives on the Yelp card on Data and Project Guide DigProf.",
       formula: null
     },
     "#17": {
@@ -715,18 +715,18 @@
 
   const DATA = {
     period: "December 2026",
-    asOf: "2026-12-15",
-    lastUpdated: "2026-12-15",
+    asOf: "2026-12-16",
+    lastUpdated: "2026-12-16",
     updateLabel: "December 2026",
-    updateScope: "Dec* Revenue $94,305: ledger (34) Credits through 12/13/2026 plus Trust payments.pdf Completed 12/14 and Authorized 12/15 pending ledger post. Pace day 15 of 31. Re-export Trust account activity CSV when (35) lands.",
-    source: "ledger_account_activity_report (34), Trust payments.pdf 12/15/2026, Contact_12-14-2026.csv, leads-inbox (42), Call details (44), account_activities_202612 (1), hubspot yelp-call-log 12/14, Yelp Ad Analytics Nov 15–Dec 14, Yelp dashboard screenshots 12/15/2026.",
+    updateScope: "Dec* Revenue $106,355 from ledger_account_activity_report (35) Credits through 12/16/2026. Trust_account_summary_12-16-2026 open balance on file. Lead Calls, Answer Rate, and cases still on 12/14 pulls until newer Contact, Call details, and leads-inbox land.",
+    source: "ledger_account_activity_report (35), Trust_account_summary_12-16-2026.csv, Contact_12-14-2026.csv, leads-inbox (42), Call details (44), account_activities_202612 (1), hubspot yelp-call-log 12/14, Yelp Ad Analytics Nov 15–Dec 14.",
     /* Per Monthly KPI tile · source export date · shown next to the corner checkbox */
     tileAsOf: {
       "#01": "2026-12-14",
       "#02": "2026-12-14",
       "#03": "2026-12-14",
       "#04": "2026-12-14",
-      "cash-pace": "2026-12-15",
+      "cash-pace": "2026-12-16",
       "yelp": "2026-12-15",
       "yelp-leads": "2026-12-15",
       "justia": "2026-09-18",
@@ -1507,7 +1507,7 @@
       { platform: "Past-client program", count: null, delta: null, status: "building", verified: false },
       { platform: "Friend / family", count: null, delta: null, status: "not wired", verified: false },
       { platform: "Attorney cross-referral", count: null, delta: null, status: "not wired", verified: false },
-      { platform: "Yelp", count: 13, delta: "+2", status: "active", verified: true },
+      { platform: "Yelp", count: 19, delta: "+6", status: "active", verified: true },
       { platform: "Justia", count: 27, delta: null, status: "active", verified: true },
       { platform: "Nextdoor", count: null, delta: null, status: "not on", verified: false }
     ],
@@ -1515,24 +1515,24 @@
       {
         platform: "Google Business Profile",
         rating: "4.9",
-        count: 145,
-        asOf: "2026-11-23",
-        newByMonth: { Jan: 1, Feb: 6, Mar: 3, Apr: 10, May: 4, Jun: 4, Jul: 6, Aug: 1, Sep: 4, Oct: 2, Nov: 0 },
+        count: 150,
+        asOf: "2026-12-16",
+        newByMonth: { Jan: 1, Feb: 6, Mar: 3, Apr: 10, May: 4, Jun: 4, Jul: 6, Aug: 1, Sep: 4, Oct: 2, Nov: 0, Dec: 5 },
         status: "revised",
         verified: true,
         url: "https://www.google.com/maps/search/?api=1&query=Pav+Law+102+S+Tejon+St+Suite+1100+Colorado+Springs+CO",
-        source: "Google Maps live scrape 11/23/2026, total 145, rating 4.9, 2026 new by exact timestamp: Jan 1, Feb 6, Mar 3, Apr 10, May 4, Jun 4, Jul 6, Aug 1, Sep 4, Oct 2, Nov 0"
+        source: "Google Maps live scrape 12/16/2026, total 150, rating 4.9, 2026 new by timestamp: Jan 1, Feb 6, Mar 3, Apr 10, May 4, Jun 4, Jul 6, Aug 1, Sep 4, Oct 2, Nov 0, Dec 5. Jan through Nov unchanged from 11/23/2026 full scroll"
       },
       {
         platform: "Yelp",
-        rating: "4.5",
-        count: 13,
-        asOf: "2026-12-03",
-        newByMonth: { Jun: 3, Jul: 1, Aug: 2, Sep: 1, Oct: 0, Nov: 3 },
+        rating: "4.8",
+        count: 19,
+        asOf: "2026-12-16",
+        newByMonth: { Jun: 3, Jul: 1, Aug: 2, Sep: 1, Oct: 0, Nov: 4, Dec: 5 },
         status: "revised",
         verified: true,
         url: "https://biz.yelp.com/home/A1V6e8n5rG3QQ3HMiK_q2g",
-        source: "Desktop Yelp review screenshots 12/03/2026: 13 total reviews (7 recommended driving 4.5 rating + 6 not currently recommended, including all 3 November 5-star reviews)"
+        source: "Yelp public scrape 12/16/2026: 12 recommended at 4.8 plus 7 not currently recommended, total 19. Nov and Dec new merged from recommended and not-recommended pages"
       },
       { platform: "Nextdoor Business", rating: "—", count: null, newByMonth: {}, status: "not on", verified: false },
       {
@@ -1956,18 +1956,19 @@
         ],
         byPracticeAreaAsOf: "2026-12-03"
       },
-      reviews: 13,
-      reviewsTotal: 13,
-      reviewsRecommended: 7,
-      reviewsHidden: 6,
+      reviews: 19,
+      reviewsTotal: 19,
+      reviewsRecommended: 12,
+      reviewsHidden: 7,
       reviewsJune: 3,
       reviewsJuly: 1,
       reviewsAugust: 2,
       reviewsSeptember: 1,
       reviewsOctober: 0,
-      reviewsNovember: 3,
+      reviewsNovember: 4,
+      reviewsDecember: 5,
       reviewsPrior: 3,
-      rating: "4.5",
+      rating: "4.8",
       /**
        * Insurance glovebox postcard soft matches to new Yelp reviews · aggregates only.
        * Match log Documents/Pav Law/HubSpot Data Upload/HubSpot-Insurance-Postcard-Success-MATCH-LOG-12-03-2026-1621.csv
@@ -2263,16 +2264,16 @@
       { month: "Nov", credit: 92343, newCases: 22 },
       {
         month: "Dec*",
-        credit: 94305,
-        monthCollected: 94305,
-        monthCollectedAsOf: "2026-12-15",
-        monthCollectedSource: "ledger_account_activity_report (34).csv Credits through 12/13/2026 $69,855; Trust payments.pdf Completed trust inflows 12/14/2026 $19,450; Authorized 12/15/2026 $5,000 pending ledger post",
+        credit: 106355,
+        monthCollected: 106355,
+        monthCollectedAsOf: "2026-12-16",
+        monthCollectedSource: "ledger_account_activity_report (35).csv Dec 2026 Trust activity Credits through 12/16/2026, last credit 12/16/2026",
         newCases: 10,
-        daysElapsed: 15,
-        creditNewClients: 31750,
-        creditCollections: 62555,
+        daysElapsed: 16,
+        creditNewClients: 35800,
+        creditCollections: 70600,
         revenueSplitAsOf: "2026-12-14",
-        revenueSplitNote: "Ledger through 12/13 unchanged. Dec 14–15 trust inflows from Trust payments.pdf until ledger (35) export. New vs collections split scaled from prior Contact_12-14 join ratio. W1 $32,525 · W2 running $89,305 through 12/14 · W3 $5,000 on 12/15 authorized only. Pace day 15 of 31. Aggregates only.",
+        revenueSplitNote: "ledger (35) Dec Credits $106,355 through 12/16. New vs collections split scaled from prior Contact_12-14 join ratio, not recomputed on ledger (35). W1 $32,525 · W2 $61,780 · W3 $12,050 incremental through 12/16. Pace day 16 of 31. Aggregates only.",
         creditByPracticeAsOf: "2026-12-03",
         creditByPracticeNote:
           "ledger (31) Dec 1–3 Trust Credits joined to case_list_report (16) and Contact_12-03 Case Type / practice tags. Guide practice buckets. Aggregates only.",
@@ -2287,20 +2288,20 @@
     ],
     cashCollectedTotals: {
       total2025: 945436,
-      total2026ToDate: 1127024,
+      total2026ToDate: 1138074,
       allCredits: 1970405,
       contractedMean: 5661,
       yearLabel: "2025",
       partialMonthKey: "Dec",
-      partialDaysElapsed: 15,
+      partialDaysElapsed: 16,
       partialDaysInMonth: 31,
       paceHolidayDaysOff: 3,
       paceHolidayDays: [24, 25, 26],
       cashGoalMonthly: 130000,
       revenueGaugeGoal: 100000,
       revenueGaugeStretch: 120000,
-      rangeNote: "Jan through Nov complete Trust activity Credits, Nov $92,343 through 11/30, Dec* $94,305 ledger (34) through 12/13 plus Trust payments.pdf 12/14–12/15, 2026 YTD Credits $1,127,024, Dec Contact_12-14-2026 ten Client creates, Trust open balance $1,947,152 from Trust_account_summary_12-11-2026",
-      asOf: "2026-12-15"
+      rangeNote: "Jan through Nov complete Trust activity Credits, Nov $92,343 through 11/30, Dec* $106,355 from ledger (35) through 12/16, 2026 YTD Credits $1,138,074 sum of cashCollected2026Ytd months, Dec Contact_12-14-2026 ten Client creates, Trust open balance $1,977,652 from Trust_account_summary_12-16-2026",
+      asOf: "2026-12-16"
     },
     /**
      * Sales Funnel money stages after Signed cases · Kate 10/10/2026.
@@ -2390,7 +2391,7 @@
       Sep: { W1: 28565, W2: 30900, W3: 27000, W4: 27520 },
       Oct: { W1: 24200, W2: 17000, W3: 31600, W4: 47670 },
       Nov: { W1: 14775, W2: 36368, W3: 28700, W4: 12500 },
-      Dec: { W1: 32525, W2: 56780, W3: 5000 }
+      Dec: { W1: 32525, W2: 61780, W3: 12050 }
     },
     /* NEW-C / NEW-D — LSA efficiency · inbox lead volume · billed leads + spend from Billing activity (1) Aug–Oct */
     lsaEfficiency: [
@@ -3408,7 +3409,7 @@
 
   function keyMetricsPeriodHint() {
     if (isRollupPeriod(DATA.period)) {
-      return "Trust Credits $1,127,024 YTD through Dec* 12/15, 241 new cases, 1,090 paid Lead Calls May-Dec*";
+      return "Trust Credits $1,138,074 YTD through Dec* 12/16, 241 new cases, 1,090 paid Lead Calls May-Dec*";
     }
     const key = periodToChannelMonth(DATA.period);
     if (key === "May") return "May 2026 · Search + LSA + Justia 7 + FindLaw 1 · verified";
@@ -3417,7 +3418,7 @@
     if (key === "Aug") return "August 2026 full month · revenue $104,545 · 20 cases · Justia 0 · ads paused";
     if (key === "Sep") return "September 2026 · Search 41 · LSA 44 · Billing Search $13,651 · LSA $5,433 · revenue $113,985 · cases Contact_10-02 · 16 cases · Search answer 46%";
     if (key === "Nov") return "November 2026 through 11/30 ledger, revenue $92,343, LSA 93 / 38 charged through leads-inbox (35), Search phones 22 through Call details (38), Search spend $10,243, LSA $9,381 through account_activities_202611 (2), HubSpot Forms 32, FindLaw 6, Yelp contacts 7 implied, Yelp spend $4,724 (Nov 3–30), Lead Calls 160, Search $/phone ~$466, cases 22 from Contact_12-13-2026, Trust balance $1,947,152 through 12/11.";
-    if (key === "Dec") return "December 2026 MTD through 12/15. Collected $94,305: ledger (34) through 12/13 plus Trust payments.pdf 12/14 Completed and 12/15 Authorized pending ledger. Ten Dec Client creates. Answer Rate Dec 23% Search 33 LSA 35 Yelp 0. Lead Calls 47 = Search 6 + LSA 34 + Yelp 7. Pace day 15 of 31.";
+    if (key === "Dec") return "December 2026 MTD through 12/16. Collected $106,355 ledger (35) last credit 12/16. Ten Dec Client creates on Contact_12-14. Answer Rate Dec 23% Search 33 LSA 35 Yelp 0 on 12/14 pulls. Lead Calls 47 = Search 6 + LSA 34 + Yelp 7. Pace day 16 of 31.";
     return "October 2026: Search 19, LSA 64 inbox / 19 charged, HubSpot Forms 18, Yelp 7, Lead Calls 109, Search $9,555, LSA $4,319, Yelp $1,500 Oct 1–31, revenue $120,470 including $15,000 cashier's check and $500 cash, cases 22, CTR 7.22%, Search $/phone ~$503. November Lead Calls 160, cases 22, revenue $92,343 through 11/30.";
   }
 
@@ -10203,20 +10204,6 @@
     });
   }
 
-  function practiceAreaTeamRecommendationsHtml() {
-    return `<section class="ls-practice-pay-recs" aria-label="Recommendations">
-      <h5 class="ls-practice-pay-recs-title">Recommendations</h5>
-      <ul class="ls-practice-pay-recs-ul">
-        <li class="ls-practice-rec-item">
-          <span class="ls-practice-rec-topic ls-practice-rec-topic-bold">Target Audience - Traffic</span><span class="ls-practice-rec-body">Add Traffic back to LSAs and keep as a priority on the NtGuilt campaign. This is the most stable revenue stream of all practice areas. It is boring, easy, and pays well, a great option for someone with other heavy cases or needing a break.</span>
-        </li>
-        <li class="ls-practice-rec-item">
-          <span class="ls-practice-rec-topic ls-practice-rec-topic-bold">Payment Experiment</span><span class="ls-practice-rec-body">Currently average payment for traffic is about $1.5k, indicating many are taking advantage of $500 off. Test offering $300 off and see if collections decrease.</span>
-        </li>
-      </ul>
-    </section>`;
-  }
-
   function leadSourceSectionHtml() {
     return `<div class="ls-canvas" data-feedback-id="tab-lead-source" data-feedback-label="Lead Source">
       <div class="ls-stack">
@@ -13366,7 +13353,6 @@
         <div class="data-chart-table-stack kpi-practice-bucket-stack">
           ${card}
         </div>
-        ${practiceAreaTeamRecommendationsHtml()}
         ${payTiming ? `<div class="data-chart-table-stack">${payTiming}</div>` : ""}
       </div>
     </section>`;
@@ -13784,6 +13770,7 @@
     if (key === "Sep") return y.reviewsSeptember != null ? Number(y.reviewsSeptember) || 0 : null;
     if (key === "Oct") return y.reviewsOctober != null ? Number(y.reviewsOctober) || 0 : null;
     if (key === "Nov") return y.reviewsNovember != null ? Number(y.reviewsNovember) || 0 : null;
+    if (key === "Dec") return y.reviewsDecember != null ? Number(y.reviewsDecember) || 0 : null;
     return null;
   }
 
@@ -14384,6 +14371,124 @@
     </section>`;
   }
 
+  function rollup2026ReviewsPack() {
+    const gbpProfile = reviewProfileByPlatform("Google Business Profile");
+    const yelpProfile = reviewProfileByPlatform("Yelp");
+    const monthOrder = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const teamYearGoal = 72;
+    const teamMonthGoal = 6;
+    const channelMonthGoal = REVIEWS_MONTHLY_NEW_GOAL;
+    let googleYtd = 0;
+    let yelpYtd = 0;
+    let googleGoalMonths = 0;
+    let yelpGoalMonths = 0;
+    let ytdGoalMonths = 0;
+    monthOrder.forEach(m => {
+      const g = reviewProfileMonthNew(gbpProfile, m);
+      const y = reviewProfileMonthNew(yelpProfile, m);
+      if (g != null) {
+        googleYtd += Number(g) || 0;
+        googleGoalMonths += 1;
+      }
+      if (y != null) {
+        yelpYtd += Number(y) || 0;
+        yelpGoalMonths += 1;
+      }
+      if (g != null || y != null) ytdGoalMonths += 1;
+    });
+    const firmYtd = googleYtd + yelpYtd;
+    const firmYtdGoal = ytdGoalMonths * teamMonthGoal;
+    const googleYtdGoal = googleGoalMonths * channelMonthGoal;
+    const yelpYtdGoal = yelpGoalMonths * channelMonthGoal;
+    const pct = (actual, goal) => (goal > 0 && actual != null ? `${Math.round((Number(actual) / goal) * 100)}%` : null);
+    return {
+      gbpProfile,
+      yelpProfile,
+      googleYtd,
+      yelpYtd,
+      firmYtd,
+      teamYearGoal,
+      firmYtdGoal,
+      googleYtdGoal,
+      yelpYtdGoal,
+      pctTeamYear: pct(firmYtd, teamYearGoal),
+      pctTeamYtd: pct(firmYtd, firmYtdGoal),
+      pctGoogleYtd: pct(googleYtd, googleYtdGoal),
+      pctYelpYtd: pct(yelpYtd, yelpYtdGoal),
+      googleTotal: gbpProfile?.count,
+      googleRating: gbpProfile?.rating,
+      googleAsOf: formatPulledMd(gbpProfile?.asOf),
+      yelpTotal: yelpProfile?.count,
+      yelpRating: yelpProfile?.rating,
+      yelpAsOf: formatPulledMd(yelpProfile?.asOf)
+    };
+  }
+
+  function rollupFirmReviewsMonthNew(gbpProfile, yelpProfile, monthKey) {
+    const g = reviewProfileMonthNew(gbpProfile, monthKey);
+    const y = reviewProfileMonthNew(yelpProfile, monthKey);
+    if (g == null && y == null) return null;
+    return (Number(g) || 0) + (Number(y) || 0);
+  }
+
+  function rollup2026ReviewsBlockHtml() {
+    const r = rollup2026ReviewsPack();
+    if (!r.firmYtd && r.googleTotal == null && r.yelpTotal == null) return "";
+    const row = (label, rating, total, asOf, ytdNew, ytdGoal, pct) => `<tr>
+      <th scope="row">${escapeHtml(label)}</th>
+      <td>${rating != null ? `${escapeHtml(String(rating))}★` : "—"}</td>
+      <td>${total != null ? String(total) : "—"}</td>
+      <td>${asOf ? escapeHtml(asOf) : "—"}</td>
+      <td>${ytdNew != null ? String(ytdNew) : "—"}</td>
+      <td>${ytdGoal != null ? String(ytdGoal) : "—"}</td>
+      <td class="${pct && Number(String(pct).replace("%", "")) >= 100 ? "kpi-rollup-pos" : ""}">${pct || "—"}</td>
+    </tr>`;
+    const body = [
+      row("Google", r.googleRating, r.googleTotal, r.googleAsOf, r.googleYtd, r.googleYtdGoal, r.pctGoogleYtd),
+      row("Yelp", r.yelpRating, r.yelpTotal, r.yelpAsOf, r.yelpYtd, r.yelpYtdGoal, r.pctYelpYtd),
+      row(
+        "Firm total",
+        "—",
+        (r.googleTotal != null || r.yelpTotal != null)
+          ? (Number(r.googleTotal) || 0) + (Number(r.yelpTotal) || 0)
+          : null,
+        r.googleAsOf || r.yelpAsOf,
+        r.firmYtd,
+        r.teamYearGoal,
+        r.pctTeamYear
+      )
+    ].join("");
+    return `<div class="kpi-rollup-reviews-wrap">
+      <h3 class="kpi-rollup-subhead kpi-rollup-subhead-first">Reviews</h3>
+      <p class="kpi-rollup-growth-lead">2026 new counts sum monthly deltas from DATA.reviews Google Maps scrape and Yelp listing screenshots. Channel YTD goal is ${REVIEWS_MONTHLY_NEW_GOAL} new per month while that month is on file. Firm total YTD goal is 72 for the year, team target 6 new per month across Google and Yelp.</p>
+      <div class="kpi-rollup-reviews-table-wrap">
+        <table class="kpi-table kpi-chart-table kpi-rollup-reviews-table" aria-label="2026 reviews summary">
+          <thead>
+            <tr>
+              <th scope="col">Platform</th>
+              <th scope="col">Rating</th>
+              <th scope="col">Live total</th>
+              <th scope="col">As of</th>
+              <th scope="col">2026 new</th>
+              <th scope="col">YTD goal</th>
+              <th scope="col">% goal</th>
+            </tr>
+          </thead>
+          <tbody>${body}</tbody>
+          <tfoot>
+            <tr class="kpi-rollup-growth-total">
+              <th scope="row">Pace vs 72 / yr</th>
+              <td colspan="3">${escapeHtml(r.pctTeamYtd || "—")} of prorated ${r.firmYtdGoal} goal through months on file</td>
+              <td>${r.firmYtd}</td>
+              <td>${r.teamYearGoal}</td>
+              <td class="${r.pctTeamYear && Number(String(r.pctTeamYear).replace("%", "")) >= 100 ? "kpi-rollup-pos" : ""}">${r.pctTeamYear || "—"}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>`;
+  }
+
   function rollup2026YtdNewCases() {
     return (DATA.cashCollected2026Ytd || []).reduce((sum, row) => sum + (Number(row.newCases) || 0), 0);
   }
@@ -14462,6 +14567,20 @@
         lines.push(`2026 YTD Trust Credits ${fmtMoney(revYtd)} compares to full-year 2025 ${fmtMoney(rev2025)} at ${yoy} on the all-credits roll-up.`);
       }
     }
+    const reviews = rollup2026ReviewsPack();
+    if (reviews.firmYtd > 0) {
+      const liveBits = [];
+      if (reviews.googleTotal != null) {
+        liveBits.push(`${reviews.googleTotal} Google at ${reviews.googleRating || "4.9"}★`);
+      }
+      if (reviews.yelpTotal != null) {
+        liveBits.push(`${reviews.yelpTotal} Yelp at ${reviews.yelpRating || "4.5"}★`);
+      }
+      const liveNote = liveBits.length ? ` Live listing totals ${liveBits.join(", ")}.` : "";
+      lines.push(
+        `Directory scrapes show ${reviews.firmYtd} new reviews in 2026 on file, ${reviews.googleYtd} Google plus ${reviews.yelpYtd} Yelp, ${reviews.pctTeamYear || "—"} of the ${reviews.teamYearGoal} team year goal and ${reviews.pctTeamYtd || "—"} of the ${reviews.firmYtdGoal} goal for months counted.${liveNote}`
+      );
+    }
     return lines;
   }
 
@@ -14472,11 +14591,17 @@
     const revYtd = Number(totals.total2026ToDate) || 0;
     const asOf = formatPulledMd(totals.asOf) || "12/14/2026";
     const revPerCase = revYtd > 0 && casesYtd > 0 ? fmtMoneyChartAbbrev(revYtd / casesYtd) : "—";
+    const reviews = rollup2026ReviewsPack();
+    const reviewsGlanceValue = reviews.firmYtd ? String(reviews.firmYtd) : "—";
+    const reviewsGlanceNote = reviews.firmYtd
+      ? `${reviews.pctTeamYear || "—"} of ${reviews.teamYearGoal} yr · G ${reviews.googleYtd} · Y ${reviews.yelpYtd}`
+      : "Google Maps and Yelp newByMonth";
     const stats = [
       { label: "Trust Credits YTD", value: revYtd ? fmtMoney(revYtd) : "—", note: `Jan through Dec* · as of ${asOf}` },
       { label: "New Cases YTD", value: casesYtd ? String(casesYtd) : "—", note: "Contact Created by month" },
       { label: "Lead Calls YTD", value: leadsYtd != null ? String(leadsYtd) : "—", note: "May through Dec* paid stack" },
-      { label: "Cash per New Case", value: revPerCase, note: "YTD credits ÷ YTD creates" }
+      { label: "Cash per New Case", value: revPerCase, note: "YTD credits ÷ YTD creates" },
+      { label: "New Reviews YTD", value: reviewsGlanceValue, note: reviewsGlanceNote }
     ];
     const cells = stats.map(s => `<div class="kpi-rollup-glance-stat">
       <span class="kpi-rollup-glance-label">${escapeHtml(s.label)}</span>
@@ -14491,7 +14616,7 @@
     if (!lines.length) return "";
     const items = lines.map(t => `<li>${escapeHtml(t)}</li>`).join("");
     return `<div class="kpi-rollup-insights-wrap">
-      <h3 class="kpi-rollup-subhead kpi-rollup-subhead-first">What Stands Out</h3>
+      <h3 class="kpi-rollup-subhead">What Stands Out</h3>
       <ul class="kpi-rollup-insights">${items}</ul>
     </div>`;
   }
@@ -14575,19 +14700,29 @@
         detail: "November form submits, intake scale on the website"
       });
     }
+    const reviewsRollup = rollup2026ReviewsPack();
     if (yelp.reviews != null) {
       const novNew = Number(yelp.reviewsNovember) || 0;
+      const yelpPct = reviewsRollup.pctYelpYtd ? `, ${reviewsRollup.pctYelpYtd} of ${reviewsRollup.yelpYtdGoal} YTD channel goal` : "";
       wins.push({
         title: "Yelp Reviews",
         value: `${yelp.reviews} live, ${yelp.rating || "4.5"}★`,
-        detail: novNew ? `Nov +${novNew} new on Yelp, channel signing` : "Yelp listing growth, signing channel"
+        detail: `2026 new ${reviewsRollup.yelpYtd} on Yelp${yelpPct}${novNew ? ` · Nov +${novNew}` : ""}`
       });
     }
     if (google && google.count != null) {
+      const gPct = reviewsRollup.pctGoogleYtd ? `, ${reviewsRollup.pctGoogleYtd} of ${reviewsRollup.googleYtdGoal} YTD channel goal` : "";
       wins.push({
         title: "Google Reviews",
         value: `${google.count} total, ${google.rating || "4.9"}★`,
-        detail: "Google Business Profile, trust on hire pages"
+        detail: `2026 new ${reviewsRollup.googleYtd} on Google${gPct} · trust on hire pages`
+      });
+    }
+    if (reviewsRollup.firmYtd > 0 && reviewsRollup.pctTeamYear) {
+      wins.push({
+        title: "Review Pace",
+        value: `${reviewsRollup.pctTeamYear} of year`,
+        detail: `${reviewsRollup.firmYtd} new in 2026 vs ${reviewsRollup.teamYearGoal} team goal, 6 per month across Google and Yelp`
       });
     }
     const months2025 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
@@ -14630,10 +14765,13 @@
   function rollup2026GrowthRows() {
     const ytd = DATA.cashCollected2026Ytd || [];
     const spend = DATA.casesLeadsSpend || [];
+    const gbpProfile = reviewProfileByPlatform("Google Business Profile");
+    const yelpProfile = reviewProfileByPlatform("Yelp");
     const monthOrder = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     let priorCases = null;
     let priorLeads = null;
     let priorCredit = null;
+    let priorFirmReviews = null;
     return monthOrder.map(m => {
       const cash = ytd.find(r => String(r.month || "").replace(/\*$/, "") === m);
       const cls = spend.find(r => String(r.month || "").replace(/\*$/, "") === m);
@@ -14643,13 +14781,32 @@
       const credit = cash && cash.credit != null ? Number(cash.credit) : null;
       const cases = cash && cash.newCases != null ? Number(cash.newCases) : null;
       const leads = cls && cls.leads != null ? Number(cls.leads) : null;
+      const googleNew = reviewProfileMonthNew(gbpProfile, m);
+      const yelpNew = reviewProfileMonthNew(yelpProfile, m);
+      const firmReviews = rollupFirmReviewsMonthNew(gbpProfile, yelpProfile, m);
       const creditMom = priorCredit != null && credit != null ? momPct(credit, priorCredit) : "—";
       const casesMom = priorCases != null && cases != null ? momPct(cases, priorCases) : "—";
       const leadsMom = priorLeads != null && leads != null ? momPct(leads, priorLeads) : "—";
+      const reviewsMom = priorFirmReviews != null && firmReviews != null ? momPct(firmReviews, priorFirmReviews) : "—";
       if (cases != null) priorCases = cases;
       if (leads != null) priorLeads = leads;
       if (credit != null) priorCredit = credit;
-      return { key: m, label, partial, credit, cases, leads, creditMom, casesMom, leadsMom };
+      if (firmReviews != null) priorFirmReviews = firmReviews;
+      return {
+        key: m,
+        label,
+        partial,
+        credit,
+        cases,
+        leads,
+        googleNew,
+        yelpNew,
+        firmReviews,
+        creditMom,
+        casesMom,
+        leadsMom,
+        reviewsMom
+      };
     });
   }
 
@@ -14716,6 +14873,7 @@
       const caseClass = r.casesMom !== "—" && String(r.casesMom).startsWith("+") ? " kpi-rollup-pos" : "";
       const leadClass = r.leadsMom !== "—" && String(r.leadsMom).startsWith("+") ? " kpi-rollup-pos" : "";
       const creditClass = r.creditMom !== "—" && String(r.creditMom).startsWith("+") ? " kpi-rollup-pos" : "";
+      const revClass = r.reviewsMom !== "—" && String(r.reviewsMom).startsWith("+") ? " kpi-rollup-pos" : "";
       return `<tr>
         <th scope="row">${escapeHtml(r.label)}</th>
         <td>${r.credit != null ? fmtMoney(r.credit) : "—"}</td>
@@ -14724,13 +14882,18 @@
         <td class="${caseClass.trim()}">${r.casesMom}</td>
         <td>${r.leads != null ? String(r.leads) : "—"}</td>
         <td class="${leadClass.trim()}">${r.leadsMom}</td>
+        <td>${r.googleNew != null ? String(r.googleNew) : "—"}</td>
+        <td>${r.yelpNew != null ? String(r.yelpNew) : "—"}</td>
+        <td>${r.firmReviews != null ? String(r.firmReviews) : "—"}</td>
+        <td class="${revClass.trim()}">${r.reviewsMom}</td>
       </tr>`;
     }).join("");
     const revYtd = Number(totals.total2026ToDate) || 0;
     const casesYtd = rollup2026YtdNewCases();
     const leadsYtd = rollup2026YtdLeadCalls();
-    return `<div class="kpi-rollup-growth-table-wrap">
-      <p class="kpi-rollup-growth-lead">MoM compares each month to the prior month on file. Cases follow Contact Created in cashCollected2026Ytd. Lead Calls follow casesLeadsSpend from May onward. Dec* partial through ${formatPulledMd(totals.asOf) || "12/14/2026"}.</p>
+    const reviewsYtd = rollup2026ReviewsPack();
+    return `      <div class="kpi-rollup-growth-table-wrap kpi-rollup-growth-table-wide">
+      <p class="kpi-rollup-growth-lead">MoM compares each month to the prior month on file. Cases follow Contact Created in cashCollected2026Ytd. Lead Calls follow casesLeadsSpend from May onward. Google and Yelp new review columns follow DATA.reviews newByMonth. Dec* partial through ${formatPulledMd(totals.asOf) || "12/14/2026"}.</p>
       <table class="kpi-table kpi-chart-table kpi-rollup-growth-table" aria-label="2026 month growth">
         <thead>
           <tr>
@@ -14741,6 +14904,10 @@
             <th scope="col">Cases MoM</th>
             <th scope="col">Leads</th>
             <th scope="col">Leads MoM</th>
+            <th scope="col">G reviews</th>
+            <th scope="col">Y reviews</th>
+            <th scope="col">Firm new</th>
+            <th scope="col">New MoM</th>
           </tr>
         </thead>
         <tbody>${body}</tbody>
@@ -14753,6 +14920,10 @@
             <td>—</td>
             <td>${leadsYtd != null ? String(leadsYtd) : "—"}</td>
             <td>—</td>
+            <td>${reviewsYtd.googleYtd || "—"}</td>
+            <td>${reviewsYtd.yelpYtd || "—"}</td>
+            <td>${reviewsYtd.firmYtd || "—"}</td>
+            <td>${reviewsYtd.pctTeamYear || "—"} yr</td>
           </tr>
         </tfoot>
       </table>
@@ -14821,6 +14992,7 @@
     let tileNum = 1;
     const cards = wins.map(w => kpiGoalsTileShell(rollup2026WinCardHtml(w), tileNum++)).join("");
     const glance = rollup2026AtAGlanceHtml();
+    const reviewsBlock = rollup2026ReviewsBlockHtml();
     const insights = rollup2026InsightsListHtml();
     const annual = rollup2026AnnualChartsSectionHtml();
     const growth = rollup2026GrowthBlockHtml();
@@ -14830,6 +15002,7 @@
       ${kpiSectionStaticHead("2026 Full-Year Rollup", keyMetricsPeriodHint())}
       <div class="kpi-section-body kpi-rollup-body">
         ${glance}
+        ${reviewsBlock}
         ${insights}
         <div class="data-chart-table-stack kpi-rollup-growth-stack">${growth}</div>
         <h3 class="kpi-rollup-subhead">Win Cards</h3>
