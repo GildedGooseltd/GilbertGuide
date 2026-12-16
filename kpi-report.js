@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261216-dec-incoming-net";
+  const RENDER_VER = "20261216-incoming-net-all-months";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -208,12 +208,12 @@
       fields: "Nov* Search $10,242.72 + LSA $9,381.23 + Yelp $4,723.98 = $24,347.93 toward ≤ $20k Search + LSA + Yelp, same band as Oct 2026 media cap until Kate locks a Nov number"
     },
     "cash-collected": {
-      file: "ledger_account_activity_report (31).csv export 12/03/2026, Jan–Oct complete, Nov through 11/30",
-      fields: "Trust Credits: Aug $104,545, Jul $112,350, Sep $113,985, Oct $120,470 including $15,000 cashier's check and $500 cash, Nov $92,343"
+      file: "ledger_account_activity_report (35).csv through 12/16/2026, incoming Credits excluding Refunded and Rejected",
+      fields: "Incoming: Aug $103,545, Jul $110,850, Sep $109,485, Oct $120,470 with $15,000 cashier's check and $500 cash, Nov $92,343, Dec* $96,355"
     },
     "financial": {
-      file: "ledger_account_activity_report (31).csv, Contact_12-03-2026, ledger export 12/03/2026, Trust balance $1,891,972 through 12/03",
-      fields: "Trust Credits, $130k goal, Aug $104,545, Sep cases 16, Sep revenue $113,985, Oct cases 22, Oct revenue $120,470 including $15,000 cashier's check and $500 cash, Nov cases 22, Nov revenue $92,343"
+      file: "ledger_account_activity_report (35).csv, Trust_account_summary_12-16-2026",
+      fields: "Incoming Trust Credits by month, $130k goal, 2026 YTD $1,098,316, same Refunded/Rejected exclude, Oct cashier and cash add-on unchanged"
     },
     "cases-created": {
       file: "Contact_12-03-2026 aggregates, export 12/03/2026",
@@ -418,8 +418,8 @@
     },
     "cash-pace": {
       title: "Revenue",
-      desc: "Follows the KPI tile month. Monthly client revenue from MyCase Trust account activity. Sum Credit column by calendar month. Andrew’s ~$104k August figure is this report, not operating cash flow or P and L. The dial shows a $100k monthly goal tick and a $120k stretch at the scale end. Charts and commission math still use cashGoalMonthly $130k. August is full month $104,545. July restated $112,350 from ledger (12). September is $113,985 through 09/30/2026. October* is $120,470. That is ledger (20)/(19) $104,970 through 10/30/2026, plus a $15,000 cashier's check and $500 cash. W1–W4 under the dial are a running Trust Credit total by calendar week. Completed weeks are gray and show the cumulative collected through that week from the ledger. The live week shows only the end-of-week projected running total if the current daily Credit pace continues through that week’s last day. Later weeks project the running total if pace continues through the end of that week. W1 days 1–7 · W2 days 8–14 · W3 days 15–21 · W4 days 22–end. $85k is the operating-expense assumption on Predictions. June sample baseline, not this revenue goal.",
-      formula: "Team Revenue Goal Pace uses the $100k dial goal, not the $130k cashGoalMonthly chart line. Pace % = projected Trust Credits ÷ $100k × 100. On pace when MTD Credits ≥ $100k × (pace elapsed days ÷ pace days in month). Projected month = (MTD Credits ÷ pace elapsed days) × pace days in month. Pace elapsed drops firm-off days once the calendar passes them: Nov 23–27 light staff, Dec 24–26 holidays. No lead-forecast retainer add-ons. Week rows use the same daily rate. Data charts and New Cases case target still reference cashGoalMonthly $130k where noted elsewhere."
+      desc: "Follows the KPI tile month. Monthly incoming trust revenue from MyCase Trust account activity on Date in the calendar month. Sum Credit column except Payment Method (Refunded) and (Rejected), because reversed inflows are not firm revenue. Not operating cash flow or P and L. The dial shows a $100k monthly goal tick and a $120k stretch at the scale end. Charts and commission math still use cashGoalMonthly $130k. August $103,545, July $110,850, September $109,485 on ledger (35). October* is $120,470: ledger incoming $104,970 plus a $15,000 cashier's check and $500 cash. W1–W4 under the dial are a running Trust Credit total by calendar week. Completed weeks are gray and show the cumulative collected through that week from the ledger. The live week shows only the end-of-week projected running total if the current daily Credit pace continues through that week’s last day. Later weeks project the running total if pace continues through the end of that week. W1 days 1–7 · W2 days 8–14 · W3 days 15–21 · W4 days 22–end. $85k is the operating-expense assumption on Predictions. June sample baseline, not this revenue goal.",
+      formula: "Incoming = ledger Credit on Date in month minus (Refunded) and (Rejected) rows. Team Revenue Goal Pace uses the $100k dial goal, not the $130k cashGoalMonthly chart line. Pace % = projected incoming Trust Credits ÷ $100k × 100. Projected month = (MTD incoming ÷ pace elapsed days) × pace days in month. Pace elapsed drops firm-off days once the calendar passes them: Nov 23–27 light staff, Dec 24–26 holidays. Week rows use the same incoming total and daily rate."
     },
     "sales-cost-funnel": {
       title: "Sales Funnel",
@@ -458,8 +458,8 @@
     },
     "financial": {
       title: "#09 Financials",
-      desc: "Monthly client revenue from MyCase Trust account activity export. Credit column. Jan through Oct complete in ledger_account_activity_report (31) through 12/03/2026. Oct $120,470 includes $104,970 ledger credits plus $15,000 cashier's check and $500 cash. Nov $92,343 through 11/30 from ledger (31). Not operating cash flow. Not accrual billed revenue. 2026 chart goal line = $130k.",
-      formula: "Revenue = Credit sum by calendar month. Monthly goal = $130,000. Chart goal line matches cashGoalMonthly."
+      desc: "Monthly incoming trust revenue from ledger_account_activity_report (35). Credit on Date in month excluding (Refunded) and (Rejected). Oct $120,470 includes $104,970 ledger incoming plus $15,000 cashier's check and $500 cash. 2026 YTD $1,098,316 through Dec* 12/16. Not operating cash flow. Chart goal line = $130k.",
+      formula: "Revenue = incoming Credit on Date in calendar month, excluding (Refunded) and (Rejected). Monthly goal = $130,000. Chart goal line matches cashGoalMonthly."
     },
     "cases-created": {
       title: "Cases Created",
@@ -478,8 +478,8 @@
     },
     "cash-collected": {
       title: "Monthly Revenue",
-      desc: "MyCase Trust account activity. Client revenue collected by month. Default chart is 2026 YTD. Jan through Oct complete in ledger_account_activity_report (31) through 12/03/2026. Oct $120,470 includes $104,970 ledger credits plus $15,000 cashier's check and $500 cash. Nov $92,343 through 11/30 from ledger (31). 2026 royal dashed line = $130k monthly revenue goal.",
-      formula: "Sum Credit column by month from Trust account activity CSV. Chart goal line matches cashGoalMonthly ($130,000)."
+      desc: "MyCase Trust incoming by month on ledger (35), Refunded and Rejected credit rows excluded. Default chart 2026 YTD. Oct $120,470 with cashier's check and cash add-on. 2026 YTD $1,098,316 through Dec* 12/16. Royal dashed line = $130k monthly goal.",
+      formula: "Incoming Credit on Date in month from Trust account activity CSV, excluding (Refunded) and (Rejected). Chart goal line matches cashGoalMonthly ($130,000)."
     },
     "client-referrals-review": {
       title: "Client Review",
@@ -718,7 +718,7 @@
     asOf: "2026-12-16",
     lastUpdated: "2026-12-16",
     updateLabel: "December 2026",
-    updateScope: "Dec* incoming $96,355 from ledger (35): Dec 2026 Credit rows through 12/16 excluding (Refunded) and (Rejected) Payment Method. Trust_account_summary_12-16-2026 on file. Lead tiles still 12/14 pulls.",
+    updateScope: "ledger (35): all 2025 and 2026 month revenue restated to incoming Credits excluding (Refunded) and (Rejected). 2026 YTD $1,098,316. Dec* $96,355 through 12/16. Lead tiles still 12/14 pulls.",
     source: "ledger_account_activity_report (35), Trust_account_summary_12-16-2026.csv, Contact_12-14-2026.csv, leads-inbox (42), Call details (44), account_activities_202612 (1), hubspot yelp-call-log 12/14, Yelp Ad Analytics Nov 15–Dec 14.",
     /* Per Monthly KPI tile · source export date · shown next to the corner checkbox */
     tileAsOf: {
@@ -2234,32 +2234,32 @@
     /** Consulting allocation estimates for channel CPL (not full retainer). */
     consultingLsaMonthly: 1000,
     consultingAdsMonthly: 2000,
-    /* NEW-A primary chart = full calendar year 2025 (ledger Credits). */
+    /* NEW-A primary chart = full calendar year 2025 incoming Trust Credits on Date in month, ledger (35). */
     cashCollected: [
-      { month: "Jan", credit: 76030, newCases: 23 },
-      { month: "Feb", credit: 56750, newCases: 16 },
+      { month: "Jan", credit: 60530, newCases: 23 },
+      { month: "Feb", credit: 52150, newCases: 16 },
       { month: "Mar", credit: 60550, newCases: 12 },
-      { month: "Apr", credit: 92200, newCases: 31 },
-      { month: "May", credit: 106780, newCases: 24 },
-      { month: "Jun", credit: 106900, newCases: 15 },
-      { month: "Jul", credit: 108712, newCases: 10 },
-      { month: "Aug", credit: 69689, newCases: 11 },
+      { month: "Apr", credit: 85700, newCases: 31 },
+      { month: "May", credit: 100780, newCases: 24 },
+      { month: "Jun", credit: 102400, newCases: 15 },
+      { month: "Jul", credit: 107712, newCases: 10 },
+      { month: "Aug", credit: 66689, newCases: 11 },
       { month: "Sep", credit: 65315, newCases: 9 },
       { month: "Oct", credit: 95435, newCases: 13 },
-      { month: "Nov", credit: 42775, newCases: 5 },
-      { month: "Dec", credit: 64300, newCases: 9 }
+      { month: "Nov", credit: 36775, newCases: 5 },
+      { month: "Dec", credit: 61300, newCases: 9 }
     ],
-    /* 2026 YTD revenue — Jan–Sep locked · Oct* ledger (20)/(19) through 10/30 plus cashier's check and cash. */
+    /* 2026 YTD incoming — ledger (35) Credit on Date in month excluding (Refunded) and (Rejected). Oct* adds cashier's check and cash. */
     cashCollected2026Ytd: [
-      { month: "Jan", credit: 57925, newCases: 12 },
-      { month: "Feb", credit: 83950, newCases: 14 },
-      { month: "Mar", credit: 80500, newCases: 17 },
-      { month: "Apr", credit: 70026, newCases: 15 },
-      { month: "May", credit: 92140, newCases: 22 },
-      { month: "Jun", credit: 103485, newCases: 36 },
-      { month: "Jul", credit: 112350, newCases: 35 },
-      { month: "Aug", credit: 104545, newCases: 20 },
-      { month: "Sep", credit: 113985, newCases: 16 },
+      { month: "Jan", credit: 55925, newCases: 12 },
+      { month: "Feb", credit: 71950, newCases: 14 },
+      { month: "Mar", credit: 80000, newCases: 17 },
+      { month: "Apr", credit: 65525, newCases: 15 },
+      { month: "May", credit: 89883, newCases: 22 },
+      { month: "Jun", credit: 101985, newCases: 36 },
+      { month: "Jul", credit: 110850, newCases: 35 },
+      { month: "Aug", credit: 103545, newCases: 20 },
+      { month: "Sep", credit: 109485, newCases: 16 },
       { month: "Oct", credit: 120470, ledgerCredit: 104970, cashiersCheck: 15000, cash: 500, newCases: 22 },
       { month: "Nov", credit: 92343, newCases: 22 },
       {
@@ -2287,9 +2287,9 @@
       }
     ],
     cashCollectedTotals: {
-      total2025: 945436,
-      total2026ToDate: 1128074,
-      allCredits: 1970405,
+      total2025: 895336,
+      total2026ToDate: 1098316,
+      allCredits: 1993652,
       contractedMean: 5661,
       yearLabel: "2025",
       partialMonthKey: "Dec",
@@ -2300,7 +2300,7 @@
       cashGoalMonthly: 130000,
       revenueGaugeGoal: 100000,
       revenueGaugeStretch: 120000,
-      rangeNote: "Jan through Nov complete Trust activity Credits, Nov $92,343 through 11/30, Dec* $96,355 incoming from ledger (35) Date in Dec through 12/16 excluding Refunded and Rejected credit rows, 2026 YTD $1,128,074, Dec Contact_12-14-2026 ten Client creates, Trust open balance $1,977,652 from Trust_account_summary_12-16-2026",
+      rangeNote: "All month revenue = incoming Trust Credits on Date in calendar month from ledger (35), excluding Payment Method (Refunded) and (Rejected). Nov $92,343 through 11/30. Dec* $96,355 through 12/16. Oct* $120,470 includes $15,000 cashier's check and $500 cash on ledger net $104,970. 2026 YTD incoming $1,098,316. Dec Contact_12-14-2026 ten Client creates. Trust open balance $1,977,652 from Trust_account_summary_12-16-2026",
       asOf: "2026-12-16"
     },
     /**
@@ -2383,12 +2383,12 @@
         }
       }
     },
-    /* Trust Credits by calendar week, aggregates only: Jun-Jul ledger (5), Aug ledger (7), Sep ledger (11)/(12), Oct ledger (20)/(19), Nov ledger (30). */
+    /* Incoming Trust Credits by calendar week incremental, ledger (35), same Refunded/Rejected exclude. Oct W4 includes off-ledger cashier and cash. */
     cashCreditsByWeek: {
-      Jun: { W1: 27400, W2: 19650, W3: 30625, W4: 25810 },
-      Jul: { W1: 18850, W2: 21600, W3: 34425, W4: 37475 },
-      Aug: { W1: 15070, W2: 31825, W3: 8800, W4: 48850 },
-      Sep: { W1: 28565, W2: 30900, W3: 27000, W4: 27520 },
+      Jun: { W1: 27400, W2: 19650, W3: 30375, W4: 24560 },
+      Jul: { W1: 17850, W2: 21600, W3: 34425, W4: 36975 },
+      Aug: { W1: 15070, W2: 31825, W3: 8800, W4: 47850 },
+      Sep: { W1: 28565, W2: 26400, W3: 27000, W4: 27520 },
       Oct: { W1: 24200, W2: 17000, W3: 31600, W4: 47670 },
       Nov: { W1: 14775, W2: 36368, W3: 28700, W4: 12500 },
       Dec: { W1: 32525, W2: 51780, W3: 12050 }
@@ -3409,14 +3409,14 @@
 
   function keyMetricsPeriodHint() {
     if (isRollupPeriod(DATA.period)) {
-      return "Trust Credits $1,128,074 YTD through Dec* 12/16, 241 new cases, 1,090 paid Lead Calls May-Dec*";
+      return "Incoming Trust Credits $1,098,316 YTD through Dec* 12/16, 241 new cases, 1,090 paid Lead Calls May-Dec*";
     }
     const key = periodToChannelMonth(DATA.period);
     if (key === "May") return "May 2026 · Search + LSA + Justia 7 + FindLaw 1 · verified";
     if (key === "Jun") return "June 2026 complete stack · Justia 6 · verified";
     if (key === "Jul") return "July 2026 · Search + LSA + HubSpot 6 + Justia 6 + FindLaw 1 · verified";
-    if (key === "Aug") return "August 2026 full month · revenue $104,545 · 20 cases · Justia 0 · ads paused";
-    if (key === "Sep") return "September 2026 · Search 41 · LSA 44 · Billing Search $13,651 · LSA $5,433 · revenue $113,985 · cases Contact_10-02 · 16 cases · Search answer 46%";
+    if (key === "Aug") return "August 2026 full month · incoming revenue $103,545 ledger (35) · 20 cases · Justia 0 · ads paused";
+    if (key === "Sep") return "September 2026 · Search 41 · LSA 44 · Billing Search $13,651 · LSA $5,433 · incoming revenue $109,485 · cases Contact_10-02 · 16 cases · Search answer 46%";
     if (key === "Nov") return "November 2026 through 11/30 ledger, revenue $92,343, LSA 93 / 38 charged through leads-inbox (35), Search phones 22 through Call details (38), Search spend $10,243, LSA $9,381 through account_activities_202611 (2), HubSpot Forms 32, FindLaw 6, Yelp contacts 7 implied, Yelp spend $4,724 (Nov 3–30), Lead Calls 160, Search $/phone ~$466, cases 22 from Contact_12-13-2026, Trust balance $1,947,152 through 12/11.";
     if (key === "Dec") return "December 2026 incoming on Date in Dec through 12/16. Collected $96,355 ledger (35) excluding Refunded and Rejected credit rows. Ten Dec Client creates on Contact_12-14. Answer Rate Dec 23% Search 33 LSA 35 Yelp 0. Lead Calls 47. Pace day 16 of 31.";
     return "October 2026: Search 19, LSA 64 inbox / 19 charged, HubSpot Forms 18, Yelp 7, Lead Calls 109, Search $9,555, LSA $4,319, Yelp $1,500 Oct 1–31, revenue $120,470 including $15,000 cashier's check and $500 cash, cases 22, CTR 7.22%, Search $/phone ~$503. November Lead Calls 160, cases 22, revenue $92,343 through 11/30.";
