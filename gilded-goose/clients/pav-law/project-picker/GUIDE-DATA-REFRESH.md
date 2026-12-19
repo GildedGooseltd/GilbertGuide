@@ -2,6 +2,8 @@
 
 Kate lock 10/08/2026. Any new export that maps to any Guide graph, tile, or table gets audited and refreshed. Not Lead Source only. Aggregates only. No person fields in the repo.
 
+Kate lock 12/06/2026: always patch from the newest export on disk for that source. Scan `~/Downloads` by mtime, open the twin, confirm the in-file window, then update every DATA pack and tile that reads that aggregate. When two packs disagree, prefer the pack whose `asOf` matches the newest opened file. Example: FindLaw Avg Collected on Net Lead Share follows `leadSourceConfirmed.findlaw` on Contact_12-05 before older `channelMonthlyTrust` month slots.
+
 Rule: [`.cursor/rules/guide-data-refresh-audit.mdc`](../../../.cursor/rules/guide-data-refresh-audit.mdc)
 
 ---
@@ -85,6 +87,7 @@ Follow pav-kpi-month-update: period label matches values · green when filled ·
 
 | Date | Note |
 |---|---|
+| 12/18/2026 | DL ledger (36) through 12/18: Dec* incoming $107,405, W3 incremental $23,100, 2026 YTD $1,109,366 with Oct cashier add-on. Trust open $1,988,702 Trust_account_summary_12-18-2026 (1). Lead and ad tiles held 12/14–12/15 pulls. RENDER_VER 20261218-ledger36-tiles. |
 | 12/03/2026 | Website Organic one group: rollup with Confirmed organic and Soft ADV cohort sub-rows. Organic ADV 29 / $168,575 no longer a separate organic row. RENDER_VER 20261203-organic-soft-group. |
 | 12/03/2026 | Search one paid group: Trust Return Search rollup with Paid capture and Soft ADV cohort sub-rows. Soft Google Ads 91 / $375,700 no longer a separate paid channel. Organic ADV 29 still on Organic. RENDER_VER 20261203-search-paid-group. |
 | 12/03/2026 | Search and Organic publish: paid Search only on Search row 15 YTD $34,568. ADV cohort pending rows Organic 29 / $168,575 and Google Ads 91 / $375,700 separate, not merged into Search. Advertisement phone join audit-only off Guide. RENDER_VER 20261203-leadsource-relabel-table. |

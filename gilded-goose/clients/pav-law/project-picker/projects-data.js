@@ -73,80 +73,13 @@ window.PROJECT_DATA = {
     {
       "priority": 1,
       "fee": 27000,
-      "status": "available",
+      "status": "approved",
       "category": "Infrastructure",
       "campaignType": "Digital",
       "id": "HsWebRebuild",
       "title": "Pav.Law Website Build & Brand Refresh",
-      "paymentOptions": {
-        "headers": [
-          "",
-          "3 mo.",
-          "4 mo.",
-          "5 mo.",
-          "6 mo."
-        ],
-        "rows": [
-          [
-            "Nov",
-            "$9,000",
-            "$6,750",
-            "$5,400",
-            "$4,500"
-          ],
-          [
-            "Dec",
-            "$9,000",
-            "$6,750",
-            "$5,400",
-            "$4,500"
-          ],
-          [
-            "Jan",
-            "$9,000",
-            "$6,750",
-            "$5,400",
-            "$4,500"
-          ],
-          [
-            "Feb",
-            "",
-            "$6,750",
-            "$5,400",
-            "$4,500"
-          ],
-          [
-            "Mar",
-            "",
-            "",
-            "$5,400",
-            "$4,500"
-          ],
-          [
-            "Apr",
-            "",
-            "",
-            "",
-            "$4,500"
-          ],
-          [
-            "Current",
-            "$4,634",
-            "$4,634",
-            "$4,634",
-            "$4,634"
-          ],
-          [
-            "New Monthly",
-            "$13,634",
-            "$11,384",
-            "$10,034",
-            "$9,134"
-          ]
-        ]
-      },
       "tldr": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.",
-      "description": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.\n\n**HubSpot:**\n\n- Help Desk - Set up a Help Desk ticket for Romina on a form, a call, or another action, and set up task assignment from those tickets.\n- Phone Setup & Routing - Update phone assignments and replace T-Mobile lines with free HubSpot lines where possible. Add dedicated lines for the ads. Set up call routing with HubSpot workflows or Aircall, based on volume and complexity.\n- Lead Source Tracking - Set up automated lead source tracking and build the reports used to allocate budgets.\n- Yelp Zapier - Connect Yelp Leads to HubSpot through Zapier so new consumer messages create or update the contact, set Lead source to Yelp, and open the intake task path. Pair with CH-YELP call routing. See HUBSPOT-MYCASE-YELP-PROCESS.md.\n- Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.\n\n**Website:**\n\n- Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.\n- SEO/AEO - Optimize hire pages for search and AI answers, and forward each old URL to its new page.\n  - Page Titles And Summaries · HubSpot - One on-page headline, one Google title, and one short search blurb per hire page.\n  - Clean Sitemap · HubSpot - Index only real keep pages. Drop junk and empty category URLs.\n  - Speed And Mobile Load · HubSpot - Fast phone load on the new theme, lighter than the current WordPress stack.\n  - Business Identity Markup · HubSpot - Firm name, phone, address, and attorney identity in page code. Remove Bluehost staging identity.\n  - Forward Old Links · HubSpot Cutover - Old WordPress, Ads, Yelp, and directory links land on the matching new page in one hop.\n  - Secure Main Domain · HubSpot Cutover - www and http both go to https://pav.law.\n  - Search Console · After Launch - Submit the sitemap and watch Coverage for 2 to 4 weeks.\n  - Keep-List Counties Only · HubSpot - County pages for the chosen counties only. No thin city copies.\n  - Website Results On The Guide · After Launch - Organic visits, form submits, and phone taps next to Google Ads results.\n  - Directories To Hire Pages · HubSpot Then Directories - Update Yelp, Justia, FindLaw, and similar only after that page has a form and the firm phone.\n  - Trusted Links To Hire Pages · After Convert - Ask partners and real sites you already work with to link the exact hire page. Log who and which URL. Not paid links.\n  - Question And Short Answer · HubSpot - Question heading plus a plain short answer so search and AI can quote the firm cleanly.\n  - FAQs Plus Video And Social · HubSpot - FAQs on Domestic Violence, DUI, protection orders, and assault. Zach and Andrew videos and posts deep-link to the matching hire page with the same charge language, form, and phone.\n  - FAQ Markup · HubSpot - Structured FAQ code so search and AI can read the Q&As.\n  - Author Tiles · HubSpot - Name, role, and firm identity for attorneys and team members on the content.\n  - Captions And Transcripts · HubSpot - Hire-page video follows Zach and Andrew's content plan, with captions and a transcript on the page. YouTube growth stays outside this project.\n- Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additional design support between 2-5k. \n- Directories & Redirects - Update connected channels including Yelp, Justia, FindLaw etc. Point those profiles at the new pages once the pages have a form and the phone.\n- Project Management - Project manage/coordinate with additional contractors as needed for additional graphic design or video creation.",
+      "description": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.\n\n**HubSpot:**\n\n- Help Desk - Set up a Help Desk ticket for Romina on a form, a call, or another action, and set up task assignment from those tickets.\n- Phone Setup & Routing - Update phone assignments and replace T-Mobile lines with free HubSpot lines where possible. Add dedicated lines for the ads. Set up call routing with HubSpot workflows or Aircall, based on volume and complexity.\n- Lead Source Tracking - Set up automated lead source tracking and build the reports used to allocate budgets.\n- Yelp Zapier - Connect Yelp Leads to HubSpot through Zapier so new consumer messages create or update the contact, set Lead source to Yelp, and open the intake task path. Pair with CH-YELP call routing. See HUBSPOT-MYCASE-YELP-PROCESS.md.\n- Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.\n\n**Website:**\n\n- P1 · Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additional design support between 2-5k.\n- Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.\n- SEO/AEO - Optimize hire pages for search and AI answers, and forward each old URL to its new page.\n  - Page Titles And Summaries · HubSpot - One on-page headline, one Google title, and one short search blurb per hire page.\n  - Clean Sitemap · HubSpot - Index only real keep pages. Drop junk and empty category URLs.\n  - Speed And Mobile Load · HubSpot - Fast phone load on the new theme, lighter than the current WordPress stack.\n  - Business Identity Markup · HubSpot - Firm name, phone, address, and attorney identity in page code. Remove Bluehost staging identity.\n  - Forward Old Links · HubSpot Cutover - Old WordPress, Ads, Yelp, and directory links land on the matching new page in one hop.\n  - Secure Main Domain · HubSpot Cutover - www and http both go to https://pav.law.\n  - Search Console · After Launch - Submit the sitemap and watch Coverage for 2 to 4 weeks.\n  - Keep-List Counties Only · HubSpot - County pages for the chosen counties only. No thin city copies.\n  - Website Results On The Guide · After Launch - Organic visits, form submits, and phone taps next to Google Ads results.\n  - Directories To Hire Pages · HubSpot Then Directories - Update Yelp, Justia, FindLaw, and similar only after that page has a form and the firm phone.\n  - Trusted Links To Hire Pages · After Convert - Ask partners and real sites you already work with to link the exact hire page. Log who and which URL. Not paid links.\n  - Question And Short Answer · HubSpot - Question heading plus a plain short answer so search and AI can quote the firm cleanly.\n  - FAQs Plus Video And Social · HubSpot - FAQs on Domestic Violence, DUI, protection orders, and assault. Zach and Andrew videos and posts deep-link to the matching hire page with the same charge language, form, and phone.\n  - FAQ Markup · HubSpot - Structured FAQ code so search and AI can read the Q&As.\n  - Author Tiles · HubSpot - Name, role, and firm identity for attorneys and team members on the content.\n  - Captions And Transcripts · HubSpot - Hire-page video follows Zach and Andrew's content plan, with captions and a transcript on the page. YouTube growth stays outside this project.\n- Directories & Redirects - Update connected channels including Yelp, Justia, FindLaw etc. Point those profiles at the new pages once the pages have a form and the phone.\n- Project Management - Project manage/coordinate with additional contractors as needed for additional graphic design or video creation.",
       "valueAdded": [
         "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.",
         "**HubSpot:**",
@@ -156,6 +89,7 @@ window.PROJECT_DATA = {
         "Yelp Zapier - Connect Yelp Leads to HubSpot through Zapier so new consumer messages create or update the contact, set Lead source to Yelp, and open the intake task path. Pair with CH-YELP call routing. See HUBSPOT-MYCASE-YELP-PROCESS.md.",
         "Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.",
         "**Website:**",
+        "P1 · Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additional design support between 2-5k.",
         "Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.",
         "SEO/AEO - Optimize hire pages for search and AI answers, and forward each old URL to its new page.",
         "- Page Titles And Summaries · HubSpot - One on-page headline, one Google title, and one short search blurb per hire page.",
@@ -174,7 +108,6 @@ window.PROJECT_DATA = {
         "- FAQ Markup · HubSpot - Structured FAQ code so search and AI can read the Q&As.",
         "- Author Tiles · HubSpot - Name, role, and firm identity for attorneys and team members on the content.",
         "- Captions And Transcripts · HubSpot - Hire-page video follows Zach and Andrew's content plan, with captions and a transcript on the page. YouTube growth stays outside this project.",
-        "Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additional design support between 2-5k.",
         "Directories & Redirects - Update connected channels including Yelp, Justia, FindLaw etc. Point those profiles at the new pages once the pages have a form and the phone.",
         "Project Management - Project manage/coordinate with additional contractors as needed for additional graphic design or video creation."
       ],
@@ -329,7 +262,7 @@ window.PROJECT_DATA = {
       ],
       "progressDoneCount": 1,
       "progressOpenCount": 144,
-      "progressPct": 32,
+      "progressPct": 31,
       "abQuestions": [],
       "kpiRefs": [],
       "publishStatus": "published",
@@ -388,7 +321,7 @@ window.PROJECT_DATA = {
           "bullet": "Directories & Redirects",
           "emoji": "",
           "status": "waiting",
-          "pct": 15
+          "pct": 0
         },
         {
           "bullet": "Project Management",
@@ -2580,22 +2513,14 @@ window.PROJECT_DATA = {
       "campaignType": "Referral Sites",
       "id": "LegalDirs",
       "title": "Legal Directory Updates",
-      "tldr": "Update legal directory profiles for Pav Law for accurate information, tracking, and new ad copy. Directories in scope: Justia, FindLaw, and Apple Maps, plus TBD platforms. Avvo swapped out for Apple Maps.",
-      "description": "Update legal directory profiles for Pav Law for accurate information, tracking, and new ad copy. Directories in scope: Justia, FindLaw, and Apple Maps, plus TBD platforms. Avvo swapped out for Apple Maps.\n\n- Paid directories: Revise each profile for updated content, expanded practice areas, improved tracking, additional images, and FAQs\n  - Justia refresh\n  - FindLaw refresh\n  - Apple Maps refresh\n  - TBD refresh\n- Tracking\n  - URL and content tracking: Measure leads from directory pages\n  - Dedicated HubSpot phone number: Track directory channels in HubSpot\n- Profiles & announcements\n  - Lawyer questionnaire: Gather more detail from new lawyers to build stronger brand profiles\n  - Directory Profile(s)\n  - Jr Attorney Digital Brand Update Guide",
+      "tldr": "Update legal directory profiles for Pav Law for accurate information, tracking, and new copy. Directories in scope: Justia, FindLaw, Apple Maps, and new Facebook for biz.",
+      "description": "Update legal directory profiles for Pav Law for accurate information, tracking, and new copy. Directories in scope: Justia, FindLaw, Apple Maps, and new Facebook for biz.\n\n- Justia and FindLaw: Both profiles for lawyer and company have been updated, HubSpot trackable phone number added, ads improved, data collected and added to reporting. Both channels underperform compared to other marketing activities and contracts have been cancelled.\n- Digital Brand Update Guidelines: Instructions on how and where to update professional profiles.\n- Apple Maps: Verification needed\n- Facebook Business Meta: Not started yet but will be needed for video ad, tracking, and reporting",
       "valueAdded": [
-        "Update legal directory profiles for Pav Law for accurate information, tracking, and new ad copy. Directories in scope: Justia, FindLaw, and Apple Maps, plus TBD platforms. Avvo swapped out for Apple Maps.",
-        "Paid directories: Revise each profile for updated content, expanded practice areas, improved tracking, additional images, and FAQs",
-        "- Justia refresh",
-        "- FindLaw refresh",
-        "- Apple Maps refresh",
-        "- TBD refresh",
-        "Tracking",
-        "- URL and content tracking: Measure leads from directory pages",
-        "- Dedicated HubSpot phone number: Track directory channels in HubSpot",
-        "Profiles & announcements",
-        "- Lawyer questionnaire: Gather more detail from new lawyers to build stronger brand profiles",
-        "- Directory Profile(s)",
-        "- Jr Attorney Digital Brand Update Guide"
+        "Update legal directory profiles for Pav Law for accurate information, tracking, and new copy. Directories in scope: Justia, FindLaw, Apple Maps, and new Facebook for biz.",
+        "Justia and FindLaw: Both profiles for lawyer and company have been updated, HubSpot trackable phone number added, ads improved, data collected and added to reporting. Both channels underperform compared to other marketing activities and contracts have been cancelled.",
+        "Digital Brand Update Guidelines: Instructions on how and where to update professional profiles.",
+        "Apple Maps: Verification needed",
+        "Facebook Business Meta: Not started yet but will be needed for video ad, tracking, and reporting"
       ],
       "progressDoneItems": [
         "Check HubSpot Calling phone-number limit",
@@ -2619,46 +2544,28 @@ window.PROJECT_DATA = {
       ],
       "progressDoneCount": 11,
       "progressOpenCount": 5,
-      "progressPct": 81,
+      "progressPct": 43,
       "overviewBulletStatus": [
         {
-          "bullet": "Justia refresh",
+          "bullet": "Justia and FindLaw",
           "emoji": "🏁",
           "status": "done",
           "pct": 100
         },
         {
-          "bullet": "FindLaw refresh",
-          "emoji": "🏁",
-          "status": "done",
-          "pct": 100
+          "bullet": "Digital Brand Update Guidelines",
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 20
         },
         {
-          "bullet": "URL and content tracking",
-          "emoji": "🏁",
-          "status": "launched",
-          "pct": 100
-        },
-        {
-          "bullet": "Lawyer questionnaire",
-          "emoji": "🏁",
-          "status": "active",
-          "pct": 100
-        },
-        {
-          "bullet": "Directory Profile(s)",
+          "bullet": "Apple Maps",
           "emoji": "📌",
           "status": "active",
-          "pct": 70
+          "pct": 50
         },
         {
-          "bullet": "Dedicated HubSpot DID",
-          "emoji": "🏁",
-          "status": "waiting",
-          "pct": 100
-        },
-        {
-          "bullet": "Jr Attorney Digital Brand Update Guide",
+          "bullet": "Facebook Business Meta",
           "emoji": "",
           "status": "waiting",
           "pct": 0
@@ -2669,29 +2576,29 @@ window.PROJECT_DATA = {
       "publishStatus": "published",
       "shortTitle": "Directories & Profiles",
       "estCostLabel": "$1,200",
-      "feeEstimate": 3000,
+      "feeEstimate": 2700,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "profiles_local",
       "feeEstimateUnit": "setup",
       "feeEstimateLocalMid": 1900,
       "feeEstimateNationalMid": 2500,
       "feeEstimateScope": {
-        "raw": 14.81,
+        "raw": 6.59,
         "parts": {
-          "valueAdd": 13,
+          "valueAdd": 5,
           "tasks": 0,
           "completed": 0,
           "info": 0,
           "ab": 0,
           "kpis": 0,
-          "descUnits": 1.81
+          "descUnits": 1.59
         }
       },
       "feeEstimateComplexity": 1.1,
       "feeEstimateBlend": "55% local / 45% national",
       "feeEstimatePackaged": false,
-      "feeEstimateDelta": 1800,
-      "feeEstimateNote": "profiles local lane · local mid $1,850 · national mid $2,500 · scope ×1.28 (14.81 units) · complexity ×1.1"
+      "feeEstimateDelta": 1500,
+      "feeEstimateNote": "profiles local lane · local mid $1,850 · national mid $2,500 · scope ×1.15 (6.59 units) · complexity ×1.1"
     },
     {
       "priorityGroup": "AdHoc",
@@ -3087,6 +2994,7 @@ window.PROJECT_DATA = {
       "durationWeeks": 8,
       "invoiceCount": 5,
       "startDate": "2026-10-01",
+      "closedDate": "2026-12-16",
       "category": "Paid Media",
       "campaignType": "Reviews & Leads",
       "id": "Yelp",

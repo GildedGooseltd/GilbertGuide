@@ -578,6 +578,7 @@
     if (s.includes("required")) return "required";
     if (s.includes("recommended")) return "recommended";
     if (s.includes("launched")) return "launched";
+    if (s.includes("approved")) return "approved";
     if (s.includes("planning")) return "planning";
     if (s.includes("ongoing")) return "ongoing";
     if (s.includes("wip") || s.includes("started")) return "wip";
@@ -705,7 +706,7 @@
   /** Live / in-progress work — not eligible for quote picklist or best-fit shortlist. */
   function isActiveWorkStatus(item) {
     const s = normalizeStatus(item);
-    return s === "wip" || s === "launched";
+    return s === "wip" || s === "launched" || s === "approved";
   }
 
   /** Paused / inactive · proposal tile format · not In Progress status report. */
@@ -779,14 +780,25 @@
     return "";
   }
 
+  function projectTileClosedIso(item) {
+    const fromMeta = String(item?.closedDate || "").trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(fromMeta)) return fromMeta;
+    return "";
+  }
+
   function projectTileProgressMetaHtml(item) {
     const pack = projectProgressPack(item);
     const pctLabel = pack.pct != null ? `${pack.pct}% complete` : "In progress";
     const startIso = projectTileStartIso(item);
     const startLabel = startIso ? americanDate(startIso) : "—";
+    const closedIso = projectTileClosedIso(item);
+    const closedLabel = closedIso ? americanDate(closedIso) : "";
+    const closedHtml = closedLabel
+      ? `, Closed ${escapeHtml(closedLabel)}`
+      : "";
     return `<p class="project-tile-cost project-tile-progress-meta">
       <span class="project-tile-cost-amount">${escapeHtml(pctLabel)}</span>
-      <span class="project-tile-cost-period">Started ${escapeHtml(startLabel)}</span>
+      <span class="project-tile-cost-period">Started ${escapeHtml(startLabel)}${closedHtml}</span>
     </p>`;
   }
 
@@ -5099,10 +5111,7 @@
         "Landing pages · HubSpot-tracked URLs for practice-area pilots"
       ],
       Yelp: [],
-      LegalDirs: [
-        "CRM · Optional fields on contact or company records for Justia, FindLaw, and Avvo profile URLs so the team can open the live listing from HubSpot.",
-        "Lead source and ROI · Tracks which directory drove a lead and supports simple ROI views once tracking links are in place. No HubSpot CMS or Service Hub build in this project."
-      ],
+      LegalDirs: [],
       DigProf: [
         "CRM · Keeps profile and listing fields accurate on contact and company records for brand presence.",
         "Marketing Hub · Source tracking where directory or profile traffic converts into a lead."
@@ -5430,7 +5439,7 @@
     };
     const flushList = () => {
       if (!list.length) return;
-      list = sortWorkedFirst(list);
+      if (item?.id !== "HsWebRebuild") list = sortWorkedFirst(list);
       const hasNest = list.some(b => b.depth > 0);
       if (!hasNest) {
         parts.push(`<ul class="overview-bullet-list">${list.map(b => renderLi(b.text)).join("")}</ul>`);
@@ -5626,7 +5635,7 @@
       RETAINER: "assets/gigi-thinking.png",
       retainer: "assets/gigi-thinking.png",
       AdEnhance: "assets/google-ads-tile.svg?v=gads-plus-hs-7",
-      Yelp: "assets/yelp-ads-tile.svg?v=yelp-plus-hs-8",
+      Yelp: "assets/yelp-ads-tile.svg?v=yelp-plus-hs-11",
       LegalDirs: "assets/network-internet.svg",
       HolidayAds: "assets/gigi-celebrating.png",
       WinterAds: "assets/gigi-celebrating.png",
@@ -5799,7 +5808,7 @@
     const statusHighlightClass =
       statusNorm === "recommended"
         ? " card-status-recommended"
-        : statusNorm === "wip" || statusNorm === "launched"
+        : statusNorm === "wip" || statusNorm === "launched" || statusNorm === "approved"
           ? " card-status-in-progress"
           : "";
 

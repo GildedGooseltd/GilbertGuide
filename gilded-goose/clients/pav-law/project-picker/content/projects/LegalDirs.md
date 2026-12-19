@@ -6,6 +6,7 @@
 | Priority group    | 1              |
 | Fee               | 1200           |
 | Status            | wip            |
+| Progress pct      | 43             |
 | Duration weeks    | 4              |
 | Invoice count     | 3              |
 | Recommended start | 10/01/2026     |
@@ -17,20 +18,12 @@
 
 ## Project Overview
 
-Update legal directory profiles for Pav Law for accurate information, tracking, and new ad copy. Directories in scope: Justia, FindLaw, and Avvo, plus TBD platforms.
+Update legal directory profiles for Pav Law for accurate information, tracking, and new copy. Directories in scope: Justia, FindLaw, Apple Maps, and new Facebook for biz.
 
-- Paid directories: Revise each profile for updated content, expanded practice areas, improved tracking, additional images, and FAQs
-  - Justia refresh
-  - FindLaw refresh
-  - Avvo refresh
-  - TBD refresh
-- Tracking
-  - URL and content tracking: Measure leads from directory pages
-  - Dedicated HubSpot phone number: Track directory channels in HubSpot
-- Profiles & announcements
-  - Lawyer questionnaire: Gather more detail from new lawyers to build stronger brand profiles
-  - Directory Profile(s)
-  - Jr Attorney Digital Brand Update Guide
+- Justia and FindLaw: Both profiles for lawyer and company have been updated, HubSpot trackable phone number added, ads improved, data collected and added to reporting. Both channels underperform compared to other marketing activities and contracts have been cancelled.
+- Digital Brand Update Guidelines: Instructions on how and where to update professional profiles.
+- Apple Maps: Verification needed
+- Facebook Business Meta: Not started yet but will be needed for video ad, tracking, and reporting
 
 ---
 
@@ -45,22 +38,16 @@ Ops pack: [LEGALDIRS-UPDATE-CHECKLIST.md](../../LEGALDIRS-UPDATE-CHECKLIST.md) �
 Kate 10/10/2026. Icons replace list bullets when set. Empty emoji = keep a normal disc bullet. Locked set: 🚧 wip · 📌 active · 🚀 launched · 💰 LeadGen · 🏁 done · Remove clears chip. Launched = live but not finished.
 
 
-| Bullet                                 | Emoji | Status   | Pct |
-| -------------------------------------- | ----- | -------- | --- |
-| Justia refresh                         | 🏁    | done     | 100 |
-| FindLaw refresh                        | 🏁    | done     | 100 |
-| URL and content tracking               | 🚀    | launched | 85  |
-| Lawyer questionnaire                   | 📌    | active   | 50  |
-| Directory Profile(s)                   | 📌    | active   | 50  |
-| Dedicated HubSpot phone number         | 🏁    | done     | 100 |
-| Jr Attorney Digital Brand Update Guide |       | waiting  | 0   |
-
-
-
+| Bullet | Emoji | Status | Pct |
+| --- | --- | --- | --- |
+| Justia and FindLaw | 🏁 | done | 100 |
+| Digital Brand Update Guidelines | 🚧 | wip | 20 |
+| Apple Maps | 📌 | active | 50 |
+| Facebook Business Meta |  | waiting | 0 |
 
 ### 1 · Tracking phone
 
-CH-DIRS = HubSpot Calling DID for Justia · FindLaw · Avvo profile phone / call buttons. Inbound rings Romina → Jack → voicemail and sets `pl_lead_source` = Directories. Site and Google Ads stay on 719-888-7888. Do not reuse CH-YELP on directories. Do not paste a new DID onto profiles until this block is open.
+CH-DIRS = HubSpot Calling DID for Justia · FindLaw · Apple Maps profile phone / call buttons. Inbound rings Romina → Jack → voicemail and sets `pl_lead_source` = Directories. Site and Google Ads stay on 719-888-7888. Do not reuse CH-YELP on directories. Do not paste a new DID onto profiles until this block is open.
 
 - [x] Check HubSpot Calling phone-number limit
 - [x] Added custom phone tracking number for directories
