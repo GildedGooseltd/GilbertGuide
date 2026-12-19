@@ -10,6 +10,7 @@
 | Duration weeks    | 8                        |
 | Invoice count     | 5                        |
 | Recommended start | 10/01/2026               |
+| Closed date       | 12/16/2026               |
 | Category          | Paid Media               |
 | Campaign type     | Reviews & Leads          |
 | Image             | Yelp logo + HubSpot logo |

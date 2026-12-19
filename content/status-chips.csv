@@ -13,13 +13,10 @@ AdEnhance,Semester mailer,waiting,10
 AdEnhance,Video inventory review,waiting,10
 AdEnhance,Ad 1 graphics,waiting,5
 AdEnhance,Clips after Search live,waiting,0
-LegalDirs,Justia refresh,done,100
-LegalDirs,FindLaw refresh,done,100
-LegalDirs,URL and content tracking,launched,100
-LegalDirs,Lawyer questionnaire,active,100
-LegalDirs,Directory Profile(s),active,70
-LegalDirs,Dedicated HubSpot DID,waiting,100
-LegalDirs,Jr Attorney Digital Brand Update Guide,waiting,0
+LegalDirs,Justia and FindLaw,done,100
+LegalDirs,Digital Brand Update Guidelines,wip,20
+LegalDirs,Apple Maps,active,50
+LegalDirs,Facebook Business Meta,waiting,0
 TsMgmt,MyCase and KLO hygiene,active,100
 TsMgmt,Google Workspace admin,done,100
 TsMgmt,Bluehost and pav.law hosting,active,70
@@ -34,7 +31,7 @@ HsWebRebuild,Social Hub,waiting,15
 HsWebRebuild,Pages,wip,25
 HsWebRebuild,SEO/AEO,waiting,20
 HsWebRebuild,Brand Refresh,wip,30
-HsWebRebuild,Directories & Redirects,waiting,15
+HsWebRebuild,Directories & Redirects,waiting,0
 HsWebRebuild,Project Management,active,50
 StatusAdHoc,December KPI incoming net revenue all months,done,100
 StatusAdHoc,KPI revenue no PDF blend agent lock,done,100

@@ -2,7 +2,20 @@
 
 Simple name list for LSA + Search staging. Aggregates only. Do not file Contact, Call details caller rows, or LSA inbox Customer names into the repo.
 
-Last Downloads scan: 12/16/2026 PM. Guide RENDER_VER `20261216-ledger35-tiles` · dash as-of 12/16/2026.
+Last Downloads scan: 12/18/2026 PM. Guide RENDER_VER `20261218-ledger36-tiles` · dash as-of 12/18/2026.
+
+## 12/18/2026 DL · ledger (36) + trust summary
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Trust Credits | ledger_account_activity_report (36).csv | Dec* **$107,405** through **12/18** · YTD **$1,109,366** with Oct cashier add-on | Replaces ledger (35) on Revenue tile |
+| Trust open balance | Trust_account_summary_12-18-2026 (1).csv | **$1,988,702** in rangeNote | Total row on summary |
+| Contact | Contact_12-14-2026.csv | Dec 10 creates | No newer Contact in DL |
+| Lead Calls / Answer | leads-inbox (42) · Call details (44) | 47 / 23% | Still 12/14–12/15 exports |
+| Ad billing | account_activities_202612 (1) | Through 12/07 | No newer billing CSV |
+| LSA inbox | leads-inbox (42) | Dec 35 received · 15 charged per prior pull | Not re-counted this turn |
+
+Still need for fuller Dec refresh: newer **Call details**, **leads-inbox**, **account_activities_202612** past 12/07, **Contact** export, HubSpot Dec form submits.
 
 ## 12/16/2026 DL · ledger (35) + trust summary
 

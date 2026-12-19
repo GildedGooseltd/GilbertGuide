@@ -47,6 +47,7 @@ const META_KEYS = {
   "projected start": "startDate",
   "season start": "startDate",
   "end date": "endDate",
+  "closed date": "closedDate",
   "campaign end": "endDate",
   "projected end": "endDate",
   "recommended end": "endDate",
@@ -187,7 +188,7 @@ function parseMetaTable(text) {
       const n = parseInt(String(val).replace(/[^0-9]/g, ""), 10);
       if (Number.isFinite(n)) meta.progressPct = Math.max(0, Math.min(100, n));
     }
-    else if (field === "startDate" || field === "endDate") {
+    else if (field === "startDate" || field === "endDate" || field === "closedDate") {
       const iso = normalizeMetaDateToIso(val);
       if (iso) meta[field] = iso;
     }
