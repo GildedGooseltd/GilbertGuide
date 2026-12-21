@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261220-ledger38-contact20";
+  const RENDER_VER = "20261220-campaign78-impr";
   const REWARD_ANSWER_ENTRY_MIN = 60;
   const REWARD_ANSWER_STRETCH_BONUS = 90;
   /** Canonical channel colors — single source of truth across all KPI, Data, Lead Source, and Recommendation charts. Locked 11/28/2026. */
@@ -180,12 +180,12 @@
       fields: "May through Nov* plus Dec* partial on channelMonths through tile month. Totals match Net Lead Share and Channel Activity: Search, LSA, Websites, Yelp, FindLaw, Justia, and Signed cases when each pack is refreshed from newest DL."
     },
     "dg-ctr": {
-      file: "Campaign report (68) Nov calendar, Engagement_overview (6) GA4 through 12/03/2026, Yelp Ad Analytics Nov 3–30, recheck 12/03/2026",
-      fields: "Bar goal Search 823 ÷ 12,759 = 6.5%, track Website Nov 2,522 ÷ 4,285 = 58.9% active users per view, Yelp 174 ÷ 13,923 = 1.25%, goal ≥ 4% applies to Paid Search only"
+      file: "Campaign report (78) 11/20–12/20/2026, Engagement_overview (6) GA4 through 12/03/2026, Yelp Ad Analytics Nov 15–Dec 14, recheck 12/20/2026",
+      fields: "Dec* Search 1,198 ÷ 23,640 = 5.1% from Campaign (78) Total Search row. Not Dec 1–31 calendar. Phones 13 from Call details (47). Goal ≥ 4% Paid Search only."
     },
     "dg-click-call": {
-      file: "account_activities_202611 (2) Nov clicks, Call details (38) Nov calendar phones, Yelp Ad Analytics Nov 3–30, leads-inbox (35), recheck 12/03/2026",
-      fields: "Gauge Search only 22 ÷ 823 = 2.7%, track also Yelp 174 clicks, LSA 93 leads, 38 charged, goal ≥ 15%"
+      file: "Campaign report (78) interactions, Call details (47) Dec phones, account_activities_202612 (2), leads-inbox (43), recheck 12/20/2026",
+      fields: "Dec* Search 13 ÷ 1,198 ≈ 1.1% on Campaign (78) 11/20–12/20 window. Goal ≥ 15%. Spend leg still account_activities HS."
     },
     "click-call-monitor": {
       file: "account_activities_202611 (2) Nov live HS clicks and spend, Call details (38) Nov calendar phones, baseline 15%, recheck 12/03/2026",
@@ -718,8 +718,8 @@
     asOf: "2026-12-20",
     lastUpdated: "2026-12-20",
     updateLabel: "December 2026",
-    updateScope: "ledger (38): Dec* incoming $110,905 through 12/20. 2026 YTD $1,112,866 with Oct cashier add-on. Trust open $1,992,202 on Trust_account_summary_12-20-2026. Contact_12-20-2026 Dec 18 Client creates. Lead stack: Call details (47), leads-inbox (43), account_activities_202612 (2).",
-    source: "ledger_account_activity_report (38), Trust_account_summary_12-20-2026.csv, Contact_12-20-2026.csv, leads-inbox (43), Call details (47), account_activities_202612 (2), hubspot yelp-call-log 12/14, Yelp Ad Analytics Nov 15–Dec 14.",
+    updateScope: "ledger (38): Dec* incoming $110,905 through 12/20. 2026 YTD $1,112,866 with Oct cashier add-on. Trust open $1,992,202 on Trust_account_summary_12-20-2026. Contact_12-20-2026 Dec 18 Client creates. Lead stack: Call details (47), leads-inbox (43), account_activities_202612 (2). Dec Search Impr/clicks from Campaign report (78) 11/20–12/20.",
+    source: "ledger_account_activity_report (38), Trust_account_summary_12-20-2026.csv, Contact_12-20-2026.csv, leads-inbox (43), Call details (47), account_activities_202612 (2), Campaign report (78), hubspot yelp-call-log 12/14, Yelp Ad Analytics Nov 15–Dec 14.",
     /* Per Monthly KPI tile · source export date · shown next to the corner checkbox */
     tileAsOf: {
       "#01": "2026-12-20",
@@ -733,12 +733,12 @@
       "answer-rate": "2026-12-20",
       "ad-spend-by-channel": "2026-12-20",
       "spend-goal-nov": "2026-12-03",
-      "dg-ctr": "2026-12-03",
+      "dg-ctr": "2026-12-20",
       "dg-click-call": "2026-12-20",
       "dg-phone-cost": "2026-12-20",
       "dg-case-cost": "2026-12-13",
       "dg-contact-case": "2026-12-13",
-      "click-call-monitor": "2026-12-13",
+      "click-call-monitor": "2026-12-20",
       "client-referrals-review": "2026-11-23",
       "collections-goals": "2026-12-14",
       "lead-response-goals": "2026-12-03",
@@ -1175,11 +1175,11 @@
         windowNote: "Phones Call details (38) Nov calendar: 22 Search calls, 10 Received, 12 Missed. Spend account_activities_202611 (2) live HS $10,242.72 across 823 clicks. Impr 12,759 held from Campaign report (67) Oct 31–Nov 27 window. $/phone ~$466. Click → call 22 ÷ 823 ≈ 2.7%."
       },
       Dec: {
-        impressions: null,
-        clicks: 726,
+        impressions: 23640,
+        clicks: 1198,
         phoneCalls: 13,
         searchSpendLock: 7195.78,
-        windowNote: "Dec* through 12/20/2026. Call details (47) Dec 13 Search phones, 6 Received, 7 Missed. Spend account_activities_202612 (2) live HS $7,195.78 across 726 clicks, Invalid activity credit excluded from sum. $/phone ~$554. Impr null until Dec calendar Campaign export."
+        windowNote: "Dec* phones through 12/20/2026 on Call details (47): 13 Search, 6 Received, 7 Missed. Spend account_activities_202612 (2) HS $7,195.78. Impr 23,640 and interactions 1,198 from Campaign report (78) window 11/20–12/20 Total Search, not Dec 1–31 calendar. $/phone ~$554. Click → call 13 ÷ 1,198 ≈ 1.1%."
       }
     },
     searchClickConversion: {
@@ -3428,7 +3428,7 @@
     if (key === "Aug") return "August 2026 full month · incoming revenue $103,545 ledger (35) · 20 cases · Justia 0 · ads paused";
     if (key === "Sep") return "September 2026 · Search 41 · LSA 44 · Billing Search $13,651 · LSA $5,433 · incoming revenue $109,485 · cases Contact_10-02 · 16 cases · Search answer 46%";
     if (key === "Nov") return "November 2026 through 11/30 ledger, revenue $92,343, LSA 93 / 38 charged through leads-inbox (35), Search phones 22 through Call details (38), Search spend $10,243, LSA $9,381 through account_activities_202611 (2), HubSpot Forms 32, FindLaw 6, Yelp contacts 7 implied, Yelp spend $4,724 (Nov 3–30), Lead Calls 160, Search $/phone ~$466, cases 22 from Contact_12-13-2026, Trust balance $1,947,152 through 12/11.";
-    if (key === "Dec") return "December 2026 incoming on Date in Dec through 12/20. Collected $110,905 ledger (38) excluding Refunded and Rejected credit rows. Eighteen Dec Client creates on Contact_12-20. Answer Rate Dec 32% Search 46 LSA 50 Yelp 0. Lead Calls 60 on Call details (47) and leads-inbox (43). Search $/phone ~$554. Revenue pace day 20 of 31 on ledger.";
+    if (key === "Dec") return "December 2026 incoming on Date in Dec through 12/20. Collected $110,905 ledger (38) excluding Refunded and Rejected credit rows. Eighteen Dec Client creates on Contact_12-20. Answer Rate Dec 32% Search 46 LSA 50 Yelp 0. Lead Calls 60 on Call details (47) and leads-inbox (43). Search CTR about 5.1% on Campaign (78) 11/20–12/20. Search $/phone ~$554. Revenue pace day 20 of 31 on ledger.";
     return "October 2026: Search 19, LSA 64 inbox / 19 charged, HubSpot Forms 18, Yelp 7, Lead Calls 109, Search $9,555, LSA $4,319, Yelp $1,500 Oct 1–31, revenue $120,470 including $15,000 cashier's check and $500 cash, cases 22, CTR 7.22%, Search $/phone ~$503. November Lead Calls 160, cases 22, revenue $92,343 through 11/30.";
   }
 

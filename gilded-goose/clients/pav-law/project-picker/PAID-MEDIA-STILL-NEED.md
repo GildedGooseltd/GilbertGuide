@@ -2,7 +2,16 @@
 
 Simple name list for LSA + Search staging. Aggregates only. Do not file Contact, Call details caller rows, or LSA inbox Customer names into the repo.
 
-Last Downloads scan: 12/20/2026 evening. Guide RENDER_VER `20261220-ledger38-contact20` · revenue and Contact through 12/20 · lead stack on Call details (47).
+Last Downloads scan: 12/20/2026 late. Guide RENDER_VER `20261220-campaign78-impr` · revenue and Contact through 12/20 · Campaign (78) Impr wired.
+
+## 12/20/2026 late · Campaign (78)
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Search Impr / CTR | Campaign report (78).csv | **23,640** Impr · **1,198** interactions · **~5.1%** | Window **11/20–12/20**, not Dec 1–31 calendar |
+| Core tiles | ledger (38) · Contact 12-20 · Call (47) · inbox (43) | Unchanged | See prior PM block |
+
+Still need: **Dec 1–31** Campaign for true calendar CTR, Yelp Analytics past Dec 14, HubSpot Dec forms and CH-YELP log.
 
 ## 12/20/2026 PM DL · ledger (38) + Contact + trust
 
