@@ -256,6 +256,7 @@ window.PROJECT_DATA = {
         "Visual prompt and booth creative development"
       ],
       "inProgressItems": [
+        "Add NTGUILT.com to Google Search Console — verify property and submit sitemap when site is ready",
         "Promo video concept",
         "Giveaway and lead magnet ideas",
         "Event sponsorship outreach"
@@ -575,6 +576,7 @@ window.PROJECT_DATA = {
         "GBP content and service-area cleanup"
       ],
       "inProgressItems": [
+        "Google Search Console — add NTGUILT.com property (with A2); confirm pav.law + NTGUILT coverage in one handoff",
         "Attorney profile verification support on GBP",
         "Schema markup rollout"
       ],
@@ -1187,6 +1189,7 @@ window.PROJECT_DATA = {
         "(None — discovery starts on kickoff)"
       ],
       "inProgressItems": [
+        "Verify Apple DNS — domain/DNS records for Apple Business Connect verification (firm or NTGUILT host as applicable)",
         "LinkedIn company showcase exists but shows low follower count and 2024-era launch copy — needs refresh",
         "Andrew + Casey personal LinkedIn and directory profiles — audit not started",
         "GBP attorney verification support for Casey — outreach drafted in project tracker; fold into this scope",
