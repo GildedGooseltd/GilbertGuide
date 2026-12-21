@@ -2,7 +2,33 @@
 
 Simple name list for LSA + Search staging. Aggregates only. Do not file Contact, Call details caller rows, or LSA inbox Customer names into the repo.
 
-Last Downloads scan: 12/18/2026 PM. Guide RENDER_VER `20261218-ledger36-tiles` · dash as-of 12/18/2026.
+Last Downloads scan: 12/20/2026 evening. Guide RENDER_VER `20261220-ledger38-contact20` · revenue and Contact through 12/20 · lead stack on Call details (47).
+
+## 12/20/2026 PM DL · ledger (38) + Contact + trust
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Trust Credits | ledger_account_activity_report (38).csv | Dec* **$110,905** through **12/20** · YTD **$1,112,866** with Oct cashier add-on | +$3,500 since 12/18 |
+| Trust open | Trust_account_summary_12-20-2026.csv | **$1,992,202** | Replaces 12/18 summary |
+| New cases | Contact_12-20-2026.csv | Dec **18** Client creates · 2026 YTD **251** | Was 10 on 12/14 export |
+| Lead Calls / ads | Call details (47) · leads-inbox (43) · account_activities (2) | Unchanged **60** leads · Search **13** · LSA **40** | Same counts as (45) |
+
+Still need: **Yelp** Ad Analytics past Dec 14, Dec **Campaign** Impr, **HubSpot** Dec forms, refreshed **Yelp crosswalk** on 18 Dec creates.
+
+## 12/20/2026 AM DL · Call details (47) + leads-inbox (43) + billing (2)
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Lead Calls | Call details (45) · leads-inbox (43) | Dec* **60** = Search **13** + LSA **40** + Yelp **7** | Yelp still hubspot yelp-call-log 12/14 |
+| Answer Rate Dec | same + lsaEfficiency | **32%** hero · Search **46%** · LSA **50%** · Yelp **0%** | Mean of three channel % |
+| Search $/phone | account_activities_202612 (2) + Call details (45) | **~$554** · **$7,195.78** ÷ 13 | HS sum excludes Invalid activity credit line |
+| LSA spend | account_activities_202612 (2) | **$4,861.89** · 21 leads on billing line | inbox Dec **40** received, **20** charged |
+| Trust Credits | ledger (36) | Dec* **$107,405** through **12/18** | No newer ledger in DL |
+| Contact | Contact_12-14-2026.csv | Dec **10** creates | No newer Contact in DL |
+| HubSpot forms | form-submits zip 12/14 | Not wired to Dec Lead Calls hero | Still need Dec form export for Websites leg |
+| Yelp Ad Analytics | Nov 15–Dec 14 CSV 12/15 | Spend **$661.13** on channelMonths | No newer Ad Analytics in DL |
+
+Still need: newer **Contact**, **ledger** past 12/18, **HubSpot** Dec form submits, **Yelp** Ad Analytics past Dec 14, Dec **Campaign** calendar for Search Impr.
 
 ## 12/18/2026 DL · ledger (36) + trust summary
 
