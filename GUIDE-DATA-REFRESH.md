@@ -87,6 +87,7 @@ Follow pav-kpi-month-update: period label matches values · green when filled ·
 
 | Date | Note |
 |---|---|
+| 12/20/2026 late | Campaign report (78) wired to funnelAds.Dec: 23,640 Impr, 1,198 interactions, CTR ~5.1%, window 11/20–12/20. dg-ctr and dg-click-call as-of 12/20. RENDER_VER 20261220-campaign78-impr. |
 | 12/20/2026 PM | DL ledger (38), Trust_account_summary_12-20-2026, Contact_12-20-2026: Dec revenue $110,905 through 12/20, YTD $1,112,866, trust open $1,992,202, Dec cases 18, YTD creates 251, W3 incremental $26,600. Lead stack unchanged on Call details (47). RENDER_VER 20261220-ledger38-contact20. |
 | 12/20/2026 | DL Call details (45), leads-inbox (43), account_activities_202612 (2): Dec* Lead Calls 60, Search 13 phones, LSA 40 / 20 charged, HS spend $7,195.78, LSA $4,861.89, Search $/phone ~$554, Answer hero 32%. Revenue and Contact still ledger (36) 12/18 and Contact_12-14. RENDER_VER 20261220-dl43-call45-act2. |
 | 12/18/2026 | DL ledger (36) through 12/18: Dec* incoming $107,405, W3 incremental $23,100, 2026 YTD $1,109,366 with Oct cashier add-on. Trust open $1,988,702 Trust_account_summary_12-18-2026 (1). Lead and ad tiles held 12/14–12/15 pulls. RENDER_VER 20261218-ledger36-tiles. |
