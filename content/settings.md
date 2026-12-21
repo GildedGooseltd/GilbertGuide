@@ -1,26 +1,26 @@
 # Picker settings
 
-| Field | Value |
+| | |
 |---|---|
-| **Guide name** | Pav Law |
-| **Guide short name** | Pav |
-| **Icon** | assets/gigi-seal.jpg |
+| **Guide name** | Lord Gilbert Granville |
+| **Guide short name** | Gilbert |
+| **Icon** | assets/gigi-goose-guide.svg |
 | **Guide hero** | assets/gilbert-thinking.png |
 | **Seal** | assets/gilbert-celebrating.png |
-| **Logo** | assets/gigi-logo.jpg |
+| **Logo** | assets/gigi-logo-frame.png |
 
 ---
 
 ## Default package label
 
-Recommended package (P1 HsVoip · P6 HsPipe · P10 WebContent · P11 Referral · P3 NtguiltAd + Retainer)
+Recommended package (P1 B2 · P6 B1 · P10 B4 · P11 A4 · P3 A2 + Retainer)
 
 ## Default package projects
 
-- HsVoip
-- HsPipe
-- WebContent
-- Referral
-- NtguiltAd
+- B2
+- B1
+- B4
+- A4
+- A2
 
 Include retainer: yes

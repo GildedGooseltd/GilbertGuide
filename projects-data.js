@@ -3,2886 +3,1240 @@
  * Rebuild: npm run build
  */
 window.PROJECT_DATA = {
-  "guideName": "Pav Law",
-  "guideShortName": "Pav",
-  "guideIcon": "assets/gigi-seal.jpg",
+  "guideName": "Lord Gilbert Granville",
+  "guideShortName": "Gilbert",
+  "guideIcon": "assets/gigi-goose-guide.svg",
   "guideHero": "assets/gilbert-thinking.png",
   "guideSeal": "assets/gilbert-celebrating.png",
-  "guideLogo": "assets/gigi-logo.jpg",
-  "paviIcon": "assets/gigi-seal.jpg",
+  "guideLogo": "assets/gigi-logo-frame.png",
+  "paviIcon": "assets/gigi-goose-guide.svg",
   "recommendedPackage": {
-    "label": "Recommended package (P1 HsVoip · P6 HsPipe · P10 WebContent · P11 Referral · P3 NtguiltAd + Retainer)",
+    "label": "Recommended package (P1 B2 · P6 B1 · P10 B4 · P11 A4 · P3 A2 + Retainer)",
     "retainer": true,
     "projectIds": [
-      "HsVoip",
-      "HsPipe",
-      "WebContent",
-      "Referral",
-      "NtguiltAd",
+      "B2",
+      "B1",
+      "B4",
+      "A4",
+      "A2",
       "Include retainer: yes"
     ]
   },
   "retainer": {
-    "fee": 3000,
-    "status": "required",
+    "id": "RETAINER",
+    "fee": 2700,
+    "timeline": "Ongoing monthly",
     "category": "Retainer",
     "campaignType": "Paid Media Mgmt",
-    "monthlyOnly": true,
-    "id": "retainer",
+    "status": "ongoing",
+    "keywords": [
+      "ongoing",
+      "monthly",
+      "steady",
+      "maintain",
+      "retainer",
+      "report",
+      "crm",
+      "hubspot",
+      "referral",
+      "routine",
+      "lsa"
+    ],
     "title": "Digital Ads Maintenance Retainer",
-    "tldr": "Ongoing oversight of Google Ads and Local Services Ads: monitoring spend, tuning bids, reviewing lead quality, and reporting out. Includes ongoing NTGUILT Search improvements under the same monthly scope · not a separate project sell. After Google Ad Expansion finishes its ~8-week learn window, selected long-term Search keepers add onto this retainer. Rough starter add: about $900/mo on the $3,000/mo base if Criminal Mischief · College Towns · Weapons / Guns all stay live · or about $300/mo per live expansion lane. Requote after winners are proven. Yelp keepers stay on the separate Yelp $500/mo line · not inside this Google / LSA retainer. Monthly reporting catches waste before it runs another month. Keeps Google Ads and LSA under one scope. LSA lead-status SOP so booked, spam, and follow-up stay accurate for billing and improved lead scoring.",
-    "description": "Ongoing oversight of Google Ads and Local Services Ads: monitoring spend, tuning bids, reviewing lead quality, and reporting out. Includes ongoing NTGUILT Search improvements under the same monthly scope · not a separate project sell. After Google Ad Expansion finishes its ~8-week learn window, selected long-term Search keepers add onto this retainer. Rough starter add: about $900/mo on the $3,000/mo base if Criminal Mischief · College Towns · Weapons / Guns all stay live · or about $300/mo per live expansion lane. Requote after winners are proven. Yelp keepers stay on the separate Yelp $500/mo line · not inside this Google / LSA retainer. Monthly reporting catches waste before it runs another month. Keeps Google Ads and LSA under one scope. LSA lead-status SOP so booked, spam, and follow-up stay accurate for billing and improved lead scoring.",
+    "description": "Pav Law invests about $6,000/month in Google Ads media, but without a formal <a href=\"https://www.outerboxdesign.com/articles/paid-media/google-ads-management-agency/ppc-management-pricing-fees/\" target=\"_blank\" rel=\"noopener\">PPC management</a> retainer, campaigns drift between one-off fixes. This project provides ongoing oversight of Google Ads, <a href=\"https://support.google.com/localservices/answer/6224841\" target=\"_blank\" rel=\"noopener\">Local Services Ads</a>, and Microsoft Ads — monitoring spend, tuning bids, reviewing call quality, and reporting <a href=\"https://www.clio.com/blog/law-firm-marketing/\" target=\"_blank\" rel=\"noopener\">cost per call</a> by campaign each month.",
     "valueAdded": [
-      "Ongoing oversight of Google Ads and Local Services Ads: monitoring spend, tuning bids, reviewing lead quality, and reporting out. Includes ongoing NTGUILT Search improvements under the same monthly scope · not a separate project sell. After Google Ad Expansion finishes its ~8-week learn window, selected long-term Search keepers add onto this retainer. Rough starter add: about $900/mo on the $3,000/mo base if Criminal Mischief · College Towns · Weapons / Guns all stay live · or about $300/mo per live expansion lane. Requote after winners are proven. Yelp keepers stay on the separate Yelp $500/mo line · not inside this Google / LSA retainer. Monthly reporting catches waste before it runs another month. Keeps Google Ads and LSA under one scope. LSA lead-status SOP so booked, spam, and follow-up stay accurate for billing and improved lead scoring."
+      "Protects Military Search at roughly $67 per call (~36 calls/month in May 2026 data)",
+      "Monthly reporting catches waste before it runs another month",
+      "Keeps Google Ads, LSA, and Microsoft Ads aligned under one scope"
     ],
-    "hubSpotParts": [
-      "No HubSpot build in scope"
-    ],
-    "progressDoneItems": [],
-    "progressOpenItems": [],
-    "progressDoneCount": 0,
-    "progressOpenCount": 0,
-    "abQuestions": [],
-    "kpiRefs": [],
-    "publishStatus": "unpublished",
-    "feeEstimate": 3600,
-    "feeEstimateOngoing": null,
-    "feeEstimateLane": "retainer_ads",
-    "feeEstimateUnit": "mo",
-    "feeEstimateLocalMid": 3000,
-    "feeEstimateNationalMid": 3800,
-    "feeEstimateScope": {
-      "raw": 4,
-      "parts": {
-        "valueAdd": 1,
-        "tasks": 0,
-        "completed": 0,
-        "info": 0,
-        "ab": 0,
-        "kpis": 0,
-        "descUnits": 3
+    "marketingEducation": "Ongoing PPC management means watching campaigns weekly — pausing losers, scaling winners, and measuring cost per call. For law firms, Google and Clio both recommend tracking phone outcomes, not clicks alone, when judging paid search performance. See [Google Ads help — measure conversions](https://support.google.com/google-ads/answer/1722022), [Clio — law firm marketing overview](https://www.clio.com/blog/law-firm-marketing/), [Google Local Services Ads overview](https://support.google.com/localservices/answer/6224841), [PPC management pricing (2026)](https://www.outerboxdesign.com/articles/paid-media/google-ads-management-agency/ppc-management-pricing-fees/), [Law firm agency retainers](https://12amagency.com/blog/pricing-and-service-packages-of-law-firm-marketing-firms/), and [Rocket Pilots PPC tiers](https://rocketpilots.com/ppc-for-lawyers/).",
+    "learningsLinks": [
+      {
+        "label": "Google Ads help — measure conversions",
+        "url": "https://support.google.com/google-ads/answer/1722022"
+      },
+      {
+        "label": "Clio — law firm marketing overview",
+        "url": "https://www.clio.com/blog/law-firm-marketing/"
+      },
+      {
+        "label": "Google Local Services Ads overview",
+        "url": "https://support.google.com/localservices/answer/6224841"
+      },
+      {
+        "label": "PPC management pricing (2026)",
+        "url": "https://www.outerboxdesign.com/articles/paid-media/google-ads-management-agency/ppc-management-pricing-fees/"
+      },
+      {
+        "label": "Law firm agency retainers",
+        "url": "https://12amagency.com/blog/pricing-and-service-packages-of-law-firm-marketing-firms/"
+      },
+      {
+        "label": "Rocket Pilots PPC tiers",
+        "url": "https://rocketpilots.com/ppc-for-lawyers/"
       }
-    },
-    "feeEstimateComplexity": 1,
-    "feeEstimateBlend": "55% local / 45% national",
-    "feeEstimatePackaged": false,
-    "feeEstimateDelta": 600,
-    "feeEstimateNote": "retainer ads lane · local mid $3,000 · national mid $3,750 · scope ×1.07 (4 units) · complexity ×1"
+    ],
+    "completedItems": [
+      "Systems access audit",
+      "Lead flow optimization",
+      "LSA audit and county targeting cleanup",
+      "Google Ads and Microsoft Ads campaign buildout",
+      "GBP content, hours, and service-area cleanup",
+      "Cross-platform paid search optimization"
+    ],
+    "inProgressItems": [
+      "UTM tracking on contact URLs",
+      "Ad extension and sitelink rollout",
+      "LSA performance summaries",
+      "Speed-to-lead intake recommendations"
+    ],
+    "backedMetric": {
+      "label": "Military Search averaged about 36 calls per month at roughly $67 per call in May 2026 account data",
+      "source": "Pav Law Google Ads audit, May 2026"
+    }
   },
   "projects": [
     {
+      "id": "B2",
       "priority": 1,
-      "fee": 27000,
-      "status": "approved",
-      "category": "Infrastructure",
-      "campaignType": "Digital",
-      "id": "HsWebRebuild",
-      "title": "Pav.Law Website Build & Brand Refresh",
-      "tldr": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.",
-      "description": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.\n\n**HubSpot:**\n\n- Help Desk - Set up a Help Desk ticket for Romina on a form, a call, or another action, and set up task assignment from those tickets.\n- Phone Setup & Routing - Update phone assignments and replace T-Mobile lines with free HubSpot lines where possible. Add dedicated lines for the ads. Set up call routing with HubSpot workflows or Aircall, based on volume and complexity.\n- Lead Source Tracking - Set up automated lead source tracking and build the reports used to allocate budgets.\n- Yelp Zapier - Connect Yelp Leads to HubSpot through Zapier so new consumer messages create or update the contact, set Lead source to Yelp, and open the intake task path. Pair with CH-YELP call routing. See HUBSPOT-MYCASE-YELP-PROCESS.md.\n- Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.\n\n**Website:**\n\n- P1 · Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additional design support between 2-5k.\n- Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.\n- SEO/AEO - Optimize hire pages for search and AI answers, and forward each old URL to its new page.\n  - Page Titles And Summaries · HubSpot - One on-page headline, one Google title, and one short search blurb per hire page.\n  - Clean Sitemap · HubSpot - Index only real keep pages. Drop junk and empty category URLs.\n  - Speed And Mobile Load · HubSpot - Fast phone load on the new theme, lighter than the current WordPress stack.\n  - Business Identity Markup · HubSpot - Firm name, phone, address, and attorney identity in page code. Remove Bluehost staging identity.\n  - Forward Old Links · HubSpot Cutover - Old WordPress, Ads, Yelp, and directory links land on the matching new page in one hop.\n  - Secure Main Domain · HubSpot Cutover - www and http both go to https://pav.law.\n  - Search Console · After Launch - Submit the sitemap and watch Coverage for 2 to 4 weeks.\n  - Keep-List Counties Only · HubSpot - County pages for the chosen counties only. No thin city copies.\n  - Website Results On The Guide · After Launch - Organic visits, form submits, and phone taps next to Google Ads results.\n  - Directories To Hire Pages · HubSpot Then Directories - Update Yelp, Justia, FindLaw, and similar only after that page has a form and the firm phone.\n  - Trusted Links To Hire Pages · After Convert - Ask partners and real sites you already work with to link the exact hire page. Log who and which URL. Not paid links.\n  - Question And Short Answer · HubSpot - Question heading plus a plain short answer so search and AI can quote the firm cleanly.\n  - FAQs Plus Video And Social · HubSpot - FAQs on Domestic Violence, DUI, protection orders, and assault. Zach and Andrew videos and posts deep-link to the matching hire page with the same charge language, form, and phone.\n  - FAQ Markup · HubSpot - Structured FAQ code so search and AI can read the Q&As.\n  - Author Tiles · HubSpot - Name, role, and firm identity for attorneys and team members on the content.\n  - Captions And Transcripts · HubSpot - Hire-page video follows Zach and Andrew's content plan, with captions and a transcript on the page. YouTube growth stays outside this project.\n- Directories & Redirects - Update connected channels including Yelp, Justia, FindLaw etc. Point those profiles at the new pages once the pages have a form and the phone.\n- Project Management - Project manage/coordinate with additional contractors as needed for additional graphic design or video creation.",
-      "valueAdded": [
-        "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.",
-        "**HubSpot:**",
-        "Help Desk - Set up a Help Desk ticket for Romina on a form, a call, or another action, and set up task assignment from those tickets.",
-        "Phone Setup & Routing - Update phone assignments and replace T-Mobile lines with free HubSpot lines where possible. Add dedicated lines for the ads. Set up call routing with HubSpot workflows or Aircall, based on volume and complexity.",
-        "Lead Source Tracking - Set up automated lead source tracking and build the reports used to allocate budgets.",
-        "Yelp Zapier - Connect Yelp Leads to HubSpot through Zapier so new consumer messages create or update the contact, set Lead source to Yelp, and open the intake task path. Pair with CH-YELP call routing. See HUBSPOT-MYCASE-YELP-PROCESS.md.",
-        "Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.",
-        "**Website:**",
-        "P1 · Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additional design support between 2-5k.",
-        "Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.",
-        "SEO/AEO - Optimize hire pages for search and AI answers, and forward each old URL to its new page.",
-        "- Page Titles And Summaries · HubSpot - One on-page headline, one Google title, and one short search blurb per hire page.",
-        "- Clean Sitemap · HubSpot - Index only real keep pages. Drop junk and empty category URLs.",
-        "- Speed And Mobile Load · HubSpot - Fast phone load on the new theme, lighter than the current WordPress stack.",
-        "- Business Identity Markup · HubSpot - Firm name, phone, address, and attorney identity in page code. Remove Bluehost staging identity.",
-        "- Forward Old Links · HubSpot Cutover - Old WordPress, Ads, Yelp, and directory links land on the matching new page in one hop.",
-        "- Secure Main Domain · HubSpot Cutover - www and http both go to https://pav.law.",
-        "- Search Console · After Launch - Submit the sitemap and watch Coverage for 2 to 4 weeks.",
-        "- Keep-List Counties Only · HubSpot - County pages for the chosen counties only. No thin city copies.",
-        "- Website Results On The Guide · After Launch - Organic visits, form submits, and phone taps next to Google Ads results.",
-        "- Directories To Hire Pages · HubSpot Then Directories - Update Yelp, Justia, FindLaw, and similar only after that page has a form and the firm phone.",
-        "- Trusted Links To Hire Pages · After Convert - Ask partners and real sites you already work with to link the exact hire page. Log who and which URL. Not paid links.",
-        "- Question And Short Answer · HubSpot - Question heading plus a plain short answer so search and AI can quote the firm cleanly.",
-        "- FAQs Plus Video And Social · HubSpot - FAQs on Domestic Violence, DUI, protection orders, and assault. Zach and Andrew videos and posts deep-link to the matching hire page with the same charge language, form, and phone.",
-        "- FAQ Markup · HubSpot - Structured FAQ code so search and AI can read the Q&As.",
-        "- Author Tiles · HubSpot - Name, role, and firm identity for attorneys and team members on the content.",
-        "- Captions And Transcripts · HubSpot - Hire-page video follows Zach and Andrew's content plan, with captions and a transcript on the page. YouTube growth stays outside this project.",
-        "Directories & Redirects - Update connected channels including Yelp, Justia, FindLaw etc. Point those profiles at the new pages once the pages have a form and the phone.",
-        "Project Management - Project manage/coordinate with additional contractors as needed for additional graphic design or video creation."
-      ],
-      "progressDoneItems": [
-        "`/free-case-consultation/` was set to draft on 10/22/2026. It had no activity and was not producing."
-      ],
-      "progressOpenItems": [
-        "Lock the $27,000 website budget. Spend the highest traffic impact first.",
-        "Build on the HubSpot host. pav.law DNS stays on the current host until cutover.",
-        "Do not edit the WordPress theme, plugins, or pages.",
-        "No duplicate public bio or practice URLs across domains.",
-        "Automated Promotions are off, or one approved offer is live, on Ads finals and contact. Scrub coupon language. The offer bank and the 10/12/2026 control steps stay with the Ads finals.",
-        "One homepage meta description on the HubSpot page.",
-        "A HubSpot form test creates the contact, the ticket, and the notification.",
-        "Start the rebrand, the theme, the module kit, and the page drafts.",
-        "Contact master form, with hidden UTM, practice, and campaign fields. Replace MyCase on `/contact`.",
-        "Replace that page when needed, with a HubSpot form and no MyCase.",
-        "HubSpot Practice Intake on domestic-violence. Remove MyCase.",
-        "HubSpot Practice Intake on protection-orders. Remove MyCase.",
-        "HubSpot Practice Intake on dui-dwai. Remove MyCase.",
-        "HubSpot Practice Intake on assault. Remove MyCase.",
-        "HubSpot Practice Intake on the rest of the page list in this project. Remove MyCase.",
-        "Confirm 719-888-7888 forwards into HubSpot Calling. A test call from a cell rings the HubSpot app and logs on a contact.",
-        "Website calls ring Romina first, then voicemail, during intake hours.",
-        "Every Call button and sticky phone uses 719-888-7888 only.",
-        "The on-page line changes by hours and by who is on call. The number on the page does not change.",
-        "A form updates the existing contact when the email or phone already matches.",
-        "Source order on submit: Yelp, then Justia or FindLaw or Directories, then Google Ads, then Justia Answers or Quora or Reddit, then Website form.",
-        "A form submit creates a task named `Form callback`, due the same business day, high priority, assigned to intake.",
-        "A form submit opens a Help Desk ticket in the Prospects pipeline, stage New, owner Romina, with a backup. Customer Agent stays off. Ticket category is New inquiry.",
-        "A Deal is created only when that ticket is marked Retained.",
-        "Spam does not open a ticket or a callback task.",
-        "Romina has a Help Desk queue of the day's website form tickets.",
-        "One test form creates one contact, one Prospects ticket, and one `Form callback` task.",
-        "The same workflow covers ntguilt.com. The auto and traffic form name stays NTGUILT Auto Inquiry.",
-        "The charge field uses the locked practice list. Practice is not the ticket category.",
-        "A form submit notifies Romina and Casey.",
-        "The first form asks for the name and the phone, plus the one easy question for that page. Email is optional. Documents stay off the first form.",
-        "The confirmation page, a HubSpot text, and a HubSpot email each offer a second form for more detail, an email to info@pav.law, and a file upload on that second form or as an email attachment.",
-        "The text sends when the submit has a phone. The email sends when the submit has an email.",
-        "The second form updates the same contact and stores the files on that contact. It does not count as another ad conversion.",
-        "Each live campaign has an Ads landing: one charge, one Final URL, phone + Practice Intake above the fold, UTMs into CRM, tied to that practice page. Website × PPC alignment Kate 11/06/2026. College and criminal mischief wait until AdEnhance.md opens and the form is CRM-proven.",
-        "A missed call or voicemail creates a task named `Missed call callback`, due the same day.",
-        "An answered call records name, phone, issue, and language on the contact before hang-up.",
-        "An answered call with no source yet is `Phone call`. If the contact already shows paid search, the source is Google Ads.",
-        "The daily queue is incomplete callback tasks due that day.",
-        "Zapier Yelp Leads to HubSpot: on a new Yelp consumer message, create or update the contact, set `pl_lead_source` to Yelp, copy message context, and assign the inbound Yelp message task to `admin@pav.law`. Keep Yelp calls on the existing HubSpot call workflow and CH-YELP routing.",
-        "Test one Yelp message end to end: contact in HubSpot, Lead source Yelp, task visible to intake.",
-        "Lock logo, color, type, header, footer, and buttons in the HubSpot theme.",
-        "Practice page, Ads landing, team, blog, and video templates use that design.",
-        "Andrew reviews the design before pages are public.",
-        "`/`. Brand page, about 33,000 sessions. Build it on HubSpot. One H1, the offer, phone, and form.",
-        "`/areas-of-practice/domestic-violence/`. About 15,000 sessions. Hire call to action, FAQ, form, and Yelp deep link.",
-        "`/contact/`. About 3,400 sessions. Build it on HubSpot. Clean capture path, offer, UTMs, and a HubSpot form. No MyCase.",
-        "`/areas-of-practice/protection-orders/`. Hire page, form, Yelp deep link, and a cross-link to Domestic Violence.",
-        "`/areas-of-practice/dui-dwai/`. NTGUILT Auto, license and Express Consent, cars, and a form.",
-        "Photo-radar blog. About 789 sessions and 633 organic clicks. Deep-link to traffic offenses and dui-dwai, with form calls to action.",
-        "`/can-i-be-arrested-for-returning-a-u-haul-vehicle-late/`. 118 organic clicks. Deep-link to the traffic and DUI hire pages.",
-        "`/can-a-dui-or-dwai-conviction-affect-your-green-card-status/`. 95 organic clicks. Deep-link to dui-dwai with a form call to action.",
-        "`/dont-let-a-dv-conviction-ruin-your-career/`. Deep-link to domestic violence.",
-        "Consolidate child DUI URLs into the main dui-dwai page, or deep-link them there.",
-        "Keep the El Paso DUI geo page and deep-link it to the main DUI page.",
-        "`/areas-of-practice/assault/`, after Domestic Violence and protection orders. Form and Yelp deep link.",
-        "Lock theme tokens, templates, and the module kit on the HubSpot host. The current site is not edited.",
-        "Wave 1 is the theme, module kit, and global header and footer.",
-        "Twin the hire templates: home, contact, Domestic Violence, protection orders, DUI, assault, and the rest of this page list.",
-        "Wire HubSpot forms, UTMs, thank-you paths, and notifications on those drafts.",
-        "Match the offer and the phone 719-888-7888 on the drafts.",
-        "Keep drafts offline until cutover.",
-        "SEO + hire pass on `/areas-of-practice/domestic-violence/`, then hand off to Yelp for DV Project + UTM",
-        "SEO + hire pass on `/areas-of-practice/protection-orders/`, then publish Yelp Portfolio PPO Project + UTM · YELP-PORTFOLIO-PROJECTS-DV-PPO-ASSAULT-12-14-2026.md Project 2",
-        "SEO + hire pass on `/areas-of-practice/assault/`, then publish Yelp Portfolio Assault Project + UTM · same pack Project 3",
-        "Practice slug map and Yelp deep links stay one map across site, Ads, and Yelp.md",
-        "Zapier Yelp Leads connection live before directory UTMs if Yelp messages are still manual. Same spec as HubSpot Direct Line above and HUBSPOT-MYCASE-YELP-PROCESS.md.",
-        "Yelp to site: `utm_source=yelp&utm_medium=profile&utm_campaign={practice}&utm_content={project|update|about}`",
-        "Site to Yelp: `utm_source=website&utm_medium=referral&utm_campaign=yelp-listing&utm_content={page-slug}`",
-        "Add an in-body Yelp link on Domestic Violence, military, and DUI pages where the tone fits.",
-        "After destinations are ready, add Justia, FindLaw, and Avvo UTMs. See LegalDirs.md.",
-        "Directory FAQ paste matches the live page on DUI, Criminal, and Domestic Violence.",
-        "Hidden fields catch `utm_source=justia|findlaw|avvo` and `utm_medium=directory`.",
-        "CH-DIRS stays on directory profiles only. It does not go on pav.law.",
-        "Monthly readout of GA4, HubSpot forms, Yelp, and directory sources on these URLs.",
-        "Link outreach on hire pages after those landings convert. Keep one log of who was asked, what went live, and which URL. No paid link networks.",
-        "Crawl health, Core Web Vitals, schema, sitemap, and noindex on ghosts and taxonomy.",
-        "The sitemap equals KEEP URLs only.",
-        "Guide readout of organic sessions, clicks, form submits, and phone clicks, beside the Ads KPIs.",
-        "AEO on hire pages: a question heading, a short answer, and FAQ schema only after the wording is approved.",
-        "Thin city and county clones are not built.",
-        "Keep-list geos only: El Paso, Denver, Arapahoe, Jefferson, Douglas, Boulder, Pueblo, Adams, and Teller.",
-        "`/areas-of-practice/domestic-violence/`. Port the live Justia Domestic Violence FAQs.",
-        "`/areas-of-practice/dui-dwai/`. Port the live Justia DUI FAQs, including Express Consent.",
-        "`/areas-of-practice/protection-orders/`. Port order FAQs from the Domestic Violence set, and cross-link Domestic Violence.",
-        "`/areas-of-practice/assault/`. Port criminal hire FAQs from the live Justia Criminal extras as needed.",
-        "FAQ schema only after the wording is approved.",
-        "`/areas-of-practice/traffic-offenses/`. HS: NTGUILT, covering license, driving under revocation, and points.",
-        "`/areas-of-practice/active-duty-military/`. Military queries only.",
-        "`/areas-of-practice/drug-charges/`. Form before any Ads final change.",
-        "`/areas-of-practice/weapons-charges/`. Hold until that Ads final is in scope.",
-        "`/team/andrew-brown/`, after the practice pages.",
-        "Criminal mischief and the college and parent hub, only when AdEnhance.md opens.",
-        "Send the SEO proposal, and wait for a yes before a large SEO build.",
-        "Andrew's Instagram videos on practice pages come later.",
-        "Footer shows Pav Law, 719-888-7888, the office address, and hours, matching the Google Business Profile.",
-        "Privacy page is linked from the footer and from every form.",
-        "Cookie banner sits below the tap-to-call bar. HubSpot's tracking field loads analytics.",
-        "Specialty line only on a page that claims a certification. Past-results line only if results are published.",
-        "Team pages have a current photo, role, and bar admission before publish.",
-        "Review strip uses reviews already on the profiles.",
-        "Public form fields are name, phone, and charge. Email is optional.",
-        "Thank-you page is noindex, states the same-day callback, and shows 719-888-7888.",
-        "Spam submissions do not create a callback task.",
-        "SPF, DKIM, and DMARC are connected. A test form email arrives from pav.law in the intake inbox.",
-        "www and HTTP redirect to https://pav.law.",
-        "Custom 404 links to the phone, Domestic Violence, DUI, traffic, and contact.",
-        "Favicon, logo, and one share image are set.",
-        "Organization and Attorney schema use the same phone, address, and profile links.",
-        "Tap-to-call is visible without scrolling. Pass a test on a real phone over cellular.",
-        "Content images are compressed and have alt text.",
-        "GA4 is the one property, with office traffic filtered out.",
-        "Phone-click event is separate from the form event.",
-        "Bing Webmaster has the sitemap. Do not score the site on Bing query clicks.",
-        "Later · Client Referrals review QR hops: owned HubSpot pages per attorney × Yelp/Google, tracking code on page, redirect to the review site, rebuild print QRs from HubSpot Tracking URLs. Not a WordPress trial. See CASE-CLOSE-REVIEW-QR-TRACKING.md.",
-        "Website pages, Ads landings, forms, redirects, and SEO fields are in this build.",
-        "Embedded calls to action and smart content stay on Ads landings only. Blog clusters follow the hire pages. Chat and HubDB are not in this project.",
-        "Blog clusters sit under the practice parents. No blog factory until the hire pages convert.",
-        "Video: inventory existing clips first. Place the master on the hire page with captions and a transcript. YouTube growth stays off.",
-        "Project management for the videographers covers the schedule, HubSpot access, the shot list, and placement. That work is $3,600 inside this $27,000.",
-        "HubSpot Social is connected so the crew can publish and monitor. This project does not run the posting calendar. Google Business Profile posting stays on the ads retainer.",
-        "Map each current URL in this list to its HubSpot path.",
-        "Load redirects in HubSpot for organic URLs, kept backlinks, and live Ads final URLs. No chains. No bulk homepage dumps.",
-        "Click-test Ads, Yelp, Justia, FindLaw, and Avvo the day DNS moves. Each link lands on the hire page in one hop.",
-        "Lower DNS TTL. Change only the web records. Leave mail.",
-        "Remove the staging noindex. Confirm self-canonicals on pav.law.",
-        "Submit the pav.law sitemap in Search Console. Watch Coverage for 2 to 4 weeks.",
-        "Keep a backup of the old site until Coverage is stable, then close it. Do not patch it.",
-        "One HubSpot web domain for pav.law. ntguilt.com stays on its current host.",
-        "Promo control is set.",
-        "HubSpot forms are live on the Ads and Yelp destinations, with no MyCase.",
-        "A test form lands in Romina's Help Desk queue as one Prospects ticket and one same-day callback task.",
-        "Hire templates are on the HubSpot host, including the rest of this page list.",
-        "Brand, Domestic Violence, and NTGUILT Auto landings are updated.",
-        "Yelp and LegalDirs can point at these URLs without dead capture.",
-        "Video template pages are up, and the crew has a schedule, a shot list, and a place to put finished video.",
-        "The blog has started under the practice pages.",
-        "HubSpot Social is ready to publish.",
-        "pav.law DNS points at HubSpot. The old site is closed. Redirects are loaded. The theme matches the rebrand.",
-        "Search Console Coverage has been watched for 2 to 4 weeks.",
-        "Footer, privacy page, cookie banner, and pav.law form mail are live.",
-        "404 page is live. www and HTTP redirect to https://pav.law.",
-        "Ads and directory links were click-tested the day DNS moved.",
-        "Andrew reviewed hire copy before publish, and signed the $27,000 fee. See Payment below."
-      ],
-      "progressDoneCount": 1,
-      "progressOpenCount": 144,
-      "progressPct": 31,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "published",
-      "shortTitle": "Pav.Law Website",
-      "estCostLabel": "$27,000",
-      "overviewBulletStatus": [
-        {
-          "bullet": "Help Desk",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 20
-        },
-        {
-          "bullet": "Phone Setup & Routing",
-          "emoji": "🚧",
-          "status": "wip",
-          "pct": 40
-        },
-        {
-          "bullet": "Lead Source Tracking",
-          "emoji": "🚧",
-          "status": "wip",
-          "pct": 35
-        },
-        {
-          "bullet": "Yelp Zapier",
-          "emoji": "📌",
-          "status": "active",
-          "pct": 70
-        },
-        {
-          "bullet": "Social Hub",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 15
-        },
-        {
-          "bullet": "Pages",
-          "emoji": "🚧",
-          "status": "wip",
-          "pct": 25
-        },
-        {
-          "bullet": "SEO/AEO",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 20
-        },
-        {
-          "bullet": "Brand Refresh",
-          "emoji": "🚧",
-          "status": "wip",
-          "pct": 30
-        },
-        {
-          "bullet": "Directories & Redirects",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 0
-        },
-        {
-          "bullet": "Project Management",
-          "emoji": "📌",
-          "status": "active",
-          "pct": 50
-        }
-      ],
-      "feeEstimate": 4100,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "creative_brand",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2100,
-      "feeEstimateNationalMid": 3300,
-      "feeEstimateScope": {
-        "raw": 32,
-        "parts": {
-          "valueAdd": 29,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 3
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": -22900,
-      "feeEstimateNote": "creative brand lane · local mid $2,100 · national mid $3,250 · scope ×1.42 (32 units) · complexity ×1.1"
-    },
-    {
-      "priority": 5,
-      "fee": 2400,
-      "status": "on hold",
-      "category": "Paid Media",
-      "campaignType": "Display / Brand",
-      "id": "AdultAds",
-      "title": "Adult Site(s) Ad Campaign",
-      "tldr": "NRA",
-      "description": "- NRA\n- Porn/forums\n- Reddit\n-",
-      "valueAdded": [
-        "NRA",
-        "Porn/forums",
-        "Reddit"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Adult Site Ads",
-      "estCostLabel": "$2,400",
-      "feeEstimate": 4500,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "display_search_launch",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 3100,
-      "feeEstimateNationalMid": 4800,
-      "feeEstimateScope": {
-        "raw": 3.1,
-        "parts": {
-          "valueAdd": 3,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.1
-        }
-      },
-      "feeEstimateComplexity": 1.12,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 2100,
-      "feeEstimateNote": "display search launch lane · local mid $3,100 · national mid $4,750 · scope ×1.04 (3.1 units) · complexity ×1.12"
-    },
-    {
-      "priority": 5,
-      "fee": 2900,
-      "status": "archived",
-      "category": "Paid Media",
-      "campaignType": "Display / Brand",
-      "id": "NtguiltAd",
-      "title": "NTGUILT AdWords Campaign Launch",
-      "tldr": "Launches NTGUILT Display and Search so upper-funnel creative feeds intake, retargeting, and later Search capture. Adds an NTGUILT lead-intake channel and expands audience beyond firm Search alone. UTM pass-through on NTGUILT.com for attribution. Summer creative pairs with SocialAds social when budget allows.",
-      "description": "Launches NTGUILT Display and Search so upper-funnel creative feeds intake, retargeting, and later Search capture. Adds an NTGUILT lead-intake channel and expands audience beyond firm Search alone. UTM pass-through on NTGUILT.com for attribution. Summer creative pairs with SocialAds social when budget allows.",
-      "valueAdded": [
-        "Launches NTGUILT Display and Search so upper-funnel creative feeds intake, retargeting, and later Search capture. Adds an NTGUILT lead-intake channel and expands audience beyond firm Search alone. UTM pass-through on NTGUILT.com for attribution. Summer creative pairs with SocialAds social when budget allows."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "NTGUILT Ads Launch",
-      "estCostLabel": "$2,900",
-      "feeEstimate": 4100,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "display_search_launch",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 3100,
-      "feeEstimateNationalMid": 4800,
-      "feeEstimateScope": {
-        "raw": 2.05,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.05
-        }
-      },
-      "feeEstimateComplexity": 1.08,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 1200,
-      "feeEstimateNote": "display search launch lane · local mid $3,100 · national mid $4,750 · scope ×0.98 (2.05 units) · complexity ×1.08"
-    },
-    {
-      "priority": 7,
-      "fee": 3700,
-      "status": "wip",
-      "category": "Brand / Local Presence",
-      "campaignType": "Team and Firm Profiles",
-      "id": "DigProf",
-      "title": "Digital Presence Refresh",
-      "valueAdded": [],
-      "progressDoneItems": [
-        "New Pav Law LinkedIn banner finished",
-        "Business card design · see SwagPrint",
-        "Update Pav Law logos · see SwagPrint",
-        "Edit images of the team",
-        "Company banner · new Pav Law LinkedIn banner done 10/02/2026",
-        "Banner · Pav Law LinkedIn banner done",
-        "Yelp listing current · review-ask layer · ads stay on Yelp project"
-      ],
-      "progressOpenItems": [
-        "Write LinkedIn guide",
-        "What to write · how often · voice · do-nots · hire CTA",
-        "How to update company page · about · featured · services",
-        "How to update attorney profiles · headline · about · featured · experience",
-        "UTM / website link pattern for profile and post CTAs",
-        "1 · GBP",
-        "Merge Andrew Brown + Pav Law · close duplicates",
-        "2 · Team pages · profiles + links",
-        "HubSpot team page builds · Andrew · Casey · Jack · Pav.Law Website",
-        "After those URLs exist · link DigProf bios · GBP · LinkedIn · Yelp to Andrew · Casey · Jack",
-        "Casey / Jack Justia + FindLaw mirror Andrew · ATTORNEY-DIRECTORY-PROFILE-CHECKLIST.md · Casey now · Jack after 10/23/2026 · LegalDirs owns directory product work",
-        "Questionnaire answers in · ATTORNEY-PROFILE-QUESTIONNAIRE.md · Kate writes bios",
-        "3 · Firm + attorney bios rewrite with tracked website links · point at Pav.Law Website team URLs",
-        "4 · Jack announcements · on or after 10/23/2026",
-        "Draft hire post · Jack joining Pav Law as attorney",
-        "Draft sworn-in / Colorado bar admission post",
-        "Publish LinkedIn firm hire post",
-        "Publish LinkedIn firm sworn-in post",
-        "GBP announcement post",
-        "Yelp announcement / update when product allows",
-        "Jack personal LinkedIn · lawyer title after admission",
-        "5 · Holiday organic posts · late 2026 · HOLIDAY-POSTING-PLAN-2026.md",
-        "First snow / ice · weather-triggered",
-        "Halloween DUI · publish ~10/30",
-        "Thanksgiving DUI · publish ~11/23 · optional 11/27",
-        "Christmas DUI · publish ~12/21",
-        "NYE DUI · publish ~12/29",
-        "Draft LinkedIn + GBP paste for all five · images per wave",
-        "HubSpot listing fields + source tracking confirmed",
-        "LSA call process ops · Rate this lead · naming · coverage · as already scoped",
-        "LinkedIn company and attorney posts / featured",
-        "Google Business Profile posts or profile media where allowed",
-        "Firm and attorney bio pages when those pages are updated"
-      ],
-      "progressDoneCount": 7,
-      "progressOpenCount": 33,
-      "progressPct": 18,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Digital Profiles",
-      "estCostLabel": "$3,700",
-      "feeEstimate": 1700,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "profiles_local",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1900,
-      "feeEstimateNationalMid": 2500,
-      "feeEstimateScope": {
-        "raw": 0,
-        "parts": {
-          "valueAdd": 0,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": -2000,
-      "feeEstimateNote": "profiles local lane · local mid $1,850 · national mid $2,500 · scope ×0.78 (0 units) · complexity ×1"
-    },
-    {
-      "priority": 7,
-      "fee": 4400,
-      "status": "on hold",
-      "startDate": "2026-10-01",
-      "category": "Paid Media",
-      "campaignType": "Seasonal Search / Display",
-      "id": "HolidayAds",
-      "title": "Holiday & Winter Seasonal Ads",
-      "tldr": "One seasonal Search and Display package for the freeze-to-holiday window: Thanksgiving and Christmas holiday expansion plus NTGUILT winter driving creative.",
-      "description": "One seasonal Search and Display package for the freeze-to-holiday window: Thanksgiving and Christmas holiday expansion plus NTGUILT winter driving creative.\n\nHoliday lane: expand Google Ads beyond the three live HS campaigns with new topics and ad groups that can learn in October and ramp in November-December. Research audiences that may perform well on Search in that window: traffic and accident themes around colder weather, mountain and ski-town corridors, and holiday DUI intent. Review seasonal case-filing patterns for October-December and align campaigns to what files more often then. Sex Crimes Defense Search pilot stays on the Ad Expansion card so it is not sold twice here.\n\nWinter driving lane: snow and ice Colorado roads, tickets, and DUI intent timed to first freeze through holiday traffic. Produce Search-safe winter stills for HS: NTGUILT and Display heroes that stay on-theme with plate and driver converters. Go live at least one month before projected winter spend so creative is ready when ice hits Front Range corridors. Pairs with live HS: NTGUILT Search. Does not restart ended Campaign Total twins.\n\nSeparate from WinterSeason mail, email, and outbound package and from archived SummerAds college Bend & Snap.",
-      "valueAdded": [
-        "One seasonal Search and Display package for the freeze-to-holiday window: Thanksgiving and Christmas holiday expansion plus NTGUILT winter driving creative.",
-        "Holiday lane: expand Google Ads beyond the three live HS campaigns with new topics and ad groups that can learn in October and ramp in November-December. Research audiences that may perform well on Search in that window: traffic and accident themes around colder weather, mountain and ski-town corridors, and holiday DUI intent. Review seasonal case-filing patterns for October-December and align campaigns to what files more often then. Sex Crimes Defense Search pilot stays on the Ad Expansion card so it is not sold twice here.",
-        "Winter driving lane: snow and ice Colorado roads, tickets, and DUI intent timed to first freeze through holiday traffic. Produce Search-safe winter stills for HS: NTGUILT and Display heroes that stay on-theme with plate and driver converters. Go live at least one month before projected winter spend so creative is ready when ice hits Front Range corridors. Pairs with live HS: NTGUILT Search. Does not restart ended Campaign Total twins.",
-        "Separate from WinterSeason mail, email, and outbound package and from archived SummerAds college Bend & Snap."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · channel tags stay on Ads and Call details until a HubSpot landing page is scoped separately"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Holiday & Winter Ads",
-      "estCostLabel": "$4,400",
-      "feeEstimate": 5400,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "display_search_launch",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 3100,
-      "feeEstimateNationalMid": 4800,
-      "feeEstimateScope": {
-        "raw": 6.64,
-        "parts": {
-          "valueAdd": 4,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 2.64
-        }
-      },
-      "feeEstimateComplexity": 1.21,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 1000,
-      "feeEstimateNote": "display search launch lane · local mid $3,100 · national mid $4,750 · scope ×1.15 (6.64 units) · complexity ×1.21"
-    },
-    {
-      "priority": 10,
-      "fee": 2200,
-      "status": "available",
-      "campaignType": "Marketing Hub Depth",
-      "parentId": "HsWebRebuild",
-      "id": "HsMktExpand",
-      "title": "HubSpot Marketing Hub Expansion",
-      "tldr": "Lead-source and quality tracking so the team knows where leads come from and which sources produce the best matters. CRM setup plus ads data connections and integrations across Search · LSA · Yelp · referral · website · Reddit · Quora · Justia Answers. Behavioral workflows on page views and abandons · not only form submit. No new HubSpot product. Uses Marketing Hub Pav already owns. Boundaries: Ads sync for intake users lives on LSA Call Process. SEO lives on Website Rebuild. Email A/B and CSAT live on Email Nurture Setup.",
-      "description": "Lead-source and quality tracking so the team knows where leads come from and which sources produce the best matters. CRM setup plus ads data connections and integrations across Search · LSA · Yelp · referral · website · Reddit · Quora · Justia Answers. Behavioral workflows on page views and abandons · not only form submit. No new HubSpot product. Uses Marketing Hub Pav already owns. Boundaries: Ads sync for intake users lives on LSA Call Process. SEO lives on Website Rebuild. Email A/B and CSAT live on Email Nurture Setup.",
-      "valueAdded": [
-        "Lead-source and quality tracking so the team knows where leads come from and which sources produce the best matters. CRM setup plus ads data connections and integrations across Search · LSA · Yelp · referral · website · Reddit · Quora · Justia Answers. Behavioral workflows on page views and abandons · not only form submit. No new HubSpot product. Uses Marketing Hub Pav already owns. Boundaries: Ads sync for intake users lives on LSA Call Process. SEO lives on Website Rebuild. Email A/B and CSAT live on Email Nurture Setup."
-      ],
-      "hubSpotParts": [
-        "Marketing Hub · ads connections, Forum outreach campaign, lead source, and quality properties",
-        "CRM · contacts, custom properties, and reporting data sources",
-        "Workflows · follow-up tasks on form submits · community UTM → Lead source map"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "HS Marketing Expand",
-      "estCostLabel": "$2,200",
-      "feeEstimate": 4100,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "sprint_general",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2900,
-      "feeEstimateNationalMid": 3900,
-      "feeEstimateScope": {
-        "raw": 3.28,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 2.28
-        }
-      },
-      "feeEstimateComplexity": 1.188,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 1900,
-      "feeEstimateNote": "sprint general lane · local mid $2,850 · national mid $3,900 · scope ×1.05 (3.28 units) · complexity ×1.188"
-    },
-    {
-      "priority": 10,
-      "fee": 1700,
-      "status": "available",
-      "campaignType": "Lawyer Referral Network",
-      "parentId": "Referral",
-      "id": "LawyerRef",
-      "title": "Lawyer Referral Program",
-      "tldr": "Attorney-to-attorney referral network so Pav receives matters from other lawyers and sends work they do not want Track what each lawyer wants referred in and out HubSpot lists, properties, and email asks separate from the client / F/F referral program Complements Networking Speech And Communications Coaching · not the client referral program LinkedIn firm + Andrew profile refresh for attorney networking · moved off LegalDirs Account-based marketing campaigns target priority firms such as Frank Azar so Pav becomes the go-to traffic referral Shared network referral intake form and database offered as a free helpful tool for other lawyers while Pav hosts the list, communications, and tracking Firm and Andrew LinkedIn profiles updated for referral outreach and ABM asks.",
-      "description": "Attorney-to-attorney referral network so Pav receives matters from other lawyers and sends work they do not want Track what each lawyer wants referred in and out HubSpot lists, properties, and email asks separate from the client / F/F referral program Complements Networking Speech And Communications Coaching · not the client referral program LinkedIn firm + Andrew profile refresh for attorney networking · moved off LegalDirs Account-based marketing campaigns target priority firms such as Frank Azar so Pav becomes the go-to traffic referral Shared network referral intake form and database offered as a free helpful tool for other lawyers while Pav hosts the list, communications, and tracking Firm and Andrew LinkedIn profiles updated for referral outreach and ABM asks.",
-      "valueAdded": [
-        "Attorney-to-attorney referral network so Pav receives matters from other lawyers and sends work they do not want Track what each lawyer wants referred in and out HubSpot lists, properties, and email asks separate from the client / F/F referral program Complements Networking Speech And Communications Coaching · not the client referral program LinkedIn firm + Andrew profile refresh for attorney networking · moved off LegalDirs Account-based marketing campaigns target priority firms such as Frank Azar so Pav becomes the go-to traffic referral Shared network referral intake form and database offered as a free helpful tool for other lawyers while Pav hosts the list, communications, and tracking Firm and Andrew LinkedIn profiles updated for referral outreach and ABM asks."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Lawyer Referral",
-      "estCostLabel": "$1,700",
-      "feeEstimate": 3000,
-      "feeEstimateOngoing": 700,
-      "feeEstimateLane": "referral_program",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2100,
-      "feeEstimateNationalMid": 3200,
-      "feeEstimateScope": {
-        "raw": 3.95,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 2.95
-        }
-      },
-      "feeEstimateComplexity": 1.08,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 1300,
-      "feeEstimateNote": "referral program lane · local mid $2,100 · national mid $3,150 · scope ×1.07 (3.95 units) · complexity ×1.08"
-    },
-    {
-      "priority": 11,
-      "fee": 4200,
-      "status": "wip",
-      "campaignType": "Client Intake",
-      "parentId": "HsWebRebuild",
-      "id": "HsSvcExpand",
-      "title": "HubSpot Client Intake",
-      "tldr": "One HubSpot client-intake build so phones, Service Hub queues, and Affirm financing emails work together instead of three separate sells.",
-      "description": "One HubSpot client-intake build so phones, Service Hub queues, and Affirm financing emails work together instead of three separate sells.\n\nExpand Service Hub Pav already owns for shared inbox · knowledge base · SLAs · chatbot. Shared inbox / help desk for email · chat · social in one queue. Knowledge base FAQs that feed the chatbot and cut repeat questions. Internal attorney setup articles · directory profile + FAQ paste · enablement/hubspot-kb/README.md · publish to HubSpot KB category Attorney setup · team only. SLAs for speed-to-lead and callback timers. Customer agent and after-hours chat stay on this intake project. Intake tickets for new cases and project assignments stay coordinated with DigProf LSA call process. CSAT / NPS stay on Email Nurture Setup.\n\nPhones and VoIP: dedicated lines for call types such as Spanish and current clients. Public branding stays on 719-888-7888 only. Automated call logging, tracking, and reporting. Start by transferring one line into HubSpot · setup docs · short onboarding deck. Website forms open a Help Desk ticket for Romina. The same-day callback task still notifies intake. Casey keeps LSA call entry.\n\nAffirm financing email: monthly how-it-works send for open-balance and payment-plan clients without promising approval. CTA to Romina or intake for Affirm checkout when merchant is live. Extra Affirm sends in November and December for financing info and collections during the slower season.",
-      "valueAdded": [
-        "One HubSpot client-intake build so phones, Service Hub queues, and Affirm financing emails work together instead of three separate sells.",
-        "Expand Service Hub Pav already owns for shared inbox · knowledge base · SLAs · chatbot. Shared inbox / help desk for email · chat · social in one queue. Knowledge base FAQs that feed the chatbot and cut repeat questions. Internal attorney setup articles · directory profile + FAQ paste · enablement/hubspot-kb/README.md · publish to HubSpot KB category Attorney setup · team only. SLAs for speed-to-lead and callback timers. Customer agent and after-hours chat stay on this intake project. Intake tickets for new cases and project assignments stay coordinated with DigProf LSA call process. CSAT / NPS stay on Email Nurture Setup.",
-        "Phones and VoIP: dedicated lines for call types such as Spanish and current clients. Public branding stays on 719-888-7888 only. Automated call logging, tracking, and reporting. Start by transferring one line into HubSpot · setup docs · short onboarding deck. Website forms open a Help Desk ticket for Romina. The same-day callback task still notifies intake. Casey keeps LSA call entry.",
-        "Affirm financing email: monthly how-it-works send for open-balance and payment-plan clients without promising approval. CTA to Romina or intake for Affirm checkout when merchant is live. Extra Affirm sends in November and December for financing info and collections during the slower season."
-      ],
-      "hubSpotParts": [
-        "Service Hub · Shared inbox · knowledge · SLAs · chatbot for intake and after-hours triage",
-        "Calling · Logged calls · missed-call tasks · same-day callback ownership when lines are in HubSpot",
-        "Marketing Hub · Affirm how-it-works and Nov–Dec financing / collections sends to open-balance lists",
-        "CRM · Open-balance and payment-plan segments for Affirm · website form tickets route to Romina"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "HS Client Intake",
-      "estCostLabel": "$4,200",
-      "feeEstimate": 4200,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "sprint_general",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2900,
-      "feeEstimateNationalMid": 3900,
-      "feeEstimateScope": {
-        "raw": 7,
-        "parts": {
-          "valueAdd": 4,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 3
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 0,
-      "feeEstimateNote": "sprint general lane · local mid $2,850 · national mid $3,900 · scope ×1.16 (7 units) · complexity ×1.1"
-    },
-    {
-      "priority": 11,
-      "fee": 2200,
-      "status": "available",
-      "campaignType": "Networking Skills",
-      "parentId": "LawyerRef",
-      "id": "NetCoach",
-      "title": "Networking Speech And Communications Coaching",
-      "tldr": "Speech and communications coaching for individuals and for the team so networking conversations turn into referral relationships Supports the lawyer-to-lawyer network and account-based campaigns with sharper asks and follow-up Work Complements Attorney Network In And Out; not a substitute for HubSpot tracking or ABM outreach.",
-      "description": "Speech and communications coaching for individuals and for the team so networking conversations turn into referral relationships Supports the lawyer-to-lawyer network and account-based campaigns with sharper asks and follow-up Work Complements Attorney Network In And Out; not a substitute for HubSpot tracking or ABM outreach.",
-      "valueAdded": [
-        "Speech and communications coaching for individuals and for the team so networking conversations turn into referral relationships Supports the lawyer-to-lawyer network and account-based campaigns with sharper asks and follow-up Work Complements Attorney Network In And Out; not a substitute for HubSpot tracking or ABM outreach."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Network Speech Coaching",
-      "estCostLabel": "$2,200",
-      "feeEstimate": 3300,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "sprint_general",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2900,
-      "feeEstimateNationalMid": 3900,
-      "feeEstimateScope": {
-        "raw": 2.13,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.13
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 1100,
-      "feeEstimateNote": "sprint general lane · local mid $2,850 · national mid $3,900 · scope ×0.99 (2.13 units) · complexity ×1"
-    },
-    {
-      "priority": 13,
-      "fee": 4900,
-      "status": "archived",
-      "durationWeeks": 12,
-      "invoiceCount": 4,
-      "startDate": "2026-10-01",
-      "category": "Seasonal / Multi-channel",
-      "campaignType": "Winter Seasonal Package",
-      "id": "WinterSeason",
-      "title": "Winter Seasonal Campaign",
-      "tldr": "Removed as an active channel · Kate 10/02/2026. Do not sell or schedule WinterSeason as a package.",
-      "description": "Removed as an active channel · Kate 10/02/2026. Do not sell or schedule WinterSeason as a package.\n\nGlovebox / insurance sleeve work runs on its own mailer kit, not under this card. Holiday Search creative stays on HolidayAds when that card is live. Sealing and probation outbound is not tied to this channel anymore.\n\nKeep this file for history only.",
-      "valueAdded": [
-        "Removed as an active channel · Kate 10/02/2026. Do not sell or schedule WinterSeason as a package.",
-        "Glovebox / insurance sleeve work runs on its own mailer kit, not under this card. Holiday Search creative stays on HolidayAds when that card is live. Sealing and probation outbound is not tied to this channel anymore.",
-        "Keep this file for history only."
-      ],
-      "hubSpotParts": [
-        "CRM · Warm-list and past-client segments for mail, email, and dial outcomes",
-        "Marketing Hub · Winter safety sends and channel source tags vs Search and LSA",
-        "Calling · Logged outbound and sealing/probation dial results when HubSpot phone is live"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Winter Seasonal",
-      "estCostLabel": "$4,900",
-      "feeEstimate": 3800,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "sprint_general",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2900,
-      "feeEstimateNationalMid": 3900,
-      "feeEstimateScope": {
-        "raw": 3.96,
-        "parts": {
-          "valueAdd": 3,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.96
-        }
-      },
-      "feeEstimateComplexity": 1.06,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": -1100,
-      "feeEstimateNote": "sprint general lane · local mid $2,850 · national mid $3,900 · scope ×1.07 (3.96 units) · complexity ×1.06"
-    },
-    {
-      "priority": 14,
-      "fee": 1500,
-      "status": "available",
-      "category": "Intake / CRM",
-      "campaignType": "Data Hygiene & Fields",
-      "id": "MyCaseClr",
-      "title": "MyCase Data Cleanse",
-      "tldr": "Cleans MyCase client records so new-case KPIs and HubSpot imports are trustworthy. Adds a Spanish-speaking checkbox for fast intake tagging and Spanish ad routing. Standardizes Lead Source, phones, names, and practice labels. Tags every new matter with channel source for KPIs #30–#32. Deduplicates clients and fixes stale open/closed status before export. Pulls HubSpot contacts exports into Ad Reports for Original source and hired dates.",
-      "description": "Cleans MyCase client records so new-case KPIs and HubSpot imports are trustworthy. Adds a Spanish-speaking checkbox for fast intake tagging and Spanish ad routing. Standardizes Lead Source, phones, names, and practice labels. Tags every new matter with channel source for KPIs #30–#32. Deduplicates clients and fixes stale open/closed status before export. Pulls HubSpot contacts exports into Ad Reports for Original source and hired dates.",
-      "valueAdded": [
-        "Cleans MyCase client records so new-case KPIs and HubSpot imports are trustworthy. Adds a Spanish-speaking checkbox for fast intake tagging and Spanish ad routing. Standardizes Lead Source, phones, names, and practice labels. Tags every new matter with channel source for KPIs #30–#32. Deduplicates clients and fixes stale open/closed status before export. Pulls HubSpot contacts exports into Ad Reports for Original source and hired dates."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [
-        "#30",
-        "#32"
-      ],
-      "publishStatus": "unpublished",
-      "shortTitle": "MyCase Data Cleanse",
-      "estCostLabel": "$1,500",
-      "feeEstimate": 3800,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "sprint_general",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2900,
-      "feeEstimateNationalMid": 3900,
-      "feeEstimateScope": {
-        "raw": 3.3,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 2,
-          "descUnits": 1.6
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 2300,
-      "feeEstimateNote": "sprint general lane · local mid $2,850 · national mid $3,900 · scope ×1.05 (3.3 units) · complexity ×1.1"
-    },
-    {
-      "priority": 20,
-      "fee": 3500,
-      "status": "available",
-      "campaignType": "Nurture · Templates · Surveys",
-      "parentId": "HsWebRebuild",
-      "id": "HsEmailSetup",
-      "title": "HubSpot Email Nurture · Setup & Design",
-      "tldr": "HubSpot email nurture setup and admin for Affirm · Winter Safety · Referral · Seal and related sends Email A/B testing built into those campaigns CSAT / NPS and post-consult feedback survey emails · setup · design · admin Standard email templates and e-sign / doc request templates for intake and nurture Estimate Design pricing: included for standard HubSpot templates · freelancer or design add-on when creative must be extra special.",
-      "description": "HubSpot email nurture setup and admin for Affirm · Winter Safety · Referral · Seal and related sends Email A/B testing built into those campaigns CSAT / NPS and post-consult feedback survey emails · setup · design · admin Standard email templates and e-sign / doc request templates for intake and nurture Estimate Design pricing: included for standard HubSpot templates · freelancer or design add-on when creative must be extra special.",
-      "valueAdded": [
-        "HubSpot email nurture setup and admin for Affirm · Winter Safety · Referral · Seal and related sends Email A/B testing built into those campaigns CSAT / NPS and post-consult feedback survey emails · setup · design · admin Standard email templates and e-sign / doc request templates for intake and nurture Estimate Design pricing: included for standard HubSpot templates · freelancer or design add-on when creative must be extra special."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "HS Email Nurture Setup",
-      "estCostLabel": "$3,500 + design add-on",
-      "feeEstimate": 1800,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "email_campaign",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1600,
-      "feeEstimateNationalMid": 2100,
-      "feeEstimateScope": {
-        "raw": 2.78,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.78
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": -1700,
-      "feeEstimateNote": "email campaign lane · local mid $1,550 · national mid $2,100 · scope ×1.02 (2.78 units) · complexity ×1"
-    },
-    {
-      "priority": 21,
-      "fee": 0,
-      "campaignType": "Search + Display creative",
-      "id": "AdCreative",
-      "title": "Next-Round Ad Creative",
-      "tldr": "Next design round for Google Ads creative, driven by what already ran. Research which image assets performed best, then make more in those styles aligned to live campaigns. Priority sets: American and military for HS: Military, auto / traffic for Auto campaigns, campus and student-life stills for college / Ad 2 areas, and new criminal mischief graphics for Ad Expansion Ad 1. Keep winners among sitelinks, callouts, and RSA lines that already carry impressions. Rebuild or replace weak RSA and PMax asset groups before more spend. Production path: creative pipeline keeps Pav Law military images and NTGUILT separate.",
-      "description": "Next design round for Google Ads creative, driven by what already ran. Research which image assets performed best, then make more in those styles aligned to live campaigns. Priority sets: American and military for HS: Military, auto / traffic for Auto campaigns, campus and student-life stills for college / Ad 2 areas, and new criminal mischief graphics for Ad Expansion Ad 1. Keep winners among sitelinks, callouts, and RSA lines that already carry impressions. Rebuild or replace weak RSA and PMax asset groups before more spend. Production path: creative pipeline keeps Pav Law military images and NTGUILT separate.\n\n- Website design\n  - Visual design for the pav.law HubSpot site.\n  - Likely designer: Scott F.\n  - Working range: $2,000 to $5,000. The number is open until Scott prices the work.\n  - This range sits outside the $27,000 website build.\n  - Design files and the license go to Pav Law.\n  - Who pays Scott is not set yet.",
-      "valueAdded": [
-        "Next design round for Google Ads creative, driven by what already ran. Research which image assets performed best, then make more in those styles aligned to live campaigns. Priority sets: American and military for HS: Military, auto / traffic for Auto campaigns, campus and student-life stills for college / Ad 2 areas, and new criminal mischief graphics for Ad Expansion Ad 1. Keep winners among sitelinks, callouts, and RSA lines that already carry impressions. Rebuild or replace weak RSA and PMax asset groups before more spend. Production path: creative pipeline keeps Pav Law military images and NTGUILT separate.",
-        "Website design",
-        "- Visual design for the pav.law HubSpot site.",
-        "- Likely designer: Scott F.",
-        "- Working range: $2,000 to $5,000. The number is open until Scott prices the work.",
-        "- This range sits outside the $27,000 website build.",
-        "- Design files and the license go to Pav Law.",
-        "- Who pays Scott is not set yet."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [
-        "Pull image asset performance for live HS campaigns · Military · DV · NTGUILT as needed · Auto / traffic under NTGUILT",
-        "Rank top performers · phones first · then clicks · note style, subject, crop, size",
-        "List gaps vs campaign needs · what winners do that current banks lack",
-        "Make more American / patriotic Pav Law stills aligned to HS: Military winners",
-        "Make more military-adjacent emotional scenes for HS: Military · no JAG · no seals · no uniform endorsement look",
-        "Make more auto / traffic / stop / vehicle stills aligned to Auto campaign winners",
-        "Make more campus and student-life stills for college / Ad 2 areas · dorms · quads · move-in · campus walks · no underage party glamor · parent-hire safe",
-        "Make criminal mischief graphics for Ad 1 · Search-safe stills · hire intent · match CONTENT-WRITING-GUIDE",
-        "Export winners + new set at 1200×1200 and 1200×628 · under 5 MB",
-        "Upload into Google Ads / Editor for the matching campaigns only",
-        "Pause or leave alone weak image assets that lost on phones and clicks",
-        "Log which new files map to which campaign in creative-pipeline scenes index",
-        "Cut Search-safe and Demand Gen / video-ready clips aligned to live HS campaigns",
-        "Military · DV · NTGUILT first · Auto under NTGUILT",
-        "Criminal mischief and college / campus clips when Ad Expansion opens",
-        "Export sizes and placements Google Ads accepts for each surface",
-        "Map each clip to campaign · ad group · landing page"
-      ],
-      "progressDoneCount": 0,
-      "progressOpenCount": 17,
-      "progressPct": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "feeEstimate": 5600,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "display_search_launch",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 3100,
-      "feeEstimateNationalMid": 4800,
-      "feeEstimateScope": {
-        "raw": 11,
-        "parts": {
-          "valueAdd": 8,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 3
-        }
-      },
-      "feeEstimateComplexity": 1.188,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": null,
-      "feeEstimateNote": "display search launch lane · local mid $3,100 · national mid $4,750 · scope ×1.23 (11 units) · complexity ×1.188"
-    },
-    {
-      "priority": 23,
-      "fee": 1700,
-      "status": "started",
-      "category": "Referral",
-      "campaignType": "Referral Program",
-      "id": "Referral",
-      "title": "Client Referral Program",
-      "tldr": "Highest-trust lead channel for direct-hire traffic, plus responding to reviews so reputation keeps compounding. Highest-trust leads, often also the best high-dollar matters. Track 1 referral asks. HS Playbooks · call tracks · text tracks.",
-      "description": "Highest-trust lead channel for direct-hire traffic, plus responding to reviews so reputation keeps compounding. Highest-trust leads, often also the best high-dollar matters. Track 1 referral asks. HS Playbooks · call tracks · text tracks.",
-      "valueAdded": [
-        "Highest-trust lead channel for direct-hire traffic, plus responding to reviews so reputation keeps compounding. Highest-trust leads, often also the best high-dollar matters. Track 1 referral asks. HS Playbooks · call tracks · text tracks."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Client Referral",
-      "estCostLabel": "$1,700",
-      "feeEstimate": 2500,
-      "feeEstimateOngoing": 700,
-      "feeEstimateLane": "referral_program",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2100,
-      "feeEstimateNationalMid": 3200,
-      "feeEstimateScope": {
-        "raw": 1.85,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.85
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 800,
-      "feeEstimateNote": "referral program lane · local mid $2,100 · national mid $3,150 · scope ×0.97 (1.85 units) · complexity ×1"
-    },
-    {
-      "priority": 24,
-      "fee": 1500,
-      "status": "archived · merged winterseason",
-      "category": "Referral / Outbound",
-      "campaignType": "Past-Client Reengagement",
-      "parentId": "WinterSeason",
-      "id": "SealReeng",
-      "title": "Sealing & Probation Client Reengagement",
-      "tldr": "Past clients who finished deferred judgment or probation get a clear next offer — sealing or early termination — while cleaning MyCase data. Second track beside Referral referral asks (same MyCase hygiene). Uses cases Pav already owns — faster than new-firm shopping. Scripts and pricing drafted in June Client Reengagement PDF (~$900–$1,500 by offer).",
-      "description": "Past clients who finished deferred judgment or probation get a clear next offer — sealing or early termination — while cleaning MyCase data. Second track beside Referral referral asks (same MyCase hygiene). Uses cases Pav already owns — faster than new-firm shopping. Scripts and pricing drafted in June Client Reengagement PDF (~$900–$1,500 by offer).",
-      "valueAdded": [
-        "Past clients who finished deferred judgment or probation get a clear next offer — sealing or early termination — while cleaning MyCase data. Second track beside Referral referral asks (same MyCase hygiene). Uses cases Pav already owns — faster than new-firm shopping. Scripts and pricing drafted in June Client Reengagement PDF (~$900–$1,500 by offer)."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Sealing Reengagement",
-      "estCostLabel": "merged WinterSeason",
-      "feeEstimate": 2600,
-      "feeEstimateOngoing": 700,
-      "feeEstimateLane": "referral_program",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2100,
-      "feeEstimateNationalMid": 3200,
-      "feeEstimateScope": {
-        "raw": 2.35,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.35
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": true,
-      "feeEstimateDelta": null,
-      "feeEstimateNote": "referral program lane · local mid $2,100 · national mid $3,150 · scope ×1.00 (2.35 units) · complexity ×1"
-    },
-    {
-      "priority": 26,
-      "fee": 500,
-      "status": "archived",
-      "category": "Finance / Operations",
-      "campaignType": "Full Financial Audit",
-      "id": "WasteAud",
-      "title": "Full Financial Waste Audit",
-      "tldr": "Reconcile the firm’s full operating spend across QuickBooks, bank and credit-card statements, ad platforms, software, phone systems, payroll, contractors, sponsorships, vendor agreements, and toll-pass / vehicle-plate billing. Turn the subscription waste already observed into a verified monthly and annual savings plan. Inventory every recurring subscription, software seat, phone line, domain, hosting plan, directory, and ad tool. Cancel or replace unused SaaS and overlapping tools; document confirmation numbers and effective dates. Reconcile LSA charged leads, disputes, credits, booked leads, and signed cases. Review payroll, contractor, sponsorship, event, and commission costs against actual use and measurable return. Review FindLaw / Justia contracts, services, and contract terms. Update toll-pass payment method and registered plates so billing matches current vehicles and a working card. Build a 30-day savings action list plus monthly and annual run-rate savings forecast. Add renewal dates and owners so waste does not return.",
-      "description": "Reconcile the firm’s full operating spend across QuickBooks, bank and credit-card statements, ad platforms, software, phone systems, payroll, contractors, sponsorships, vendor agreements, and toll-pass / vehicle-plate billing. Turn the subscription waste already observed into a verified monthly and annual savings plan. Inventory every recurring subscription, software seat, phone line, domain, hosting plan, directory, and ad tool. Cancel or replace unused SaaS and overlapping tools; document confirmation numbers and effective dates. Reconcile LSA charged leads, disputes, credits, booked leads, and signed cases. Review payroll, contractor, sponsorship, event, and commission costs against actual use and measurable return. Review FindLaw / Justia contracts, services, and contract terms. Update toll-pass payment method and registered plates so billing matches current vehicles and a working card. Build a 30-day savings action list plus monthly and annual run-rate savings forecast. Add renewal dates and owners so waste does not return.",
-      "valueAdded": [
-        "Reconcile the firm’s full operating spend across QuickBooks, bank and credit-card statements, ad platforms, software, phone systems, payroll, contractors, sponsorships, vendor agreements, and toll-pass / vehicle-plate billing. Turn the subscription waste already observed into a verified monthly and annual savings plan. Inventory every recurring subscription, software seat, phone line, domain, hosting plan, directory, and ad tool. Cancel or replace unused SaaS and overlapping tools; document confirmation numbers and effective dates. Reconcile LSA charged leads, disputes, credits, booked leads, and signed cases. Review payroll, contractor, sponsorship, event, and commission costs against actual use and measurable return. Review FindLaw / Justia contracts, services, and contract terms. Update toll-pass payment method and registered plates so billing matches current vehicles and a working card. Build a 30-day savings action list plus monthly and annual run-rate savings forecast. Add renewal dates and owners so waste does not return."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Financial Waste Audit",
-      "estCostLabel": "$500 + 20% verified savings",
-      "feeEstimate": 3700,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "audit_finance",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2500,
-      "feeEstimateNationalMid": 4300,
-      "feeEstimateScope": {
-        "raw": 4,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 3
-        }
-      },
-      "feeEstimateComplexity": 1.06,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 3200,
-      "feeEstimateNote": "audit finance lane · local mid $2,500 · national mid $4,250 · scope ×1.07 (4 units) · complexity ×1.06"
-    },
-    {
-      "priority": 28,
-      "fee": 2200,
-      "status": "archived",
-      "category": "Paid Media",
-      "campaignType": "Seasonal Search / Display / Social",
-      "id": "SummerAds",
-      "title": "Summer Seasonal Digital Ad Campaign",
-      "tldr": "Summer seasonal digital ads with a Bend & Snap social flight timed to college move-in and early-semester traffic — Search/Display plus short-form social creative for campus geos. One summer seasonal build: Google/Microsoft structure, UTMs, and conversion tracking. Bend & Snap social series (Snapchat / Meta short-form) aimed at college-age awareness around move-in and early semester. Campus and corridor geos (UCCS, Colorado College, and nearby nightlife/traffic corridors) instead of year-round always-on. Creative + planning locked before ads go live; pairs with SocialAds organic calendar and NtguiltAd NTGUILT when budget allows.",
-      "description": "Summer seasonal digital ads with a Bend & Snap social flight timed to college move-in and early-semester traffic — Search/Display plus short-form social creative for campus geos. One summer seasonal build: Google/Microsoft structure, UTMs, and conversion tracking. Bend & Snap social series (Snapchat / Meta short-form) aimed at college-age awareness around move-in and early semester. Campus and corridor geos (UCCS, Colorado College, and nearby nightlife/traffic corridors) instead of year-round always-on. Creative + planning locked before ads go live; pairs with SocialAds organic calendar and NtguiltAd NTGUILT when budget allows.",
-      "valueAdded": [
-        "Summer seasonal digital ads with a Bend & Snap social flight timed to college move-in and early-semester traffic — Search/Display plus short-form social creative for campus geos. One summer seasonal build: Google/Microsoft structure, UTMs, and conversion tracking. Bend & Snap social series (Snapchat / Meta short-form) aimed at college-age awareness around move-in and early semester. Campus and corridor geos (UCCS, Colorado College, and nearby nightlife/traffic corridors) instead of year-round always-on. Creative + planning locked before ads go live; pairs with SocialAds organic calendar and NtguiltAd NTGUILT when budget allows."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Summer Seasonal Ads",
-      "estCostLabel": "$2,200",
-      "feeEstimate": 4300,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "display_search_launch",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 3100,
-      "feeEstimateNationalMid": 4800,
-      "feeEstimateScope": {
-        "raw": 3.23,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 2.23
-        }
-      },
-      "feeEstimateComplexity": 1.08,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 2100,
-      "feeEstimateNote": "display search launch lane · local mid $3,100 · national mid $4,750 · scope ×1.04 (3.23 units) · complexity ×1.08"
-    },
-    {
-      "priority": 30,
       "fee": 2000,
-      "status": "archived",
-      "category": "Paid Media",
-      "campaignType": "Testimonials · Surveys",
-      "id": "CaseWins",
-      "title": "Case Win Log and Testimonials",
-      "tldr": "Real outcomes become reusable ad copy the team approves once. Privacy-safe snippets — outcome type and jurisdiction only. Typically lifts click-through 10–25% over generic lines. Rotating proof points for Search and social under ABA advertising rules.",
-      "description": "Real outcomes become reusable ad copy the team approves once. Privacy-safe snippets — outcome type and jurisdiction only. Typically lifts click-through 10–25% over generic lines. Rotating proof points for Search and social under ABA advertising rules.",
-      "valueAdded": [
-        "Real outcomes become reusable ad copy the team approves once. Privacy-safe snippets — outcome type and jurisdiction only. Typically lifts click-through 10–25% over generic lines. Rotating proof points for Search and social under ABA advertising rules."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Case Wins & Testimonials",
-      "estCostLabel": "$2,000",
-      "feeEstimate": 2800,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "creative_brand",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2100,
-      "feeEstimateNationalMid": 3300,
-      "feeEstimateScope": {
-        "raw": 1.9,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.9
-        }
-      },
-      "feeEstimateComplexity": 1.08,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 800,
-      "feeEstimateNote": "creative brand lane · local mid $2,100 · national mid $3,250 · scope ×0.97 (1.9 units) · complexity ×1.08"
-    },
-    {
-      "priority": 35,
-      "fee": 1500,
-      "status": "archived",
-      "category": "Operations / Compensation",
-      "campaignType": "Performance Incentives",
-      "id": "PerfPay",
-      "title": "Performance Plan Payouts",
-      "tldr": "Clear performance-based bonus model with goals the team can work toward. Ties pay to measurable outcomes — booked consults, signed matters, outbound pipeline. Commission-only sales: rising flat $ through client lifecycle (not % of fees/trust). Employee appreciation markers (apparel/gift sets at set thresholds). Separate tracks for employee, contractor, and referral-partner payout styles.",
-      "description": "Clear performance-based bonus model with goals the team can work toward. Ties pay to measurable outcomes — booked consults, signed matters, outbound pipeline. Commission-only sales: rising flat $ through client lifecycle (not % of fees/trust). Employee appreciation markers (apparel/gift sets at set thresholds). Separate tracks for employee, contractor, and referral-partner payout styles.",
-      "valueAdded": [
-        "Clear performance-based bonus model with goals the team can work toward. Ties pay to measurable outcomes — booked consults, signed matters, outbound pipeline. Commission-only sales: rising flat $ through client lifecycle (not % of fees/trust). Employee appreciation markers (apparel/gift sets at set thresholds). Separate tracks for employee, contractor, and referral-partner payout styles."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Perf Plan Payouts",
-      "estCostLabel": "$1,500",
-      "feeEstimate": 2000,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "performance_comp",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1600,
-      "feeEstimateNationalMid": 2500,
-      "feeEstimateScope": {
-        "raw": 2.3,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.3
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 500,
-      "feeEstimateNote": "performance comp lane · local mid $1,600 · national mid $2,500 · scope ×1.00 (2.3 units) · complexity ×1"
-    },
-    {
-      "priority": 40,
-      "fee": 1800,
-      "status": "available",
-      "category": "CRM",
-      "campaignType": "Prequote / Booking",
-      "parentId": "HsWebRebuild",
-      "id": "HsPipe",
-      "title": "HubSpot Prequote & Booking",
-      "tldr": "Faster follow-up on web inquiries so qualified leads book consults instead of going cold. Proves form → HubSpot task → Romina booking without handoffs. Recovers leads that would have gone cold. Foundation before scaling paid spend further.",
-      "description": "Faster follow-up on web inquiries so qualified leads book consults instead of going cold. Proves form → HubSpot task → Romina booking without handoffs. Recovers leads that would have gone cold. Foundation before scaling paid spend further.",
-      "valueAdded": [
-        "Faster follow-up on web inquiries so qualified leads book consults instead of going cold. Proves form → HubSpot task → Romina booking without handoffs. Recovers leads that would have gone cold. Foundation before scaling paid spend further."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Prequote & Booking",
-      "estCostLabel": "$1,800",
-      "feeEstimate": 2800,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "hubspot_sprint",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1900,
-      "feeEstimateNationalMid": 3500,
-      "feeEstimateScope": {
-        "raw": 1.93,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.93
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 1000,
-      "feeEstimateNote": "hubspot sprint lane · local mid $1,850 · national mid $3,500 · scope ×0.98 (1.93 units) · complexity ×1.1"
-    },
-    {
-      "priority": 41,
-      "fee": 1800,
-      "status": "planning",
-      "category": "CRM / Web",
-      "campaignType": "Landing Page",
-      "parentId": "HsWebRebuild",
-      "id": "HsLanding",
-      "title": "HubSpot Landing Page or Website Module",
-      "tldr": "Single-offer pages convert better than sending campaign traffic to the general homepage. One offer, one form path into HubSpot per campaign. Mobile and desktop QA before ads or QR codes go live. Child of HsWebRebuild.",
-      "description": "Single-offer pages convert better than sending campaign traffic to the general homepage. One offer, one form path into HubSpot per campaign. Mobile and desktop QA before ads or QR codes go live. Child of HsWebRebuild.\n\nScope now includes AdEnhance expansion modules: dual-track update of live practice pages for criminal mischief · weapons · drugs · traffic · DUI · new college/parent landing · HubSpot Practice Intake embeds · contextual cross-links and deep-linked Ads finals · same pages rebuilt in HubSpot CMS in the same pass. Full sprint outline and dual-track pricing live on HsWebRebuild Project Plan and Priority 4.",
-      "valueAdded": [
-        "Single-offer pages convert better than sending campaign traffic to the general homepage. One offer, one form path into HubSpot per campaign. Mobile and desktop QA before ads or QR codes go live. Child of HsWebRebuild.",
-        "Scope now includes AdEnhance expansion modules: dual-track update of live practice pages for criminal mischief · weapons · drugs · traffic · DUI · new college/parent landing · HubSpot Practice Intake embeds · contextual cross-links and deep-linked Ads finals · same pages rebuilt in HubSpot CMS in the same pass. Full sprint outline and dual-track pricing live on HsWebRebuild Project Plan and Priority 4."
-      ],
-      "hubSpotParts": [
-        "Forms · Practice Intake on Ads final URLs · hidden UTM and practice fields",
-        "CMS or WP modules · practice page sections until full rebuild",
-        "Landing pages · HubSpot-tracked college/parent and lane modules when scoped"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Landing Page Module",
-      "estCostLabel": "$1,800",
-      "feeEstimate": 3000,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "hubspot_sprint",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1900,
-      "feeEstimateNationalMid": 3500,
-      "feeEstimateScope": {
-        "raw": 3.68,
-        "parts": {
-          "valueAdd": 2,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.68
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 1200,
-      "feeEstimateNote": "hubspot sprint lane · local mid $1,850 · national mid $3,500 · scope ×1.06 (3.68 units) · complexity ×1.1"
-    },
-    {
-      "priority": 42,
-      "fee": 0,
-      "status": "available",
-      "category": "CRM",
-      "campaignType": "Contact Import",
-      "parentId": "HsWebRebuild",
-      "id": "HsContacts",
-      "title": "HubSpot Marketing Contacts Upload",
-      "tldr": "Unlocks holiday email, referral sends, and mailers. Deduped segments: past clients, referral, friends-and-family. Import guide for future CSV uploads. Enabler for SummerEmail, Referral, SealReeng, and mailers once contacts are marketable.",
-      "description": "Unlocks holiday email, referral sends, and mailers. Deduped segments: past clients, referral, friends-and-family. Import guide for future CSV uploads. Enabler for SummerEmail, Referral, SealReeng, and mailers once contacts are marketable.",
-      "valueAdded": [
-        "Unlocks holiday email, referral sends, and mailers. Deduped segments: past clients, referral, friends-and-family. Import guide for future CSV uploads. Enabler for SummerEmail, Referral, SealReeng, and mailers once contacts are marketable."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Marketing Contacts",
-      "estCostLabel": "incl. HsWebRebuild",
-      "feeEstimate": 2800,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "hubspot_sprint",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1900,
-      "feeEstimateNationalMid": 3500,
-      "feeEstimateScope": {
-        "raw": 1.75,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.75
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": true,
-      "feeEstimateDelta": null,
-      "feeEstimateNote": "hubspot sprint lane · local mid $1,850 · national mid $3,500 · scope ×0.96 (1.75 units) · complexity ×1.1"
-    },
-    {
-      "priority": 46,
-      "fee": 4500,
-      "status": "archived",
-      "category": "Creative / Social",
-      "campaignType": "Social + paid social",
-      "id": "SocialAds",
-      "title": "NTGUILT & Firm Social Campaigns",
-      "tldr": "One social package: paid NTGUILT creative, HubSpot organic publish, and Reddit test — one calendar and one UTM scheme. Puts paid-for NTGUILT event creative to work in paid channels. Organic social between paid touches; Romina, Casey, and Andrew approve in HubSpot before go-live. Contained Reddit flight ($500 media + $500 promo credit) without a separate project card.",
-      "description": "One social package: paid NTGUILT creative, HubSpot organic publish, and Reddit test — one calendar and one UTM scheme. Puts paid-for NTGUILT event creative to work in paid channels. Organic social between paid touches; Romina, Casey, and Andrew approve in HubSpot before go-live. Contained Reddit flight ($500 media + $500 promo credit) without a separate project card.",
-      "valueAdded": [
-        "One social package: paid NTGUILT creative, HubSpot organic publish, and Reddit test — one calendar and one UTM scheme. Puts paid-for NTGUILT event creative to work in paid channels. Organic social between paid touches; Romina, Casey, and Andrew approve in HubSpot before go-live. Contained Reddit flight ($500 media + $500 promo credit) without a separate project card."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Social Campaigns",
-      "estCostLabel": "$4,500",
-      "feeEstimate": 4700,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "social_setup",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 4300,
-      "feeEstimateNationalMid": 5300,
-      "feeEstimateScope": {
-        "raw": 2.42,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.43
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 200,
-      "feeEstimateNote": "social setup lane · local mid $4,250 · national mid $5,250 · scope ×1.00 (2.42 units) · complexity ×1"
-    },
-    {
-      "priority": 47,
-      "fee": 2000,
-      "status": "available",
-      "category": "Brand / Professional Development",
-      "campaignType": "Attorney Presence",
-      "id": "CaseyBrand",
-      "title": "Casey Rebrand Digital & Professional Presence",
-      "tldr": "Elevate Casey as a visible Pav Law attorney — appearance, communication, and digital profiles aligned with firm brand and ABA advertising rules. Casey positioned as attorney (not admin-only) on firm and personal profiles — complements DigProf. Consistent wardrobe, grooming, and on-camera / in-person presentation. Casey-only digital presence pass (bios, headshots, CTAs) with Rule 7.2-safe titles.",
-      "description": "Elevate Casey as a visible Pav Law attorney — appearance, communication, and digital profiles aligned with firm brand and ABA advertising rules. Casey positioned as attorney (not admin-only) on firm and personal profiles — complements DigProf. Consistent wardrobe, grooming, and on-camera / in-person presentation. Casey-only digital presence pass (bios, headshots, CTAs) with Rule 7.2-safe titles.",
-      "valueAdded": [
-        "Elevate Casey as a visible Pav Law attorney — appearance, communication, and digital profiles aligned with firm brand and ABA advertising rules. Casey positioned as attorney (not admin-only) on firm and personal profiles — complements DigProf. Consistent wardrobe, grooming, and on-camera / in-person presentation. Casey-only digital presence pass (bios, headshots, CTAs) with Rule 7.2-safe titles."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Casey Rebrand",
-      "estCostLabel": "$2,000",
-      "feeEstimate": 2800,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "creative_brand",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2100,
-      "feeEstimateNationalMid": 3300,
-      "feeEstimateScope": {
-        "raw": 2.38,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.38
-        }
-      },
-      "feeEstimateComplexity": 1.08,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 800,
-      "feeEstimateNote": "creative brand lane · local mid $2,100 · national mid $3,250 · scope ×1.00 (2.38 units) · complexity ×1.08"
-    },
-    {
-      "priority": 51,
-      "fee": 1500,
-      "status": "completed",
-      "category": "Strategy",
-      "campaignType": "Strategy Audit",
-      "id": "StackAudit",
-      "title": "Marketing Stack Priorities Audit — Ads, CRM, Referral, and Phone",
-      "tldr": "One agreed 30-day action list across all channels. Defer/cut list so consulting spend does not scatter. Ranked by ROI, effort, and dependencies. Framework for revenue-channel planning already delivered.",
-      "description": "One agreed 30-day action list across all channels. Defer/cut list so consulting spend does not scatter. Ranked by ROI, effort, and dependencies. Framework for revenue-channel planning already delivered.",
-      "valueAdded": [
-        "One agreed 30-day action list across all channels. Defer/cut list so consulting spend does not scatter. Ranked by ROI, effort, and dependencies. Framework for revenue-channel planning already delivered."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Marketing Stack Audit",
-      "estCostLabel": "$1,500",
-      "feeEstimate": 2200,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "audit_stack",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1900,
-      "feeEstimateNationalMid": 2900,
-      "feeEstimateScope": {
-        "raw": 1.7,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.7
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 700,
-      "feeEstimateNote": "audit stack lane · local mid $1,850 · national mid $2,900 · scope ×0.96 (1.7 units) · complexity ×1"
-    },
-    {
-      "priority": 52,
-      "fee": 2500,
-      "status": "archived",
-      "category": "Events",
-      "campaignType": "Event Activation",
-      "id": "EventAct",
-      "title": "Summer Event Activation & Lead Capture",
-      "tldr": "Turns paid PPIR/ASCEND access into lead capture — not just brand presence. Inventory, booth, QR, and follow-up inside the existing ~$20k monthly mix. Protects ~$20k PPIR sponsorship from awareness-only waste.",
-      "description": "Turns paid PPIR/ASCEND access into lead capture — not just brand presence. Inventory, booth, QR, and follow-up inside the existing ~$20k monthly mix. Protects ~$20k PPIR sponsorship from awareness-only waste.",
-      "valueAdded": [
-        "Turns paid PPIR/ASCEND access into lead capture — not just brand presence. Inventory, booth, QR, and follow-up inside the existing ~$20k monthly mix. Protects ~$20k PPIR sponsorship from awareness-only waste."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Summer Event Activation",
-      "estCostLabel": "$2,500",
-      "feeEstimate": 3200,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "sprint_general",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2900,
-      "feeEstimateNationalMid": 3900,
-      "feeEstimateScope": {
-        "raw": 1.75,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.75
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 700,
-      "feeEstimateNote": "sprint general lane · local mid $2,850 · national mid $3,900 · scope ×0.96 (1.75 units) · complexity ×1"
-    },
-    {
-      "priority": 53,
-      "fee": 1000,
-      "status": "planning",
-      "category": "Partnerships",
-      "campaignType": "Twisted Wrench Partnership",
-      "id": "TwistWrnch",
-      "title": "Twisted Wrench",
-      "tldr": "1. Monthly giveaway — $75 gas card + shop prize (oil change, synthetic service, or $75–$100 shop credit); entry and prize pickup at the shop. 2. Corvette trade — shop labor credit on engine work in exchange for marketing / legal package value. 3. Discounted legal for the shop — cheaper or capped services for the business (contracts, collections hygiene) and/or staff consult benefit — written scope, no pay-for-referral. 4. Parked Corvette as advertising — visible at the shop (or rotating lots) when the car is sharp and insured; small partner signage. 5. Co-branded sunshades — on the Corvette when parked. 6. Counter presence — stickers, small display, candy bowl with partner card; QR to giveaway entry. 7. Lead share — HubSpot tags; shared contacts within 48 hours of entry or visit. 8. Test out Spanish shops and audiences as well with a Spanish only HS phone line.",
-      "description": "1. Monthly giveaway — $75 gas card + shop prize (oil change, synthetic service, or $75–$100 shop credit); entry and prize pickup at the shop. 2. Corvette trade — shop labor credit on engine work in exchange for marketing / legal package value. 3. Discounted legal for the shop — cheaper or capped services for the business (contracts, collections hygiene) and/or staff consult benefit — written scope, no pay-for-referral. 4. Parked Corvette as advertising — visible at the shop (or rotating lots) when the car is sharp and insured; small partner signage. 5. Co-branded sunshades — on the Corvette when parked. 6. Counter presence — stickers, small display, candy bowl with partner card; QR to giveaway entry. 7. Lead share — HubSpot tags; shared contacts within 48 hours of entry or visit. 8. Test out Spanish shops and audiences as well with a Spanish only HS phone line.",
-      "valueAdded": [
-        "1. Monthly giveaway — $75 gas card + shop prize (oil change, synthetic service, or $75–$100 shop credit); entry and prize pickup at the shop. 2. Corvette trade — shop labor credit on engine work in exchange for marketing / legal package value. 3. Discounted legal for the shop — cheaper or capped services for the business (contracts, collections hygiene) and/or staff consult benefit — written scope, no pay-for-referral. 4. Parked Corvette as advertising — visible at the shop (or rotating lots) when the car is sharp and insured; small partner signage. 5. Co-branded sunshades — on the Corvette when parked. 6. Counter presence — stickers, small display, candy bowl with partner card; QR to giveaway entry. 7. Lead share — HubSpot tags; shared contacts within 48 hours of entry or visit. 8. Test out Spanish shops and audiences as well with a Spanish only HS phone line."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Twisted Wrench",
-      "estCostLabel": "$1,000",
-      "feeEstimate": 3900,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "sprint_general",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2900,
-      "feeEstimateNationalMid": 3900,
-      "feeEstimateScope": {
-        "raw": 4,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 3
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 2900,
-      "feeEstimateNote": "sprint general lane · local mid $2,850 · national mid $3,900 · scope ×1.07 (4 units) · complexity ×1.1"
-    },
-    {
-      "priority": 54,
-      "fee": 2000,
-      "status": "completed",
-      "category": "Systems",
-      "campaignType": "Access & Security",
-      "id": "AccessAud",
-      "title": "Systems Access Audit & Cleanse",
-      "tldr": "Secured and documented admin access across Ads, LSA, GBP, Analytics, hosting, CMS, and MyCase so campaigns and reporting are not blocked by logins or orphaned accounts. Admin access secured and documented across Google Ads (LSA), Google Business Profile, Google Analytics, hosting, CMS, and MyCase. Permissions reviewed and updated; outdated access removed after prior marketing personnel. Security risks flagged to keep continuity during team transition. Prerequisite for retainer, LSA, and HubSpot work. Invoiced and paid under GGL Invoice 1018 (Apr 23, 2026) — $2,000 package Paid in Full.",
-      "description": "Secured and documented admin access across Ads, LSA, GBP, Analytics, hosting, CMS, and MyCase so campaigns and reporting are not blocked by logins or orphaned accounts. Admin access secured and documented across Google Ads (LSA), Google Business Profile, Google Analytics, hosting, CMS, and MyCase. Permissions reviewed and updated; outdated access removed after prior marketing personnel. Security risks flagged to keep continuity during team transition. Prerequisite for retainer, LSA, and HubSpot work. Invoiced and paid under GGL Invoice 1018 (Apr 23, 2026) — $2,000 package Paid in Full.",
-      "valueAdded": [
-        "Secured and documented admin access across Ads, LSA, GBP, Analytics, hosting, CMS, and MyCase so campaigns and reporting are not blocked by logins or orphaned accounts. Admin access secured and documented across Google Ads (LSA), Google Business Profile, Google Analytics, hosting, CMS, and MyCase. Permissions reviewed and updated; outdated access removed after prior marketing personnel. Security risks flagged to keep continuity during team transition. Prerequisite for retainer, LSA, and HubSpot work. Invoiced and paid under GGL Invoice 1018 (Apr 23, 2026) — $2,000 package Paid in Full."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Systems Access Audit",
-      "estCostLabel": "$2,000",
-      "feeEstimate": 2400,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "audit_stack",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1900,
-      "feeEstimateNationalMid": 2900,
-      "feeEstimateScope": {
-        "raw": 3.18,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 2.17
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 400,
-      "feeEstimateNote": "audit stack lane · local mid $1,850 · national mid $2,900 · scope ×1.04 (3.18 units) · complexity ×1"
-    },
-    {
-      "priority": 55,
-      "fee": 1500,
-      "status": "completed",
-      "category": "Systems",
-      "campaignType": "Email / DNS Incident",
-      "id": "EmailDns",
-      "title": "Email Outage Triage & DNS Runbook",
-      "tldr": "Documented the pav.law email/DNS outage — root cause, actions taken, current status — plus a resolution protocol and maintenance log so the next failure is faster to fix. Email/DNS outage documented (root cause, actions taken, current status). Standardized resolution protocol for future incidents. Simple maintenance log for ongoing system monitoring and faster issue resolution. Inbound-mail risk reduced after firm-wide inbound failure (outbound had still worked). Billed and paid as Incident Error Documentation inside GGL Invoice 1018 package — Paid in Full.",
-      "description": "Documented the pav.law email/DNS outage — root cause, actions taken, current status — plus a resolution protocol and maintenance log so the next failure is faster to fix. Email/DNS outage documented (root cause, actions taken, current status). Standardized resolution protocol for future incidents. Simple maintenance log for ongoing system monitoring and faster issue resolution. Inbound-mail risk reduced after firm-wide inbound failure (outbound had still worked). Billed and paid as Incident Error Documentation inside GGL Invoice 1018 package — Paid in Full.",
-      "valueAdded": [
-        "Documented the pav.law email/DNS outage — root cause, actions taken, current status — plus a resolution protocol and maintenance log so the next failure is faster to fix. Email/DNS outage documented (root cause, actions taken, current status). Standardized resolution protocol for future incidents. Simple maintenance log for ongoing system monitoring and faster issue resolution. Inbound-mail risk reduced after firm-wide inbound failure (outbound had still worked). Billed and paid as Incident Error Documentation inside GGL Invoice 1018 package — Paid in Full."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Email Outage Runbook",
-      "estCostLabel": "$1,500",
-      "feeEstimate": 1900,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "email_campaign",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1600,
-      "feeEstimateNationalMid": 2100,
-      "feeEstimateScope": {
-        "raw": 3.03,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 2.03
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 400,
-      "feeEstimateNote": "email campaign lane · local mid $1,550 · national mid $2,100 · scope ×1.03 (3.03 units) · complexity ×1"
-    },
-    {
-      "priority": 98,
-      "fee": 0,
-      "status": "archived · merged hssvcexpand",
-      "campaignType": "Monthly Client Email",
-      "parentId": "HsSvcExpand",
-      "id": "AffirmEmail",
-      "title": "Affirm Financing Email Campaign",
-      "tldr": "Monthly Affirm how-it-works email plus Nov–Dec financing and collections sends — merged into HsSvcExpand HubSpot Client Intake; keep this file for history only.",
-      "description": "Monthly Affirm how-it-works email plus Nov–Dec financing and collections sends — merged into HsSvcExpand HubSpot Client Intake; keep this file for history only.",
-      "valueAdded": [
-        "Monthly Affirm how-it-works email plus Nov–Dec financing and collections sends — merged into HsSvcExpand HubSpot Client Intake; keep this file for history only."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Affirm Email",
-      "estCostLabel": "merged HsSvcExpand",
-      "feeEstimate": 2700,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "digital_bundle_mo",
-      "feeEstimateUnit": "mo",
-      "feeEstimateLocalMid": 2300,
-      "feeEstimateNationalMid": 3500,
-      "feeEstimateScope": {
-        "raw": 1.58,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.57
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": true,
-      "feeEstimateDelta": null,
-      "feeEstimateNote": "digital bundle mo lane · local mid $2,300 · national mid $3,500 · scope ×0.95 (1.58 units) · complexity ×1"
-    },
-    {
-      "priority": 98,
-      "fee": 0,
-      "status": "archived · merged winterseason",
-      "category": "Outbound",
-      "campaignType": "Outbound Calls",
-      "parentId": "WinterSeason",
-      "id": "GabrielOut",
-      "title": "Gabriel Outbound Sales Calling",
-      "tldr": "Warm-list outbound calling plus sealing and probation reengagement — merged into WinterSeason; keep this file for history only.",
-      "description": "Warm-list outbound calling plus sealing and probation reengagement — merged into WinterSeason; keep this file for history only.",
-      "valueAdded": [
-        "Warm-list outbound calling plus sealing and probation reengagement — merged into WinterSeason; keep this file for history only."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Gabriel Outbound",
-      "estCostLabel": "merged WinterSeason",
-      "feeEstimate": 1500,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "outbound_enable",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1400,
-      "feeEstimateNationalMid": 2000,
-      "feeEstimateScope": {
-        "raw": 1.45,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.45
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": true,
-      "feeEstimateDelta": null,
-      "feeEstimateNote": "outbound enable lane · local mid $1,350 · national mid $2,000 · scope ×0.94 (1.45 units) · complexity ×1"
-    },
-    {
-      "priority": 98,
-      "fee": 0,
-      "status": "archived · merged socialads",
-      "category": "CRM / Social",
-      "campaignType": "Social / HubSpot",
-      "id": "HsSocial",
-      "title": "HubSpot Social Media Marketing",
-      "tldr": "Organic social between paid touches — merged into SocialAds; keep this file for history only. Organic social between paid touches — no extra ad spend per post. Romina, Casey, and Andrew trained inside HubSpot. Approval workflow before anything goes live.",
-      "description": "Organic social between paid touches — merged into SocialAds; keep this file for history only. Organic social between paid touches — no extra ad spend per post. Romina, Casey, and Andrew trained inside HubSpot. Approval workflow before anything goes live.",
-      "valueAdded": [
-        "Organic social between paid touches — merged into SocialAds; keep this file for history only. Organic social between paid touches — no extra ad spend per post. Romina, Casey, and Andrew trained inside HubSpot. Approval workflow before anything goes live."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "HubSpot Social",
-      "estCostLabel": "merged SocialAds",
-      "feeEstimate": 3600,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "sprint_general",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2900,
-      "feeEstimateNationalMid": 3900,
-      "feeEstimateScope": {
-        "raw": 2,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": true,
-      "feeEstimateDelta": null,
-      "feeEstimateNote": "sprint general lane · local mid $2,850 · national mid $3,900 · scope ×0.98 (2 units) · complexity ×1.1"
-    },
-    {
-      "priority": 98,
-      "fee": 0,
-      "status": "archived · merged hssvcexpand",
+      "timeline": "Blocked on carrier transfer — then 1 week",
       "category": "Infrastructure",
       "campaignType": "Call Infrastructure",
-      "parentId": "HsSvcExpand",
-      "id": "HsVoip",
-      "title": "Phone(s) & VoIP Setup",
-      "tldr": "Dedicated HubSpot phone lines · logging · same-day callback — merged into HsSvcExpand HubSpot Client Intake; keep this file for history only.",
-      "description": "Dedicated HubSpot phone lines · logging · same-day callback — merged into HsSvcExpand HubSpot Client Intake; keep this file for history only.",
+      "status": "wip",
+      "enabler": true,
+      "keywords": [
+        "phone",
+        "VoIP",
+        "call extension",
+        "719",
+        "888-7888",
+        "infrastructure"
+      ],
+      "title": "Hubspot Phone/ VoIP Setup",
+      "description": "Transfer phone numbers into HubSpot to get started with phone menus, call tracking, call logging, and stronger overall metrics.",
       "valueAdded": [
-        "Dedicated HubSpot phone lines · logging · same-day callback — merged into HsSvcExpand HubSpot Client Intake; keep this file for history only."
+        "Verified call extensions so paid clicks can be tracked with more accuracy",
+        "Fewer dropped calls and lost cases due to routing and response-time issues",
+        "Intake and Romina training on day and night call routing once the carrier transfer completes"
       ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "HubSpot VoIP",
-      "estCostLabel": "merged HsSvcExpand",
-      "feeEstimate": 3000,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "intake_voip",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2500,
-      "feeEstimateNationalMid": 3300,
-      "feeEstimateScope": {
-        "raw": 1.55,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.55
+      "marketingEducation": "For law firms running call-heavy Search campaigns, call tracking must be in place before you increase budget. The ability to track and record calls also improves training and accountability. See [Google — call reporting in Google Ads](https://support.google.com/google-ads/answer/2454052) and [HubSpot — speed to lead](https://blog.hubspot.com/sales/inbound-sales).",
+      "learningsLinks": [
+        {
+          "label": "Google — call reporting in Google Ads",
+          "url": "https://support.google.com/google-ads/answer/2454052"
+        },
+        {
+          "label": "HubSpot — speed to lead",
+          "url": "https://blog.hubspot.com/sales/inbound-sales"
         }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": true,
-      "feeEstimateDelta": null,
-      "feeEstimateNote": "intake voip lane · local mid $2,500 · national mid $3,250 · scope ×0.95 (1.55 units) · complexity ×1.1"
+      ],
+      "completedItems": [
+        "Phone setup documentation in HubSpot/PHONE-SETUP.md",
+        "Google Ads call extension strategy drafted"
+      ],
+      "inProgressItems": [
+        "Waiting on phone company number transfer",
+        "VoIP live verification with Google",
+        "Team training and routing documentation"
+      ],
+      "backedMetric": {
+        "label": "About 36 Military Search calls per month depend on a verified phone line. Reported volume is likely understated because call-only tracking misses some mobile and cross-device conversions — a common issue when phone setup is incomplete. Firms that respond within five minutes are far more likely to qualify a lead than those that wait hours, so routing, logging, and speed-to-lead must work before scaling spend ([HubSpot speed-to-lead research](https://blog.hubspot.com/sales/inbound-sales); [Google call extensions](https://support.google.com/google-ads/answer/2454052)).",
+        "source": "May 2026 Google Ads Audit"
+      }
     },
     {
-      "priority": 98,
-      "fee": 2200,
-      "status": "archived · merged winterseason",
+      "id": "A1",
+      "priority": 2,
+      "fee": 1900,
+      "timeline": "1 week",
+      "category": "Paid Media",
+      "campaignType": "Paid Search",
+      "status": "available",
+      "keywords": [
+        "search",
+        "google",
+        "ads",
+        "military",
+        "calls",
+        "waste",
+        "ppc",
+        "spend",
+        "dui",
+        "mountain",
+        "fix"
+      ],
+      "title": "Digital Ad Enhancements",
+      "description": "Your May 2026 account audit showed paid search budget flowing to the wrong places: <a href=\"https://support.google.com/google-ads/answer/1703646\" target=\"_blank\" rel=\"noopener\">call-only campaigns</a> still collecting form leads, Mountain DUI clicks at about $76 each, and domestic violence calls near $526 each — while Military Search delivers calls at roughly $67. This fix realigns the account so spend follows proven performance.",
+      "valueAdded": [
+        "Stops spend on $526/call and $76/click lanes that bleed budget",
+        "Reallocates toward Military Search at ~$67 per call",
+        "Two-week performance check against May audit baseline"
+      ],
+      "marketingEducation": "Call-focused Search campaigns should route people to the phone, not a form. Google’s call-only ad guidance explains why mixed objectives inflate cost per call — especially for criminal defense firms where the consult starts with a conversation. See [Google — call-only Search ads](https://support.google.com/google-ads/answer/1703646), [Clio — law firm PPC measurement](https://www.clio.com/blog/law-firm-marketing/), [Google — responsive search ads](https://support.google.com/google-ads/answer/10724897), and [Search campaign structure](https://www.youtube.com/watch?v=9yLzVO3L130).",
+      "learningsLinks": [
+        {
+          "label": "Google — call-only Search ads",
+          "url": "https://support.google.com/google-ads/answer/1703646"
+        },
+        {
+          "label": "Clio — law firm PPC measurement",
+          "url": "https://www.clio.com/blog/law-firm-marketing/"
+        },
+        {
+          "label": "Google — responsive search ads",
+          "url": "https://support.google.com/google-ads/answer/10724897"
+        },
+        {
+          "label": "Search campaign structure",
+          "url": "https://www.youtube.com/watch?v=9yLzVO3L130"
+        }
+      ],
+      "completedItems": [
+        "Search campaign planning across practice areas",
+        "Keyword and description rewrite for ad strength",
+        "Paid search optimization and daily monitoring setup"
+      ],
+      "inProgressItems": [
+        "Call-only campaign troubleshooting",
+        "UTM tracking on contact-page URLs",
+        "Ad extension and sitelink strategy"
+      ],
+      "backedMetric": {
+        "label": "Shift spend away from $526 per call domestic violence and $76 per click Mountain DUI toward Military Search at about $67 per call",
+        "source": "May 2026 Google Ads audit"
+      }
+    },
+    {
+      "id": "A2",
+      "priority": 3,
+      "fee": 2800,
+      "timeline": "2 weeks",
+      "category": "Paid Media",
+      "campaignType": "Display / Brand",
+      "status": "wip",
+      "keywords": [
+        "display",
+        "ntguilt",
+        "creative",
+        "brand",
+        "awareness",
+        "funnel",
+        "car",
+        "racing"
+      ],
+      "title": "NTGUILT Display & Search Campaign Launch",
+      "description": "Most people do not search for a criminal defense lawyer until they need one. A <a href=\"https://skillshop.exceedlms.com/student/path/508763-display-ads\" target=\"_blank\" rel=\"noopener\">marketing funnel</a> starts with awareness — and <a href=\"https://support.google.com/google-ads/answer/2404190\" target=\"_blank\" rel=\"noopener\">Google Display</a> puts NTGUILT car and racing creative in front of drivers before they search. This project launches that upper-funnel layer with proper <a href=\"https://support.google.com/analytics/answer/10917952\" target=\"_blank\" rel=\"noopener\">UTM tracking</a> and conversion measurement on NTGUILT.com.",
+      "valueAdded": [
+        "Builds brand recognition before high-intent Search",
+        "Creates a retargetable audience for summer NTGUILT creative",
+        "UTM and conversion tracking on NTGUILT.com from day one"
+      ],
+      "marketingEducation": "Display advertising sits at the top of the marketing funnel — awareness first, then retargeting and Search capture later. HubSpot’s funnel overview and Google’s Display campaign guide explain why upper-funnel spend pays off over weeks, not days. See [HubSpot — marketing funnel explained](https://skillshop.exceedlms.com/student/path/508763-display-ads), [Google — about Display campaigns](https://support.google.com/google-ads/answer/2404190), [HubSpot — UTM parameters guide](https://support.google.com/analytics/answer/10917952), and [Google Display overview](https://www.youtube.com/watch?v=240QbuaLi8g).",
+      "learningsLinks": [
+        {
+          "label": "HubSpot — marketing funnel explained",
+          "url": "https://skillshop.exceedlms.com/student/path/508763-display-ads"
+        },
+        {
+          "label": "Google — about Display campaigns",
+          "url": "https://support.google.com/google-ads/answer/2404190"
+        },
+        {
+          "label": "HubSpot — UTM parameters guide",
+          "url": "https://support.google.com/analytics/answer/10917952"
+        },
+        {
+          "label": "Google Display overview",
+          "url": "https://www.youtube.com/watch?v=240QbuaLi8g"
+        }
+      ],
+      "completedItems": [
+        "NTGUILT campaign concept and brand direction",
+        "Visual prompt and booth creative development"
+      ],
+      "inProgressItems": [
+        "Add NTGUILT.com to Google Search Console — verify property and submit sitemap when site is ready",
+        "Promo video concept",
+        "Giveaway and lead magnet ideas",
+        "Event sponsorship outreach"
+      ]
+    },
+    {
+      "id": "A3",
+      "priority": 4,
+      "fee": 1200,
+      "timeline": "1 week before and after July 4",
+      "category": "Email",
+      "campaignType": "Holiday Email",
+      "status": "available",
+      "keywords": [
+        "july",
+        "holiday",
+        "email",
+        "safety",
+        "dui",
+        "fourth",
+        "4th",
+        "warning",
+        "past client"
+      ],
+      "title": "Summer Safety Email Campaign",
+      "description": "DUI and traffic ticket volume spikes around July 4 — exactly when past clients and their networks are most likely to need you again. <a href=\"https://www.clio.com/blog/law-firm-marketing/\" target=\"_blank\" rel=\"noopener\">Seasonal email nurture</a> reaches people who already trust Pav Law: a pre-holiday safety message, then a post-holiday guide on what to do if pulled over, ticketed, or charged.",
+      "valueAdded": [
+        "Reaches past clients when DUI and ticket volume spikes around July 4",
+        "Pre-holiday safety message plus post-holiday ‘what to do if charged’ guide",
+        "Direct path to book with Romina in every send"
+      ],
+      "marketingEducation": "Seasonal email nurture works best when the message is useful at the moment of need — not a generic promotion. HubSpot’s law firm marketing content covers timing, segmentation, and compliance basics for professional services email. See [HubSpot — law firm marketing](https://www.clio.com/blog/law-firm-marketing/) and [ABA Model Rule 7.2 — advertising](https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/).\n\n**Market differentiation & attention:** The legal space, especially for traffic and criminal defense, is saturated with serious, formal, and frankly boring advertising. Our approach immediately cuts through that noise. An email subject line like “Don't forget to pull out this summer!” is impossible to ignore. It creates a pattern interrupt that forces engagement, which is the first and most difficult step in any marketing funnel.",
+      "learningsLinks": [
+        {
+          "label": "HubSpot — law firm marketing",
+          "url": "https://www.clio.com/blog/law-firm-marketing/"
+        },
+        {
+          "label": "ABA Model Rule 7.2 — advertising",
+          "url": "https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/"
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "priority": 5,
+      "fee": 2000,
+      "timeline": "1 to 2 weeks",
+      "category": "Paid Media",
+      "campaignType": "Display / Brand",
+      "status": "available",
+      "keywords": [
+        "display",
+        "adult",
+        "placement",
+        "dui",
+        "traffic",
+        "awareness",
+        "ntguilt",
+        "brand",
+        "upper funnel",
+        "retargeting"
+      ],
+      "title": "Adult Site(s) Ad Campaign",
+      "description": "Upper-funnel <a href=\"https://support.google.com/google-ads/answer/2404190\" target=\"_blank\" rel=\"noopener\">Display</a> and partner placements on adult-content sites can reach drivers in the DUI and traffic-ticket audience before they search for a lawyer — a lane separate from Military Search and call-only Search. This project scopes compliant creative, placement lists, frequency caps, and conversion tracking so Pav Law can test the channel without polluting core Search performance or brand safety rules.",
+      "valueAdded": [
+        "Adds a testable awareness lane beyond Google Search and LSA",
+        "Keeps adult-site spend isolated in its own campaign with clear UTMs",
+        "Policy-safe creative and landing paths reviewed before launch"
+      ],
+      "marketingEducation": "Display campaigns on third-party site categories work as top-of-funnel awareness — not direct-response Search. Google’s Display campaign guide and Clio’s law firm marketing overview explain why separate campaign structure, placement controls, and remarketing tags matter when testing non-search inventory. See [Google — about Display campaigns](https://support.google.com/google-ads/answer/2404190), [Google — placement targeting](https://support.google.com/google-ads/answer/2453994), and [Clio — law firm marketing overview](https://www.clio.com/blog/law-firm-marketing/).",
+      "learningsLinks": [
+        {
+          "label": "Google — about Display campaigns",
+          "url": "https://support.google.com/google-ads/answer/2404190"
+        },
+        {
+          "label": "Google — placement targeting",
+          "url": "https://support.google.com/google-ads/answer/2453994"
+        },
+        {
+          "label": "Clio — law firm marketing overview",
+          "url": "https://www.clio.com/blog/law-firm-marketing/"
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "priority": 6,
+      "fee": 1600,
+      "timeline": "1 to 2 weeks",
+      "category": "CRM",
+      "campaignType": "CRM Automation",
+      "status": "available",
+      "keywords": [
+        "hubspot",
+        "workflow",
+        "dashboard",
+        "booking",
+        "pipeline",
+        "crm"
+      ],
+      "title": "HubSpot Pipeline Sprint",
+      "description": "A web lead only becomes revenue if intake moves fast. Research on [speed to lead](https://blog.hubspot.com/sales/inbound-sales) shows response within five minutes dramatically improves qualification rates — yet Pav Law's HubSpot workflows, Romina booking link, and referral import path are not fully connected. This sprint proves the full path: form submit → task → bookable consult.",
+      "valueAdded": [
+        "Proves web lead → HubSpot task → Romina booking without handoffs",
+        "Faster follow-up recovers leads that would have gone cold",
+        "Foundation before scaling paid spend further"
+      ],
+      "marketingEducation": "Speed to lead matters — firms that respond within minutes qualify far more inquiries than those that wait hours. HubSpot workflow automation routes form fills to tasks and booking links so intake is consistent, not ad hoc. See [HubSpot Academy — automation](https://academy.hubspot.com/courses/automation), [HubSpot — speed to lead statistics](https://blog.hubspot.com/sales/inbound-sales), and [Law firm CRM setup](https://www.youtube.com/watch?v=4yM_GJPHB8E).",
+      "learningsLinks": [
+        {
+          "label": "HubSpot Academy — automation",
+          "url": "https://academy.hubspot.com/courses/automation"
+        },
+        {
+          "label": "HubSpot — speed to lead statistics",
+          "url": "https://blog.hubspot.com/sales/inbound-sales"
+        },
+        {
+          "label": "Law firm CRM setup",
+          "url": "https://www.youtube.com/watch?v=4yM_GJPHB8E"
+        }
+      ],
+      "completedItems": [
+        "Lead flow optimization",
+        "Nurture campaign client onboarding setup",
+        "Romina HubSpot activation documentation"
+      ],
+      "inProgressItems": [
+        "Dashboard and reporting planning",
+        "Find correct CRM tool evaluation"
+      ]
+    },
+    {
+      "id": "A12",
+      "priority": 7,
+      "fee": 1900,
+      "timeline": "2 weeks",
+      "category": "Intake / AI",
+      "campaignType": "After-Hours Chat",
+      "status": "available",
+      "keywords": [
+        "pavi",
+        "chat",
+        "after hours",
+        "qa",
+        "intake",
+        "hubspot",
+        "bot",
+        "leads",
+        "nights",
+        "weekends"
+      ],
+      "title": "Enable Pavi Chat QA for After-Hours Support",
+      "description": "Calls and form fills drop sharply after business hours — but DUI, traffic, and military-related searches do not. **Picky Pavi** (Smart Pavi) chat on the site can answer common questions, capture contact details, and route urgent intake when Romina and the desk are offline. This project enables, tests, and documents the chat QA flow so after-hours visitors get a consistent, firm-safe response path instead of silence.",
+      "valueAdded": [
+        "After-hours and weekend visitors get answers instead of a dead end",
+        "Chat Q&A reviewed for firm-safe, ABA-aligned responses before go-live",
+        "HubSpot (or site) logging so morning intake sees overnight conversations"
+      ],
+      "marketingEducation": "Law firm chat should qualify and capture — not give legal advice. HubSpot conversational tools and Clio’s intake guidance both emphasize clear disclaimers, human handoff, and logging every after-hours touch so nothing sits unread Monday morning. See [HubSpot — set up chat](https://knowledge.hubspot.com/chatflows/create-a-live-chat), [Clio — law firm client intake](https://www.clio.com/blog/law-firm-client-intake/), and [ABA Model Rule 7.2 — advertising](https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/).",
+      "learningsLinks": [
+        {
+          "label": "HubSpot — set up chat",
+          "url": "https://knowledge.hubspot.com/chatflows/create-a-live-chat"
+        },
+        {
+          "label": "Clio — law firm client intake",
+          "url": "https://www.clio.com/blog/law-firm-client-intake/"
+        },
+        {
+          "label": "ABA Model Rule 7.2 — advertising",
+          "url": "https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/"
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "priority": 8,
+      "fee": 1900,
+      "status": "available",
       "category": "Direct Mail",
       "campaignType": "Past Client Mailer",
-      "parentId": "WinterSeason",
-      "id": "InsMailer",
-      "title": "Insurance Envelope Mailer",
-      "tldr": "Insurance-sleeve mailer and glovebox piece — merged into WinterSeason; keep this file for history only. Phone number in the car at the moment of accident or ticket. Send before first freeze.",
-      "description": "Insurance-sleeve mailer and glovebox piece — merged into WinterSeason; keep this file for history only. Phone number in the car at the moment of accident or ticket. Send before first freeze.",
+      "keywords": [
+        "mailer",
+        "envelope",
+        "insurance",
+        "direct mail",
+        "past client",
+        "print",
+        "postcard"
+      ],
+      "title": "Insurance Envelope Mailer - Client Re-engagement",
+      "description": "Snailmail Postcard campaign using the Insurance Sleeves as the postcard. This will enable us to get infront of previous clinets increasing the possiblity for referral and repeat customers. Summer is a very active time for drivers and tickets placing a physical reminder in cars will help to increase the liklihood of incoming cases for a very long tail campaign. Sleeves are faily low cost as well as the cost of postage making the total per customer under $3 for a campaign whos value will last as long as the sleeve remains in the prospects car. When's the last time you cleaned out your glovebox?",
       "valueAdded": [
-        "Insurance-sleeve mailer and glovebox piece — merged into WinterSeason; keep this file for history only. Phone number in the car at the moment of accident or ticket. Send before first freeze."
+        "Physical touchpoint that is more likely to stay in a clients car as a good reminder for the next accident",
+        "One retained matter from a warm list covers project fee"
       ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Insurance Mailer",
-      "estCostLabel": "$2,200",
-      "feeEstimate": 2400,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "mailer",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2200,
-      "feeEstimateNationalMid": 3000,
-      "feeEstimateScope": {
-        "raw": 1.78,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.78
+      "marketingEducation": "- add research on what the value of long tail marketing is. Position high level information for the client to understand the longer term value and minimal short term gains. \n- Reengaging with past clients is one of the easiest cheapest ways to build up refenue with refereals and repeats. Ensure his audience is taken care of and you're top of mind for all. add research to confirm. position makreting education section less on executional for me and more for clent information and knowlwede growth. use citations and references.",
+      "learningsLinks": [
+        {
+          "label": "Direct mail to past clients",
+          "url": "https://www.clio.com/blog/law-firm-marketing/"
+        },
+        {
+          "label": "ABA advertising guidelines",
+          "url": "https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/"
         }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 200,
-      "feeEstimateNote": "mailer lane · local mid $2,150 · national mid $3,000 · scope ×0.97 (1.78 units) · complexity ×1"
+      ],
+      "completedItems": [
+        "Campaign Revamp",
+        "Mailer print materials purchased"
+      ],
+      "inProgressItems": [
+        "Gather addresses",
+        "-"
+      ]
     },
     {
-      "priority": 98,
-      "fee": 0,
-      "status": "archived · merged socialads",
-      "category": "Paid Social",
-      "campaignType": "Reddit Ads Test",
-      "parentId": "NtguiltAd",
-      "id": "RedditAds",
-      "title": "Reddit NTGUILT Ads Test",
-      "tldr": "Low-risk Reddit test ($500 + $500 promo credit) — merged into SocialAds; keep this file for history only. Uses platform credit to stretch budget. Supports event frequency without heavy Search CPC. UTM-ready for OpsDash if landing is NTGuilt.com / tagged pav.law.",
-      "description": "Low-risk Reddit test ($500 + $500 promo credit) — merged into SocialAds; keep this file for history only. Uses platform credit to stretch budget. Supports event frequency without heavy Search CPC. UTM-ready for OpsDash if landing is NTGUILT.com / tagged pav.law.",
-      "valueAdded": [
-        "Low-risk Reddit test ($500 + $500 promo credit) — merged into SocialAds; keep this file for history only. Uses platform credit to stretch budget. Supports event frequency without heavy Search CPC. UTM-ready for OpsDash if landing is NTGuilt.com / tagged pav.law."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Reddit NTGUILT Ads",
-      "estCostLabel": "merged SocialAds",
-      "feeEstimate": 3300,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "sprint_general",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2900,
-      "feeEstimateNationalMid": 3900,
-      "feeEstimateScope": {
-        "raw": 2.03,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.02
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": true,
-      "feeEstimateDelta": null,
-      "feeEstimateNote": "sprint general lane · local mid $2,850 · national mid $3,900 · scope ×0.98 (2.03 units) · complexity ×1"
-    },
-    {
-      "priority": 98,
-      "fee": 0,
-      "status": "archived · merged winterseason",
-      "category": "Email",
-      "campaignType": "Seasonal Email",
-      "parentId": "WinterSeason",
-      "id": "SummerEmail",
-      "title": "Winter Safety Email Campaign",
-      "tldr": "Past-client winter safety email — merged into WinterSeason; keep this file for history only. Safety send plus path to book with Romina.",
-      "description": "Past-client winter safety email — merged into WinterSeason; keep this file for history only. Safety send plus path to book with Romina.",
-      "valueAdded": [
-        "Past-client winter safety email — merged into WinterSeason; keep this file for history only. Safety send plus path to book with Romina."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope · edit if this project uses CRM, forms, workflows, or reporting"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Winter Safety Email",
-      "estCostLabel": "merged WinterSeason",
-      "feeEstimate": 2500,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "hubspot_sprint",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1900,
-      "feeEstimateNationalMid": 3500,
-      "feeEstimateScope": {
-        "raw": 1.55,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.55
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": true,
-      "feeEstimateDelta": null,
-      "feeEstimateNote": "hubspot sprint lane · local mid $1,850 · national mid $3,500 · scope ×0.95 (1.55 units) · complexity ×1"
-    },
-    {
-      "priority": 98,
-      "fee": 0,
-      "status": "archived · merged holidayads",
-      "category": "Paid Media",
-      "campaignType": "Seasonal Search / Display creative",
-      "parentId": "HolidayAds",
-      "id": "WinterAds",
-      "title": "Winter Driving Images — NTGUILT Seasonal Ads",
-      "tldr": "Winter driving image set and seasonal ad flight for NTGUILT — merged into HolidayAds. Keep this file for history only. Snow and ice Colorado roads, tickets, and DUI intent timed to first freeze through holiday traffic.",
-      "description": "Winter driving image set and seasonal ad flight for NTGUILT — merged into HolidayAds. Keep this file for history only. Snow and ice Colorado roads, tickets, and DUI intent timed to first freeze through holiday traffic.",
-      "valueAdded": [
-        "Winter driving image set and seasonal ad flight for NTGUILT — merged into HolidayAds. Keep this file for history only. Snow and ice Colorado roads, tickets, and DUI intent timed to first freeze through holiday traffic."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Winter Driving Ads",
-      "estCostLabel": "merged HolidayAds",
-      "feeEstimate": 4000,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "display_search_launch",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 3100,
-      "feeEstimateNationalMid": 4800,
-      "feeEstimateScope": {
-        "raw": 1.9,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0.9
-        }
-      },
-      "feeEstimateComplexity": 1.08,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": true,
-      "feeEstimateDelta": null,
-      "feeEstimateNote": "display search launch lane · local mid $3,100 · national mid $4,750 · scope ×0.97 (1.9 units) · complexity ×1.08"
-    },
-    {
-      "priorityGroup": 1,
-      "fee": 5600,
-      "status": "wip",
-      "ongoingFee": 900,
-      "durationWeeks": 12,
-      "invoiceCount": 7,
-      "startDate": "2026-10-01",
-      "campaignType": "Traffic",
-      "id": "AdEnhance",
-      "title": "Ad Expansion",
-      "tldr": "Ad Expansion gives Pav Law two new Google Search lanes: Criminal mischief and College towns. These lanes start late October 2026, after core Search quality is stabilized from the pause and relearning.",
-      "description": "Ad Expansion gives Pav Law two new Google Search lanes: Criminal mischief and College towns. These lanes start late October 2026, after core Search quality is stabilized from the pause and relearning.\n\n- Forms & landings: HubSpot forms and landings for the new Search lanes\n- Criminal mischief: New Google Search lane for criminal mischief defense\n- College: College-town students and parent target audiences\n- HubSpot phone line: Calls from Google PPC for better tracking\n- Semester mailer: Freshman residencies can get a print piece at the start of the semester that matches the college-town ads. Print and postage stay a Pav cost.\n- Learning review: About three months after a lane is live, Pav keeps it when it earns tracked phones and signed cases. Keepers move into the Digital Ads Retainer at about $300 per live lane per month.\n- Video inventory review: Review videos already created and align them with current campaign pages\n- Graphic set: Ad creative for the new lanes",
-      "valueAdded": [
-        "Ad Expansion gives Pav Law two new Google Search lanes: Criminal mischief and College towns. These lanes start late October 2026, after core Search quality is stabilized from the pause and relearning.",
-        "Forms & landings: HubSpot forms and landings for the new Search lanes",
-        "Criminal mischief: New Google Search lane for criminal mischief defense",
-        "College: College-town students and parent target audiences",
-        "HubSpot phone line: Calls from Google PPC for better tracking",
-        "Semester mailer: Freshman residencies can get a print piece at the start of the semester that matches the college-town ads. Print and postage stay a Pav cost.",
-        "Learning review: About three months after a lane is live, Pav keeps it when it earns tracked phones and signed cases. Keepers move into the Digital Ads Retainer at about $300 per live lane per month.",
-        "Video inventory review: Review videos already created and align them with current campaign pages",
-        "Graphic set: Ad creative for the new lanes"
-      ],
-      "progressDoneItems": [
-        "Scope and project plan locked",
-        "Drafted new campaigns ready to launch after prices stabilize"
-      ],
-      "progressOpenItems": [
-        "Transfer previous top-performing campaigns to daily budgets and retrain ads so we can get back to the $60/call target",
-        "Insurance mailer at the beginning of the semester",
-        "Criminal mischief graphics · AdCreative.md",
-        "College · AdCreative.md",
-        "Build Ad 1 Search with HubSpot forms live on the criminal mischief landing",
-        "Build Ad 2 Search with HubSpot forms live on the college / parent landing",
-        "Phone routing / source tags for new-lane calls on the inbound dashboard",
-        "Semester mailer list + creative · freshman residencies · timed with Ad 2",
-        "Learning period review · keepers into Digital Ads Retainer ~$300/mo per live lane"
-      ],
-      "progressDoneCount": 2,
-      "progressOpenCount": 9,
-      "progressPct": 11,
-      "overviewBulletStatus": [
-        {
-          "bullet": "Forms & landings",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 30
-        },
-        {
-          "bullet": "Ad 1 · Criminal mischief",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 10
-        },
-        {
-          "bullet": "Ad 2 graphics",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 10
-        },
-        {
-          "bullet": "Ad 2 · College towns / trade schools",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 10
-        },
-        {
-          "bullet": "Semester mailer",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 10
-        },
-        {
-          "bullet": "Video inventory review",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 10
-        },
-        {
-          "bullet": "Ad 1 graphics",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 5
-        },
-        {
-          "bullet": "Clips after Search live",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 0
-        }
-      ],
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "published",
-      "shortTitle": "Ad Expansion",
-      "estCostLabel": "$5,600 + $900/mo",
-      "feeEstimate": 4200,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "ads_campaign",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2500,
-      "feeEstimateNationalMid": 3800,
-      "feeEstimateScope": {
-        "raw": 11.45,
-        "parts": {
-          "valueAdd": 9,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 2.45
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": -1400,
-      "feeEstimateNote": "ads campaign lane · local mid $2,500 · national mid $3,750 · scope ×1.24 (11.45 units) · complexity ×1.1"
-    },
-    {
-      "priority": 99,
-      "fee": 5500,
-      "status": "canceled · moved hswebrebuild",
-      "category": "CRM",
-      "campaignType": "HubSpot Foundation",
-      "id": "HsSetup",
-      "title": "HubSpot Marketing Setup",
-      "tldr": "One HubSpot foundation so email, referrals, forms, and booking share the same contacts, stages, and reporting. Packages holiday email (SummerEmail), contact upload (HsContacts), pipeline (HsPipe), and LPs (HsLanding) under one CRM build. Stops duplicate fees looking like separate “email agencies”. Makes OpsDash dashboard HubSpot rows possible once contacts export cleanly.",
-      "description": "One HubSpot foundation so email, referrals, forms, and booking share the same contacts, stages, and reporting. Packages holiday email (SummerEmail), contact upload (HsContacts), pipeline (HsPipe), and LPs (HsLanding) under one CRM build. Stops duplicate fees looking like separate “email agencies”. Makes OpsDash dashboard HubSpot rows possible once contacts export cleanly.",
-      "valueAdded": [
-        "One HubSpot foundation so email, referrals, forms, and booking share the same contacts, stages, and reporting. Packages holiday email (SummerEmail), contact upload (HsContacts), pipeline (HsPipe), and LPs (HsLanding) under one CRM build. Stops duplicate fees looking like separate “email agencies”. Makes OpsDash dashboard HubSpot rows possible once contacts export cleanly."
-      ],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "HubSpot Marketing",
-      "estCostLabel": "$5,500",
-      "feeEstimate": 8200,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "hubspot_foundation",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 5500,
-      "feeEstimateNationalMid": 10000,
-      "feeEstimateScope": {
-        "raw": 2.25,
-        "parts": {
-          "valueAdd": 1,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.25
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 2700,
-      "feeEstimateNote": "hubspot foundation lane · local mid $5,500 · national mid $10,000 · scope ×0.99 (2.25 units) · complexity ×1.1"
-    },
-    {
-      "priorityGroup": 2,
-      "fee": 0,
-      "status": "planning",
-      "category": "CRM",
-      "campaignType": "Company Infrastructure",
-      "featuredImage": "assets/hubspot-setup-tile.png",
-      "id": "HubSpotSetup",
-      "title": "HubSpot Setup",
-      "valueAdded": [],
-      "hubSpotParts": [
-        "No HubSpot build in scope"
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "HubSpot Setup",
-      "estCostLabel": "quote",
-      "feeEstimate": 2900,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "sprint_general",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2900,
-      "feeEstimateNationalMid": 3900,
-      "feeEstimateScope": {
-        "raw": 0,
-        "parts": {
-          "valueAdd": 0,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 0
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": null,
-      "feeEstimateNote": "sprint general lane · local mid $2,850 · national mid $3,900 · scope ×0.78 (0 units) · complexity ×1.1"
-    },
-    {
-      "priorityGroup": 1,
-      "fee": 1200,
-      "status": "wip",
-      "durationWeeks": 4,
-      "invoiceCount": 3,
-      "startDate": "2026-10-01",
-      "category": "Branding",
-      "campaignType": "Referral Sites",
-      "id": "LegalDirs",
-      "title": "Legal Directory Updates",
-      "tldr": "Update legal directory profiles for Pav Law for accurate information, tracking, and new copy. Directories in scope: Justia, FindLaw, Apple Maps, and new Facebook for biz.",
-      "description": "Update legal directory profiles for Pav Law for accurate information, tracking, and new copy. Directories in scope: Justia, FindLaw, Apple Maps, and new Facebook for biz.\n\n- Justia and FindLaw: Both profiles for lawyer and company have been updated, HubSpot trackable phone number added, ads improved, data collected and added to reporting. Both channels underperform compared to other marketing activities and contracts have been cancelled.\n- Digital Brand Update Guidelines: Instructions on how and where to update professional profiles.\n- Apple Maps: Verification needed\n- Facebook Business Meta: Not started yet but will be needed for video ad, tracking, and reporting",
-      "valueAdded": [
-        "Update legal directory profiles for Pav Law for accurate information, tracking, and new copy. Directories in scope: Justia, FindLaw, Apple Maps, and new Facebook for biz.",
-        "Justia and FindLaw: Both profiles for lawyer and company have been updated, HubSpot trackable phone number added, ads improved, data collected and added to reporting. Both channels underperform compared to other marketing activities and contracts have been cancelled.",
-        "Digital Brand Update Guidelines: Instructions on how and where to update professional profiles.",
-        "Apple Maps: Verification needed",
-        "Facebook Business Meta: Not started yet but will be needed for video ad, tracking, and reporting"
-      ],
-      "progressDoneItems": [
-        "Check HubSpot Calling phone-number limit",
-        "Added custom phone tracking number for directories",
-        "Gather FAQs to use across profiles",
-        "Justia Platinum · sync with customer rep for additional recommendations",
-        "FindLaw profile updated",
-        "HubSpot record updates · Justia/FindLaw lead sources must be updated manually · limited visibility into lead information from both channels",
-        "Contract cut · FindLaw · Justia · review contacts and terminate renewal",
-        "Questionnaire draft · ATTORNEY-PROFILE-QUESTIONNAIRE.md",
-        "Google Forms CSV · enablement/NEW-HIRE-PROFILE-QUESTIONNAIRE-GOOGLE-FORMS.csv",
-        "Draft Casey bio + FAQ set from answers",
-        "Email signature title update"
-      ],
-      "progressOpenItems": [
-        "Audit directories and identify the most impactful listings to add or update",
-        "Draft Jack bio + FAQ set from answers",
-        "Draft announcement · Jack hired / joining Pav Law",
-        "HubSpot team page on Pav.Law Website, then deep-link directories",
-        "When `/team/casey-dinaro/` and `/team/jack-strong/` go live · deep-link bios"
-      ],
-      "progressDoneCount": 11,
-      "progressOpenCount": 5,
-      "progressPct": 43,
-      "overviewBulletStatus": [
-        {
-          "bullet": "Justia and FindLaw",
-          "emoji": "🏁",
-          "status": "done",
-          "pct": 100
-        },
-        {
-          "bullet": "Digital Brand Update Guidelines",
-          "emoji": "🚧",
-          "status": "wip",
-          "pct": 20
-        },
-        {
-          "bullet": "Apple Maps",
-          "emoji": "📌",
-          "status": "active",
-          "pct": 50
-        },
-        {
-          "bullet": "Facebook Business Meta",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 0
-        }
-      ],
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "published",
-      "shortTitle": "Directories & Profiles",
-      "estCostLabel": "$1,200",
-      "feeEstimate": 2700,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "profiles_local",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1900,
-      "feeEstimateNationalMid": 2500,
-      "feeEstimateScope": {
-        "raw": 6.59,
-        "parts": {
-          "valueAdd": 5,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.59
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 1500,
-      "feeEstimateNote": "profiles local lane · local mid $1,850 · national mid $2,500 · scope ×1.15 (6.59 units) · complexity ×1.1"
-    },
-    {
-      "priorityGroup": 4,
-      "fee": 27000,
-      "status": "available",
-      "category": "Website / SEO",
-      "campaignType": "HubSpot CMS",
-      "parentId": "HsWebRebuild",
-      "id": "SiteSEO",
-      "title": "Pav.Law Website Build & Brand Refresh",
-      "tldr": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.",
-      "description": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.\n\n- Help Desk - Set up a Help Desk ticket for Romina on a form, a call, or another action, and set up task assignment from those tickets.\n- Phone Setup & Routing - Update phone assignments and replace T-Mobile lines with free HubSpot lines where possible. Add dedicated lines for the ads. Set up call routing with HubSpot workflows or Aircall, based on volume and complexity.\n- Lead Source Tracking - Set up automated lead source tracking and build the reports used to allocate budgets.\n- Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.\n- SEO/AEO - Optimize the new pages for the firm's services and for AI answers, and set each old page to forward to its new page.\n- Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additioonal design support between 2-5k. \n- Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.\n- Directories & Redirects - Update connected channels including Yelp, Justia, FindLaw etc. Point those profiles at the new pages once the pages have a form and the phone.\n- Project Management - Project manage/coordinate with additional contractors as needed for additional graphic design or video creation.",
-      "valueAdded": [
-        "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.",
-        "Help Desk - Set up a Help Desk ticket for Romina on a form, a call, or another action, and set up task assignment from those tickets.",
-        "Phone Setup & Routing - Update phone assignments and replace T-Mobile lines with free HubSpot lines where possible. Add dedicated lines for the ads. Set up call routing with HubSpot workflows or Aircall, based on volume and complexity.",
-        "Lead Source Tracking - Set up automated lead source tracking and build the reports used to allocate budgets.",
-        "Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.",
-        "SEO/AEO - Optimize the new pages for the firm's services and for AI answers, and set each old page to forward to its new page.",
-        "Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additioonal design support between 2-5k.",
-        "Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.",
-        "Directories & Redirects - Update connected channels including Yelp, Justia, FindLaw etc. Point those profiles at the new pages once the pages have a form and the phone.",
-        "Project Management - Project manage/coordinate with additional contractors as needed for additional graphic design or video creation."
-      ],
-      "progressDoneItems": [],
-      "progressOpenItems": [],
-      "progressDoneCount": 0,
-      "progressOpenCount": 0,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Pav.Law Website",
-      "estCostLabel": "$27,000",
-      "feeEstimate": 3600,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "creative_brand",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 2100,
-      "feeEstimateNationalMid": 3300,
-      "feeEstimateScope": {
-        "raw": 13,
-        "parts": {
-          "valueAdd": 10,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 3
-        }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": -23400,
-      "feeEstimateNote": "creative brand lane · local mid $2,100 · national mid $3,250 · scope ×1.26 (13 units) · complexity ×1.1"
-    },
-    {
-      "priorityGroup": "AdHoc",
+      "id": "A8",
+      "priority": 9,
       "fee": 1600,
-      "invoiceCount": 3,
-      "status": "planning",
-      "campaignType": "Print & Production",
-      "id": "SwagPrint",
-      "title": "Printables, Swag & Apparel",
-      "tldr": "Online storefront so team members can easily order refills",
-      "description": "- Online storefront so team members can easily order refills\n- Updated stationery and images\n  - Logo and branding\n    - Pav Law logos updated\n    - Team images edited\n    - Make a few mockups on key SKUs\n  - Business cards\n    - Business card design and print\n  - SKU list\n    - Laptop cases\n    - Dress shirts · socks · ties\n    - Mugs / tumblers\n    - Insurance card envelopes\n- Set up employee incentives and gifting to help achieve monthly goals",
-      "valueAdded": [
-        "Online storefront so team members can easily order refills",
-        "Updated stationery and images",
-        "- Logo and branding",
-        "- Pav Law logos updated",
-        "- Team images edited",
-        "- Make a few mockups on key SKUs",
-        "- Business cards",
-        "- Business card design and print",
-        "- SKU list",
-        "- Laptop cases",
-        "- Dress shirts · socks · ties",
-        "- Mugs / tumblers",
-        "- Insurance card envelopes",
-        "Set up employee incentives and gifting to help achieve monthly goals"
-      ],
-      "progressDoneItems": [
-        "Scope · onboard kit + Pav Law swag team store · product cost separate",
-        "Binders given to Jack for Andrew to approve samples",
-        "Other vendor samples ordered · waiting on delivery",
-        "Business cards for Jack",
-        "Generic business cards for Pav Law",
-        "Update Pav Law logos",
-        "Edit images of the team",
-        "Make a few SKU mockups with the revised logo · binders · cards · one apparel or drinkware"
-      ],
-      "progressOpenItems": [
-        "Receive and review remaining vendor samples",
-        "Define employee incentive gift rules and targets for team members",
-        "Order and ship items"
-      ],
-      "progressDoneCount": 8,
-      "progressOpenCount": 3,
-      "progressPct": 73,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "unpublished",
-      "shortTitle": "Printables & Swag",
-      "estCostLabel": "$1,600",
-      "feeEstimate": 1900,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "swag_consult",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1300,
-      "feeEstimateNationalMid": 1800,
-      "feeEstimateScope": {
-        "raw": 15.09,
-        "parts": {
-          "valueAdd": 14,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.09
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 300,
-      "feeEstimateNote": "swag consult lane · local mid $1,300 · national mid $1,750 · scope ×1.29 (15.09 units) · complexity ×1"
-    },
-    {
-      "priorityGroup": "AdHoc",
-      "fee": 500,
-      "status": "recommended",
+      "timeline": "1 to 2 weeks",
       "category": "Analytics",
-      "campaignType": "KLO",
-      "monthlyOnly": true,
-      "startDate": "2026-10-01",
-      "featuredImage": "assets/systems-admin-tile.svg",
-      "id": "TsMgmt",
-      "title": "Platform Management",
-      "tldr": "Monthly retainer for MyCase, Google Suite, Bluehost, and the Ops Dashboard, including KLO maintenance. Also covers light computer and internet support, cell phone plan admin, and a short look at accounts such as Dropbox. The mix can flex a little month to month at the same fee. A full outage, a phone migration, or a file-system move stays outside this fee.",
-      "description": "Monthly retainer for MyCase, Google Suite, Bluehost, and the Ops Dashboard, including KLO maintenance. Also covers light computer and internet support, cell phone plan admin, and a short look at accounts such as Dropbox. The mix can flex a little month to month at the same fee. A full outage, a phone migration, or a file-system move stays outside this fee.\n\n10/19/2026: cancelled Perfmatters, WP Rocket, FindLaw, and Justia. Known yearly savings $29,119.51. WP Rocket has no receipt on file yet. Log: SUBSCRIPTION-SAVINGS.md.",
+      "campaignType": "Dashboard / Reporting",
+      "status": "wip",
+      "keywords": [
+        "analytics",
+        "tracking",
+        "dashboard",
+        "reporting",
+        "gtm",
+        "ga4",
+        "data",
+        "utm",
+        "conversion"
+      ],
+      "title": "Lead & KPI Dashboard",
+      "description": "You cannot optimize what you cannot see. Partial <a href=\"https://support.google.com/analytics/answer/10917952\" target=\"_blank\" rel=\"noopener\">UTM tracking</a> and conversion flags exist, but there is no client-facing dashboard tying calls, forms, and ad spend together. <a href=\"https://knowledge.hubspot.com/reports/understand-attribution-reporting\" target=\"_blank\" rel=\"noopener\">Marketing attribution</a> requires one reliable view of which channels produce consults.",
       "valueAdded": [
-        "Monthly retainer for MyCase, Google Suite, Bluehost, and the Ops Dashboard, including KLO maintenance. Also covers light computer and internet support, cell phone plan admin, and a short look at accounts such as Dropbox. The mix can flex a little month to month at the same fee. A full outage, a phone migration, or a file-system move stays outside this fee.",
-        "10/19/2026: cancelled Perfmatters, WP Rocket, FindLaw, and Justia. Known yearly savings $29,119.51. WP Rocket has no receipt on file yet. Log: SUBSCRIPTION-SAVINGS.md."
+        "One dashboard for calls, forms, and spend by channel",
+        "Faster decisions on where the media budget should go",
+        "UTM and conversion status documented — pass or fail"
       ],
-      "progressDoneItems": [
-        "Guide card live · $500/mo · Recommended · Show on",
-        "Scoped· MyCase · Google Suite · Bluehost · Ops Dashboard · light IT · cell plan · storage audit",
-        "Confirm invoice / billing cadence with Andrew",
-        "MyCase KLO pass",
-        "Google Workspace admin pass",
-        "Cancel Perfmatters · 10/19/2026 · $26.95 per year",
-        "Cancel WP Rocket · 10/19/2026 · amount not on a receipt yet",
-        "Cancel FindLaw · 10/19/2026 · $924.38 per month",
-        "Cancel Justia · 10/19/2026 · $1,500 per month"
-      ],
-      "progressOpenItems": [
-        "Ops Dashboard / KPI source touch for current month",
-        "Cell phone plan admin check when due - Unable to complete until AB adds me to the account",
-        "Dropbox / shared-drive - audit storage plan",
-        "Log completed month work for invoice support",
-        "Create computer plan for Gabrial's update"
-      ],
-      "progressDoneCount": 9,
-      "progressOpenCount": 5,
-      "progressPct": 78,
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "published",
-      "shortTitle": "Platform Mgmt",
-      "estCostLabel": "$500/mo",
-      "overviewBulletStatus": [
+      "marketingEducation": "Marketing attribution only works when tags, UTMs, and CRM fields agree. HubSpot’s attribution overview and Google’s conversion measurement docs explain how to tie ad spend to consult requests instead of guessing from incomplete exports. See [HubSpot — marketing attribution](https://knowledge.hubspot.com/reports/understand-attribution-reporting), [HubSpot — connect Google Ads](https://knowledge.hubspot.com/ads/connect-your-google-ads-account-to-hubspot), and [Google Analytics Academy](https://analytics.google.com/analytics/academy/).",
+      "learningsLinks": [
         {
-          "bullet": "MyCase and KLO hygiene",
-          "emoji": "🏁",
-          "status": "active",
-          "pct": 100
+          "label": "HubSpot — marketing attribution",
+          "url": "https://knowledge.hubspot.com/reports/understand-attribution-reporting"
         },
         {
-          "bullet": "Google Workspace admin",
-          "emoji": "🏁",
-          "status": "done",
-          "pct": 100
+          "label": "HubSpot — connect Google Ads",
+          "url": "https://knowledge.hubspot.com/ads/connect-your-google-ads-account-to-hubspot"
         },
         {
-          "bullet": "Bluehost and pav.law hosting",
-          "emoji": "📌",
-          "status": "active",
-          "pct": 70
-        },
-        {
-          "bullet": "Ops Dashboard and KPI source touch",
-          "emoji": "🚧",
-          "status": "wip",
-          "pct": 75
-        },
-        {
-          "bullet": "Subscription and tooling cuts",
-          "emoji": "🏁",
-          "status": "done",
-          "pct": 100
-        },
-        {
-          "bullet": "Light IT and Gabriel computer plan",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 25
+          "label": "Google Analytics Academy",
+          "url": "https://analytics.google.com/analytics/academy/"
         }
       ],
-      "feeEstimate": 3000,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "digital_bundle_mo",
-      "feeEstimateUnit": "mo",
-      "feeEstimateLocalMid": 2300,
-      "feeEstimateNationalMid": 3500,
-      "feeEstimateScope": {
-        "raw": 3.8,
-        "parts": {
-          "valueAdd": 2,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 1.8
-        }
-      },
-      "feeEstimateComplexity": 1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 2500,
-      "feeEstimateNote": "digital bundle mo lane · local mid $2,300 · national mid $3,500 · scope ×1.07 (3.8 units) · complexity ×1"
+      "completedItems": [
+        "Systems audit and access documentation",
+        "UTM tracking logic drafted for contact URLs"
+      ],
+      "inProgressItems": [
+        "UTM tracking setup on contact URLs",
+        "Dashboard and reporting planning",
+        "Conversion actions flagged but not yet in client-facing reports"
+      ]
     },
     {
-      "priorityGroup": 1,
-      "fee": 2600,
-      "status": "launched",
-      "ongoingFee": 500,
-      "durationWeeks": 8,
-      "invoiceCount": 5,
-      "startDate": "2026-10-01",
-      "closedDate": "2026-12-16",
-      "category": "Paid Media",
-      "campaignType": "Reviews & Leads",
-      "id": "Yelp",
-      "title": "Yelp Lead Channel Establishment",
-      "tldr": "Phone Routing & Tracking: HubSpot direct phone number was added for better reporting and calls are currently forwarded to 719-888-7888.",
-      "description": "- Phone Routing & Tracking: HubSpot direct phone number was added for better reporting and calls are currently forwarded to 719-888-7888.\n- Yelp Messaging and Content: All content has been refreshed (projects, Connect announcements, images, text, etc.), all messages were answered, and 2 negative reviews were removed.\n  - Results: Accurate and recent content improves credibility, reachability, branding, and traffic.\n- Tracking & Dashboards: Wire Yelp messages, calls, Lead Source, and spend to the Dashboard. Tracking with Yelp is limited because it does not integrate, and UTM parameters seem to flag their spam gates.\n  - Results: Completed manual syncs for the dashboard; worth looking into automation if volume grows.\n- Insurance Envelope and Handout: Mailed roughly 250 insurance-card postcards to current and past clients.\n  - Results: Positive word-of-mouth ROI, but physical mailers will not have metrics like digital campaigns. This is a longer-tail campaign aimed at keeping Pav Law's phone number in the car before accidents occur.\n- Email Nurture Campaign: Launched with a Yelp-focused email and recently updated to Yelp + Google content. The nurture campaign distributes emails to clients nominated by Gabriel/America over a few weeks to prevent clusters that may be flagged.\n  - Results: Yelp nurture emails added at least 7 new reviews to the account, but many were flagged due to the UTM/URL. Content was refreshed and A/B testing continues.\n\nROI:\n- Cases attributed with Yelp Lead Source: homicide (2 matters), menacing (1), traffic DL restriction (1), plus 1 potential matter still in intake.\n- 2.00x on collected Trust cash through 12/2/2026, +100% net on spend, 5.91x on listed flat fees.\n- 3 clients signed with fee, 4 influenced contacts in intake or potential, $14,720 Trust collected, $43,500 listed flat fees. Direct Yelp messages: 35 inbox messages, 16 listing calls, and 34 inbound dials.\n- 19 reviews: 12 visible and 7 not visible.",
+      "id": "B4",
+      "priority": 10,
+      "fee": 2000,
+      "timeline": "2 weeks",
+      "category": "SEO",
+      "campaignType": "Local SEO",
+      "status": "available",
+      "keywords": [
+        "seo",
+        "schema",
+        "nap",
+        "organic",
+        "search",
+        "semrush",
+        "backlink",
+        "local"
+      ],
+      "title": "Website Content Overhaul - SEO, linking, referrals etc.",
+      "description": "Pav Law's organic search averaged position 45–58 in early 2025 — meaning most searchers never see you without paid ads. <a href=\"https://developers.google.com/search/docs/appearance/structured-data/local-business\" target=\"_blank\" rel=\"noopener\">Local business schema</a>, consistent <a href=\"https://moz.com/learn/seo/local-business-listings\" target=\"_blank\" rel=\"noopener\">NAP data</a>, and attorney attribution build the <a href=\"https://www.clio.com/blog/law-firm-seo/\" target=\"_blank\" rel=\"noopener\">local SEO</a> foundation that earns free visibility over time.",
       "valueAdded": [
-        "Phone Routing & Tracking: HubSpot direct phone number was added for better reporting and calls are currently forwarded to 719-888-7888.",
-        "Yelp Messaging and Content: All content has been refreshed (projects, Connect announcements, images, text, etc.), all messages were answered, and 2 negative reviews were removed.",
-        "- Results: Accurate and recent content improves credibility, reachability, branding, and traffic.",
-        "Tracking & Dashboards: Wire Yelp messages, calls, Lead Source, and spend to the Dashboard. Tracking with Yelp is limited because it does not integrate, and UTM parameters seem to flag their spam gates.",
-        "- Results: Completed manual syncs for the dashboard; worth looking into automation if volume grows.",
-        "Insurance Envelope and Handout: Mailed roughly 250 insurance-card postcards to current and past clients.",
-        "- Results: Positive word-of-mouth ROI, but physical mailers will not have metrics like digital campaigns. This is a longer-tail campaign aimed at keeping Pav Law's phone number in the car before accidents occur.",
-        "Email Nurture Campaign: Launched with a Yelp-focused email and recently updated to Yelp + Google content. The nurture campaign distributes emails to clients nominated by Gabriel/America over a few weeks to prevent clusters that may be flagged.",
-        "- Results: Yelp nurture emails added at least 7 new reviews to the account, but many were flagged due to the UTM/URL. Content was refreshed and A/B testing continues.",
-        "ROI:",
-        "Cases attributed with Yelp Lead Source: homicide (2 matters), menacing (1), traffic DL restriction (1), plus 1 potential matter still in intake.",
-        "2.00x on collected Trust cash through 12/2/2026, +100% net on spend, 5.91x on listed flat fees.",
-        "3 clients signed with fee, 4 influenced contacts in intake or potential, $14,720 Trust collected, $43,500 listed flat fees. Direct Yelp messages: 35 inbox messages, 16 listing calls, and 34 inbound dials.",
-        "19 reviews: 12 visible and 7 not visible."
+        "Organic consults compound — less reliance on paid ads over time",
+        "Local schema and NAP fix barriers from May Semrush audit",
+        "Baseline avg position 45–58 in early 2025 Search Console data"
       ],
-      "progressDoneItems": [
-        "Low-budget Yelp ads test · solid lead flow",
-        "Enrolled 7 more past clients into the Yelp drip campaign for reviews",
-        "HubSpot MyCase Yelp process doc written",
-        "Set up Jack on HubSpot",
-        "HubSpot Yelp DID on listing and ads · live 12/11/2026 · forwards to 719-888-7888 · can switch to Lawyer On Call ring group",
-        "Prove HubSpot call logging on Yelp line · test call on contact timeline",
-        "Ads pace $9/day · $100/day · $200/day tested · $20/day · Kate 12/03/2026 · live $45/day for now · ~$1,350 monthly max · Kate 12/15/2026",
-        "Live Yelp Projects on listing · Military · DUI/DWAI · License · DV · seasonal NTGUILT emergency · 12/15/2026",
-        "Updated copy and photos on 4 Yelp Portfolio projects · 12/15/2026",
-        "Publish Yelp Connect Update · Emergency campaign active window · periods pack · 12/15/2026",
-        "Publish Yelp Portfolio · DUI emergency holiday season · NTGUILT CTA · pack · 12/15/2026",
-        "Publish Yelp Connect · DV family-fight post · pav.law domestic violence intake · connect pack · 12/15/2026",
-        "Publish Yelp Portfolio · DV · same page + UTM · portfolio pack Project 1 · 12/15/2026",
-        "Respond to all reviews · owner replies posted 12/15/2026",
-        "Emergency campaign Connect body matches Holiday Parties pack",
-        "Spot-check NTGUILT seasonal Portfolio visible on public listing carousel",
-        "Specialties / FAQ / Connect refresh",
-        "Insurance-card postcard mailer · Winter Warning + Yelp review request",
-        "Client Referrals review brand kit · `Documents/Pav Law/Review Media Kit/` · six da.gd short links + QR images + Andrew / Casey / Jack Your Feedback Helps 4-ups",
-        "Print pack ready · `Documents/Pav Law/Review Media Kit/print-11-07-2026/` · 3 pages × 4 cards each · 12 per attorney · 36 team · hand out by 12/31/2026",
-        "Guide Goals tile · Client Referrals Review QRs · da.gd hits by attorney + cards out",
-        "Andrew case-close review 4-up · `CASE-CLOSE-REVIEW-ANDREW-YOUR-FEEDBACK-HELPS-4UP-11-06-2026.html`",
-        "Casey case-close review 4-up · `CASE-CLOSE-REVIEW-CASEY-YOUR-FEEDBACK-HELPS-4UP-11-06-2026.html`",
-        "Jack case-close review 4-up · `CASE-CLOSE-REVIEW-JACK-YOUR-FEEDBACK-HELPS-4UP-11-06-2026.html`",
-        "Design · review stickers · Yelp + Google",
-        "Design · review email footers for HubSpot / Outlook",
-        "Design · review desk cards for reception / close desk",
-        "Andrew notified to bonus America for matched review win"
-      ],
-      "progressOpenItems": [],
-      "progressDoneCount": 28,
-      "progressOpenCount": 0,
-      "progressPct": 100,
-      "overviewBulletStatus": [
+      "marketingEducation": "Local SEO combines structured data, consistent name-address-phone listings, and attorney attribution so Google can match Pav Law to local criminal defense searches. Google’s local business schema docs and Clio’s law firm SEO guide are the standard references. See [Google — local business structured data](https://developers.google.com/search/docs/appearance/structured-data/local-business), [Moz — local business listings](https://moz.com/learn/seo/local-business-listings), [Clio — law firm SEO](https://www.clio.com/blog/law-firm-seo/), and [Semrush site audit overview](https://www.semrush.com/).",
+      "learningsLinks": [
         {
-          "bullet": "Phone Routing & Tracking",
-          "emoji": "🏁",
-          "status": "done",
-          "pct": 100
+          "label": "Google — local business structured data",
+          "url": "https://developers.google.com/search/docs/appearance/structured-data/local-business"
         },
         {
-          "bullet": "Yelp Messaging and Content",
-          "emoji": "🏁",
-          "status": "done",
-          "pct": 100
+          "label": "Moz — local business listings",
+          "url": "https://moz.com/learn/seo/local-business-listings"
         },
         {
-          "bullet": "Tracking & Dashboards",
-          "emoji": "🏁",
-          "status": "done",
-          "pct": 100
+          "label": "Clio — law firm SEO",
+          "url": "https://www.clio.com/blog/law-firm-seo/"
         },
         {
-          "bullet": "Insurance Envelope and Handout",
-          "emoji": "🏁",
-          "status": "done",
-          "pct": 100
-        },
-        {
-          "bullet": "Email Nurture Campaign",
-          "emoji": "🏁",
-          "status": "done",
-          "pct": 100
+          "label": "Semrush site audit overview",
+          "url": "https://www.semrush.com/"
         }
       ],
-      "abQuestions": [],
-      "kpiRefs": [],
-      "publishStatus": "published",
-      "shortTitle": "Yelp Ads",
-      "estCostLabel": "$2,600 + $500/mo",
-      "feeEstimate": 3100,
-      "feeEstimateOngoing": null,
-      "feeEstimateLane": "profiles_local",
-      "feeEstimateUnit": "setup",
-      "feeEstimateLocalMid": 1900,
-      "feeEstimateNationalMid": 2500,
-      "feeEstimateScope": {
-        "raw": 17,
-        "parts": {
-          "valueAdd": 14,
-          "tasks": 0,
-          "completed": 0,
-          "info": 0,
-          "ab": 0,
-          "kpis": 0,
-          "descUnits": 3
+      "completedItems": [
+        "Website issue review with backlink and deep-link notes",
+        "GBP content and service-area cleanup"
+      ],
+      "inProgressItems": [
+        "Google Search Console — add NTGUILT.com property (with A2); confirm pav.law + NTGUILT coverage in one handoff",
+        "Attorney profile verification support on GBP",
+        "Schema markup rollout"
+      ],
+      "backedMetric": {
+        "label": "Organic search on pav.law averaged position 45 to 58 in early 2025 Search Console export",
+        "source": "Google Search Console via Downloads export, Jan 2025"
+      }
+    },
+    {
+      "id": "A4",
+      "priority": 11,
+      "fee": 1700,
+      "timeline": "1 week setup, then monthly",
+      "category": "Referral",
+      "campaignType": "Referral Program",
+      "status": "ongoing",
+      "ongoingFee": 500,
+      "keywords": [
+        "referral",
+        "referrals",
+        "past client",
+        "friends",
+        "colleagues",
+        "warm",
+        "email"
+      ],
+      "title": "Client Referral Program — Setup and Ongoing Maintenance",
+      "description": "<a href=\"https://blog.hubspot.com/service/customer-referral-program\" target=\"_blank\" rel=\"noopener\">Referral marketing</a> consistently outperforms cold paid channels because trust is already established. Pav Law has past clients, friends-and-family contacts, and America list prospects — but no structured program to ask for referrals or make booking easy. This project builds the HubSpot foundation and keeps it running month to month.",
+      "valueAdded": [
+        "Highest-trust lead channel — one signed referral often covers project fee",
+        "Setup plus monthly upkeep so the program stays active",
+        "Past-client, friends-and-family, and America list paths in HubSpot"
+      ],
+      "marketingEducation": "Referral programs work when asking is structured and booking is frictionless. HubSpot’s referral program guide covers segmentation and follow-up; the ABA publishes ethical guidance on attorney referral relationships. See [HubSpot — customer referral programs](https://blog.hubspot.com/service/customer-referral-program) and [ABA — referral fees and relationships](https://www.americanbar.org/groups/law_practice/publications/law_practice_magazine/2020/may-june/referral-fees-and-relationships/).",
+      "learningsLinks": [
+        {
+          "label": "HubSpot — customer referral programs",
+          "url": "https://blog.hubspot.com/service/customer-referral-program"
+        },
+        {
+          "label": "ABA — referral fees and relationships",
+          "url": "https://www.americanbar.org/groups/law_practice/publications/law_practice_magazine/2020/may-june/referral-fees-and-relationships/"
         }
-      },
-      "feeEstimateComplexity": 1.1,
-      "feeEstimateBlend": "55% local / 45% national",
-      "feeEstimatePackaged": false,
-      "feeEstimateDelta": 500,
-      "feeEstimateNote": "profiles local lane · local mid $1,850 · national mid $2,500 · scope ×1.31 (17 units) · complexity ×1.1"
+      ],
+      "completedItems": [
+        "Missed-call follow-up text templates",
+        "Client update email positioning drafts"
+      ],
+      "inProgressItems": [
+        "Traffic intake script for Romina"
+      ]
+    },
+    {
+      "id": "A7",
+      "priority": 12,
+      "fee": 2800,
+      "timeline": "1 to 2 weeks",
+      "category": "Creative",
+      "campaignType": "Creative Repurpose",
+      "status": "available",
+      "keywords": [
+        "creative",
+        "copy",
+        "rsa",
+        "display",
+        "ntguilt",
+        "event",
+        "repurpose",
+        "reuse",
+        "ad strength"
+      ],
+      "title": "NTGUILT Social Ad Campaign(s)",
+      "description": "NTGUILT event creative is already paid for — but sitting unused in paid channels means that investment generates no calls. <a href=\"https://support.google.com/google-ads/answer/7684791\" target=\"_blank\" rel=\"noopener\">Ad strength</a> and fresh <a href=\"https://support.google.com/google-ads/answer/10724897\" target=\"_blank\" rel=\"noopener\">responsive search ads</a> directly affect click-through rate; fatigued creative quietly raises cost per click.",
+      "valueAdded": [
+        "Puts sunk NTGUILT event creative to work in paid channels",
+        "Fresh Display and RSA assets often lift CTR 15–30%",
+        "Policy-safe review for criminal defense ad rules"
+      ],
+      "marketingEducation": "Ad creative fatigues over time — Google’s ad strength guidance shows how fresh responsive search ads and Display assets improve click-through at the same budget. Repurposing existing creative is a standard way to refresh without a full redesign. See [Google — ad strength in Search](https://support.google.com/google-ads/answer/7684791), [Google — responsive search ads](https://support.google.com/google-ads/answer/10724897), and [Responsive search ads](https://www.youtube.com/watch?v=OvrQEx2-UYY).",
+      "learningsLinks": [
+        {
+          "label": "Google — ad strength in Search",
+          "url": "https://support.google.com/google-ads/answer/7684791"
+        },
+        {
+          "label": "Google — responsive search ads",
+          "url": "https://support.google.com/google-ads/answer/10724897"
+        },
+        {
+          "label": "Responsive search ads",
+          "url": "https://www.youtube.com/watch?v=OvrQEx2-UYY"
+        }
+      ],
+      "completedItems": [
+        "NTGUILT visual prompt library",
+        "Policy-safe ad creative prompt rework"
+      ]
+    },
+    {
+      "id": "A11",
+      "priority": 13,
+      "fee": 2000,
+      "timeline": "1 to 2 weeks per campaign",
+      "category": "Paid Media",
+      "campaignType": "Seasonal Search / Display",
+      "status": "available",
+      "keywords": [
+        "seasonal",
+        "campaign",
+        "google",
+        "microsoft",
+        "military",
+        "dui",
+        "holiday",
+        "focus",
+        "target",
+        "area",
+        "july",
+        "ntguilt",
+        "lsa",
+        "bilingual"
+      ],
+      "title": "Seasonal Google and Microsoft Ads Campaign — Focus Area",
+      "description": "Build and launch one focused Google Ads and Microsoft Ads campaign for a single practice or seasonal topic. Potential focus areas include: military and veterans search, DUI and traffic (including mountain and rural corridors), holiday driving windows (July 4, Thanksgiving, New Year's), Local Services Ads geo targets in El Paso County and surrounding areas, NTGUILT and summer event tie-ins, record sealing and post-conviction relief, domestic violence defense (budget-controlled), and bilingual search where intake supports it. The specific topic is selected based on the season and what Pav Law wants to push that quarter — not all areas at once.",
+      "valueAdded": [
+        "$2,000 consulting fee per campaign — same price each time one is added",
+        "One focus area per build: structure, creative, UTMs, and conversion tracking",
+        "Topic chosen for the season (holiday DUI, military push, summer NTGUILT, etc.)",
+        "Mirrored setup on Google Ads and Microsoft Ads where account allows"
+      ],
+      "marketingEducation": "Seasonal legal marketing works when the message matches what people are searching for that month — holiday DUI warnings in July, military themes around deployment cycles, event creative in summer. Google’s campaign structure docs and Clio’s law firm marketing overview explain why single-topic campaigns outperform catch-all account structures. See [Google — Search campaign types](https://support.google.com/google-ads/answer/1703646), [Google — about Display campaigns](https://support.google.com/google-ads/answer/2404190), and [Clio — law firm marketing overview](https://www.clio.com/blog/law-firm-marketing/).",
+      "learningsLinks": [
+        {
+          "label": "Google — Search campaign types",
+          "url": "https://support.google.com/google-ads/answer/1703646"
+        },
+        {
+          "label": "Google — about Display campaigns",
+          "url": "https://support.google.com/google-ads/answer/2404190"
+        },
+        {
+          "label": "Clio — law firm marketing overview",
+          "url": "https://www.clio.com/blog/law-firm-marketing/"
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "priority": 14,
+      "fee": 3800,
+      "timeline": "3 phases over 4 to 6 weeks",
+      "category": "Website",
+      "campaignType": "Website UX",
+      "status": "wip",
+      "keywords": [
+        "website",
+        "speed",
+        "navigation",
+        "performance",
+        "slow",
+        "load",
+        "nav",
+        "links"
+      ],
+      "title": "Website Speed and Navigation — Multi-Phase Cleanup",
+      "description": "Traffic already reaches pav.law from ads and search — but confusing navigation, dead links, and slow pages cause people to leave before contacting you. Google ties <a href=\"https://web.dev/vitals/\" target=\"_blank\" rel=\"noopener\">Core Web Vitals</a> to user experience and conversion; prior work cut load times roughly in half, yet friction still blocks form submissions.",
+      "valueAdded": [
+        "Converts more of the traffic you already pay for",
+        "Phased nav, speed, and form-path fixes — not a one-day patch",
+        "Prior work cut load times ~200%; this finishes conversion blockers"
+      ],
+      "marketingEducation": "Core Web Vitals measure page speed and stability — Google ties them to user experience and conversion on mobile and desktop. Clio’s law firm website guide covers navigation and intake paths that reduce drop-off between click and contact form. See [Google web.dev — Core Web Vitals](https://web.dev/vitals/) and [Clio — law firm website UX](https://www.clio.com/blog/law-firm-website/).",
+      "learningsLinks": [
+        {
+          "label": "Google web.dev — Core Web Vitals",
+          "url": "https://web.dev/vitals/"
+        },
+        {
+          "label": "Clio — law firm website UX",
+          "url": "https://www.clio.com/blog/law-firm-website/"
+        }
+      ],
+      "completedItems": [
+        "Website issue review completed",
+        "Site performance improved about 200 percent in prior optimization pass"
+      ],
+      "inProgressItems": [
+        "Minor website updates — navigation simplification in progress"
+      ],
+      "backedMetric": {
+        "label": "Prior optimization pass improved site performance about 200 percent",
+        "source": "Pav Law project tracker"
+      }
+    },
+    {
+      "id": "B6",
+      "priority": 15,
+      "fee": 2300,
+      "timeline": "2 to 3 weeks",
+      "category": "SEO",
+      "campaignType": "Blog / Content SEO",
+      "status": "available",
+      "keywords": [
+        "blog",
+        "content",
+        "seo",
+        "posts",
+        "organic",
+        "articles",
+        "writing",
+        "meta",
+        "internal links"
+      ],
+      "title": "Blog Revamp",
+      "description": "People search specific questions before they call a lawyer — \"what happens after a DUI stop,\" military traffic rules, and similar long-tail queries. Existing blog posts can rank for those searches if titles, meta descriptions, and <a href=\"https://moz.com/learn/seo/internal-link\" target=\"_blank\" rel=\"noopener\">internal links</a> point readers to practice pages. This is the <a href=\"https://www.clio.com/blog/law-firm-seo/\" target=\"_blank\" rel=\"noopener\">content SEO</a> layer on top of technical site work.",
+      "valueAdded": [
+        "Long-tail questions become organic consult paths",
+        "Internal links from posts to DUI, military, and traffic pages",
+        "Results compound over 8–12 weeks"
+      ],
+      "marketingEducation": "Content SEO targets questions people search before they call a lawyer — blog posts with clear titles, meta descriptions, and internal links pass authority to practice pages. Clio’s SEO guide and Google’s article structured data docs explain the pattern. See [Clio — law firm SEO](https://www.clio.com/blog/law-firm-seo/), [Moz — internal links for SEO](https://moz.com/learn/seo/internal-link), [Google — article structured data](https://developers.google.com/search/docs/appearance/structured-data/article), and [12AM Agency content tiers](https://12amagency.com/blog/pricing-and-service-packages-of-law-firm-marketing-firms/).",
+      "learningsLinks": [
+        {
+          "label": "Clio — law firm SEO",
+          "url": "https://www.clio.com/blog/law-firm-seo/"
+        },
+        {
+          "label": "Moz — internal links for SEO",
+          "url": "https://moz.com/learn/seo/internal-link"
+        },
+        {
+          "label": "Google — article structured data",
+          "url": "https://developers.google.com/search/docs/appearance/structured-data/article"
+        },
+        {
+          "label": "12AM Agency content tiers",
+          "url": "https://12amagency.com/blog/pricing-and-service-packages-of-law-firm-marketing-firms/"
+        }
+      ],
+      "completedItems": [
+        "Website issue review with content and deep-link notes"
+      ],
+      "backedMetric": {
+        "label": "Organic search on pav.law averaged position 45 to 58 in early 2025 Search Console export",
+        "source": "Google Search Console via Downloads export, Jan 2025"
+      }
+    },
+    {
+      "id": "B7",
+      "priority": 16,
+      "fee": 1400,
+      "timeline": "1 to 2 weeks",
+      "category": "CRM",
+      "campaignType": "Contact Import",
+      "status": "available",
+      "keywords": [
+        "hubspot",
+        "import",
+        "upload",
+        "contacts",
+        "mycase",
+        "list",
+        "marketing contacts",
+        "csv",
+        "dedupe",
+        "segment",
+        "america",
+        "referral"
+      ],
+      "title": "HubSpot Marketing Contacts Upload",
+      "description": "Holiday emails, referral sends, and mailers cannot run until contacts live in HubSpot as clean, segmented <a href=\"https://knowledge.hubspot.com/crm-setup/import-objects\" target=\"_blank\" rel=\"noopener\">marketing contacts</a>. MyCase exports, America lists, and spreadsheets need field mapping, deduplication, and lifecycle tags before any warm-channel campaign can target the right people.",
+      "valueAdded": [
+        "Unlocks holiday email, referral sends, and mailers",
+        "Deduped segments: past clients, referral, friends-and-family",
+        "Import guide for future CSV uploads"
+      ],
+      "marketingEducation": "HubSpot marketing contacts must be correctly tagged before email, referral, or mail campaigns can target the right people. HubSpot’s import and marketing-contact docs cover deduplication, lifecycle stages, and email eligibility. See [HubSpot — import contacts](https://knowledge.hubspot.com/crm-setup/import-objects) and [Referral program setup](https://blog.hubspot.com/service/customer-referral-program).",
+      "learningsLinks": [
+        {
+          "label": "HubSpot — import contacts",
+          "url": "https://knowledge.hubspot.com/crm-setup/import-objects"
+        },
+        {
+          "label": "Referral program setup",
+          "url": "https://blog.hubspot.com/service/customer-referral-program"
+        }
+      ],
+      "completedItems": [
+        "Missed-call follow-up text templates",
+        "Referral landing page setup documentation"
+      ],
+      "inProgressItems": [
+        "America referral list import (partial — needs full marketing contact pass)",
+        "MyCase field cleanup noted in tracker but not finished"
+      ]
+    },
+    {
+      "id": "B8",
+      "priority": 17,
+      "fee": 2500,
+      "timeline": "2 weeks setup, then monthly",
+      "category": "CRM / Social",
+      "campaignType": "Social / HubSpot",
+      "status": "available",
+      "ongoingFee": 500,
+      "keywords": [
+        "social",
+        "social media",
+        "hubspot",
+        "facebook",
+        "instagram",
+        "linkedin",
+        "training",
+        "romina",
+        "casey",
+        "post",
+        "calendar",
+        "publish"
+      ],
+      "title": "HubSpot Social Media Marketing",
+      "description": "Social media is a free touchpoint between paid campaigns — but only if posting is consistent, on-brand, and tracked. HubSpot Marketing connects Facebook, Instagram, and LinkedIn so Pav Law can publish firm-safe content (safety tips, NTGUILT creative, consult CTAs) with approval before go-live, following <a href=\"https://www.clio.com/blog/law-firm-marketing/\" target=\"_blank\" rel=\"noopener\">law firm social media</a> best practices and <a href=\"https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/\" target=\"_blank\" rel=\"noopener\">ABA advertising rules</a>.",
+      "valueAdded": [
+        "Organic social between paid touches — no extra ad spend per post",
+        "Romina, Casey, and Andrew trained inside HubSpot",
+        "Approval workflow before anything goes live"
+      ],
+      "marketingEducation": "Law firm social content should be consistent, ethical, and measurable. HubSpot’s social publishing tools and Clio’s law firm social media guide cover scheduling, approvals, and what firms should share under attorney advertising rules. See [HubSpot — schedule social posts](https://business.facebook.com/business/help), [Clio — law firm social media](https://www.clio.com/blog/law-firm-marketing/), and [ABA Model Rule 7.2 — advertising](https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/).",
+      "learningsLinks": [
+        {
+          "label": "HubSpot — schedule social posts",
+          "url": "https://business.facebook.com/business/help"
+        },
+        {
+          "label": "Clio — law firm social media",
+          "url": "https://www.clio.com/blog/law-firm-marketing/"
+        },
+        {
+          "label": "ABA Model Rule 7.2 — advertising",
+          "url": "https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/"
+        }
+      ],
+      "completedItems": [
+        "GBP social-link cleanup — inactive links removed; focus on call/text CTAs",
+        "NTGUILT visual prompt library available for repurposing"
+      ],
+      "inProgressItems": [
+        "Romina event social support role defined in summer campaign doc — not yet HubSpot-connected"
+      ]
+    },
+    {
+      "id": "A5",
+      "priority": 18,
+      "fee": 1300,
+      "timeline": "3 to 5 days",
+      "category": "CRM / Web",
+      "campaignType": "Landing Page",
+      "status": "available",
+      "keywords": [
+        "landing",
+        "page",
+        "website",
+        "hubspot",
+        "form",
+        "web"
+      ],
+      "title": "HubSpot Landing Page or Website Module",
+      "description": "Sending paid traffic to your homepage spreads attention across every practice area — which typically lowers <a href=\"https://blog.hubspot.com/marketing/landing-page-best-practices\" target=\"_blank\" rel=\"noopener\">landing page conversion rate</a>. A single-offer page (referral signup, resources QR, or intake variant) gives each campaign one message, one form, and one path into HubSpot.",
+      "valueAdded": [
+        "Single-offer pages typically convert better than a general homepage",
+        "One form path tested into HubSpot for each campaign",
+        "Mobile and desktop QA before ads or QR codes go live"
+      ],
+      "marketingEducation": "Landing pages convert best with one offer, one message, and one call to action. HubSpot’s landing page best practices and Academy course cover form placement, page length, and testing — the same principles Google uses in landing page experience guidance. See [HubSpot — landing page best practices](https://blog.hubspot.com/marketing/landing-page-best-practices) and [HubSpot Academy — landing pages](https://academy.hubspot.com/courses/landing-pages).",
+      "learningsLinks": [
+        {
+          "label": "HubSpot — landing page best practices",
+          "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+        },
+        {
+          "label": "HubSpot Academy — landing pages",
+          "url": "https://academy.hubspot.com/courses/landing-pages"
+        }
+      ],
+      "completedItems": [
+        "Referral landing page setup documentation",
+        "HubSpot form and workflow foundation"
+      ]
+    },
+    {
+      "id": "A6",
+      "priority": 19,
+      "fee": 1000,
+      "timeline": "1 week",
+      "category": "Outbound",
+      "campaignType": "Outbound Calls",
+      "status": "available",
+      "keywords": [
+        "gabriel",
+        "outbound",
+        "calls",
+        "phone",
+        "dial",
+        "script"
+      ],
+      "title": "Gabriel Outbound Sales Calling Campaign",
+      "description": "Not every consult will come from Google Ads. <a href=\"https://blog.hubspot.com/sales/inbound-sales\" target=\"_blank\" rel=\"noopener\">Outbound calling</a> to a targeted list — with a clear script and CRM logging — lets Gabriel add phone conversations without increasing media spend.",
+      "valueAdded": [
+        "Adds phone conversations without increasing ad spend",
+        "Ready-to-dial list and script approved by Andrew",
+        "Every outcome logged in HubSpot for reporting"
+      ],
+      "marketingEducation": "Outbound calling complements paid media when lists are targeted and every dial is logged in CRM. HubSpot’s outbound guidance covers list quality, call structure, and why professional services firms track conversations — not just ad clicks. See [HubSpot — cold calling tips for services](https://blog.hubspot.com/sales/inbound-sales), [HubSpot — log calls in CRM](https://academy.hubspot.com/courses/automation), and [CRM call logging](https://www.youtube.com/watch?v=9GzOEe4-G10).",
+      "learningsLinks": [
+        {
+          "label": "HubSpot — cold calling tips for services",
+          "url": "https://blog.hubspot.com/sales/inbound-sales"
+        },
+        {
+          "label": "HubSpot — log calls in CRM",
+          "url": "https://academy.hubspot.com/courses/automation"
+        },
+        {
+          "label": "CRM call logging",
+          "url": "https://www.youtube.com/watch?v=9GzOEe4-G10"
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "priority": 20,
+      "fee": 1900,
+      "timeline": "1 week",
+      "category": "Paid Media",
+      "campaignType": "Social Proof Ads",
+      "status": "available",
+      "keywords": [
+        "case win",
+        "social proof",
+        "wins",
+        "testimonial",
+        "trust"
+      ],
+      "title": "Case Win Log and Testimonials",
+      "description": "Generic ad copy underperforms because it does not prove results. [Social proof](https://blog.hubspot.com/marketing/social-proof-examples) — outcome type and jurisdiction, never client names — builds trust within [ABA advertising rules](https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/). This project creates an approved win log and rotating ad snippets.",
+      "valueAdded": [
+        "Real outcomes become reusable ad copy the team approves once",
+        "Privacy-safe snippets — outcome type and jurisdiction only",
+        "Typically lifts click-through 10–25% over generic lines"
+      ],
+      "marketingEducation": "Social proof — outcome language without client names — builds trust in professional services ads. HubSpot’s social proof research and ABA Rule 7.2 set the boundary between persuasive copy and impermissible advertising claims. See [HubSpot — social proof examples](https://blog.hubspot.com/marketing/social-proof-examples) and [ABA Model Rule 7.2 — advertising](https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/).",
+      "learningsLinks": [
+        {
+          "label": "HubSpot — social proof examples",
+          "url": "https://blog.hubspot.com/marketing/social-proof-examples"
+        },
+        {
+          "label": "ABA Model Rule 7.2 — advertising",
+          "url": "https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "priority": 21,
+      "fee": 1500,
+      "timeline": "1 week",
+      "category": "Strategy",
+      "campaignType": "Strategy Audit",
+      "status": "available",
+      "keywords": [
+        "strategy",
+        "audit",
+        "roadmap",
+        "priority",
+        "priorities",
+        "plan"
+      ],
+      "title": "Marketing Stack Priorities Audit — Ads, CRM, Referral, and Phone",
+      "description": "Pav Law is running Google Ads, LSA, HubSpot, referral, outbound, website, and SEO work simultaneously — without a ranked plan, consulting spend scatters. A focused <a href=\"https://blog.hubspot.com/marketing/marketing-audit\" target=\"_blank\" rel=\"noopener\">marketing audit</a> session ranks every channel by ROI, effort, and what depends on what else.",
+      "valueAdded": [
+        "One agreed 30-day action list across all channels",
+        "Defer/cut list so spend does not scatter",
+        "Ranked by ROI, effort, and dependencies"
+      ],
+      "marketingEducation": "A marketing audit ranks channels by what is working, what is leaking, and what should wait. HubSpot’s audit checklist is a practical framework for professional services firms juggling paid, organic, CRM, and referral at once. See [HubSpot — marketing audit checklist](https://blog.hubspot.com/marketing/marketing-audit) and [Prioritization frameworks](https://www.youtube.com/watch?v=QZJ1cAfR1P0).",
+      "learningsLinks": [
+        {
+          "label": "HubSpot — marketing audit checklist",
+          "url": "https://blog.hubspot.com/marketing/marketing-audit"
+        },
+        {
+          "label": "Prioritization frameworks",
+          "url": "https://www.youtube.com/watch?v=QZJ1cAfR1P0"
+        }
+      ],
+      "completedItems": [
+        "Marketing strategy shift recommendation",
+        "Revenue-channel planning framework"
+      ]
+    },
+    {
+      "id": "B9",
+      "priority": 22,
+      "fee": 1400,
+      "timeline": "1 week",
+      "category": "Finance / Operations",
+      "campaignType": "Spend Audit",
+      "status": "available",
+      "keywords": [
+        "credit card",
+        "subscription",
+        "leak",
+        "spend",
+        "audit",
+        "saas",
+        "recurring",
+        "cancel",
+        "waste",
+        "budget"
+      ],
+      "title": "Credit Card & Subscription Leak Spend Audit",
+      "description": "Marketing and ops subscriptions stack up fast — HubSpot seats, ad tools, phone/VoIP, listing services, and forgotten trials can drain budget without a single line item on the ads dashboard. This project audits Pav Law card and bank charges for duplicate, unused, or over-tier subscriptions, maps each to a business purpose, and flags leaks with cancel-or-downgrade recommendations.",
+      "valueAdded": [
+        "Full pass on recurring charges tied to marketing, CRM, phone, and ops",
+        "Each subscription tagged: keep, downgrade, cancel, or needs owner decision",
+        "Simple subscription checker checklist for monthly review so leaks do not return"
+      ],
+      "marketingEducation": "SaaS and vendor creep is common when multiple people add tools over time. A recurring subscription review — matching each charge to an active user or campaign — is standard ops hygiene for small firms running paid media and CRM together. See [HubSpot — manage your account and billing](https://knowledge.hubspot.com/account/manage-your-account), [Google Workspace — admin billing overview](https://support.google.com/a/answer/1227361), and [Clio — law firm overhead and tech spend](https://www.clio.com/blog/law-firm-overhead/).",
+      "learningsLinks": [
+        {
+          "label": "HubSpot — manage your account and billing",
+          "url": "https://knowledge.hubspot.com/account/manage-your-account"
+        },
+        {
+          "label": "Google Workspace — admin billing overview",
+          "url": "https://support.google.com/a/answer/1227361"
+        },
+        {
+          "label": "Clio — law firm overhead and tech spend",
+          "url": "https://www.clio.com/blog/law-firm-overhead/"
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "priority": 23,
+      "fee": 2400,
+      "timeline": "2–3 weeks",
+      "category": "Brand / Local Presence",
+      "campaignType": "Profile Audit & Refresh",
+      "status": "available",
+      "keywords": [
+        "social",
+        "facebook",
+        "instagram",
+        "yelp",
+        "linkedin",
+        "avvo",
+        "justia",
+        "findlaw",
+        "branding",
+        "profile",
+        "nap",
+        "directory",
+        "gbp",
+        "reviews",
+        "outdated",
+        "andrew",
+        "casey",
+        "attorney",
+        "personal",
+        "utm",
+        "attribution",
+        "ga4",
+        "traffic"
+      ],
+      "title": "Social & Directory Profile Refresh — Firm + Andrew + Casey",
+      "description": "Prospects check more than pav.law before they call — they also look up **Andrew Brown**, **Casey**, and **Pav Law** separately on Facebook, Instagram, Yelp, LinkedIn, Avvo, and other directories. Firm pages and personal attorney profiles often show stale bios, old logos, mismatched phone numbers, or practice areas that no longer match how the firm actually works. This project runs a full <a href=\"https://moz.com/learn/seo/local-business-listings\" target=\"_blank\" rel=\"noopener\">NAP and profile audit</a> at **three levels — Pav Law (company), Andrew Brown (personal), and Casey (personal)** — discovers listings you may have forgotten, then refreshes copy, photos, categories, and links so every touchpoint matches current branding and intake paths (call, text, HubSpot booking). Complements website SEO (B4) and HubSpot social posting (B8) — this is the **profile layer**, not the posting calendar.\n\n**Known outdated (client-reported):** Pav Law Facebook, Yelp, Instagram, plus several legal directory profiles (firm and attorney).\n\n**Scope — company + personal (Andrew + Casey):**\n\n| Level | What we audit and refresh |\n|-------|---------------------------|\n| **Pav Law (firm)** | Company pages and firm listings — social, GBP, Yelp, Bing/Apple, BBB, firm rows on Avvo/Justia/FindLaw/Martindale where applicable |\n| **Andrew Brown (personal)** | Individual attorney profiles — LinkedIn, Avvo, Justia, state bar directory, any personal Facebook/Instagram/X used for firm visibility; bios and headshots aligned to pav.law/team |\n| **Casey (personal)** | Same pass for Casey — personal LinkedIn, Avvo/Justia attorney pages, bar directory, GBP attorney verification support (per prior tracker note), social accounts tied to traffic-case lead role |\n\n**Also audit (research — common for CO criminal defense firms):**\n\n| Bucket | Platforms to find, claim, or refresh |\n|--------|--------------------------------------|\n| **Social (firm + personal)** | Facebook Page (firm), Instagram (firm), LinkedIn company showcase **and** Andrew + Casey personal profiles, X/Twitter, YouTube — confirm active vs. archive |\n| **Reviews & local** | Google Business Profile (firm + attorney attributions, photos, services, Q&A), Yelp (firm and any attorney-linked pages), Bing Places, Apple Business Connect, Nextdoor Business |\n| **Major legal directories** | Avvo, Justia, FindLaw, Martindale-Hubbell, LawInfo, Lawyers.com, HG.org, Nolo — **firm listing plus individual attorney profiles for Andrew and Casey** |\n| **Bar & trust** | Colorado Bar Association public directory (each attorney), El Paso County Bar (if listed), BBB profile |\n| **Aggregators & misc.** | Foursquare, MapQuest, YellowPages, Manta, Expertise.com, Thumbtack, LegalRank and similar auto-generated pages (firm or attorney name searches) |\n| **Bilingual / niche** | Abogado.com (Spanish-speaking intake), Super Lawyers / Best Lawyers (only if already listed or eligible — no paid vanity buys without approval) |\n\nDiscovery uses **firm name, Andrew Brown, Casey, address, and phone** searches — not just logins you already have — so orphaned or duplicate firm *and* personal listings surface before updates go live.\n\n**UTM routing — see which profiles send traffic:**\n\nEvery profile website link that allows a custom URL gets a unique tagged link to pav.law (contact page or homepage — one landing target, documented in handoff). That lets GA4 and HubSpot show which directory or social profile drove the visit instead of lumping everything under “direct” or “referral.”\n\n| UTM field | Convention (example) |\n|-----------|----------------------|\n| `utm_source` | Platform slug: `facebook`, `instagram`, `yelp`, `avvo`, `linkedin`, `gbp`, `justia`, `findlaw`, etc. |\n| `utm_medium` | `social`, `directory`, or `local` |\n| `utm_campaign` | `profile-2026` (stable campaign name for all profile links this round) |\n| `utm_content` | Owner + level: `firm`, `andrew`, `casey` — so firm Avvo vs. Andrew Avvo vs. Casey Avvo split cleanly |\n\nExample: `https://pav.law/contact?utm_source=avvo&utm_medium=directory&utm_campaign=profile-2026&utm_content=andrew`\n\nDeliverables include a **UTM link sheet** (profile name → tagged URL → where to paste it) and a quick GA4/HubSpot check that sessions land with the expected source/medium. Feeds the lead-source dashboard (A8) — without unique UTMs, profile traffic stays invisible next to paid ads.",
+      "valueAdded": [
+        "Single inventory of every live profile (**firm, Andrew, Casey**): URL, login owner, last updated, match/mismatch vs. current NAP and branding",
+        "Refreshed bios, practice areas, photos, and CTAs for company and both attorneys — aligned to current positioning and ABA advertising rules",
+        "**Unique UTM-tagged website links per profile** — link sheet + validation in GA4/HubSpot so you can rank which platforms drive the most site traffic",
+        "Duplicate or abandoned listings flagged for merge, claim, or suppress — fewer wrong-number or wrong-address paths",
+        "Handoff doc: who owns each login (firm vs. Andrew vs. Casey), tagged URLs, what changed, and a quarterly re-check checklist"
+      ],
+      "marketingEducation": "Consistent name-address-phone data across directories and social profiles still drives local search and AI citation trust — models and Google both lean on Avvo, Justia, FindLaw, Martindale, GBP, and bar directories when recommending lawyers. **UTM parameters** on each profile’s website link are the only practical way to attribute organic profile clicks in GA4 and HubSpot — otherwise Yelp, Avvo, and LinkedIn all look like generic referral traffic. See [Google — UTM parameters](https://support.google.com/analytics/answer/10917952), [HubSpot — track traffic with UTMs](https://knowledge.hubspot.com/settings/add-utm-parameters-to-a-page-url), [Moz — local business listings](https://moz.com/learn/seo/local-business-listings), [FindLaw — optimize directory profiles](https://www.findlaw.com/lawyer-marketing/blog/how-to-optimize-your-findlaw-directory-profile-top-3-data-driven-tactics/), and [ABA Model Rule 7.2 — advertising](https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/).",
+      "learningsLinks": [
+        {
+          "label": "Google — UTM parameters",
+          "url": "https://support.google.com/analytics/answer/10917952"
+        },
+        {
+          "label": "HubSpot — track traffic with UTMs",
+          "url": "https://knowledge.hubspot.com/settings/add-utm-parameters-to-a-page-url"
+        },
+        {
+          "label": "Moz — local business listings",
+          "url": "https://moz.com/learn/seo/local-business-listings"
+        },
+        {
+          "label": "FindLaw — optimize directory profiles",
+          "url": "https://www.findlaw.com/lawyer-marketing/blog/how-to-optimize-your-findlaw-directory-profile-top-3-data-driven-tactics/"
+        },
+        {
+          "label": "ABA Model Rule 7.2 — advertising",
+          "url": "https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_2_advertising/"
+        }
+      ],
+      "completedItems": [
+        "(None — discovery starts on kickoff)"
+      ],
+      "inProgressItems": [
+        "Verify Apple DNS — domain/DNS records for Apple Business Connect verification (firm or NTGUILT host as applicable)",
+        "LinkedIn company showcase exists but shows low follower count and 2024-era launch copy — needs refresh",
+        "Andrew + Casey personal LinkedIn and directory profiles — audit not started",
+        "GBP attorney verification support for Casey — outreach drafted in project tracker; fold into this scope",
+        "Partial UTM logic already drafted for Pav Law contact-page URLs (project tracker) — extend naming scheme to all profile links in this project",
+        "GBP social links previously cleaned (B8 completed) — verify firm and attorney photos still current"
+      ],
+      "backedMetric": {
+        "label": "LinkedIn showcase page and third-party aggregator (e.g. LegalRank) already surface firm NAP and positioning — worth aligning with pav.law and GBP before next paid campaign push",
+        "source": "Public web search + client report, Jun 2026"
+      }
+    },
+    {
+      "id": "A8M",
+      "fee": 500,
+      "timeline": "Ongoing monthly after A8 build",
+      "category": "Analytics",
+      "campaignType": "Dashboard Maintenance",
+      "status": "ongoing",
+      "parentId": "A8",
+      "monthlyOnly": true,
+      "keywords": [
+        "dashboard",
+        "reporting",
+        "maintenance",
+        "monthly",
+        "analytics",
+        "utm",
+        "attribution"
+      ],
+      "title": "Lead Source Dashboard — Monthly Maintenance Retainer",
+      "description": "After the lead-source dashboard is live (A8), this retainer keeps reports current each month — refreshing HubSpot views, checking UTM and conversion flags, publishing the monthly lead-source report, and flagging data breaks before they skew decisions.",
+      "valueAdded": [
+        "Monthly lead-source report published from live dashboard data",
+        "UTM and conversion flags checked — issues flagged before month-end",
+        "Google Ads and LSA tie-ins updated where integrations allow"
+      ],
+      "marketingEducation": "Reporting only stays useful when someone reviews it every month — validating tags, reconciling ad platforms to CRM, and noting when a channel’s numbers shift. HubSpot attribution guidance applies the same discipline to law firm lead tracking. See [HubSpot — attribution reporting](https://knowledge.hubspot.com/reports/understand-attribution-reporting) and [Google Analytics Academy](https://analytics.google.com/analytics/academy/).",
+      "learningsLinks": [
+        {
+          "label": "HubSpot — attribution reporting",
+          "url": "https://knowledge.hubspot.com/reports/understand-attribution-reporting"
+        },
+        {
+          "label": "Google Analytics Academy",
+          "url": "https://analytics.google.com/analytics/academy/"
+        }
+      ]
     }
   ]
 };

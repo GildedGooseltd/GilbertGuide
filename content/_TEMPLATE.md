@@ -1,31 +1,44 @@
-# Project Title
+# NEWID — Project Title
 
-| Field             | Value         |
-| ----------------- | ------------- |
-| Priority          | 99            |
-| Fee               | 0             |
-| Status            | available     |
-| Ongoing fee       |               |
-| Duration weeks    |               |
-| Invoice count     |               |
-| Recommended start | MM/DD/YYYY    |
-| Category          | Category      |
-| Campaign type     | Campaign Type |
+|                   |                                                            |
+| ----------------- | ---------------------------------------------------------- |
+| **ID**            | NEWID                                                      |
+| **Priority**      | 99                                                         |
+| **Fee**           | 0                                                          |
+| **Timeline**      | 2 weeks                                                    |
+| **Category**      | Category                                                   |
+| **Campaign type** | Campaign Type                                              |
+| **Status**        | available                                                  |
+| **Keywords**      | keyword1, keyword2                                         |
 
-Omit blank optional rows entirely. Do not leave empty `| | |` spacer rows. They break the meta parser.
-
-Dashboard Show is INDEX only. Do not add Publish status here.
-
-Optional rows when needed: Parent · Monthly only · Payment type `performance` or `flat` · Per campaign fee. Omit Priority for retainer / monthly-only. Add `| Monthly only | yes |` for monthly retainers.
-
-Do not add Publish status when INDEX already has Show. Status lives on this project file. Do not add Fee note, Estimated leads gained, Keywords, Value icons, KPI links, Client summary, Employees impacted, Summary, WIP, Tasks, Completed, or Project plan. Fee and INDEX Est. cost are the price source.
+Optional rows (delete if unused): **Parent**, **Enabler**, **Monthly only**, **Payment type** (`performance` or `flat`), **Ongoing fee**, **Per campaign fee**. Omit **Priority** for retainer / monthly-only projects.
 
 ---
 
-## Project Overview
+## Description
 
-Short client-facing prose. What the firm gets and what work happens. Shown on Guide project overviews. Plain language for Andrew. Not a sales pitch and not internal ops notes.
+Main card copy. Use proper case. HTML links OK.
 
-## HubSpot Application
+## Value Added
 
-- HubSpot surfaces this project uses, or: No HubSpot build in scope
+- First benefit
+- Second benefit
+- Third benefit
+
+## Marketing Education
+
+Strategy context — embed reference links inline in the paragraph. See [Example reference](https://example.com) and [Second reference](https://example.com/page).
+
+## WIP
+
+- Work in progress
+
+## Completed
+
+- Already finished work
+
+## Account Data & Marketing Principles Applied
+
+Verified metric or principle text with inline links where helpful.
+
+Source: Where the number or claim comes from
