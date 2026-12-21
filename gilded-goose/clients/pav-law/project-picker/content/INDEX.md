@@ -38,6 +38,13 @@ Edit **Project** titles and add **## Notes** at the bottom — build keeps your 
 
 ## Notes
 
+## Project summaries — ongoing tech
+
+Open technical verification (see project WIP for detail):
+
+- **Apple DNS** — verify domain/DNS for Apple Business Connect (B10).
+- **Google Search Console** — add and verify **NTGUILT.com** property (A2; ties to B4 organic baseline).
+
 - A2 — WIP Live
 - A3 — WIP
 - B4/B3 — website content overhaul spans B4 + B3
