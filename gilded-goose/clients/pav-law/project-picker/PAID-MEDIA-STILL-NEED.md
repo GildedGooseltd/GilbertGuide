@@ -2,7 +2,18 @@
 
 Simple name list for LSA + Search staging. Aggregates only. Do not file Contact, Call details caller rows, or LSA inbox Customer names into the repo.
 
-Last Downloads scan: 12/20/2026 late. Guide RENDER_VER `20261220-campaign78-impr` · revenue and Contact through 12/20 · Campaign (78) Impr wired.
+Last Downloads scan: 12/22/2026. Guide RENDER_VER `20261222-ledger39` · revenue through 12/21 · Campaign (79) Impr · lead stack still 12/20.
+
+## 12/22/2026 · ledger (39) + Campaign (79)
+
+| Source | Newest on disk | Wired | Note |
+|---|---|---|---|
+| Trust Credits | ledger_account_activity_report (39).csv | Dec* **$115,655** through **12/21** · YTD **$1,117,616** with Oct cashier add-on | +$4,750 on 12/21 vs ledger (38) |
+| Search Impr / CTR | Campaign report (79).csv | **23,665** Impr · **1,199** interactions · **~5.1%** | Same **11/20–12/20** window as (78) |
+| Lead Calls / ads | Call details (47) · leads-inbox (43) · account_activities (2) | Unchanged | No newer call, inbox, or billing in DL |
+| Contact / trust open | Contact_12-20 · Trust_account_summary_12-20 | Unchanged | No 12/21–12/22 export |
+
+Still need: newer **Contact**, **Trust_account_summary**, **Call details**, **leads-inbox**, **account_activities_202612** past 12/20, **Dec 1–31** Campaign calendar, refreshed **CH-YELP** log past 12/14.
 
 ## 12/20/2026 late · Campaign (78)
 
