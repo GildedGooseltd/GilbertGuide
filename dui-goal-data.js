@@ -4,40 +4,36 @@
  */
 window.DUI_GOAL_DATA = {
   year: 2026,
-  current: 60,
+  current: 72,
   jun: 5,
   jul: 2,
   aug: 0,
   sep: 1,
   target: 50,
-  title: "# Auto Cases",
+  title: "# DUI/ DWAI Cases",
   label: "DUI",
   definition:
-    "Client contacts with Created date in 2026 in the Auto stack: DUI practice-area rule, or literal (Traffic) tag with no DUI/DWAI matter. Chart = two buckets. DUI/DWAI = practice DUI rule. Traffic = (Traffic) tag only. Source export as of 12/05/2026.",
-  sourceFile:
-    "Downloads/Contact_12-05-2026.csv",
-  exportStrictCount: 24,
+    "Client contacts with Created date in 2026 in the Auto stack: DUI practice-area rule, or literal (Traffic) tag with no DUI/DWAI matter. Chart = two buckets. DUI/DWAI = practice DUI rule. Traffic = (Traffic) tag only.",
+  sourceFile: "Downloads/Contact_12-22-2026.csv",
+  exportStrictCount: 26,
   exportNote:
-    "Recheck 12/05/2026 from Contact_12-05-2026 (1).csv = DUI/DWAI 24, Traffic 36, Auto total 60 / 50 goal. Thermostat fill uses DUI/DWAI 24 only.",
-  updatedAt: "2026-12-05",
-  notes: "Verified from Cases (practice area) on Contact_12-05-2026.csv. DUI = DUI/DWAI/DWI in matter text. Traffic = Traffic practice without DUI bucket. Total = sum. Recheck 12/05/2026.",
-  /* Auto chart #03 · DUI/DWAI only on the tile. Traffic kept in fee/trust fields for other use. */
+    "Recheck 12/22/2026 from Contact_12-22-2026.csv. DUI/DWAI 26, Traffic 46, Auto total 72. Thermostat and Team Goal pace use DUI/DWAI 26 only vs goal 50. Emergency auto since 12/15 = 7.",
+  updatedAt: "2026-12-22",
+  notes: "Verified from Cases (practice area) on Contact_12-22-2026.csv. Emergency row counts Client creates on or after 12/15/2026 in the auto stack.",
   autoColumns: [
-    { label: "DUI/DWAI", current: 24, vsTarget: true },
-    { label: "Traffic", current: 36, vsTarget: true }
+    { label: "DUI/DWAI", current: 26, vsTarget: true },
+    { label: "Traffic", current: 46, vsTarget: false }
   ],
-  /* Trust balance on the chart cohort. Contact_12-03-2026.csv. Creates through 12/03/2026. */
+  emergencyAutoCount: 7,
+  emergencyCampaignStart: "2026-12-15",
   trustDui: 64870,
   trustTraffic: 53300,
   trustAsOf: "2026-12-03",
-  /* Quoted / contracted fee on the same cohort · not trust. Est. collected on Guide = fee × firm collection rate. */
   feeDui: 126000,
   feeTraffic: 60300,
   feeAsOf: "2026-12-03",
   feeNote:
     "Case_balance_summary Total on billing name match, else Contact fee fields, else median DUI $5,500 and Traffic $1,500. Aggregates only · Contact_12-03-2026.csv.",
-  /* Est. revenue · case-num cross-ref Contact_09-23 auto stack × Case_balance/list/revenue · 09/24/2026
-     19/42 matched · fill unknowns with kind median DUI $5,500 · Traffic $1,500. Aggregates only. */
   estRevenue: {
     ytd: 150300,
     goal: 170200,

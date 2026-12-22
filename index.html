@@ -4823,7 +4823,7 @@
     }
     .kpi-team-goal-drivers-marketing-title {
       margin: 0 0 0.28rem;
-      font-size: 0.58rem;
+      font-size: max(9pt, 0.62rem);
       font-weight: 800;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -4832,7 +4832,7 @@
     .kpi-team-goal-drivers-campaign-list {
       margin: 0;
       padding: 0 0 0 1.05rem;
-      font-size: 0.62rem;
+      font-size: max(10pt, calc(0.66rem + 2pt));
       font-weight: 400;
       line-height: 1.35;
       color: var(--data-ink, #201813);
@@ -4886,7 +4886,7 @@
       border-left: 1px solid rgba(58, 26, 110, 0.14);
     }
     .ls-ribbon-label {
-      font-size: 0.76rem;
+      font-size: max(10pt, 12pt);
       font-weight: 700;
       letter-spacing: 0.01em;
       color: var(--gg-brown-muted, #5c4f45);
@@ -4988,9 +4988,44 @@
       background: var(--gg-royal, #3a1a6e);
     }
     .ls-ribbon-sub {
-      font-size: 0.78rem;
+      font-size: max(10pt, 12pt);
       line-height: 1.32;
       color: var(--secondary);
+    }
+    .ls-lead-source-top-bar .ls-ribbon-sub-metric-label {
+      font-size: max(10pt, 12pt);
+    }
+    .ls-ribbon-ad-spend-top {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.2rem 0.45rem;
+      align-items: baseline;
+      width: 100%;
+    }
+    .ls-ribbon-cell-ad-spend .ls-ribbon-ad-spend-tracks {
+      margin-top: 0.15rem;
+      width: 100%;
+    }
+    .ls-ribbon-cell-ad-spend .kpi-goal-track {
+      margin: 0;
+      padding: 0;
+      border-top: 0;
+      font-size: max(10pt, 12pt);
+    }
+    .ls-ribbon-cell-ad-spend .kpi-goal-track th,
+    .ls-ribbon-cell-ad-spend .kpi-goal-track td {
+      padding: 0.12rem 0;
+      line-height: 1.25;
+    }
+    @media (max-width: 1100px) {
+      .ls-lead-source-top-bar.ls-metric-ribbon-cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ls-lead-source-top-bar.ls-metric-ribbon-cols-3 .ls-ribbon-cell-ad-spend {
+        grid-column: 1 / -1;
+        border-left: none;
+        border-top: 1px solid rgba(58, 26, 110, 0.14);
+      }
     }
     .ls-ribbon-sub-metric {
       display: flex;
@@ -5418,6 +5453,19 @@
       gap: 0.9rem;
     }
     .ls-card-body .kpi-chart-detail { margin: 0; }
+    .ls-ad-spend-panel .ls-ad-spend-hero {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.5rem;
+    }
+    .ls-health-metrics-report .kpi-chart-table { width: 100%; }
+    .kpi-search-lsa-sub {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+    }
     .ls-note {
       margin: 0;
       font-size: 0.88rem;
@@ -5566,8 +5614,8 @@
       width: 0.85rem;
       height: 0.85rem;
     }
-    .ls-canvas .kpi-chart-label { font-size: 15px; font-weight: 700; }
-    .ls-canvas text.kpi-chart-axis { font-size: 13px; font-weight: 600; }
+    .ls-canvas .kpi-chart-label { font-size: max(10pt, 14px); font-weight: 700; }
+    .ls-canvas text.kpi-chart-axis { font-size: max(10pt, 12pt); font-weight: 600; }
     .ls-canvas .kpi-chart-total { font-size: 15px; font-weight: 800; }
     .ls-canvas .kpi-chart-segment-count,
     .ls-canvas .kpi-chart-segment-count-dark,
@@ -8335,6 +8383,11 @@
       background-color: var(--kpi-tile-cyan-plot-fill) !important;
       border-color: color-mix(in srgb, #0077b6 28%, #caf0f8);
     }
+    .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-revenue-mix-pie-wrap {
+      background: var(--kpi-tile-cyan-plot-grad);
+      background-color: var(--kpi-tile-cyan-plot-fill);
+      border-radius: 6px;
+    }
     .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-goal .kpi-goal-visual .kpi-metric-with-delta {
       width: 100%;
       border-radius: 0;
@@ -8554,9 +8607,9 @@
     .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-auto-thermostat .kpi-auto-thermostat-chart {
       display: block;
       width: 100%;
-      max-width: 6.35rem;
+      max-width: 5.85rem;
       height: auto;
-      max-height: calc(var(--kpi-team-goal-visual-h) - 0.2rem);
+      max-height: calc(var(--kpi-team-goal-visual-h) - 0.05rem);
       margin: 0 auto;
     }
     .kpi-auto-thermostat-chart .kpi-auto-thermo-shell {
@@ -8600,18 +8653,18 @@
       stroke-width: 1.75;
     }
     .kpi-top-team-goals-group .kpi-auto-thermostat-chart .kpi-auto-thermo-tick-label {
-      font-size: 10px;
+      font-size: max(10pt, 12px);
     }
     .kpi-auto-thermostat-chart .kpi-auto-thermo-tick-label {
       fill: var(--gg-brown-muted, #5c4f45);
-      font-size: 8px;
+      font-size: max(10pt, 10px);
       font-weight: 700;
       font-family: inherit;
       font-variant-numeric: tabular-nums;
     }
     .kpi-auto-thermostat-chart .kpi-auto-thermo-tick-label-goal {
       fill: var(--gg-royal-deep, #2d1454);
-      font-size: 9px;
+      font-size: max(10pt, 11px);
       font-weight: 800;
     }
     .kpi-auto-thermostat-chart .kpi-auto-thermo-val {
@@ -8716,7 +8769,7 @@
       margin-top: 0;
       padding-top: 0;
       border-top: 0;
-      font-size: 0.66rem;
+      font-size: max(10pt, calc(0.66rem + 2pt));
     }
     .kpi-top-team-goals-group .kpi-team-goal-drivers .kpi-goal-track tr {
       min-height: 1.22rem;
@@ -9399,9 +9452,14 @@
       text-transform: none;
       letter-spacing: 0.02em;
     }
-    #kpi-report-kpis .kpi-section-summary-static .kpi-section-title {
+    #kpi-report-kpis .kpi-section-summary-static .kpi-section-title,
+    #kpi-report-leadsource .kpi-section-summary-static .kpi-section-title {
       text-transform: none;
       letter-spacing: 0.02em;
+    }
+    #kpi-report-leadsource .kpi-section-ls-health-metrics .kpi-chart-table th,
+    #kpi-report-leadsource .kpi-section-ls-health-metrics .kpi-chart-table td {
+      font-size: max(10pt, 12pt);
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-subrow .kpi-practice-bucket-subname {
       padding-left: 0.35rem;
@@ -9414,9 +9472,21 @@
       font-weight: 400;
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table thead th {
-      overflow: hidden;
+      overflow: visible;
       vertical-align: bottom;
       padding: 0;
+    }
+    .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th.kpi-pb-th-no-sort {
+      padding: 0.18rem 0.12rem 0.18rem 0.22rem;
+      font-size: 9pt;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: left;
+      vertical-align: bottom;
+      white-space: nowrap;
+    }
+    .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(n + 3) .kpi-sort-ind {
+      opacity: 0.72;
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-sort-btn {
       display: flex;
@@ -9540,10 +9610,11 @@
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(2),
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td:nth-child(2) {
-      width: 17%;
+      width: 20%;
+      min-width: 6.5rem;
       max-width: none;
-      padding-left: 0.08rem;
-      padding-right: 0.14rem;
+      padding-left: 0.14rem;
+      padding-right: 0.16rem;
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(2) .kpi-sort-label {
       max-width: none;
@@ -9553,13 +9624,13 @@
       width: 4%;
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table col.kpi-pb-col-area {
-      width: 17%;
+      width: 20%;
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-priority {
       width: 4%;
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-area {
-      width: 17%;
+      width: 20%;
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td.kpi-col-practice-area {
       white-space: normal;
@@ -9699,12 +9770,10 @@
       font-size: 15px;
       font-weight: 800;
       fill: var(--gg-royal-deep, #2d1454);
-      stroke: #ffffff;
-      stroke-width: 3px;
-      paint-order: stroke fill;
     }
+    .kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label-on-fill,
     .kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label-over {
-      fill: #5a4010;
+      fill: var(--gg-royal-deep, #2d1454);
     }
     .kpi-revenue-mix-pie-legend {
       display: flex;
@@ -10397,8 +10466,8 @@
     .kpi-chart-svg-sm { max-width: 220px; }
     .kpi-chart-val { fill: var(--gg-royal-deep); font-size: 14px; font-weight: 800; }
     .kpi-chart-val-sm { fill: var(--gg-brown-muted); font-size: 14px; font-weight: 700; }
-    .kpi-chart-label { fill: var(--secondary); font-size: 15px; font-weight: 700; }
-    text.kpi-chart-axis { fill: var(--secondary); font-size: 13px; font-weight: 600; }
+    .kpi-chart-label { fill: var(--secondary); font-size: max(10pt, 14px); font-weight: 700; }
+    text.kpi-chart-axis { fill: var(--secondary); font-size: max(10pt, 12pt); font-weight: 600; }
     /* Data + KPIs stacked plots: denser bars, larger ink — fill the plot field. */
     #kpi-report-data .kpi-chart-split .kpi-chart-plot .kpi-chart-total,
     #kpi-report-kpis .data-chart-table-stack .kpi-chart-split .kpi-chart-plot .kpi-chart-total {
@@ -12426,8 +12495,8 @@
       <div class="cockpit-tabs view-tabs" role="tablist" aria-label="Cockpit views">
         <button type="button" class="view-tab active" data-view="kpis" role="tab" aria-label="KPIs" aria-selected="true">KPIs</button>
         <button type="button" class="view-tab view-tab-wip" data-view="data" role="tab" aria-label="Goals" aria-selected="false" hidden>Goals</button>
-        <button type="button" class="view-tab" data-view="leadsource" role="tab" aria-label="Lead Source" aria-selected="false">Lead Source</button>
-        <button type="button" class="view-tab" data-view="picker" role="tab" aria-label="Status Updates" aria-selected="false">Status Updates</button>
+        <button type="button" class="view-tab" data-view="leadsource" role="tab" aria-label="Data Analysis" aria-selected="false">Data Analysis</button>
+        <button type="button" class="view-tab" data-view="picker" role="tab" aria-label="Project Plans" aria-selected="false">Project Plans</button>
         <button type="button" class="view-tab view-tab-wip" data-view="impact" role="tab" aria-label="Results" aria-selected="false" aria-description="Under construction" hidden>Results <span class="tab-uc">Under construction</span></button>
         <button type="button" class="view-tab view-tab-wip" data-view="recommendations" role="tab" aria-label="Recommendations and Predictions" aria-selected="false" aria-description="Under construction" hidden>Recommendations &amp; Predictions <span class="tab-uc">Under construction</span></button>
       </div>
@@ -12441,11 +12510,11 @@
       <div class="data-report-root" id="kpi-report-data"></div>
     </section>
 
-    <section class="cockpit-panel data-panel" id="cockpit-panel-leadsource" aria-label="Lead Source" hidden>
+    <section class="cockpit-panel data-panel" id="cockpit-panel-leadsource" aria-label="Data Analysis" hidden>
       <div class="data-report-root" id="kpi-report-leadsource"></div>
     </section>
 
-    <section class="cockpit-panel picker-panel outlines-panel" id="cockpit-panel-picker" aria-label="Status Updates" hidden>
+    <section class="cockpit-panel picker-panel outlines-panel" id="cockpit-panel-picker" aria-label="Project Plans" hidden>
       <div class="picker-panel-body">
       <div class="picker-zone picker-zone-priorities">
         <div class="pav-guide-ask-section" hidden aria-label="Ask Gilbert and Pav Priorities" data-feedback-id="guide-ask-gilbert" data-feedback-label="Ask Gilbert + Pav Priorities">
@@ -12560,9 +12629,9 @@
   <script src="config.js" onerror="/* local override optional */"></script>
   <script src="projects-data.js?v=20261222-picker"></script>
   <script src="recommendations-data.js?v=20260727-hubspot-casey-r1"></script>
-  <script src="dui-goal-data.js?v=20261207-auto-60"></script>
+  <script src="dui-goal-data.js?v=20261222-kate-locks"></script>
   <script src="goals-data.js?v=20261203-proposed-goals"></script>
-  <script src="kpi-report.js?v=20261222-ledger39"></script>
+  <script src="kpi-report.js?v=20261222-lead-source-ui"></script>
   <script src="metrics-feedback.js?v=20260715-comments-off"></script>
   <script src="app.js?v=20261104-platform-parens"></script>
 </body>
