@@ -2118,6 +2118,11 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   background-color: var(--kpi-tile-cyan-plot-fill) !important;
   border-color: color-mix(in srgb, #0077b6 28%, #caf0f8);
 }
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-revenue-mix-pie-wrap {
+  background: var(--kpi-tile-cyan-plot-grad);
+  background-color: var(--kpi-tile-cyan-plot-fill);
+  border-radius: 6px;
+}
 .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-goal .kpi-goal-visual .kpi-metric-with-delta {
   width: 100%;
   border-radius: 0;
@@ -2357,12 +2362,10 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   font-size: 15px;
   font-weight: 800;
   fill: var(--gg-royal-deep, #2d1454);
-  stroke: #ffffff;
-  stroke-width: 3px;
-  paint-order: stroke fill;
 }
+.kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label-on-fill,
 .kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label-over {
-  fill: #5a4010;
+  fill: var(--gg-royal-deep, #2d1454);
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-team-goal-tile .kpi-gauge-svg.kpi-half-moon-gauge {
   overflow: visible;
@@ -2417,9 +2420,9 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-auto-thermostat .kpi-auto-thermostat-chart {
   display: block;
   width: 100%;
-  max-width: 6.35rem;
+  max-width: 5.85rem;
   height: auto;
-  max-height: calc(var(--kpi-team-goal-visual-h) - 0.2rem);
+  max-height: calc(var(--kpi-team-goal-visual-h) - 0.05rem);
   margin: 0 auto;
 }
 .kpi-auto-thermostat-chart .kpi-auto-thermo-shell {
@@ -2464,14 +2467,17 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 }
 .kpi-auto-thermostat-chart .kpi-auto-thermo-tick-label {
   fill: var(--gg-brown-muted, #5c4f45);
-  font-size: 8px;
+  font-size: max(10pt, 10px);
   font-weight: 700;
   font-family: inherit;
   font-variant-numeric: tabular-nums;
 }
+.kpi-top-team-goals-group .kpi-auto-thermostat-chart .kpi-auto-thermo-tick-label {
+  font-size: max(10pt, 12px);
+}
 .kpi-auto-thermostat-chart .kpi-auto-thermo-tick-label-goal {
   fill: var(--gg-royal-deep, #2d1454);
-  font-size: 9px;
+  font-size: max(10pt, 11px);
   font-weight: 800;
 }
 .kpi-auto-thermostat-chart .kpi-auto-thermo-val {
@@ -2549,7 +2555,7 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
-  font-size: 0.66rem;
+  font-size: max(10pt, calc(0.66rem + 2pt));
 }
 .kpi-top-team-goals-group .kpi-team-goal-drivers .kpi-goal-track tr {
   min-height: 1.22rem;
@@ -2562,6 +2568,23 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 .kpi-top-team-goals-group .kpi-team-goal-drivers .kpi-goal-track td {
   color: var(--gg-brown);
   text-align: right;
+}
+.kpi-team-goal-drivers-marketing-title {
+  margin: 0 0 0.28rem;
+  font-size: max(9pt, 0.62rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--gg-royal, #3a1a6e);
+}
+.kpi-team-goal-drivers-campaign-list {
+  margin: 0;
+  padding: 0 0 0 1.05rem;
+  font-size: max(10pt, calc(0.66rem + 2pt));
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--data-ink, #201813);
+  text-align: left;
 }
 .kpi-yelp-single {
   display: flex;
@@ -3085,10 +3108,11 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(2),
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td:nth-child(2) {
-  width: 17%;
+  width: 20%;
+  min-width: 6.5rem;
   max-width: none;
-  padding-left: 0.08rem;
-  padding-right: 0.14rem;
+  padding-left: 0.14rem;
+  padding-right: 0.16rem;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(2) .kpi-sort-label {
   max-width: none;
@@ -3098,13 +3122,13 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   width: 4%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table col.kpi-pb-col-area {
-  width: 17%;
+  width: 20%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-priority {
   width: 4%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-area {
-  width: 17%;
+  width: 20%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td.kpi-col-practice-area {
   white-space: normal;
@@ -3121,9 +3145,21 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   font-weight: 400;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table thead th {
-  overflow: hidden;
+  overflow: visible;
   vertical-align: bottom;
   padding: 0;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th.kpi-pb-th-no-sort {
+  padding: 0.18rem 0.12rem 0.18rem 0.22rem;
+  font-size: 9pt;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:nth-child(n + 3) .kpi-sort-ind {
+  opacity: 0.72;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-sort-btn {
   display: flex;
@@ -3331,7 +3367,7 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 .kpi-wip .kpi-help,
 .kpi-outdated .kpi-help,
 .kpi-verified .kpi-help {
-  right: 5.5rem;
+  right: 3.75rem;
 }
 .kpi-aug-updated-mark,
 .kpi-outdated-mark {
@@ -3370,6 +3406,21 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   letter-spacing: 0.01em;
   color: var(--gg-brown-muted, #6b5d50);
   white-space: nowrap;
+  line-height: 1;
+}
+.kpi-tile-asof-stale {
+  color: var(--gg-negative, #c23b3b);
+  font-weight: 700;
+}
+.kpi-tile-asof-wip {
+  color: var(--gg-brown-muted, #6b5d50);
+}
+.kpi-tile-wip-label {
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9a7b00;
   line-height: 1;
 }
 /* WIP / under construction — yellow + black hazard stripes */
