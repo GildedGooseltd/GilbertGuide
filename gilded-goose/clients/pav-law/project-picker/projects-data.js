@@ -79,7 +79,7 @@ window.PROJECT_DATA = {
       "id": "HsWebRebuild",
       "title": "Pav.Law Website Build & Brand Refresh",
       "tldr": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.",
-      "description": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.\n\n**HubSpot:**\n\n- Help Desk - Set up a Help Desk ticket for Romina on a form, a call, or another action, and set up task assignment from those tickets.\n- Phone Setup & Routing - Update phone assignments and replace T-Mobile lines with free HubSpot lines where possible. Add dedicated lines for the ads. Set up call routing with HubSpot workflows or Aircall, based on volume and complexity.\n- Lead Source Tracking - Set up automated lead source tracking and build the reports used to allocate budgets.\n- Yelp Zapier - Connect Yelp Leads to HubSpot through Zapier so new consumer messages create or update the contact, set Lead source to Yelp, and open the intake task path. Pair with CH-YELP call routing. See HUBSPOT-MYCASE-YELP-PROCESS.md.\n- Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.\n\n**Website:**\n\n- P1 · Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additional design support between 2-5k.\n- Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.\n- SEO/AEO - Optimize hire pages for search and AI answers, and forward each old URL to its new page.\n  - Page Titles And Summaries · HubSpot - One on-page headline, one Google title, and one short search blurb per hire page.\n  - Clean Sitemap · HubSpot - Index only real keep pages. Drop junk and empty category URLs.\n  - Speed And Mobile Load · HubSpot - Fast phone load on the new theme, lighter than the current WordPress stack.\n  - Business Identity Markup · HubSpot - Firm name, phone, address, and attorney identity in page code. Remove Bluehost staging identity.\n  - Forward Old Links · HubSpot Cutover - Old WordPress, Ads, Yelp, and directory links land on the matching new page in one hop.\n  - Secure Main Domain · HubSpot Cutover - www and http both go to https://pav.law.\n  - Search Console · After Launch - Submit the sitemap and watch Coverage for 2 to 4 weeks.\n  - Keep-List Counties Only · HubSpot - County pages for the chosen counties only. No thin city copies.\n  - Website Results On The Guide · After Launch - Organic visits, form submits, and phone taps next to Google Ads results.\n  - Directories To Hire Pages · HubSpot Then Directories - Update Yelp, Justia, FindLaw, and similar only after that page has a form and the firm phone.\n  - Trusted Links To Hire Pages · After Convert - Ask partners and real sites you already work with to link the exact hire page. Log who and which URL. Not paid links.\n  - Question And Short Answer · HubSpot - Question heading plus a plain short answer so search and AI can quote the firm cleanly.\n  - FAQs Plus Video And Social · HubSpot - FAQs on Domestic Violence, DUI, protection orders, and assault. Zach and Andrew videos and posts deep-link to the matching hire page with the same charge language, form, and phone.\n  - FAQ Markup · HubSpot - Structured FAQ code so search and AI can read the Q&As.\n  - Author Tiles · HubSpot - Name, role, and firm identity for attorneys and team members on the content.\n  - Captions And Transcripts · HubSpot - Hire-page video follows Zach and Andrew's content plan, with captions and a transcript on the page. YouTube growth stays outside this project.\n- Directories & Redirects - Update connected channels including Yelp, Justia, FindLaw etc. Point those profiles at the new pages once the pages have a form and the phone.\n- Project Management - Project manage/coordinate with additional contractors as needed for additional graphic design or video creation.",
+      "description": "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.\n\n**HubSpot:**\n\n- Help Desk - Set up a Help Desk ticket for Romina on a form, a call, or another action, and set up task assignment from those tickets.\n- Phone Setup & Routing - Update phone assignments and replace T-Mobile lines with free HubSpot lines where possible. Add dedicated lines for the ads. Set up call routing with HubSpot workflows or Aircall, based on volume and complexity.\n- Lead Source Tracking - Set up automated lead source tracking and build the reports used to allocate budgets.\n- Yelp Zapier - Connect Yelp Leads to HubSpot through Zapier so new consumer messages create or update the contact, set Lead source to Yelp, and open the intake task path. Pair with CH-YELP call routing. See HUBSPOT-MYCASE-YELP-PROCESS.md.\n- Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.\n\n**Website:**\n\n- P1 · Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additional design support between 2-5k.\n- Forms & landings: HubSpot forms and paid landings for Search expansion lanes. Scope moved off the Ad Expansion card.\n- Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.\n- SEO/AEO - Optimize hire pages for search and AI answers, and forward each old URL to its new page.\n  - Page Titles And Summaries · HubSpot - One on-page headline, one Google title, and one short search blurb per hire page.\n  - Clean Sitemap · HubSpot - Index only real keep pages. Drop junk and empty category URLs.\n  - Speed And Mobile Load · HubSpot - Fast phone load on the new theme, lighter than the current WordPress stack.\n  - Business Identity Markup · HubSpot - Firm name, phone, address, and attorney identity in page code. Remove Bluehost staging identity.\n  - Forward Old Links · HubSpot Cutover - Old WordPress, Ads, Yelp, and directory links land on the matching new page in one hop.\n  - Secure Main Domain · HubSpot Cutover - www and http both go to https://pav.law.\n  - Search Console · After Launch - Submit the sitemap and watch Coverage for 2 to 4 weeks.\n  - Keep-List Counties Only · HubSpot - County pages for the chosen counties only. No thin city copies.\n  - Website Results On The Guide · After Launch - Organic visits, form submits, and phone taps next to Google Ads results.\n  - Directories To Hire Pages · HubSpot Then Directories - Update Yelp, Justia, FindLaw, and similar only after that page has a form and the firm phone.\n  - Trusted Links To Hire Pages · After Convert - Ask partners and real sites you already work with to link the exact hire page. Log who and which URL. Not paid links.\n  - Question And Short Answer · HubSpot - Question heading plus a plain short answer so search and AI can quote the firm cleanly.\n  - FAQs Plus Video And Social · HubSpot - FAQs on Domestic Violence, DUI, protection orders, and assault. Zach and Andrew videos and posts deep-link to the matching hire page with the same charge language, form, and phone.\n  - FAQ Markup · HubSpot - Structured FAQ code so search and AI can read the Q&As.\n  - Author Tiles · HubSpot - Name, role, and firm identity for attorneys and team members on the content.\n  - Captions And Transcripts · HubSpot - Hire-page video follows Zach and Andrew's content plan, with captions and a transcript on the page. YouTube growth stays outside this project.\n- Directories & Redirects - Update connected channels including Yelp, Justia, FindLaw etc. Point those profiles at the new pages once the pages have a form and the phone.\n- Project Management - Project manage/coordinate with additional contractors as needed for additional graphic design or video creation.",
       "valueAdded": [
         "A new HubSpot site and brand refresh for pav.law launched before end of year. The current site stays up until the domain moves at a scheduled low activity time.",
         "**HubSpot:**",
@@ -90,6 +90,7 @@ window.PROJECT_DATA = {
         "Social Hub - Set Zach up in HubSpot to post, schedule, track, and report. Set up his access to the business ad accounts, and set up monitoring for keywords and trends.",
         "**Website:**",
         "P1 · Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additional design support between 2-5k.",
+        "Forms & landings: HubSpot forms and paid landings for Search expansion lanes. Scope moved off the Ad Expansion card.",
         "Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.",
         "SEO/AEO - Optimize hire pages for search and AI answers, and forward each old URL to its new page.",
         "- Page Titles And Summaries · HubSpot - One on-page headline, one Google title, and one short search blurb per hire page.",
@@ -262,13 +263,19 @@ window.PROJECT_DATA = {
       ],
       "progressDoneCount": 1,
       "progressOpenCount": 144,
-      "progressPct": 31,
+      "progressPct": 30,
       "abQuestions": [],
       "kpiRefs": [],
       "publishStatus": "published",
       "shortTitle": "Pav.Law Website",
       "estCostLabel": "$27,000",
       "overviewBulletStatus": [
+        {
+          "bullet": "Forms & landings",
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 30
+        },
         {
           "bullet": "Help Desk",
           "emoji": "",
@@ -289,7 +296,7 @@ window.PROJECT_DATA = {
         },
         {
           "bullet": "Yelp Zapier",
-          "emoji": "📌",
+          "emoji": "🚀",
           "status": "active",
           "pct": 70
         },
@@ -325,7 +332,7 @@ window.PROJECT_DATA = {
         },
         {
           "bullet": "Project Management",
-          "emoji": "📌",
+          "emoji": "🚀",
           "status": "active",
           "pct": 50
         }
@@ -337,9 +344,9 @@ window.PROJECT_DATA = {
       "feeEstimateLocalMid": 2100,
       "feeEstimateNationalMid": 3300,
       "feeEstimateScope": {
-        "raw": 32,
+        "raw": 33,
         "parts": {
-          "valueAdd": 29,
+          "valueAdd": 30,
           "tasks": 0,
           "completed": 0,
           "info": 0,
@@ -352,7 +359,7 @@ window.PROJECT_DATA = {
       "feeEstimateBlend": "55% local / 45% national",
       "feeEstimatePackaged": false,
       "feeEstimateDelta": -22900,
-      "feeEstimateNote": "creative brand lane · local mid $2,100 · national mid $3,250 · scope ×1.42 (32 units) · complexity ×1.1"
+      "feeEstimateNote": "creative brand lane · local mid $2,100 · national mid $3,250 · scope ×1.42 (33 units) · complexity ×1.1"
     },
     {
       "priority": 5,
@@ -461,15 +468,29 @@ window.PROJECT_DATA = {
       "title": "Digital Presence Refresh",
       "valueAdded": [],
       "progressDoneItems": [
+        "Jack multi-platform copy · `JACK-STRONG-PROFILE-COPY-12-14-2026.md`",
+        "Jack 2027 GBP Update paste · gratitude + consult scope · headline without Jack name",
+        "Jack GBP Update scheduled · publish **1/1/2027**",
+        "Holiday Parties enforcement GBP paste · high-point traffic paragraph · persona pass",
+        "GBP post image packs · `Documents/Pav Law/GBP Holiday Post Images 12-21-2026` · `Documents/Pav Law/GBP NYE Post Images 12-21-2026`",
         "New Pav Law LinkedIn banner finished",
         "Business card design · see SwagPrint",
         "Update Pav Law logos · see SwagPrint",
         "Edit images of the team",
         "Company banner · new Pav Law LinkedIn banner done 10/02/2026",
         "Banner · Pav Law LinkedIn banner done",
+        "Jack bio blocks from questionnaire source · JACK-STRONG-PROFILE-COPY-12-14-2026.md · Andrew or Jack approval before wider publish",
+        "Draft hire post · Jack joining Pav Law as attorney · GBP paste ready 12/21/2026",
+        "Draft sworn-in / Colorado bar admission post · folded into GBP 2027 Update copy",
+        "GBP announcement post · scheduled **1/1/2027**",
+        "Christmas / Holiday Parties · GBP paste drafted 12/21/2026 · image pack in Documents/Pav Law",
+        "NYE / 2027 · GBP Jack gratitude paste + fireworks image pack 12/21/2026 · Jack post schedules 1/1/2027",
         "Yelp listing current · review-ask layer · ads stay on Yelp project"
       ],
       "progressOpenItems": [
+        "Publish Holiday Parties GBP Update · when ready · separate from Jack 1/1/2027 post",
+        "GBP attorney profile slot · Jack headshot + Short bio from Jack copy doc",
+        "Jack post live check after 1/1/2027 · GBP Posts status Live",
         "Write LinkedIn guide",
         "What to write · how often · voice · do-nots · hire CTA",
         "How to update company page · about · featured · services",
@@ -481,32 +502,27 @@ window.PROJECT_DATA = {
         "HubSpot team page builds · Andrew · Casey · Jack · Pav.Law Website",
         "After those URLs exist · link DigProf bios · GBP · LinkedIn · Yelp to Andrew · Casey · Jack",
         "Casey / Jack Justia + FindLaw mirror Andrew · ATTORNEY-DIRECTORY-PROFILE-CHECKLIST.md · Casey now · Jack after 10/23/2026 · LegalDirs owns directory product work",
-        "Questionnaire answers in · ATTORNEY-PROFILE-QUESTIONNAIRE.md · Kate writes bios",
+        "Questionnaire answers in · other attorneys · ATTORNEY-PROFILE-QUESTIONNAIRE.md",
         "3 · Firm + attorney bios rewrite with tracked website links · point at Pav.Law Website team URLs",
         "4 · Jack announcements · on or after 10/23/2026",
-        "Draft hire post · Jack joining Pav Law as attorney",
-        "Draft sworn-in / Colorado bar admission post",
         "Publish LinkedIn firm hire post",
         "Publish LinkedIn firm sworn-in post",
-        "GBP announcement post",
-        "Yelp announcement / update when product allows",
+        "Yelp announcement / update when product allows · Post 1 pack · YELP-CONNECT-POSTS-12-11-2026.md",
         "Jack personal LinkedIn · lawyer title after admission",
         "5 · Holiday organic posts · late 2026 · HOLIDAY-POSTING-PLAN-2026.md",
         "First snow / ice · weather-triggered",
         "Halloween DUI · publish ~10/30",
         "Thanksgiving DUI · publish ~11/23 · optional 11/27",
-        "Christmas DUI · publish ~12/21",
-        "NYE DUI · publish ~12/29",
-        "Draft LinkedIn + GBP paste for all five · images per wave",
+        "Draft LinkedIn + GBP paste for remaining waves",
         "HubSpot listing fields + source tracking confirmed",
         "LSA call process ops · Rate this lead · naming · coverage · as already scoped",
         "LinkedIn company and attorney posts / featured",
         "Google Business Profile posts or profile media where allowed",
         "Firm and attorney bio pages when those pages are updated"
       ],
-      "progressDoneCount": 7,
-      "progressOpenCount": 33,
-      "progressPct": 18,
+      "progressDoneCount": 18,
+      "progressOpenCount": 31,
+      "progressPct": 37,
       "abQuestions": [],
       "kpiRefs": [],
       "publishStatus": "unpublished",
@@ -2297,85 +2313,87 @@ window.PROJECT_DATA = {
       "campaignType": "Traffic",
       "id": "AdEnhance",
       "title": "Ad Expansion",
-      "tldr": "Ad Expansion gives Pav Law two new Google Search lanes: Criminal mischief and College towns. These lanes start late October 2026, after core Search quality is stabilized from the pause and relearning.",
-      "description": "Ad Expansion gives Pav Law two new Google Search lanes: Criminal mischief and College towns. These lanes start late October 2026, after core Search quality is stabilized from the pause and relearning.\n\n- Forms & landings: HubSpot forms and landings for the new Search lanes\n- Criminal mischief: New Google Search lane for criminal mischief defense\n- College: College-town students and parent target audiences\n- HubSpot phone line: Calls from Google PPC for better tracking\n- Semester mailer: Freshman residencies can get a print piece at the start of the semester that matches the college-town ads. Print and postage stay a Pav cost.\n- Learning review: About three months after a lane is live, Pav keeps it when it earns tracked phones and signed cases. Keepers move into the Digital Ads Retainer at about $300 per live lane per month.\n- Video inventory review: Review videos already created and align them with current campaign pages\n- Graphic set: Ad creative for the new lanes",
+      "tldr": "Ad Expansion broadens Google Search and seasonal channels after core Search stabilizes from the pause and relearning. Lanes focus on criminal mischief, assault, menacing, and drug charges where Pav is already performing, plus emergency holiday and winter print support.",
+      "description": "Ad Expansion broadens Google Search and seasonal channels after core Search stabilizes from the pause and relearning. Lanes focus on criminal mischief, assault, menacing, and drug charges where Pav is already performing, plus emergency holiday and winter print support.\n\n- Emergency holiday campaign: Seasonal DUI and emergency hire push timed to peak ticket and patrol windows.\n  - Yelp DUI emergency Portfolio live with NTGUILT hire path\n  - Connect heat-is-on posts drafted for enforcement surges\n  - GBP Holiday Parties copy and image packs ready\n  - Google Search holiday lane stays on the HolidayAds hold card\n  - Align spend to weeks when most tickets issue and cases follow\n  - Jr attorney on-call schedule for phones and signings through the holidays\n  - Prime campaigns for holiday traffic and after-hours emergency calls\n  - After-hours webforms on hire paths for easier overnight submits\n- Winter emergency mailer: Roughly 250 insurance sleeve and glovebox pieces mailed Oct through Dec. Print and postage stay a Pav cost.\n  - Early sends to past clients drove review posts; repeat that pattern next season\n  - Later winter-weather messages to other clients and prospects earned positive replies\n  - Direct mail is hard to attribute and has a long tail; pieces stay in cars and build goodwill while outreach may land later\n  - Learning: cheap proof run first, then higher-quality professional print on round two\n  - Red campaign for Valentine's and Super Bowl adds a professional designer plus USPS Business mail tracking\n- HubSpot phone line: Transfer to US Mobile and HubSpot calling in progress for Google PPC tracking\n- Graphic set: Refreshed RSA and display images on live campaigns; removed older non-performing photos.\n  - HS: NTGUILT Search: winter and driver creative updated; cleared legacy stock\n  - HS: Military: updated military hire stills and RSA pairings\n  - HS: Core DV and DUI: swapped weak images for current practice shots\n  - Yelp ads: seasonal and hire images aligned to Portfolio and Connect\n  - Still need: pull approved stills and clips from videography into Search RSAs and Display\n  - Still need: match each new lane landing to the video set on file\n- Search expansion lanes: Expand Google Search with criminal mischief, assault, menacing, and drug charge themes on the courts where performance is already strong\n- Video inventory review: Mapped existing firm video to live campaign pages; another alignment pass underway.",
       "valueAdded": [
-        "Ad Expansion gives Pav Law two new Google Search lanes: Criminal mischief and College towns. These lanes start late October 2026, after core Search quality is stabilized from the pause and relearning.",
-        "Forms & landings: HubSpot forms and landings for the new Search lanes",
-        "Criminal mischief: New Google Search lane for criminal mischief defense",
-        "College: College-town students and parent target audiences",
-        "HubSpot phone line: Calls from Google PPC for better tracking",
-        "Semester mailer: Freshman residencies can get a print piece at the start of the semester that matches the college-town ads. Print and postage stay a Pav cost.",
-        "Learning review: About three months after a lane is live, Pav keeps it when it earns tracked phones and signed cases. Keepers move into the Digital Ads Retainer at about $300 per live lane per month.",
-        "Video inventory review: Review videos already created and align them with current campaign pages",
-        "Graphic set: Ad creative for the new lanes"
+        "Ad Expansion broadens Google Search and seasonal channels after core Search stabilizes from the pause and relearning. Lanes focus on criminal mischief, assault, menacing, and drug charges where Pav is already performing, plus emergency holiday and winter print support.",
+        "Emergency holiday campaign: Seasonal DUI and emergency hire push timed to peak ticket and patrol windows.",
+        "- Yelp DUI emergency Portfolio live with NTGUILT hire path",
+        "- Connect heat-is-on posts drafted for enforcement surges",
+        "- GBP Holiday Parties copy and image packs ready",
+        "- Google Search holiday lane stays on the HolidayAds hold card",
+        "- Align spend to weeks when most tickets issue and cases follow",
+        "- Jr attorney on-call schedule for phones and signings through the holidays",
+        "- Prime campaigns for holiday traffic and after-hours emergency calls",
+        "- After-hours webforms on hire paths for easier overnight submits",
+        "Winter emergency mailer: Roughly 250 insurance sleeve and glovebox pieces mailed Oct through Dec. Print and postage stay a Pav cost.",
+        "- Early sends to past clients drove review posts; repeat that pattern next season",
+        "- Later winter-weather messages to other clients and prospects earned positive replies",
+        "- Direct mail is hard to attribute and has a long tail; pieces stay in cars and build goodwill while outreach may land later",
+        "- Learning: cheap proof run first, then higher-quality professional print on round two",
+        "- Red campaign for Valentine's and Super Bowl adds a professional designer plus USPS Business mail tracking",
+        "HubSpot phone line: Transfer to US Mobile and HubSpot calling in progress for Google PPC tracking",
+        "Graphic set: Refreshed RSA and display images on live campaigns; removed older non-performing photos.",
+        "- HS: NTGUILT Search: winter and driver creative updated; cleared legacy stock",
+        "- HS: Military: updated military hire stills and RSA pairings",
+        "- HS: Core DV and DUI: swapped weak images for current practice shots",
+        "- Yelp ads: seasonal and hire images aligned to Portfolio and Connect",
+        "- Still need: pull approved stills and clips from videography into Search RSAs and Display",
+        "- Still need: match each new lane landing to the video set on file",
+        "Search expansion lanes: Expand Google Search with criminal mischief, assault, menacing, and drug charge themes on the courts where performance is already strong",
+        "Video inventory review: Mapped existing firm video to live campaign pages; another alignment pass underway."
       ],
       "progressDoneItems": [
         "Scope and project plan locked",
-        "Drafted new campaigns ready to launch after prices stabilize"
+        "Drafted new campaigns ready to launch after prices stabilize",
+        "Winter emergency mailer proof run mailed"
       ],
       "progressOpenItems": [
         "Transfer previous top-performing campaigns to daily budgets and retrain ads so we can get back to the $60/call target",
-        "Insurance mailer at the beginning of the semester",
-        "Criminal mischief graphics · AdCreative.md",
-        "College · AdCreative.md",
-        "Build Ad 1 Search with HubSpot forms live on the criminal mischief landing",
-        "Build Ad 2 Search with HubSpot forms live on the college / parent landing",
-        "Phone routing / source tags for new-lane calls on the inbound dashboard",
-        "Semester mailer list + creative · freshman residencies · timed with Ad 2",
-        "Learning period review · keepers into Digital Ads Retainer ~$300/mo per live lane"
+        "Search expansion graphics · assault, menacing, drugs · AdCreative.md",
+        "Emergency holiday spend pacing, jr attorney phone schedule, and after-hours forms",
+        "Phone routing and source tags for PPC on US Mobile and HubSpot inbound dashboard",
+        "Videography stills and clips in live RSAs and lane landings"
       ],
-      "progressDoneCount": 2,
-      "progressOpenCount": 9,
-      "progressPct": 11,
+      "progressDoneCount": 3,
+      "progressOpenCount": 5,
+      "progressPct": 56,
       "overviewBulletStatus": [
         {
-          "bullet": "Forms & landings",
-          "emoji": "",
-          "status": "waiting",
+          "bullet": "Emergency holiday campaign",
+          "emoji": "🚀",
+          "status": "active",
+          "pct": 90
+        },
+        {
+          "bullet": "Winter emergency mailer",
+          "emoji": "🏁",
+          "status": "done",
+          "pct": 100
+        },
+        {
+          "bullet": "HubSpot phone line",
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 40
+        },
+        {
+          "bullet": "Graphic set",
+          "emoji": "🚧",
+          "status": "wip",
           "pct": 30
         },
         {
-          "bullet": "Ad 1 · Criminal mischief",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 10
-        },
-        {
-          "bullet": "Ad 2 graphics",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 10
-        },
-        {
-          "bullet": "Ad 2 · College towns / trade schools",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 10
-        },
-        {
-          "bullet": "Semester mailer",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 10
+          "bullet": "Search expansion lanes",
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 15
         },
         {
           "bullet": "Video inventory review",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 10
-        },
-        {
-          "bullet": "Ad 1 graphics",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 5
-        },
-        {
-          "bullet": "Clips after Search live",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 0
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 60
         }
       ],
       "abQuestions": [],
@@ -2383,29 +2401,29 @@ window.PROJECT_DATA = {
       "publishStatus": "published",
       "shortTitle": "Ad Expansion",
       "estCostLabel": "$5,600 + $900/mo",
-      "feeEstimate": 4200,
+      "feeEstimate": 5100,
       "feeEstimateOngoing": null,
       "feeEstimateLane": "ads_campaign",
       "feeEstimateUnit": "setup",
       "feeEstimateLocalMid": 2500,
       "feeEstimateNationalMid": 3800,
       "feeEstimateScope": {
-        "raw": 11.45,
+        "raw": 29,
         "parts": {
-          "valueAdd": 9,
+          "valueAdd": 26,
           "tasks": 0,
           "completed": 0,
           "info": 0,
           "ab": 0,
           "kpis": 0,
-          "descUnits": 2.45
+          "descUnits": 3
         }
       },
-      "feeEstimateComplexity": 1.1,
+      "feeEstimateComplexity": 1.188,
       "feeEstimateBlend": "55% local / 45% national",
       "feeEstimatePackaged": false,
-      "feeEstimateDelta": -1400,
-      "feeEstimateNote": "ads campaign lane · local mid $2,500 · national mid $3,750 · scope ×1.24 (11.45 units) · complexity ×1.1"
+      "feeEstimateDelta": -500,
+      "feeEstimateNote": "ads campaign lane · local mid $2,500 · national mid $3,750 · scope ×1.40 (29 units) · complexity ×1.188"
     },
     {
       "priority": 99,
@@ -2514,13 +2532,13 @@ window.PROJECT_DATA = {
       "id": "LegalDirs",
       "title": "Legal Directory Updates",
       "tldr": "Update legal directory profiles for Pav Law for accurate information, tracking, and new copy. Directories in scope: Justia, FindLaw, Apple Maps, and new Facebook for biz.",
-      "description": "Update legal directory profiles for Pav Law for accurate information, tracking, and new copy. Directories in scope: Justia, FindLaw, Apple Maps, and new Facebook for biz.\n\n- Justia and FindLaw: Both profiles for lawyer and company have been updated, HubSpot trackable phone number added, ads improved, data collected and added to reporting. Both channels underperform compared to other marketing activities and contracts have been cancelled.\n- Digital Brand Update Guidelines: Instructions on how and where to update professional profiles.\n- Apple Maps: Verification needed\n- Facebook Business Meta: Not started yet but will be needed for video ad, tracking, and reporting",
+      "description": "Update legal directory profiles for Pav Law for accurate information, tracking, and new copy. Directories in scope: Justia, FindLaw, Apple Maps, and new Facebook for biz.\n\n- Justia and FindLaw: Both profiles for lawyer and company have been updated, HubSpot trackable phone number added, ads improved, data collected and added to reporting. Both channels underperform compared to other marketing activities and contracts have been cancelled.\n- Digital Brand Update Guidelines: Instructions on how and where to update professional profiles.\n- Apple Maps: Verification needed\n- LinkedIn: Company banner live, team headshots and graphics updated, attorney profile refresh and hire posts in progress.",
       "valueAdded": [
         "Update legal directory profiles for Pav Law for accurate information, tracking, and new copy. Directories in scope: Justia, FindLaw, Apple Maps, and new Facebook for biz.",
         "Justia and FindLaw: Both profiles for lawyer and company have been updated, HubSpot trackable phone number added, ads improved, data collected and added to reporting. Both channels underperform compared to other marketing activities and contracts have been cancelled.",
         "Digital Brand Update Guidelines: Instructions on how and where to update professional profiles.",
         "Apple Maps: Verification needed",
-        "Facebook Business Meta: Not started yet but will be needed for video ad, tracking, and reporting"
+        "LinkedIn: Company banner live, team headshots and graphics updated, attorney profile refresh and hire posts in progress."
       ],
       "progressDoneItems": [
         "Check HubSpot Calling phone-number limit",
@@ -2544,7 +2562,7 @@ window.PROJECT_DATA = {
       ],
       "progressDoneCount": 11,
       "progressOpenCount": 5,
-      "progressPct": 43,
+      "progressPct": 74,
       "overviewBulletStatus": [
         {
           "bullet": "Justia and FindLaw",
@@ -2556,19 +2574,19 @@ window.PROJECT_DATA = {
           "bullet": "Digital Brand Update Guidelines",
           "emoji": "🚧",
           "status": "wip",
-          "pct": 20
+          "pct": 70
         },
         {
           "bullet": "Apple Maps",
-          "emoji": "📌",
+          "emoji": "🚀",
           "status": "active",
-          "pct": 50
+          "pct": 60
         },
         {
-          "bullet": "Facebook Business Meta",
-          "emoji": "",
-          "status": "waiting",
-          "pct": 0
+          "bullet": "LinkedIn",
+          "emoji": "🚧",
+          "status": "wip",
+          "pct": 65
         }
       ],
       "abQuestions": [],
@@ -2583,7 +2601,7 @@ window.PROJECT_DATA = {
       "feeEstimateLocalMid": 1900,
       "feeEstimateNationalMid": 2500,
       "feeEstimateScope": {
-        "raw": 6.59,
+        "raw": 6.6,
         "parts": {
           "valueAdd": 5,
           "tasks": 0,
@@ -2591,14 +2609,14 @@ window.PROJECT_DATA = {
           "info": 0,
           "ab": 0,
           "kpis": 0,
-          "descUnits": 1.59
+          "descUnits": 1.6
         }
       },
       "feeEstimateComplexity": 1.1,
       "feeEstimateBlend": "55% local / 45% national",
       "feeEstimatePackaged": false,
       "feeEstimateDelta": 1500,
-      "feeEstimateNote": "profiles local lane · local mid $1,850 · national mid $2,500 · scope ×1.15 (6.59 units) · complexity ×1.1"
+      "feeEstimateNote": "profiles local lane · local mid $1,850 · national mid $2,500 · scope ×1.15 (6.6 units) · complexity ×1.1"
     },
     {
       "priorityGroup": "AdHoc",
@@ -2939,7 +2957,7 @@ window.PROJECT_DATA = {
         },
         {
           "bullet": "Bluehost and pav.law hosting",
-          "emoji": "📌",
+          "emoji": "🚀",
           "status": "active",
           "pct": 70
         },
@@ -3024,7 +3042,8 @@ window.PROJECT_DATA = {
         "Set up Jack on HubSpot",
         "HubSpot Yelp DID on listing and ads · live 12/11/2026 · forwards to 719-888-7888 · can switch to Lawyer On Call ring group",
         "Prove HubSpot call logging on Yelp line · test call on contact timeline",
-        "Ads pace $9/day · $100/day · $200/day tested · $20/day · Kate 12/03/2026 · live $45/day for now · ~$1,350 monthly max · Kate 12/15/2026",
+        "Ads pace $9/day · $100/day · $200/day tested · $20/day · $45/day · Kate 12/03–12/15/2026 · live $100/day · ~$3,000 monthly max · Kate 12/22/2026",
+        "Yelp Ads sponsored button · **Message** not Call · ad goal = message leads · Kate 12/22/2026",
         "Live Yelp Projects on listing · Military · DUI/DWAI · License · DV · seasonal NTGUILT emergency · 12/15/2026",
         "Updated copy and photos on 4 Yelp Portfolio projects · 12/15/2026",
         "Publish Yelp Connect Update · Emergency campaign active window · periods pack · 12/15/2026",
@@ -3048,7 +3067,7 @@ window.PROJECT_DATA = {
         "Andrew notified to bonus America for matched review win"
       ],
       "progressOpenItems": [],
-      "progressDoneCount": 28,
+      "progressDoneCount": 29,
       "progressOpenCount": 0,
       "progressPct": 100,
       "overviewBulletStatus": [

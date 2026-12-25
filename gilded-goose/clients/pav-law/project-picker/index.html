@@ -363,10 +363,26 @@
       object-position: center;
       background: #fff;
     }
-    /* Launched body wash 0.15 · Yelp tile media 0.084 + 20% darker → ~0.101 */
+    /* Yelp × HubSpot tile · royal wash matches SVG rect #3a1a6e @ 0.101 */
     #project-Yelp .project-tile-media,
     #project-Yelp .project-tile-image-brand {
-      background: rgba(31, 138, 101, 0.101);
+      background: rgba(58, 26, 110, 0.101);
+    }
+    #project-Yelp.project-tile-in-progress {
+      background: rgba(58, 26, 110, 0.13);
+      border-color: rgba(58, 26, 110, 0.32);
+      box-shadow: inset 4px 0 0 var(--gg-royal, #3a1a6e), 0 1px 4px rgba(61, 48, 40, 0.05);
+    }
+    #project-Yelp.project-tile-in-progress .project-tile-body {
+      background: rgba(58, 26, 110, 0.15);
+    }
+    #project-Yelp.project-tile-in-progress.selected {
+      background: rgba(58, 26, 110, 0.17);
+      border-color: rgba(58, 26, 110, 0.4);
+      box-shadow: inset 4px 0 0 var(--gg-royal, #3a1a6e), 0 1px 4px rgba(61, 48, 40, 0.05);
+    }
+    #project-Yelp.project-tile-in-progress.selected .project-tile-body {
+      background: rgba(58, 26, 110, 0.19);
     }
     .project-tile-brand-logo {
       position: absolute;
@@ -1927,7 +1943,7 @@
     .project-overview-section p {
       margin: 0 0 1.15em;
       color: var(--gg-brown, #3d3028);
-      font-size: 0.92rem;
+      font-size: calc(0.92rem + 2pt);
       line-height: 1.5;
     }
     .project-overview-section p:last-child {
@@ -1937,7 +1953,7 @@
       margin: 0;
       padding: 0 0 0 1.25rem;
       color: var(--gg-brown, #3d3028);
-      font-size: 0.9rem;
+      font-size: calc(0.9rem + 2pt);
       line-height: 1.45;
       list-style: disc;
     }
@@ -4484,6 +4500,7 @@
       box-shadow: 0 1px 2px rgba(61, 48, 40, 0.05);
       overflow: hidden;
     }
+    .ls-metric-ribbon-cols-1 { grid-template-columns: minmax(0, 1fr); }
     .ls-metric-ribbon-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ls-lead-source-top-bar.ls-metric-ribbon-cols-2 .ls-ribbon-cell-client-acq-cost .ls-ribbon-value-client-acq-cost {
       color: #1e3a8a;
@@ -4998,9 +5015,40 @@
     .ls-ribbon-ad-spend-top {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.2rem 0.45rem;
-      align-items: baseline;
+      gap: 0.35rem 0.75rem;
+      align-items: start;
       width: 100%;
+    }
+    .ls-ribbon-headline-col-ad {
+      min-width: 0;
+    }
+    .ls-ribbon-headline-col-ad .ls-ribbon-ad-spend-tracks {
+      margin-top: 0.35rem;
+    }
+    .kpi-chart-plot-title {
+      font-size: 13pt;
+      font-weight: 800;
+      fill: var(--gg-royal-deep, #2d1454);
+    }
+    .ls-ribbon-headline-metric {
+      position: relative;
+      min-width: 0;
+    }
+    .ls-ribbon-headline-metric .kpi-help-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+    .ls-lead-source-top-bar .ls-ribbon-headline-metric .ls-ribbon-value-client-acq-cost {
+      color: #1e3a8a;
+    }
+    .ls-lead-source-top-bar .ls-ribbon-headline-metric .ls-ribbon-sub-metric-val .kpi-mom-change {
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .ls-ribbon-sub-compact {
+      font-size: max(9pt, 11pt);
+      line-height: 1.28;
     }
     .ls-ribbon-cell-ad-spend .ls-ribbon-ad-spend-tracks {
       margin-top: 0.15rem;
@@ -5018,13 +5066,8 @@
       line-height: 1.25;
     }
     @media (max-width: 1100px) {
-      .ls-lead-source-top-bar.ls-metric-ribbon-cols-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .ls-lead-source-top-bar.ls-metric-ribbon-cols-3 .ls-ribbon-cell-ad-spend {
-        grid-column: 1 / -1;
-        border-left: none;
-        border-top: 1px solid rgba(58, 26, 110, 0.14);
+      .ls-lead-source-top-bar .ls-ribbon-ad-spend-top {
+        grid-template-columns: 1fr;
       }
     }
     .ls-ribbon-sub-metric {
@@ -9621,13 +9664,30 @@
       line-height: 1.08;
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table col.kpi-pb-col-priority {
-      width: 4%;
+      width: 7%;
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table col.kpi-pb-col-area {
       width: 20%;
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-priority {
-      width: 4%;
+      width: 7%;
+    }
+    .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:first-child,
+    .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td:first-child {
+      min-width: 3.1rem;
+      width: 7%;
+      padding-right: 0.28rem;
+    }
+    .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:first-child .kpi-sort-btn {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.2rem;
+      white-space: nowrap;
+      padding-right: 0.2rem;
+    }
+    .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:first-child .kpi-sort-label {
+      white-space: nowrap;
     }
     .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-area {
       width: 20%;
@@ -9754,7 +9814,7 @@
     .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-revenue-collected-mix-chart {
       display: block;
       width: 100%;
-      max-width: 13.65rem;
+      max-width: 15.25rem;
       height: auto;
       max-height: calc(var(--kpi-team-goal-visual-h) - 1.85rem);
       flex: 1 1 auto;
@@ -9767,9 +9827,12 @@
       pointer-events: none;
     }
     .kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       fill: var(--gg-royal-deep, #2d1454);
+    }
+    .kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label-out {
+      font-size: 13px;
     }
     .kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label-on-fill,
     .kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label-over {
@@ -10163,6 +10226,12 @@
       white-space: normal;
     }
     .kpi-sortable-table th:first-child .kpi-sort-btn { justify-content: flex-start; text-align: left; }
+    .kpi-sortable-table th:first-child {
+      min-width: 2.75rem;
+    }
+    .kpi-sortable-table th:first-child .kpi-sort-label {
+      white-space: nowrap;
+    }
     .kpi-sort-label { display: inline-block; }
     .kpi-sort-btn:hover { background: rgba(58, 26, 110, 0.08); }
     .kpi-sort-btn:focus-visible {
@@ -10869,8 +10938,8 @@
       width: 100%;
       max-width: 100%;
       table-layout: fixed;
-      font-size: 0.72rem;
-      line-height: 1.15;
+      font-size: 13pt;
+      line-height: 1.2;
     }
     .kpi-funnel-rank-table col.kpi-funnel-rank-col-rank { width: 11%; }
     .kpi-funnel-rank-table col.kpi-funnel-rank-col-channel { width: 28%; }
@@ -10883,7 +10952,7 @@
       vertical-align: middle;
     }
     .kpi-funnel-rank-table thead th {
-      font-size: 0.68rem;
+      font-size: 12pt;
       font-weight: 700;
       color: var(--gg-royal, #3a1a6e);
       border-bottom: 1px solid rgba(58, 26, 110, 0.14);
@@ -10912,7 +10981,7 @@
     }
     .kpi-funnel-rank-td-stage {
       color: var(--gg-brown-muted, #5c4f45);
-      font-size: 0.68rem;
+      font-size: 12pt;
     }
     .kpi-funnel-rank-td-channel {
       display: flex;
@@ -10928,8 +10997,8 @@
     }
     .kpi-chart-card-sales-funnel .kpi-table th,
     .kpi-chart-card-sales-funnel .kpi-table td {
-      font-size: 0.72rem;
-      line-height: 1.1;
+      font-size: 13pt;
+      line-height: 1.15;
       padding: 0.1rem 0.18rem;
     }
     .kpi-chart-card-sales-funnel .kpi-table th:first-child,
@@ -10943,7 +11012,7 @@
       width: 72%;
     }
     .kpi-chart-card-sales-funnel .kpi-funnel-stage-transition-title {
-      font-size: 0.7rem;
+      font-size: 13pt;
       gap: 0.02rem;
       line-height: 1.15;
     }
@@ -12627,12 +12696,12 @@
 
   <script src="pages-config.js?v=20260717-toc3col-r2"></script>
   <script src="config.js" onerror="/* local override optional */"></script>
-  <script src="projects-data.js?v=20261216-picker"></script>
+  <script src="projects-data.js?v=20261224-adenhance-v2"></script>
   <script src="recommendations-data.js?v=20260727-hubspot-casey-r1"></script>
   <script src="dui-goal-data.js?v=20261222-kate-locks"></script>
   <script src="goals-data.js?v=20261203-proposed-goals"></script>
-  <script src="kpi-report.js?v=20261222-lead-source-ui"></script>
+  <script src="kpi-report.js?v=20261224-lead-source-layout"></script>
   <script src="metrics-feedback.js?v=20260715-comments-off"></script>
-  <script src="app.js?v=20261104-platform-parens"></script>
+  <script src="app.js?v=20261224-tsmgmt-tile-last"></script>
 </body>
 </html>

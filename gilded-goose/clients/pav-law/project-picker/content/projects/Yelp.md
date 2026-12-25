@@ -63,7 +63,8 @@ Locked set: 🚧 wip · 📌 active · 🚀 launched · 💰 LeadGen · 🏁 don
 - [x] Set up Jack on HubSpot
 - [x] HubSpot Yelp DID on listing and ads · live 12/11/2026 · forwards to 719-888-7888 · can switch to Lawyer On Call ring group
 - [x] Prove HubSpot call logging on Yelp line · test call on contact timeline
-- [x] Ads pace $9/day · $100/day · $200/day tested · $20/day · Kate 12/03/2026 · live $45/day for now · ~$1,350 monthly max · Kate 12/15/2026
+- [x] Ads pace $9/day · $100/day · $200/day tested · $20/day · $45/day · Kate 12/03–12/15/2026 · live $100/day · ~$3,000 monthly max · Kate 12/22/2026
+- [x] Yelp Ads sponsored button · **Message** not Call · ad goal = message leads · Kate 12/22/2026
 - [x] Live Yelp Projects on listing · Military · DUI/DWAI · License · DV · seasonal NTGUILT emergency · 12/15/2026
 - [x] Updated copy and photos on 4 Yelp Portfolio projects · 12/15/2026
 - [x] Publish Yelp Connect Update · Emergency campaign active window · [periods pack](../../enablement/yelp-training/YELP-CONNECT-HEAT-IS-ON-PERIODS-12-11-2026.md) · 12/15/2026

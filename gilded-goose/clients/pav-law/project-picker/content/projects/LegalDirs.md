@@ -6,7 +6,7 @@
 | Priority group    | 1              |
 | Fee               | 1200           |
 | Status            | wip            |
-| Progress pct      | 43             |
+| Progress pct      | 74             |
 | Duration weeks    | 4              |
 | Invoice count     | 3              |
 | Recommended start | 10/01/2026     |
@@ -23,7 +23,7 @@ Update legal directory profiles for Pav Law for accurate information, tracking, 
 - Justia and FindLaw: Both profiles for lawyer and company have been updated, HubSpot trackable phone number added, ads improved, data collected and added to reporting. Both channels underperform compared to other marketing activities and contracts have been cancelled.
 - Digital Brand Update Guidelines: Instructions on how and where to update professional profiles.
 - Apple Maps: Verification needed
-- Facebook Business Meta: Not started yet but will be needed for video ad, tracking, and reporting
+- LinkedIn: Company banner live, team headshots and graphics updated, attorney profile refresh and hire posts in progress.
 
 ---
 
@@ -41,9 +41,9 @@ Kate 10/10/2026. Icons replace list bullets when set. Empty emoji = keep a norma
 | Bullet | Emoji | Status | Pct |
 | --- | --- | --- | --- |
 | Justia and FindLaw | 🏁 | done | 100 |
-| Digital Brand Update Guidelines | 🚧 | wip | 20 |
-| Apple Maps | 📌 | active | 50 |
-| Facebook Business Meta |  | waiting | 0 |
+| Digital Brand Update Guidelines | 🚧 | wip | 70 |
+| Apple Maps | 📌 | active | 60 |
+| LinkedIn | 🚧 | wip | 65 |
 
 ### 1 · Tracking phone
 

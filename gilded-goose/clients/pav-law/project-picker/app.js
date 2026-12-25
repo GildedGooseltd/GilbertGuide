@@ -3269,7 +3269,7 @@
   const KPI_IMPACT_META = {
     "#01": { name: "Total leads", tracking: "Clean — Search + LSA + HubSpot forms when all three exports are current." },
     "#02": { name: "New cases", tracking: "Clean — MyCase Client Created-date count." },
-    "#03": { name: "Auto Cases", tracking: "Partial — MyCase auto signed stack vs annual goal of 50." },
+    "#03": { name: "DUI/ DWAI Cases", tracking: "Partial — MyCase DUI/DWAI auto stack vs annual goal of 50." },
     "#05": { name: "Key Channel Activity", tracking: "Partial — cases / leads / spend channel stack." },
     "#06": { name: "Pipeline / CRM completeness", tracking: "Partial — depends on HubSpot field hygiene and deal stage use." },
     "#07": { name: "Spend Waste", tracking: "Modeled excess LSA cash paid versus the same response volume at digital Search cost per response." },
@@ -5103,13 +5103,7 @@
       return item.hubSpotParts.map(s => String(s).trim()).filter(Boolean);
     }
     const byId = {
-      AdEnhance: [
-        "Marketing Hub · Google Ads connection and campaign source tags",
-        "Forms · HubSpot forms on pav.law for paid landing and contact paths",
-        "CRM · contact create and update from calls and forms",
-        "Calling · new-lane calls on the shared phone inbound dashboard",
-        "Landing pages · HubSpot-tracked URLs for practice-area pilots"
-      ],
+      AdEnhance: [],
       Yelp: [],
       LegalDirs: [],
       DigProf: [
@@ -5326,9 +5320,7 @@
     /* Full locked set · proper case · Kate 10/10/2026 */
     const legend = [
       { emoji: "🚧", label: "WIP" },
-      { emoji: "📌", label: "Active" },
-      { emoji: "🚀", label: "Launched" },
-      { emoji: "💰", label: "LeadGen" },
+      { emoji: "🚀", label: "Active" },
       { emoji: "🏁", label: "Done" },
       { emoji: "•", label: "Not Started" }
     ];
@@ -5349,6 +5341,14 @@
   function overviewBulletCopyHtml(text) {
     const raw = String(text || "").trim();
     if (!raw) return "";
+    const colon = raw.match(/^([^:]{1,80}):\s+(.+)$/);
+    if (colon) {
+      const label = colon[1].trim();
+      const rest = colon[2];
+      if (label && !label.includes("**")) {
+        return `<strong class="overview-bullet-label">${escapeHtml(label)}</strong>: ${projectTextToHtml(rest)}`;
+      }
+    }
     const m = raw.match(/^(.{1,80}?) - (.+)$/);
     if (m) {
       const label = m[1].trim();
@@ -5635,7 +5635,7 @@
       RETAINER: "assets/gigi-thinking.png",
       retainer: "assets/gigi-thinking.png",
       AdEnhance: "assets/google-ads-tile.svg?v=gads-plus-hs-7",
-      Yelp: "assets/yelp-ads-tile.svg?v=yelp-plus-hs-11",
+      Yelp: "assets/yelp-ads-tile.svg?v=yelp-plus-hs-purple-12",
       LegalDirs: "assets/network-internet.svg",
       HolidayAds: "assets/gigi-celebrating.png",
       WinterAds: "assets/gigi-celebrating.png",
@@ -5653,22 +5653,41 @@
     return byId[item?.id] || "assets/gg-shield-emblem.png";
   }
 
-  /** Status Updates · Project Overviews · Kate 12/16/2026 */
+  /** Status Updates · Project Overviews · Kate 12/16/2026 · TsMgmt last · Kate 12/24/2026 */
   const STATUS_UPDATES_IN_FLIGHT_IDS = [
-    "Yelp",
     "AdEnhance",
     "LegalDirs",
-    "TsMgmt",
     "HsWebRebuild",
-    "DigProf"
+    "DigProf",
+    "Yelp",
+    "TsMgmt"
   ];
-  const STATUS_UPDATES_ADHOC_IDS = ["StatusAdHoc"];
+  const STATUS_UPDATES_TILE_LAST_IDS = new Set(["TsMgmt"]);
+  const STATUS_UPDATES_ADHOC_IDS = [];
+
+  function statusUpdatesInFlightSort(items) {
+    const keyed = items.map((item, index) => {
+      const pack = projectProgressPack(item);
+      const complete =
+        isCompletedStatus(item) || (pack.pct != null && Number(pack.pct) >= 100);
+      const pinLast = STATUS_UPDATES_TILE_LAST_IDS.has(String(item?.id || ""));
+      return { item, index, complete, pinLast };
+    });
+    keyed.sort((a, b) => {
+      if (a.pinLast !== b.pinLast) return a.pinLast ? 1 : -1;
+      if (a.complete !== b.complete) return a.complete ? 1 : -1;
+      return a.index - b.index;
+    });
+    return keyed.map(row => row.item);
+  }
 
   function statusUpdatesOverviewBuckets(working) {
     const byId = new Map(working.map(p => [p.id, p]));
-    const allowed = new Set([...STATUS_UPDATES_IN_FLIGHT_IDS, ...STATUS_UPDATES_ADHOC_IDS]);
-    const inFlight = STATUS_UPDATES_IN_FLIGHT_IDS.map(id => byId.get(id)).filter(Boolean);
-    const adHoc = STATUS_UPDATES_ADHOC_IDS.map(id => byId.get(id)).filter(Boolean);
+    const allowed = new Set(STATUS_UPDATES_IN_FLIGHT_IDS);
+    const inFlight = statusUpdatesInFlightSort(
+      STATUS_UPDATES_IN_FLIGHT_IDS.map(id => byId.get(id)).filter(Boolean)
+    );
+    const adHoc = [];
     const hidden = working.filter(p => p && !allowed.has(p.id));
     return { inFlight, adHoc, hidden };
   }
@@ -5862,7 +5881,7 @@
       return;
     }
     const working = calculatorWorkingProjects();
-    const { inFlight, adHoc } = statusUpdatesOverviewBuckets(working);
+    const { inFlight } = statusUpdatesOverviewBuckets(working);
     const controls = document.querySelector(".project-list-controls");
     if (controls) controls.hidden = true;
     let markedFirst = false;
@@ -5883,17 +5902,9 @@
            </div>
            <div class="project-tile-grid" role="list">${tileRows(inFlight)}</div>`
         : "";
-    const adHocHtml =
-      adHoc.length > 0
-        ? `<div class="project-tile-grid-head project-tile-grid-head-adhoc">
-             <h3 class="project-tile-grid-title">Ad hoc · not yet on a project card</h3>
-           </div>
-           <div class="project-tile-grid project-tile-grid-adhoc" role="list">${tileRows(adHoc)}</div>`
-        : "";
-    list.innerHTML =
-      flightHtml || adHocHtml
-        ? `${flightHtml}${adHocHtml}`
-        : `<p class="project-tile-empty">No in-flight projects on file. Check INDEX Show and status-chips.csv.</p>`;
+    list.innerHTML = flightHtml
+      ? flightHtml
+      : `<p class="project-tile-empty">No in-flight projects on file. Check INDEX Show and status-chips.csv.</p>`;
     syncExpandAllCheckbox();
     attachProjectListListeners(list);
     attachProjectListListeners(document.getElementById("research-section-wrap"));
