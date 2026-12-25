@@ -17,3 +17,12 @@ Elevate Casey as a visible Pav Law attorney — appearance, communication, and d
 ## HubSpot Application
 
 - No HubSpot build in scope
+
+---
+
+## Future work · content
+
+- [ ] Casey drafts post on trial advocacy / trial skills school she attended. She names the program, dates, and three client-relevant takeaways.
+- [ ] Kate edit for [CONTENT-WRITING-GUIDE.md](../CONTENT-WRITING-GUIDE.md) and firm voice. Andrew Rule 7.2 pass.
+- [ ] Publish same core story across channels: Yelp Connect, HubSpot social, LinkedIn Casey plus firm page, GBP post, optional firm blog when CMS is live.
+- [ ] Slot on [PAV-ORGANIC-CONTENT-CALENDAR-2027.md](../../../PAV-ORGANIC-CONTENT-CALENDAR-2027.md). Target May 2027 until draft date is known.

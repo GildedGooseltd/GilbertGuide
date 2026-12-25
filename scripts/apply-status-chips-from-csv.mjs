@@ -11,7 +11,7 @@ function emojiForStatus(status, prevEmoji) {
     .toLowerCase();
   if (s === "none" || s === "remove" || s === "waiting") return "";
   if (s === "wip") return "🚧";
-  if (s === "active") return "📌";
+  if (s === "active") return "🚀";
   if (s === "launched") return "🚀";
   if (s === "done") return "🏁";
   if (s === "leadgen") return "💰";

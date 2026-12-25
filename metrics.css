@@ -2346,7 +2346,7 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
 .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-revenue-collected-mix-chart {
   display: block;
   width: 100%;
-  max-width: 13.65rem;
+  max-width: 15.25rem;
   height: auto;
   max-height: calc(var(--kpi-team-goal-visual-h) - 1.85rem);
   flex: 1 1 auto;
@@ -2359,9 +2359,12 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   pointer-events: none;
 }
 .kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   fill: var(--gg-royal-deep, #2d1454);
+}
+.kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label-out {
+  font-size: 13px;
 }
 .kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label-on-fill,
 .kpi-revenue-mix-dual-gauge .kpi-revenue-mix-dual-label-over {
@@ -3119,13 +3122,30 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   line-height: 1.08;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table col.kpi-pb-col-priority {
-  width: 4%;
+  width: 7%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table col.kpi-pb-col-area {
   width: 20%;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-priority {
-  width: 4%;
+  width: 7%;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:first-child,
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table td:first-child {
+  min-width: 3.1rem;
+  width: 7%;
+  padding-right: 0.28rem;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:first-child .kpi-sort-btn {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.2rem;
+  white-space: nowrap;
+  padding-right: 0.2rem;
+}
+.kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table th:first-child .kpi-sort-label {
+  white-space: nowrap;
 }
 .kpi-chart-card[data-kpi-focus="practice-bucket-fees"] .kpi-practice-bucket-table .kpi-pb-col-area {
   width: 20%;
@@ -3630,6 +3650,12 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   white-space: normal;
 }
 .kpi-sortable-table th:first-child .kpi-sort-btn { justify-content: flex-start; text-align: left; }
+.kpi-sortable-table th:first-child {
+  min-width: 2.75rem;
+}
+.kpi-sortable-table th:first-child .kpi-sort-label {
+  white-space: nowrap;
+}
 .kpi-sort-label { display: inline-block; }
 .kpi-sort-btn:hover { background: rgba(58, 26, 110, 0.08); }
 .kpi-sort-btn:focus-visible {
@@ -4707,8 +4733,8 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
   width: 100%;
   max-width: 100%;
   table-layout: fixed;
-  font-size: 0.72rem;
-  line-height: 1.15;
+  font-size: 13pt;
+  line-height: 1.2;
 }
 .kpi-funnel-rank-table col.kpi-funnel-rank-col-rank { width: 11%; }
 .kpi-funnel-rank-table col.kpi-funnel-rank-col-channel { width: 28%; }
@@ -4721,7 +4747,7 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
   vertical-align: middle;
 }
 .kpi-funnel-rank-table thead th {
-  font-size: 0.68rem;
+  font-size: 12pt;
   font-weight: 700;
   color: var(--gg-royal, #3a1a6e);
   border-bottom: 1px solid rgba(58, 26, 110, 0.14);
@@ -4750,7 +4776,7 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
 }
 .kpi-funnel-rank-td-stage {
   color: var(--gg-brown-muted, #5c4f45);
-  font-size: 0.68rem;
+  font-size: 12pt;
 }
 .kpi-funnel-rank-td-channel {
   display: flex;
@@ -4766,8 +4792,8 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
 }
 .kpi-chart-card-sales-funnel .kpi-table th,
 .kpi-chart-card-sales-funnel .kpi-table td {
-  font-size: 0.72rem;
-  line-height: 1.1;
+  font-size: 13pt;
+  line-height: 1.15;
   padding: 0.1rem 0.18rem;
 }
 .kpi-chart-card-sales-funnel .kpi-table th:first-child,
@@ -4781,7 +4807,7 @@ text.kpi-chart-axis { fill: var(--secondary); font-size: 12pt; font-weight: 600;
   width: 72%;
 }
 .kpi-chart-card-sales-funnel .kpi-funnel-stage-transition-title {
-  font-size: 0.7rem;
+  font-size: 13pt;
   gap: 0.02rem;
   line-height: 1.15;
 }

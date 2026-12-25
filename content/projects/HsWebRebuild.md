@@ -25,6 +25,7 @@ A new HubSpot site and brand refresh for [pav.law](http://pav.law) launched befo
 **Website:**
 
 - P1 · Brand Refresh - Update the logo, the color scheme, and the content. Optional hire additional design support between 2-5k.
+- Forms & landings: HubSpot forms and paid landings for Search expansion lanes. Scope moved off the Ad Expansion card.
 - Pages - Build the hire pages for each practice area, refresh content that is performing well, align pages with  Google Ads, persistent 719-888-7888 and a form. Build the team pages, the blog, and the video pages.
 - SEO/AEO - Optimize hire pages for search and AI answers, and forward each old URL to its new page.
   - Page Titles And Summaries · HubSpot - One on-page headline, one Google title, and one short search blurb per hire page.

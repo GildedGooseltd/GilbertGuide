@@ -21,16 +21,33 @@
 
 ## Project Overview
 
-Ad Expansion gives Pav Law two new Google Search lanes: Criminal mischief and College towns. These lanes start late October 2026, after core Search quality is stabilized from the pause and relearning.
+Ad Expansion broadens Google Search and seasonal channels after core Search stabilizes from the pause and relearning. Lanes focus on criminal mischief, assault, menacing, and drug charges where Pav is already performing, plus emergency holiday and winter print support.
 
-- Forms & landings: HubSpot forms and landings for the new Search lanes
-- Criminal mischief: New Google Search lane for criminal mischief defense
-- College: College-town students and parent target audiences
-- HubSpot phone line: Calls from Google PPC for better tracking
-- Semester mailer: Freshman residencies can get a print piece at the start of the semester that matches the college-town ads. Print and postage stay a Pav cost.
-- Learning review: About three months after a lane is live, Pav keeps it when it earns tracked phones and signed cases. Keepers move into the Digital Ads Retainer at about $300 per live lane per month.
-- Video inventory review: Review videos already created and align them with current campaign pages
-- Graphic set: Ad creative for the new lanes
+- Emergency holiday campaign: Seasonal DUI and emergency hire push timed to peak ticket and patrol windows.
+  - Yelp DUI emergency Portfolio live with NTGUILT hire path
+  - Connect heat-is-on posts drafted for enforcement surges
+  - GBP Holiday Parties copy and image packs ready
+  - Google Search holiday lane stays on the HolidayAds hold card
+  - Align spend to weeks when most tickets issue and cases follow
+  - Jr attorney on-call schedule for phones and signings through the holidays
+  - Prime campaigns for holiday traffic and after-hours emergency calls
+  - After-hours webforms on hire paths for easier overnight submits
+- Winter emergency mailer: Roughly 250 insurance sleeve and glovebox pieces mailed Oct through Dec. Print and postage stay a Pav cost.
+  - Early sends to past clients drove review posts; repeat that pattern next season
+  - Later winter-weather messages to other clients and prospects earned positive replies
+  - Direct mail is hard to attribute and has a long tail; pieces stay in cars and build goodwill while outreach may land later
+  - Learning: cheap proof run first, then higher-quality professional print on round two
+  - Red campaign for Valentine's and Super Bowl adds a professional designer plus USPS Business mail tracking
+- HubSpot phone line: Transfer to US Mobile and HubSpot calling in progress for Google PPC tracking
+- Graphic set: Refreshed RSA and display images on live campaigns; removed older non-performing photos.
+  - HS: NTGUILT Search: winter and driver creative updated; cleared legacy stock
+  - HS: Military: updated military hire stills and RSA pairings
+  - HS: Core DV and DUI: swapped weak images for current practice shots
+  - Yelp ads: seasonal and hire images aligned to Portfolio and Connect
+  - Still need: pull approved stills and clips from videography into Search RSAs and Display
+  - Still need: match each new lane landing to the video set on file
+- Search expansion lanes: Expand Google Search with criminal mischief, assault, menacing, and drug charge themes on the courts where performance is already strong
+- Video inventory review: Mapped existing firm video to live campaign pages; another alignment pass underway.
 
 ---
 
@@ -40,27 +57,24 @@ Ad Expansion gives Pav Law two new Google Search lanes: Criminal mischief and Co
 
 ### Overview bullet status
 
-Locked set: 🚧 wip · 📌 active · 🚀 launched · 💰 LeadGen · 🏁 done · Remove clears chip. Launched = live but not finished.
+Locked set: 🚧 wip · 🚀 active · 🏁 done · Remove clears chip. Active = live channel work in motion.
 
 | Bullet | Emoji | Status | Pct |
 | --- | --- | --- | --- |
-| Forms & landings | % | waiting | 30 |
-| Criminal mischief | | waiting | 10 |
-| College | | waiting | 10 |
-| Semester mailer | | waiting | 10 |
-| Video inventory review | | waiting | 0 |
-| Graphic set | | waiting | 0 |
+| Emergency holiday campaign | | active | 90 |
+| Winter emergency mailer | | done | 100 |
+| HubSpot phone line | | wip | 40 |
+| Graphic set | | wip | 30 |
+| Search expansion lanes | | wip | 15 |
+| Video inventory review | | wip | 60 |
 
 ### Completion checklist
 
 - [x] Scope and project plan locked
 - [ ] Transfer previous top-performing campaigns to daily budgets and retrain ads so we can get back to the $60/call target
 - [x] Drafted new campaigns ready to launch after prices stabilize
-- [ ] Insurance mailer at the beginning of the semester
-- [ ] Criminal mischief graphics · [AdCreative.md](AdCreative.md)
-- [ ] College · [AdCreative.md](AdCreative.md)
-- [ ] Build Ad 1 Search with HubSpot forms live on the criminal mischief landing
-- [ ] Build Ad 2 Search with HubSpot forms live on the college / parent landing
-- [ ] Phone routing / source tags for new-lane calls on the inbound dashboard
-- [ ] Semester mailer list + creative · freshman residencies · timed with Ad 2
-- [ ] Learning period review · keepers into Digital Ads Retainer ~$300/mo per live lane
+- [x] Winter emergency mailer proof run mailed
+- [ ] Search expansion graphics · assault, menacing, drugs · [AdCreative.md](AdCreative.md)
+- [ ] Emergency holiday spend pacing, jr attorney phone schedule, and after-hours forms
+- [ ] Phone routing and source tags for PPC on US Mobile and HubSpot inbound dashboard
+- [ ] Videography stills and clips in live RSAs and lane landings

@@ -42,6 +42,17 @@
 
 ## Project Plan
 
+Status · 12/21/2026 · profiles and GBP posts
+
+- [x] Jack multi-platform copy · [`JACK-STRONG-PROFILE-COPY-12-14-2026.md`](../../../enablement/JACK-STRONG-PROFILE-COPY-12-14-2026.md)
+- [x] Jack 2027 GBP Update paste · gratitude + consult scope · headline without Jack name
+- [x] Jack GBP Update scheduled · publish **1/1/2027**
+- [x] Holiday Parties enforcement GBP paste · high-point traffic paragraph · persona pass
+- [x] GBP post image packs · `Documents/Pav Law/GBP Holiday Post Images 12-21-2026` · `Documents/Pav Law/GBP NYE Post Images 12-21-2026`
+- [ ] Publish Holiday Parties GBP Update · when ready · separate from Jack 1/1/2027 post
+- [ ] GBP attorney profile slot · Jack headshot + Short bio from Jack copy doc
+- [ ] Jack post live check after 1/1/2027 · GBP Posts status Live
+
 - Kate 10/02/2026 adds
   - LinkedIn writing and update guide
   - Team graphics
@@ -73,23 +84,24 @@ DigProf lanes
   - [ ] HubSpot team page builds · Andrew · Casey · Jack · [Pav.Law Website](HsWebRebuild.md)
   - [ ] After those URLs exist · link DigProf bios · GBP · LinkedIn · Yelp to Andrew · Casey · Jack
   - [ ] Casey / Jack Justia + FindLaw mirror Andrew · [ATTORNEY-DIRECTORY-PROFILE-CHECKLIST.md](../../../ATTORNEY-DIRECTORY-PROFILE-CHECKLIST.md) · Casey now · Jack after 10/23/2026 · LegalDirs owns directory product work
-  - [ ] Questionnaire answers in · [ATTORNEY-PROFILE-QUESTIONNAIRE.md](../../../ATTORNEY-PROFILE-QUESTIONNAIRE.md) · Kate writes bios
+  - [x] Jack bio blocks from questionnaire source · [JACK-STRONG-PROFILE-COPY-12-14-2026.md](../../../enablement/JACK-STRONG-PROFILE-COPY-12-14-2026.md) · Andrew or Jack approval before wider publish
+  - [ ] Questionnaire answers in · other attorneys · [ATTORNEY-PROFILE-QUESTIONNAIRE.md](../../../ATTORNEY-PROFILE-QUESTIONNAIRE.md)
 - [ ] 3 · Firm + attorney bios rewrite with tracked website links · point at [Pav.Law Website](HsWebRebuild.md) team URLs
 - [ ] 4 · Jack announcements · on or after 10/23/2026
-  - [ ] Draft hire post · Jack joining Pav Law as attorney
-  - [ ] Draft sworn-in / Colorado bar admission post
+  - [x] Draft hire post · Jack joining Pav Law as attorney · GBP paste ready 12/21/2026
+  - [x] Draft sworn-in / Colorado bar admission post · folded into GBP 2027 Update copy
   - [ ] Publish LinkedIn firm hire post
   - [ ] Publish LinkedIn firm sworn-in post
-  - [ ] GBP announcement post
-  - [ ] Yelp announcement / update when product allows
+  - [x] GBP announcement post · scheduled **1/1/2027**
+  - [ ] Yelp announcement / update when product allows · Post 1 pack · [YELP-CONNECT-POSTS-12-11-2026.md](../../../enablement/yelp-training/YELP-CONNECT-POSTS-12-11-2026.md)
   - [ ] Jack personal LinkedIn · lawyer title after admission
 - [ ] 5 · Holiday organic posts · late 2026 · [HOLIDAY-POSTING-PLAN-2026.md](../../../HOLIDAY-POSTING-PLAN-2026.md)
   - [ ] First snow / ice · weather-triggered
   - [ ] Halloween DUI · publish ~10/30
   - [ ] Thanksgiving DUI · publish ~11/23 · optional 11/27
-  - [ ] Christmas DUI · publish ~12/21
-  - [ ] NYE DUI · publish ~12/29
-  - [ ] Draft LinkedIn + GBP paste for all five · images per wave
+  - [x] Christmas / Holiday Parties · GBP paste drafted 12/21/2026 · image pack in Documents/Pav Law
+  - [x] NYE / 2027 · GBP Jack gratitude paste + fireworks image pack 12/21/2026 · Jack post schedules 1/1/2027
+  - [ ] Draft LinkedIn + GBP paste for remaining waves
 - [x] Yelp listing current · review-ask layer · ads stay on Yelp project
 - [ ] HubSpot listing fields + source tracking confirmed
 - [ ] LSA call process ops · Rate this lead · naming · coverage · as already scoped
