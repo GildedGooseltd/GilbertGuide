@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261225-dl-refresh";
+  const RENDER_VER = "20261225-mycase-refresh";
   const SALES_FUNNEL_SLICE_COUNT_FS = 20;
   const SALES_FUNNEL_SLICE_COUNT_FS_IMPR = 15;
   const SALES_FUNNEL_STAGE_LABEL_FS = 13;
@@ -88,16 +88,16 @@
       fields: "Dec* contacts 10 from Yelp Ads platform Dec leads: 5 messages, 4 website visits, 1 call. CH-YELP 13 inbound through 12/20 with 0 answered on duration in HS export. Dec* spend $1,047 through 12/22 · ~$16.11 CPC · ~$105 cost per lead on 10 platform leads. Last 30 days on Yelp 9.3k impr, 10 ad leads. Twelve-month platform 86 leads, calls 35% answered, 7s avg. Signed with fee historic 3 on MyCase Lead Source Yelp."
     },
     "#02": {
-      file: "Downloads/Contact_12-20-2026.csv, export 12/20/2026, Dec Created 18 through 12/20, Nov Created 22 through 11/30",
-      fields: "Contact group=Client, Created date, practice mix fuzzy: Jun 36, Jul 35, Aug 20, Sep 16, Oct 22 (DV 4, Traffic/DUI 6, PPO 1, Other 11), Nov 22 through 11/30 Created"
+      file: "Downloads/Contact_12-25-2026.csv, export 12/25/2026, Dec Created 22 through 12/25, Nov Created 22 through 11/30",
+      fields: "Contact group=Client, Created date in month. Dec* 22 Client creates through 12/25."
     },
     "#03": {
-      file: "Downloads/Contact_12-20-2026.csv, dui-goal-data.js, recheck 12/22/2026",
-      fields: "Thermostat = DUI/DWAI 26 / goal 50. Bar chart = DUI/DWAI 26 and Traffic 46 from autoColumns. Auto stack total 72. Traffic Case Count row = Traffic column from autoColumns. Contact_12-22-2026."
+      file: "Downloads/Contact_12-25-2026.csv, dui-goal-data.js, recheck 12/25/2026",
+      fields: "Thermostat = DUI/DWAI 26 / goal 50. Bar chart = DUI/DWAI 26 and Traffic 47 from autoColumns. Auto stack total 73. Traffic Case Count row = Traffic column from autoColumns. Contact_12-25-2026."
     },
     "#04": {
       file: "Downloads/Contact_12-20-2026.csv, Contact group Client by Created date, casesMom newCases, recheck 12/20/2026",
-      fields: "New cases MoM: Apr 15, May 22, Jun 36, Jul 35, Aug 20, Sep 16, Oct 22, Nov 22, Sep vs Aug −20%. Closed and red accounts not on file."
+      fields: "New cases MoM: Apr 15, May 22, Jun 36, Jul 35, Aug 20, Sep 16, Oct 22, Nov 22, Dec* 22 through 12/25. Closed and red accounts not on file."
     },
     "#07": {
       file: "account_activities_202609 (1).csv · Home Services Ads activity · Sep 1–30 · mtime 2026-09-23 · recheck 2026-09-24",
@@ -197,11 +197,11 @@
     },
     "dg-phone-cost": {
       file: "account_activities_202612 (2) live HS Search $ + Call details (47), rule pav-search-cost-per-phone-tile, recheck 12/20/2026",
-      fields: "Search $/phone = $7,195.78 ÷ 13 = ~$554, calls = leads, goal ≤ $175, phones Call details (47) Dec calendar, spend account_activities_202612 (2) live HS excluding Invalid activity credit"
+      fields: "Search $/phone = $8,074.57 ÷ 22 = ~$367, calls = leads, goal ≤ $175, phones Call details (51) Dec calendar through 12/25, spend account_activities_202612 (3) live HS"
     },
     "dg-case-cost": {
       file: "casesLeadsSpend Dec* through 12/20 + channelMonths Yelp Ad Analytics + Contact_12-20 Client creates, recheck 12/21/2026",
-      fields: "Dec* through 12/22: Search $7,195.78 + LSA $4,861.89 + Yelp $1,047 = $13,105 media ÷ 18 cases = ~$728. Goal ≤ $650. Oct and Nov proof on file in KPI_SOURCES history."
+      fields: "Dec* through 12/25: Search $8,074.57 + LSA $5,011.89 + Yelp $1,047 = $14,134 media ÷ 22 cases = ~$642. Goal ≤ $650. Oct and Nov proof on file in KPI_SOURCES history."
     },
     "dg-contact-case": {
       file: "Same May–Nov window as sales-cost-funnel: channelMonths direct contacts and casesLeadsSpend Client creates, recheck 12/03/2026",
@@ -209,7 +209,7 @@
     },
     "spend-goal-nov": {
       file: "account_activities_202612 (2), Yelp Ad Analytics Dec 1–20 12/21/2026 DL, channelMonths Dec*, recheck 12/21/2026",
-      fields: "Dec* through 12/22: Search $7,195.78 + LSA $4,861.89 + Yelp $1,047 = $13,105 toward ≤ $20k Search + LSA + Yelp variable media cap"
+      fields: "Dec* through 12/25: Search $8,074.57 + LSA $5,011.89 + Yelp $1,047 = $14,134 toward ≤ $20k Search + LSA + Yelp variable media cap"
     },
     "cash-collected": {
       file: "ledger_account_activity_report (38).csv through 12/20/2026, incoming Credits excluding Refunded and Rejected",
@@ -727,13 +727,13 @@
     asOf: "2026-12-25",
     lastUpdated: "2026-12-25",
     updateLabel: "December 2026",
-    updateScope: "Dec* leads refreshed 12/25: Call details (51) 22 Search phones through 12/25, leads-inbox (45), HubSpot forms 23, account_activities_202612 (3) Search $8,074.57 and LSA $5,011.89, Campaign report (84) Dec 1–25 impr/clicks. Ledger and Contact still 12/20–12/22 exports.",
-    source: "Call details (51), leads-inbox (45), account_activities_202612 (3), Campaign report (84), Contact_12-22-2026, ledger_account_activity_report (39), hubspot call-back-list 12/21, Yelp Ad Analytics through 12/20.",
+    updateScope: "Dec* through 12/25 DL: Contact_12-25 twenty-two Dec Client creates, Auto stack 73, Call details (51) phones, leads-inbox (45), HubSpot forms 23, account_activities_202612 (3), Campaign (84). Ledger still (39) through 12/21.",
+    source: "Call details (51), leads-inbox (45), account_activities_202612 (3), Campaign report (84), Contact_12-25-2026, ledger_account_activity_report (39), hubspot call-back-list 12/21, Yelp Ad Analytics through 12/20.",
     /* Per Monthly KPI tile · source export date · corner refreshed stamp */
     tileAsOf: {
       "#01": "2026-12-25",
-      "#02": "2026-12-20",
-      "#03": "2026-12-22",
+      "#02": "2026-12-25",
+      "#03": "2026-12-25",
       "#04": "2026-12-21",
       "cash-pace": "2026-12-21",
       "yelp": "2026-12-22",
@@ -745,7 +745,7 @@
       "dg-ctr": "2026-12-21",
       "dg-click-call": "2026-12-21",
       "dg-phone-cost": "2026-12-20",
-      "dg-case-cost": "2026-12-22",
+      "dg-case-cost": "2026-12-25",
       "dg-contact-case": "2026-12-13",
       "click-call-monitor": "2026-12-20",
       "client-referrals-review": "2026-11-23",
@@ -981,7 +981,7 @@
     kpis: [
       /* #01/#02 hydrated by applyTileMonth from channelMonths + casesLeadsSpend */
       { id: "#01", label: "Lead Calls", value: "83", target: "≥ 160", mom: null, count: 83, verified: true, hit: false, alert: true, gauge: true, augUpdated: true, updatedAsOf: "2026-12-20" },
-      { id: "#02", label: "New Cases", value: "18", target: "≥ 23", mom: null, count: 18, verified: true, hit: false, alert: true, gauge: true, augUpdated: true, updatedAsOf: "2026-12-20" },
+      { id: "#02", label: "New Cases", value: "22", target: "≥ 23", mom: null, count: 22, verified: true, hit: false, alert: true, gauge: true, augUpdated: true, updatedAsOf: "2026-12-25" },
       /* staging — restore by removing archived: true · work doc DASHBOARD-STAGING.md · Missed Opportunity */
       { id: "#19", label: "Missed Opportunity", value: "—", target: "$0", mom: null, verified: false, alert: false, lostTracker: true, augUpdated: false, archived: true },
       { id: "#21", label: "Answered Calls", value: "—", target: "≥ 90%", mom: null, verified: false, alert: false, gauge: true, goal: true, archived: true },
@@ -1714,7 +1714,7 @@
       { month: "Sep", closed: null, newCases: 16, redAccounts: null },
       { month: "Oct", closed: null, newCases: 22, redAccounts: null },
       { month: "Nov*", closed: null, newCases: 22, redAccounts: null },
-      { month: "Dec*", closed: null, newCases: 18, redAccounts: null }
+      { month: "Dec*", closed: null, newCases: 22, redAccounts: null }
     ],
     pipeline: [
       { month: "Jun", closed: 11, mom: "+38%" },
@@ -1733,7 +1733,7 @@
       { month: "Sep", cases: 16, leads: 101, spend: 19083.93, lsaSpend: 5432.71, adsSpend: 13651.22, adsLeads: 41, websiteLeads: 4 },
       { month: "Oct*", cases: 22, leads: 109, spend: 13874.46, lsaSpend: 4319.02, adsSpend: 9555.44, adsLeads: 19, websiteLeads: 18 },
       { month: "Nov", cases: 22, leads: 160, spend: 19623.95, lsaSpend: 9381.23, adsSpend: 10242.72, adsLeads: 22, websiteLeads: 32 },
-      { month: "Dec*", cases: 18, leads: 96, spend: 14133.87, lsaSpend: 5011.89, adsSpend: 8074.57, adsLeads: 22, websiteLeads: 23 }
+      { month: "Dec*", cases: 22, leads: 96, spend: 14133.87, lsaSpend: 5011.89, adsSpend: 8074.57, adsLeads: 22, websiteLeads: 23 }
     ],
     /**
      * Justia Profile Stats · Kate 09/18/2026.
@@ -2383,12 +2383,12 @@
         monthCollected: 115655,
         monthCollectedAsOf: "2026-12-21",
         monthCollectedSource: "ledger_account_activity_report (39).csv Dec 1–21/2026 incoming Trust Credits: Credit on Date in Dec excluding Payment Method (Refunded) and (Rejected), last incoming 12/21/2026",
-        newCases: 18,
+        newCases: 22,
         daysElapsed: 21,
         creditNewClients: 53880,
         creditCollections: 61775,
         revenueSplitAsOf: "2026-12-21",
-        revenueSplitNote: "ledger (39) Dec incoming $115,655 on Date in Dec through 12/21, excludes (Refunded)/(Rejected). New vs collections from Case Link open date on merged case_list_report Downloads exports. W1 $32,525 · W2 $51,780 · W3 $31,350 incremental. Pace day 21 of 31. Contact_12-22-2026 eighteen Dec Client creates. Aggregates only.",
+        revenueSplitNote: "ledger (39) Dec incoming $115,655 on Date in Dec through 12/21, excludes (Refunded)/(Rejected). New vs collections from Case Link open date on merged case_list_report Downloads exports. W1 $32,525 · W2 $51,780 · W3 $31,350 incremental. Pace day 21 of 31. Contact_12-25-2026 twenty-two Dec Client creates. Revenue split still keyed to ledger through 12/21 until ledger refresh. Aggregates only.",
         creditByPracticeAsOf: "2026-12-03",
         creditByPracticeNote:
           "ledger (31) Dec 1–3 Trust Credits joined to case_list_report (16) and Contact_12-03 Case Type / practice tags. Guide practice buckets. Aggregates only.",
