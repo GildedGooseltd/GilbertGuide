@@ -3,7 +3,7 @@
  * (former Dashboards charts live at the bottom of the KPIs tab).
  */
 (function () {
-  const RENDER_VER = "20261224-lead-source-layout";
+  const RENDER_VER = "20261225-dl-refresh";
   const SALES_FUNNEL_SLICE_COUNT_FS = 20;
   const SALES_FUNNEL_SLICE_COUNT_FS_IMPR = 15;
   const SALES_FUNNEL_STAGE_LABEL_FS = 13;
@@ -77,7 +77,7 @@
   const KPI_SOURCES = {
     "#01": {
       file: "Call details (47) through 12/20/2026, leads-inbox (43) through 12/20/2026, account_activities_202612 (2) Dec MTD, hubspot-custom-report-yelp-call-log-2026-12-14.zip, FindLaw INSIGHT 11/19/2026, Yelp Ad Analytics Nov 15–Dec 14",
-      fields: "Jun 228, Jul 289, Aug 111, Sep 101, Oct* 109, Nov 160, Dec* MTD 87 = Search 13 + LSA 41 + HubSpot Forms 23 + Yelp 10 Yelp Ads platform Dec. HS forms hubspot-custom-report-call-back-list-2026-12-21.zip · 23 named form rows Create Date Dec 1–20. leads-inbox (45) Dec 41 received, 20 charged after M: missed prefix rule."
+      fields: "Jun 228, Jul 289, Aug 111, Sep 101, Oct* 109, Nov 160, Dec* MTD 96 = Search paid 45 + LSA 41 + Yelp 10. Search paid 45 = 22 Call details (51) phones + 23 HubSpot forms. leads-inbox (45) Dec 41 received, 20 charged after M: missed prefix."
     },
     "yelp": {
       file: "Yelp public scrape 12/16/2026, Google Maps live scrape 12/16/2026, DATA.reviews profiles",
@@ -180,16 +180,16 @@
       fields: "Donut lead share from channel contact totals. Table Total Contracted Fee, Est Collected = contracted × Rolling 6 Mo rate with no trust floor, Avg Contracted Fee on priced matches, and Avg Collected from trust credited on matched clients when on file."
     },
     "sales-cost-funnel": {
-      file: "Campaign reports Jul–Nov, account_activities May–Dec*, Call details (49) through 12/22, leads-inbox (45), Yelp Ad Analytics through 12/20, Engagement_overview GA4, FindLaw INSIGHT, salesFunnelCaseEconomics Contact_12-22, channelMonths, recheck 12/24/2026 DL",
+      file: "Campaign reports through (84) Dec 1–25, account_activities_202612 (3), Call details (51) through 12/25, leads-inbox (45), Yelp through 12/20, Engagement_overview GA4, Contact_12-22, channelMonths, recheck 12/25/2026 DL",
       fields: "Cumulative May through Dec* on channelMonths on file, not filtered to the month pill. Yelp funnel impr and clicks sum yelpBaseline.adImpressionsByMonth and adClicksByMonth including Nov 15,077 impr and 183 clicks. Yelp contacts sum channelMonths.yelp, 50 through Dec* with 10 Dec platform leads. Signed Yelp 4 cumulative Jul Aug Dec*. Kate lock 12/22/2026."
     },
     "dg-ctr": {
-      file: "Campaign report (79) 11/20–12/20/2026, Engagement_overview (6) GA4 through 12/03/2026, Yelp Ad Analytics through 12/20, recheck 12/22/2026",
-      fields: "Dec* Search Impr/clicks: Campaign (79) window 11/20–12/20, not Dec 1–31 calendar. 1,199 ÷ 23,665 ≈ 5.1%. Phones 13 Dec 1–20 Call details (47). Goal ≥ 4% Paid Search only."
+      file: "Campaign report (84) Dec 1–25/2026, Engagement_overview (6) GA4 through 12/03/2026, Yelp Ad Analytics through 12/20, recheck 12/25/2026",
+      fields: "Dec* Search Impr/clicks: Campaign report (84) Dec 1–25 calendar. 996 clicks ÷ 21,712 impr ≈ 4.6%. Phones 22 Dec 1–25 Call details (51). Goal ≥ 4% Paid Search only."
     },
     "dg-click-call": {
-      file: "Campaign report (79) interactions, Call details (47) Dec phones, account_activities_202612 (2), leads-inbox (43), recheck 12/22/2026",
-      fields: "Dec* click denominator: Campaign (79) 11/20–12/20, not Dec calendar. 13 phones ÷ 1,199 clicks ≈ 1.1%. Goal ≥ 15%. Spend leg account_activities HS."
+      file: "Campaign report (84) Dec clicks, Call details (51) Dec phones, account_activities_202612 (3), leads-inbox (45), recheck 12/25/2026",
+      fields: "Dec* calendar Dec 1–25: 22 phones ÷ 996 clicks ≈ 2.2%. Campaign (84). Spend leg account_activities_202612 (3) HS $8,074.57. Goal ≥ 15%."
     },
     "click-call-monitor": {
       file: "account_activities_202611 (2) Nov live HS clicks and spend, Call details (38) Nov calendar phones, baseline 15%, recheck 12/03/2026",
@@ -257,7 +257,7 @@
     "#01": {
       title: "#01 Lead Calls",
       desc: "Uses the selected tile month. June and July are proof months for the paid stack. August MTD is low because Search ads were paused unpaid. Stack = Search paid engagements + LSA inbox + Yelp contacts + Justia + FindLaw. Search = Call details phones plus HubSpot form submits with Conversion Date, not a separate forms row. Nov+ Yelp contacts use channelMonths CH-YELP inbound when Yelp platform leads are blank. Jun–Oct Yelp may still use Messages + round(Calls × 46%) when that is on file. Justia contacts = calls + emails allocated across Mar–Aug. Track table lists only channels with lead activity this month.",
-      formula: "Nov 160 = LSA 93 + Search 54 + FindLaw 6 + Yelp 7. Search 54 = 22 phones + 32 forms. Dec* 87 = Search 36 + LSA 41 + Yelp 10. Search 36 = 13 phones + 23 forms. Target = round of the last 3 complete months on file."
+      formula: "Nov 160 = LSA 93 + Search 54 + FindLaw 6 + Yelp 7. Search 54 = 22 phones + 32 forms. Dec* 96 = Search paid 45 + LSA 41 + Yelp 10. Search paid 45 = 22 phones + 23 forms. Target = round of the last 3 complete months on file."
     },
     "#02": {
       title: "#02 New Cases",
@@ -423,7 +423,7 @@
     "spend-goal-nov": {
       title: "Spend / Goal",
       desc: "Follows the KPI tile month. Variable media toward the monthly cap: Search + LSA + Yelp. Justia and FindLaw fees stay off this tile. Goal stays ≤ $20k until Kate locks a month-specific cap. Hero is MTD spend on file. Projected is MTD pace across the calendar month when the month is still open.",
-      formula: "Spend = Search + LSA + Yelp from channelMonths for the tile month. Goal = $20,000. Left = Goal minus Spend. Projected = Spend ÷ days on file × days in month. Dec* on file through 12/22: Search $7,195.78 + LSA $4,861.89 + Yelp $1,047 = $13,105."
+      formula: "Spend = Search + LSA + Yelp from channelMonths for the tile month. Goal = $20,000. Left = Goal minus Spend. Projected = Spend ÷ days on file × days in month. Dec* through 12/25 DL: Search $8,074.57 + LSA $5,011.89 + Yelp $1,047 = $14,134."
     },
     "cash-pace": {
       title: "Revenue",
@@ -724,14 +724,14 @@
 
   const DATA = {
     period: "December 2026",
-    asOf: "2026-12-21",
-    lastUpdated: "2026-12-21",
+    asOf: "2026-12-25",
+    lastUpdated: "2026-12-25",
     updateLabel: "December 2026",
-    updateScope: "ledger (39): Dec* incoming $115,655 through 12/21. 2026 YTD $1,117,616 with Oct cashier add-on. Trust open $1,992,202 on Trust_account_summary_12-20-2026. Contact_12-20-2026 Dec 18 Client creates. Lead stack unchanged Call details (47), leads-inbox (43), account_activities_202612 (2). Dec Search Impr/clicks Campaign report (79) 11/20–12/20.",
-    source: "ledger_account_activity_report (39), Trust_account_summary_12-20-2026.csv, Contact_12-20-2026.csv, leads-inbox (43), Call details (47), account_activities_202612 (2), Campaign report (79), hubspot call-back-list 12/21, Yelp Ad Analytics through 12/20.",
+    updateScope: "Dec* leads refreshed 12/25: Call details (51) 22 Search phones through 12/25, leads-inbox (45), HubSpot forms 23, account_activities_202612 (3) Search $8,074.57 and LSA $5,011.89, Campaign report (84) Dec 1–25 impr/clicks. Ledger and Contact still 12/20–12/22 exports.",
+    source: "Call details (51), leads-inbox (45), account_activities_202612 (3), Campaign report (84), Contact_12-22-2026, ledger_account_activity_report (39), hubspot call-back-list 12/21, Yelp Ad Analytics through 12/20.",
     /* Per Monthly KPI tile · source export date · corner refreshed stamp */
     tileAsOf: {
-      "#01": "2026-12-22",
+      "#01": "2026-12-25",
       "#02": "2026-12-20",
       "#03": "2026-12-22",
       "#04": "2026-12-21",
@@ -1116,7 +1116,7 @@
       },
       {
         month: "Dec*",
-        search: 13,
+        search: 22,
         lsa: 41,
         hubspot: 23,
         hubspotForms: 23,
@@ -1126,9 +1126,9 @@
         justiaSpend: 0,
         findlaw: 0,
         findlawSpend: 0,
-        searchSpend: 7195.78,
-        lsaSpend: 4861.89,
-        note: "Dec* MTD through 12/22/2026. Call details (47) Search 13 phones, 6 Received, 7 Missed. leads-inbox (45) Dec 41 received, 20 charged after M: missed prefix. HubSpot Forms 23 from hubspot-custom-report-call-back-list-2026-12-21.zip · named forms Create Date Dec 1–20. account_activities_202612 (3) HS $7,195.78, LSA $4,861.89. Yelp spend $1,047 Yelp spend panel 12/1–12/22, Ad Analytics twin $965.88 through 12/20. Yelp contacts 10 platform ad leads Dec on Yelp dashboard 12/22."
+        searchSpend: 8074.57,
+        lsaSpend: 5011.89,
+        note: "Dec* MTD through 12/25/2026. Call details (51) Search 22 phones, 14 Received, 8 Missed. leads-inbox (45) Dec 41 received, 20 charged after M: missed prefix. HubSpot Forms 23 call-back-list through 12/21. account_activities_202612 (3) HS $8,074.57, LSA $5,011.89 through 12/23 billing export. Yelp spend $1,047 panel 12/1–12/22. Yelp contacts 10 platform ad leads."
       }
     ],
     /** Search Campaign Impr/Clicks/Phone calls by tile month. */
@@ -1189,15 +1189,15 @@
         windowNote: "Phones Call details (38) Nov calendar: 22 Search calls, 10 Received, 12 Missed. Spend account_activities_202611 (2) live HS $10,242.72 across 823 clicks. Impr 12,759 held from Campaign report (67) Oct 31–Nov 27 window. $/phone ~$466. Click → call 22 ÷ 823 ≈ 2.7%."
       },
       Dec: {
-        impressions: 23665,
-        clicks: 1199,
-        phoneCalls: 13,
-        searchSpendLock: 7195.78,
-        imprClicksWindow: "11/20–12/20",
-        imprClicksReport: "Campaign report (79)",
-        imprClicksNotCalendar: true,
-        phonesWindow: "12/1–12/20 Call details (47)",
-        windowNote: "Dec* phones through 12/20/2026 on Call details (47): 13 Search, 6 Received, 7 Missed. Spend account_activities_202612 (2) HS $7,195.78. Impr 23,665 and interactions 1,199 from Campaign report (79) window 11/20–12/20 Total Search, not Dec 1–31 calendar. $/phone ~$554. Click → call 13 ÷ 1,199 ≈ 1.1%."
+        impressions: 21712,
+        clicks: 996,
+        phoneCalls: 22,
+        searchSpendLock: 8074.57,
+        imprClicksWindow: "12/1–12/25",
+        imprClicksReport: "Campaign report (84)",
+        imprClicksNotCalendar: false,
+        phonesWindow: "12/1–12/25 Call details (51)",
+        windowNote: "Dec* through 12/25/2026. Phones Call details (51): 22 Search, 14 Received, 8 Missed. Spend account_activities_202612 (3) HS $8,074.57. Impr 21,712 and clicks 996 from Campaign report (84) Dec 1–25 Total Search. $/phone ~$367. Click to call 22 ÷ 996 ≈ 2.2%."
       }
     },
     searchClickConversion: {
@@ -1733,7 +1733,7 @@
       { month: "Sep", cases: 16, leads: 101, spend: 19083.93, lsaSpend: 5432.71, adsSpend: 13651.22, adsLeads: 41, websiteLeads: 4 },
       { month: "Oct*", cases: 22, leads: 109, spend: 13874.46, lsaSpend: 4319.02, adsSpend: 9555.44, adsLeads: 19, websiteLeads: 18 },
       { month: "Nov", cases: 22, leads: 160, spend: 19623.95, lsaSpend: 9381.23, adsSpend: 10242.72, adsLeads: 22, websiteLeads: 32 },
-      { month: "Dec*", cases: 18, leads: 87, spend: 13105.08, lsaSpend: 4861.89, adsSpend: 7195.78, adsLeads: 13, websiteLeads: 23 }
+      { month: "Dec*", cases: 18, leads: 96, spend: 14133.87, lsaSpend: 5011.89, adsSpend: 8074.57, adsLeads: 22, websiteLeads: 23 }
     ],
     /**
      * Justia Profile Stats · Kate 09/18/2026.
@@ -3408,7 +3408,7 @@
         } else if (key === "Jul") {
           leads.cashGoalNote = "Jul complete stack · HubSpot forms report 10/02";
         } else if (key === "Dec") {
-          leads.cashGoalNote = "Dec* MTD through 12/22 · Search 36 · LSA 41 · Yelp 10 · Lead Calls 87";
+          leads.cashGoalNote = "Dec* MTD through 12/25 · Search paid 45 · LSA 41 · Yelp 10 · Lead Calls 96";
         } else {
           leads.cashGoalNote = `${key} complete stack`;
         }
@@ -4138,6 +4138,102 @@
       <line x1="${pad.l}" y1="${pad.t + plotH}" x2="${w - pad.r}" y2="${pad.t + plotH}" class="kpi-chart-baseline"/>
       <text x="18" y="${pad.t + plotH / 2}" text-anchor="middle" transform="rotate(-90 18 ${pad.t + plotH / 2})" class="kpi-chart-axis">Leads</text>
     </svg>`;
+  }
+
+  /** Monthly phones and form submits by channel from channelMonths · Kate 12/25/2026 */
+  function channelCallsFormsLineSeries() {
+    const months = chronological(DATA.channelMonths || []);
+    return months.map(m => ({
+      month: String(m.month || ""),
+      searchPhones: m.search != null ? Number(m.search) || 0 : 0,
+      hubspotForms: m.hubspotForms != null
+        ? Number(m.hubspotForms) || 0
+        : (m.hubspot != null ? Number(m.hubspot) || 0 : 0),
+      lsa: m.lsa != null ? Number(m.lsa) || 0 : 0,
+      yelp: m.yelp != null ? Number(m.yelp) || 0 : 0,
+      justia: m.justia != null ? Number(m.justia) || 0 : 0,
+      findlaw: m.findlaw != null ? Number(m.findlaw) || 0 : 0
+    }));
+  }
+
+  function channelCallsFormsLineChart(rows) {
+    if (!rows || !rows.length) return "";
+    const series = [
+      { key: "searchPhones", label: "Search phones", color: CHANNEL_COLORS.Search, dash: false },
+      { key: "hubspotForms", label: "HubSpot forms", color: CHANNEL_COLORS.Websites, dash: true },
+      { key: "lsa", label: "LSA inbox", color: CHANNEL_COLORS.LSA, dash: false },
+      { key: "yelp", label: "Yelp", color: CHANNEL_COLORS.Yelp, dash: false },
+      { key: "justia", label: "Justia", color: CHANNEL_COLORS.Justia, dash: true },
+      { key: "findlaw", label: "FindLaw", color: "#4b5563", dash: false }
+    ];
+    const active = series.filter(s =>
+      rows.some(r => Number(r[s.key]) > 0)
+    );
+    if (!active.length) return "";
+    const allVals = rows.flatMap(r => active.map(s => Number(r[s.key]) || 0));
+    const axisMax = axisMaxAboveData(Math.max(...allVals, 1) * 1.08, 25);
+    const w = 1040;
+    const h = 360;
+    const pad = { l: 58, r: 24, t: 40, b: 52 };
+    const plotW = w - pad.l - pad.r;
+    const plotH = h - pad.t - pad.b;
+    const n = rows.length;
+    const xAt = i => pad.l + (n <= 1 ? plotW / 2 : (i * plotW) / (n - 1));
+    const yAt = v => pad.t + plotH * (1 - v / axisMax);
+    const step = axisMax <= 100 ? 25 : axisMax <= 200 ? 50 : 100;
+    const tickVals = [];
+    for (let t = 0; t <= axisMax; t += step) tickVals.push(t);
+    const ticks = tickVals.map(t => {
+      const y = yAt(t);
+      return `<g>
+        <line x1="${pad.l}" y1="${y}" x2="${w - pad.r}" y2="${y}" class="kpi-chart-grid"/>
+        <text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" class="kpi-chart-axis">${t}</text>
+      </g>`;
+    }).join("");
+    const lines = active.map(s => {
+      const pts = rows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(Number(r[s.key]) || 0).toFixed(1)}`);
+      const dash = s.dash ? ' stroke-dasharray="7 5"' : "";
+      const dots = rows.map((r, i) => {
+        const v = Number(r[s.key]) || 0;
+        const cx = xAt(i);
+        const cy = yAt(v);
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="${s.color}" stroke="#fff" stroke-width="1.5">
+          <title>${escapeHtml(s.label)} · ${escapeHtml(rows[i].month)}: ${v}</title>
+        </circle>`;
+      }).join("");
+      return `<g class="kpi-channel-line-${escapeHtml(s.key)}">
+        <polyline points="${pts.join(" ")}" fill="none" stroke="${s.color}" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"${dash}/>
+        ${dots}
+      </g>`;
+    }).join("");
+    const xLabels = rows.map((r, i) =>
+      `<text x="${xAt(i).toFixed(1)}" y="${h - 14}" text-anchor="middle" class="kpi-chart-label">${escapeHtml(r.month)}</text>`
+    ).join("");
+    const legend = `<div class="kpi-chart-legend kpi-channel-calls-forms-legend">${active.map(s =>
+      `<span class="kpi-legend-item"><span class="kpi-stack-swatch" style="background:${s.color}" aria-hidden="true"></span> ${escapeHtml(s.label)}</span>`
+    ).join("")}<span class="kpi-legend-item kpi-legend-dash-note">Dashed lines = form submits</span></div>`;
+    const aria = active.map(s => s.label).join(", ");
+    return `<svg class="kpi-chart-svg kpi-chart-svg-wide kpi-chart-svg-plot kpi-channel-calls-forms-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly calls and forms by channel: ${escapeHtml(aria)}">
+      <rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" class="kpi-chart-plot-bg"/>
+      ${ticks}${lines}${xLabels}
+      <text x="16" y="${pad.t + plotH / 2}" text-anchor="middle" transform="rotate(-90 16 ${pad.t + plotH / 2})" class="kpi-chart-axis">Contacts</text>
+    </svg>${legend}`;
+  }
+
+  function channelCallsFormsLineTable(rows) {
+    if (!rows.length) return "";
+    return kpiDetailTable(
+      ["Month", "Search phones", "HubSpot forms", "LSA inbox", "Yelp", "Justia", "FindLaw"],
+      rows.map(r => [
+        escapeHtml(r.month),
+        String(r.searchPhones),
+        String(r.hubspotForms),
+        String(r.lsa),
+        String(r.yelp),
+        String(r.justia),
+        String(r.findlaw)
+      ])
+    );
   }
 
   function casesMomByMonth(rows, series) {
@@ -6234,6 +6330,31 @@
       </div>`,
       { verified: true, asOf: "2026-12-22" }
     );
+  }
+
+  function leadSourceCallsFormsLineSectionHtml() {
+    const rows = channelCallsFormsLineSeries();
+    const chart = channelCallsFormsLineChart(rows);
+    if (!chart) return "";
+    const asOf = resolveTileAsOf("#01") || "2026-12-22";
+    return `<section class="kpi-section kpi-section-static kpi-verified" data-feedback-id="section-channel-calls-forms-line" data-feedback-label="Calls and forms by channel">
+      ${statusCorner(true)}
+      ${kpiSectionStaticHead(
+        "Calls and Forms by Channel",
+        "Monthly phones and HubSpot form submits from channelMonths. Search phones are Call details Search campaigns. Form submits use the same HubSpot form count as Lead Calls and roll into Paid Search on the stack. LSA is leads-inbox received. Yelp, Justia, and FindLaw follow channelMonths contact definitions."
+      )}
+      <div class="kpi-section-body">
+        ${lsCard(
+          "Monthly Trend",
+          `<div class="ls-chart-split ls-chart-split-table-left ls-calls-forms-line-split">
+            <div class="ls-chart-plot">${chart}</div>
+            <div class="ls-chart-desc">${channelCallsFormsLineTable(rows)}</div>
+            <div class="ls-chart-split-foot"><p class="data-inline-note">${sourceFootnote("#01")}</p></div>
+          </div>`,
+          { verified: true, asOf }
+        )}
+      </div>
+    </section>`;
   }
 
   function costPerResponseChart(channels) {
@@ -10947,6 +11068,7 @@
         ${leadSourceSummaryStripHtml()}
         ${healthMetricsLeadSourceSectionHtml()}
         ${channelActivitySectionHtml()}
+        ${leadSourceCallsFormsLineSectionHtml()}
         ${leadSourceWebsiteSectionHtml()}
         ${leadSourceYelpInsightsHtml()}
       </div>
