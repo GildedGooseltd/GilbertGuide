@@ -53,9 +53,27 @@ Bio (396 chars, no `I`-starts, bio not ad):
 
 > Andrew Brown is Founding Attorney of Pav Law, a Colorado criminal defense firm based in Colorado Springs, serving El Paso, Teller, Douglas, and Arapahoe counties, with defense in Adams and Denver counties. The work is driven by compassion, respect, and dedication to the truth — standing with people facing DUI, DV, assault, and other charges during difficult moments. Focus stays on clear advice, careful review, and defense built around the person, not just the charge.
 
-Note: county list above reflects 4 core + 2 hubs pending final lock. Update this block once Kate locks 4 vs 6.
+Note: county list above reflects 4 core + 2 hubs pending final lock. Update this block once Kate locks the full ad-county list.
 
 Tagline locks (2026-12-28): `Clear advice when everything feels uncertain.` + `Know where you stand. Know what comes next.` Prior lead held as alt: `Steady defense. Clear next steps.` Other alts: `In your corner.` / `Defense built around the person, not just the charge.`
+
+Values-line options (replaces `compassion, respect, dedication` — pick one, then swap into bio + overview):
+Top pick: `Listen carefully. Explain plainly. Defend thoroughly.`
+Contenders: `Clarity first. Preparation always. People over paperwork.` / `Honest advice. Thorough review. Steady presence.` / `Facts first. Next steps clear. No one left guessing.` / `Straight answers. Full preparation. Standing with you.`
+
+Counties served (bulleted, matches overview):
+- El Paso County (Colorado Springs, Fountain, Monument, Manitou Springs, Security-Widefield)
+- Teller County (Woodland Park, Cripple Creek, Florissant, Victor)
+- Douglas County (Castle Rock, Parker, Highlands Ranch, Lone Tree, Castle Pines)
+- Arapahoe County (Aurora, Centennial, Englewood, Littleton, Greenwood Village)
+- Adams County (Thornton, Westminster, Brighton, Commerce City, Northglenn)
+- Denver County and surrounding Front Range communities
+
+LinkedIn specialties (final 20): Criminal Defense, DUI Defense, DWAI Defense, Domestic Violence Defense, Assault Defense, Drug Crime Defense, Sex Crime Defense, Theft & Property Crime Defense, Colorado Criminal Defense, Military & Veterans Defense, Felony Defense, Misdemeanor Defense, Traffic Offenses Defense, Express Consent DMV Hearings, Immigration Consequences of Criminal Charges, Marijuana Possession & Distribution, CDL Defense, Record Sealing & Post Conviction, Weapons Charges Defense, Protection Orders Defense. No white collar — excluded per firm. Rotation bench: Warrants and Failure to Appear, Probation Violations Defense, Federal Criminal Defense, Harassment and Stalking Defense, Juvenile Defense. Extended bench: Menacing, Burglary, Robbery, Criminal Mischief, Kidnapping, Hit and Run, Vehicular Assault and Homicide, Felony DUI, Student and Campus, Professional License (all as `X Defense` or plain-charge form).
+
+Non-`Defense` phrasing pool (rotate into specialties/homepage sublines): DUI & DWAI, plain charge names, `X Attorney`/`X Lawyer` role terms, process terms (Bond & Bail Hearings, DMV Hearings, Restraining Orders, Treatment & Diversion Programs, Firearm Rights Restoration). Full pools in thread 2026-12-28.
+
+Company overview: paste-ready 1,870-char version with bulleted counties + full practice list lives in [PAV-LAW-INFO-GUIDE.md](PAV-LAW-INFO-GUIDE.md).
 
 ## History
 
