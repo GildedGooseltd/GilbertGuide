@@ -32,11 +32,13 @@ Updated: 2026-12-28 (America/Denver)
 
 ## LinkedIn specialties (final 20, 2026-12-28)
 
-Keep 17 shown, drop duplicate `Military Criminal Defense` (covered by `Military & Veterans Defense`), add 3: `DWAI Defense`, `Weapons Charges Defense`, `White Collar Defense`.
+Keep 17 shown, drop duplicate `Military Criminal Defense` (covered by `Military & Veterans Defense`), add 3: `DWAI Defense`, `Weapons Charges Defense`, `Protection Orders Defense`.
 
-Final paste list: Criminal Defense, DUI Defense, DWAI Defense, Domestic Violence Defense, Assault Defense, Drug Crime Defense, Sex Crime Defense, Theft & Property Crime Defense, Colorado Criminal Defense, Military & Veterans Defense, Felony Defense, Misdemeanor Defense, Traffic Offenses Defense, Express Consent DMV Hearings, Immigration Consequences of Criminal Charges, Marijuana Possession & Distribution, CDL Defense, Record Sealing & Post Conviction, Weapons Charges Defense, White Collar Defense.
+Final paste list: Criminal Defense, DUI Defense, DWAI Defense, Domestic Violence Defense, Assault Defense, Drug Crime Defense, Sex Crime Defense, Theft & Property Crime Defense, Colorado Criminal Defense, Military & Veterans Defense, Felony Defense, Misdemeanor Defense, Traffic Offenses Defense, Express Consent DMV Hearings, Immigration Consequences of Criminal Charges, Marijuana Possession & Distribution, CDL Defense, Record Sealing & Post Conviction, Weapons Charges Defense, Protection Orders Defense.
 
-Rotation bench (swap in by season): Protection Orders Defense, Warrants and Failure to Appear, Probation Violations Defense, Federal Criminal Defense.
+Rotation bench (swap in by season): Warrants and Failure to Appear, Probation Violations Defense, Federal Criminal Defense.
+
+Firm does NOT do white collar — flag `White Collar Crimes`, `Mail Fraud`, `Wire Fraud` tiles/pages for removal from home + areas page. (2026-12-28)
 
 ## Firm facts
 
