@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pav Law Brand Guidelines</title>
+  <style>
+    :root {
+      --gg-cream: #f8f5ef;
+      --gg-cream-panel: #ece6dc;
+      --gg-paper: #fffcf7;
+      --gg-text-ink: #3d3028;
+      --gg-muted: #5c4f45;
+      --ntg-teal: #00d4c4;
+      --ntg-violet: #7c5cff;
+      --ntg-magenta: #b24bf3;
+      --ntg-blue: #4d8bff;
+      --pav-feather-green: #005f3e;
+      --gg-royal: #3a1a6e;
+      --gg-royal-deep: #2d1454;
+      --pav-shield-navy: #0c1a48;
+      --pav-shield-blue: #1e3a8a;
+      --pav-shield-gold: #d8a850;
+      --pav-teal: #0f766e;
+      --gg-royal-border: rgba(45, 20, 84, 0.28);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1.5rem 1.25rem 3rem;
+      background: var(--gg-paper);
+      color: var(--gg-text-ink);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 11pt;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 8.5in; margin: 0 auto; }
+    .cover {
+      min-height: 9.25in;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.25in 0.5in 1in;
+      margin: -1.5rem -1.25rem 0;
+      background:
+        linear-gradient(165deg, rgba(0, 212, 196, 0.08) 0%, rgba(124, 92, 255, 0.06) 38%, var(--gg-paper) 58%, var(--gg-cream) 100%),
+        var(--gg-cream);
+      page-break-after: always;
+    }
+    .cover-rule {
+      height: 4px;
+      width: 100%;
+      margin-top: 1.5rem;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--ntg-teal), var(--ntg-violet), var(--ntg-magenta), var(--pav-shield-blue));
+    }
+    .cover-kicker {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pav-shield-blue);
+      margin: 0 0 1rem;
+    }
+    .cover h1 {
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--pav-shield-navy);
+      font-size: 2.05rem;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .cover h1::after {
+      content: "";
+      display: block;
+      width: 100%;
+      max-width: 14rem;
+      height: 4px;
+      margin-top: 0.75rem;
+      background: linear-gradient(90deg, var(--ntg-teal), var(--ntg-violet), var(--ntg-magenta), var(--pav-shield-gold));
+      border-radius: 2px;
+    }
+    .cover-feather {
+      margin-top: 0.5rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--pav-teal);
+    }
+    .cover .subtitle {
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--gg-muted);
+      font-size: 11pt;
+      line-height: 1.55;
+      margin: 1.1rem 0 0;
+      max-width: none;
+      width: 100%;
+    }
+    .cover-strip-wrap {
+      margin-top: 2rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--gg-royal-border);
+      width: 100%;
+    }
+    .cover-strip {
+      display: flex;
+      width: 100%;
+    }
+    .cover-strip + .cover-strip { border-top: 1px solid var(--gg-royal-border); }
+    .cover-strip span { flex: 1; height: 2.35rem; min-width: 0; }
+    .cover-meta {
+      margin-top: auto;
+      padding-top: 2rem;
+      font-family: system-ui, sans-serif;
+      font-size: 9.5pt;
+      color: var(--gg-muted);
+      line-height: 1.5;
+    }
+    .swatch-cell {
+      display: inline-block;
+      width: 2.5rem;
+      height: 1.25rem;
+      border-radius: 4px;
+      border: 1px solid var(--gg-royal-border);
+      vertical-align: middle;
+    }
+    .logo-preview img { max-width: 100%; max-height: 4.25rem; object-fit: contain; }
+    .icon-samples {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .icon-samples img {
+      width: 3.5rem;
+      height: 3.5rem;
+      display: block;
+      margin: 0 auto 0.35rem;
+    }
+    .icon-samples .icon-card {
+      background: #0a1020;
+      border: 1px solid rgba(0, 212, 196, 0.35);
+      border-radius: 10px;
+      padding: 0.65rem;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 8.5pt;
+      color: #ececf2;
+    }
+    .example-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+    }
+    @media (max-width: 640px) { .example-grid { grid-template-columns: 1fr; } }
+    .example-good, .example-bad {
+      border-radius: var(--radius);
+      padding: 0.75rem 0.85rem;
+      font-size: 10pt;
+    }
+    .example-good {
+      background: #f0faf8;
+      border: 1px solid rgba(15, 118, 110, 0.35);
+    }
+    .example-bad {
+      background: #fdf2f4;
+      border: 1px solid rgba(207, 45, 86, 0.25);
+    }
+    .example-mark {
+      margin: 0 0 0.45rem;
+      font-family: Georgia, serif;
+      font-size: 11pt;
+      font-weight: 700;
+    }
+    .example-good .example-mark::before {
+      content: "✓ ";
+      color: #1f8a65;
+      font-weight: 800;
+    }
+    .example-bad .example-mark::before {
+      content: "✕ ";
+      color: #cf2d56;
+      font-weight: 800;
+    }
+    .example-demo {
+      margin-top: 0.45rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 8px;
+      font-family: Georgia, serif;
+      font-size: 10pt;
+      line-height: 1.45;
+    }
+    .example-good .example-demo { background: #fffcf7; border: 1px solid #ebe6de; }
+    .example-bad .example-demo { background: #f5f5f5; border: 1px solid #ddd; color: #777; }
+    .demo-kicker { color: #00d4c4; font-weight: 700; font-size: 9pt; letter-spacing: 0.04em; }
+    .demo-link { color: #6d28d9; text-decoration: underline; }
+    .demo-accent { display: inline-block; width: 2.5rem; height: 0.45rem; background: #b24bf3; border-radius: 2px; vertical-align: middle; margin-left: 0.35rem; }
+    .demo-gradient { height: 1.25rem; border-radius: 4px; background: linear-gradient(90deg, #00d4c4, #7c5cff, #b24bf3); margin-top: 0.35rem; }
+    .demo-swatches span { display: inline-block; width: 1.5rem; height: 1rem; border-radius: 3px; margin-right: 0.25rem; vertical-align: middle; border: 1px solid rgba(0,0,0,0.08); }
+    h2 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 14.5pt;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--pav-shield-blue);
+      margin: 1.75rem 0 0.85rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--pav-shield-navy);
+      font-size: 11.5pt;
+      margin: 1.1rem 0 0.45rem;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 0.65rem; }
+    a { color: #6d28d9; text-decoration: underline; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.5rem 0 1rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 9.5pt;
+      background: var(--gg-paper);
+      border: 1px solid var(--gg-royal-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    th, td {
+      padding: 0.45rem 0.55rem;
+      border-bottom: 1px solid var(--gg-royal-border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3ede4;
+      color: var(--pav-shield-navy);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .hex { font-family: ui-monospace, Menlo, monospace; font-size: 9pt; }
+    ul { margin: 0.25rem 0 0.85rem; padding-left: 1.25rem; }
+    li { margin-bottom: 0.35rem; }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin: 0.75rem 0 1rem;
+    }
+    @media (max-width: 700px) { .palette-grid { grid-template-columns: repeat(2, 1fr); } }
+    .chip {
+      background: var(--gg-paper);
+      border: 1px solid var(--gg-royal-border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-family: system-ui, sans-serif;
+      font-size: 8.5pt;
+      page-break-inside: avoid;
+    }
+    .chip-color { height: 2.35rem; }
+    .chip-label { padding: 0.4rem 0.5rem 0.1rem; font-weight: 700; color: var(--pav-shield-navy); }
+    .chip-hex { padding: 0 0.5rem 0.45rem; color: var(--gg-muted); }
+    .palette-figure {
+      margin: 0.75rem 0 1.25rem;
+      padding: 0.65rem;
+      background: var(--gg-paper);
+      border: 1px solid var(--gg-royal-border);
+      border-radius: var(--radius);
+    }
+    .palette-figure img { width: 100%; height: auto; display: block; }
+    .palette-figure figcaption {
+      font-family: system-ui, sans-serif;
+      font-size: 8.5pt;
+      color: var(--gg-muted);
+      margin-top: 0.45rem;
+    }
+    .font-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .font-specimen {
+      background: var(--gg-paper);
+      border: 1px solid var(--gg-royal-border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      page-break-inside: avoid;
+    }
+    .font-specimen .label {
+      font-family: system-ui, sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pav-shield-blue);
+      margin-bottom: 0.35rem;
+    }
+    .font-serif { font-family: Georgia, "Times New Roman", Times, serif; font-size: 1.12rem; line-height: 1.65; }
+    .font-ui { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.95rem; font-weight: 700; }
+    .font-mono { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; }
+    .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 640px) { .twocol { grid-template-columns: 1fr; } }
+    .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem; }
+    @media (max-width: 640px) { .do-dont { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--gg-paper);
+      border: 1px solid var(--gg-royal-border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+    }
+    .card h3 { margin-top: 0; font-size: 10.5pt; }
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin: 0.75rem 0 1rem;
+    }
+    @media (max-width: 640px) { .mood-grid { grid-template-columns: 1fr; } }
+    .mood-tile {
+      border-radius: 10px;
+      min-height: 6.5rem;
+      padding: 0.65rem;
+      font-family: system-ui, sans-serif;
+      font-size: 8.5pt;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border: 1px solid var(--gg-royal-border);
+    }
+    .mood-tile.light { color: var(--pav-shield-navy); }
+    .ntg-dark {
+      background: #040810;
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin: 0.75rem 0 1rem;
+      border: 1px solid rgba(0, 212, 196, 0.35);
+    }
+    .ntg-dark p, .ntg-dark li { color: #ececf2; }
+    .ntg-dark h3 { color: #00d4c4; }
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .logo-card {
+      background: var(--gg-paper);
+      border: 1px solid var(--gg-royal-border);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      font-family: system-ui, sans-serif;
+      font-size: 9pt;
+    }
+    .logo-preview {
+      height: 4.5rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+    .footer {
+      margin-top: 2rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--gg-royal-border);
+      font-family: system-ui, sans-serif;
+      font-size: 9pt;
+      color: var(--gg-muted);
+    }
+    .peacock-banner {
+      margin: 0.5rem 0 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      background: linear-gradient(120deg, rgba(0, 212, 196, 0.12), rgba(124, 92, 255, 0.1), rgba(178, 75, 243, 0.08));
+      border: 1px solid rgba(0, 212, 196, 0.35);
+      font-family: system-ui, sans-serif;
+      font-size: 9.5pt;
+    }
+    @media print {
+      @page { margin: 0.55in; }
+      body { padding: 0; }
+      .cover { margin: 0; min-height: 9in; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      h2, .chip-color, .cover-strip span, .cover-rule, .peacock-banner, th, .mood-tile, .logo-preview, .ntg-dark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      a { color: var(--gg-text-ink); text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="cover">
+      <p class="cover-kicker">WIP: Build a fresher brighter Pav Law brand</p>
+      <h1>Pav Law Brand Guidelines</h1>
+      <p class="cover-feather">Shield, feather, and iridescent teal-to-magenta energy</p>
+      <p class="subtitle">One art-direction system for Pav Law and NTGUILT. Use the brighter peacock palette on marketing creative, social, paid Search and display, swag, and ntguilt.com. Keep paper reporting shells for the performance dashboard, client print, HubSpot training, and directory copy. Primary hues: electric teal, peacock teal, feather emerald, magenta, violet, gem royal purple, shield navy, and shield blue. Share this PDF with designers, writers, photographers, and vendors.</p>
+      <div class="cover-strip-wrap" aria-hidden="true">
+        <div class="cover-strip">
+          <span style="background:#fffcf7" title="Paper"></span>
+          <span style="background:#00d4c4" title="Electric teal"></span>
+          <span style="background:#0f766e" title="Peacock teal"></span>
+          <span style="background:#005f3e" title="Feather emerald"></span>
+          <span style="background:#7c5cff" title="Violet"></span>
+          <span style="background:#b24bf3" title="Magenta"></span>
+          <span style="background:#6d28d9" title="Gem royal"></span>
+          <span style="background:#5b21b6" title="Gem royal mid"></span>
+          <span style="background:#4c1d95" title="Gem royal deep"></span>
+          <span style="background:#4d8bff" title="Electric blue"></span>
+          <span style="background:#1e3a8a" title="Shield blue"></span>
+          <span style="background:#0c1a48" title="Shield navy"></span>
+          <span style="background:linear-gradient(90deg,#00d4c4,#7c5cff,#b24bf3)" title="NTG gradient"></span>
+        </div>
+        <div class="cover-strip">
+          <span style="background:#d8a850" title="Shield gold"></span>
+          <span style="background:#b07828" title="Shield gold dark"></span>
+          <span style="background:#b8860b" title="Antique gold"></span>
+          <span style="background:#e3c58d" title="Gold bright"></span>
+          <span style="background:#a67c2e" title="Aged brass"></span>
+          <span style="background:#b66a3c" title="Copper"></span>
+          <span style="background:#7a512b" title="Bronze"></span>
+          <span style="background:#a7a9ac" title="Silver"></span>
+          <span style="background:#8b6f47" title="Antique brass dark"></span>
+          <span style="background:#3f474d" title="Gunmetal"></span>
+        </div>
+      </div>
+      <div class="cover-rule" aria-hidden="true"></div>
+      <p class="cover-meta">Prepared by Gilded Goose Limited · <a href="https://gildedgooselimited.com">gildedgooselimited.com</a> · <a href="mailto:support@gildedgooselimited.com">support@gildedgooselimited.com</a> · Revised 12/27/2026</p>
+    </section>
+
+    <h2 id="core">Peacock feather palette and surfaces</h2>
+    <div class="peacock-banner">Creative and campaign work should feel more fun and alive than a gray law-firm template. Use feather motifs, teal kickers, and the NTGUILT gradient on ads and social. Do not put NTGUILT gradients on court filings, Yelp, or sober letterhead unless marketing runs an approved hybrid concept.</div>
+    <h3>Gem royal and peacock primaries</h3>
+    <div class="palette-grid">
+      <div class="chip"><div class="chip-color" style="background:#00d4c4"></div><div class="chip-label">Electric teal</div><div class="chip-hex">#00d4c4 · NTG headers, kickers, links</div></div>
+      <div class="chip"><div class="chip-color" style="background:#0f766e"></div><div class="chip-label">Peacock teal</div><div class="chip-hex">#0f766e · firm accent, feathers, organic</div></div>
+      <div class="chip"><div class="chip-color" style="background:#005f3e"></div><div class="chip-label">Feather emerald</div><div class="chip-hex">#005f3e · shield feather</div></div>
+      <div class="chip"><div class="chip-color" style="background:#b24bf3"></div><div class="chip-label">Magenta</div><div class="chip-hex">#b24bf3 · NTG accent, website series</div></div>
+      <div class="chip"><div class="chip-color" style="background:#7c5cff"></div><div class="chip-label">Violet</div><div class="chip-hex">#7c5cff · icons, gradient mid</div></div>
+      <div class="chip"><div class="chip-color" style="background:#6d28d9"></div><div class="chip-label">Gem royal</div><div class="chip-hex">#6d28d9 · primary links, cases</div></div>
+      <div class="chip"><div class="chip-color" style="background:#5b21b6"></div><div class="chip-label">Gem royal mid</div><div class="chip-hex">#5b21b6 · ranks, charts</div></div>
+      <div class="chip"><div class="chip-color" style="background:#4c1d95"></div><div class="chip-label">Gem royal deep</div><div class="chip-hex">#4c1d95 · stacks, focus rings</div></div>
+      <div class="chip"><div class="chip-color" style="background:#4d8bff"></div><div class="chip-label">Electric blue</div><div class="chip-hex">#4d8bff · NTG icon strokes</div></div>
+      <div class="chip"><div class="chip-color" style="background:#0c1a48"></div><div class="chip-label">Shield navy</div><div class="chip-hex">#0c1a48 · titles</div></div>
+      <div class="chip"><div class="chip-color" style="background:#1e3a8a"></div><div class="chip-label">Shield blue</div><div class="chip-hex">#1e3a8a · sections, print, LSA</div></div>
+      <div class="chip"><div class="chip-color" style="background:linear-gradient(90deg,#00d4c4,#7c5cff,#b24bf3)"></div><div class="chip-label">NTG gradient</div><div class="chip-hex">Wordmark and primary CTA</div></div>
+    </div>
+    <h3>Paper surfaces</h3>
+    <table>
+      <thead><tr><th>Sample</th><th>Layer</th><th>Hex</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><span class="swatch-cell" style="background:#fffcf7"></span></td><td>Page paper</td><td class="hex">#fffcf7</td><td>Default page and dashboard background</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#f3f0ea"></span></td><td>Panel paper</td><td class="hex">#f3f0ea</td><td>Section wells and chart headers</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#ebe6de"></span></td><td>Nested paper</td><td class="hex">#ebe6de</td><td>Deeper inset only, sparingly</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#3d3028"></span></td><td>Body ink</td><td class="hex">#3d3028</td><td>Paragraphs on paper. Not a brand swatch.</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#5c4f45"></span></td><td>Secondary labels</td><td class="hex">#5c4f45</td><td>Captions, hints, source notes</td></tr>
+      </tbody>
+    </table>
+    <h3>Metallic accent palette</h3>
+    <p>Thin hardware accents only. Not chart categories or status colors.</p>
+    <table>
+      <thead><tr><th>Sample</th><th>Metallic</th><th>Hex</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><span class="swatch-cell" style="background:#d8a850"></span></td><td>Shield gold</td><td class="hex">#d8a850</td><td>Thin rules, title underlines</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#b07828"></span></td><td>Shield gold dark</td><td class="hex">#b07828</td><td>Rim accent on shield art</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#b66a3c"></span></td><td>Copper</td><td class="hex">#b66a3c</td><td>Warm callout detail</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#7a512b"></span></td><td>Bronze</td><td class="hex">#7a512b</td><td>Dark warm divider</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#a7a9ac"></span></td><td>Silver</td><td class="hex">#a7a9ac</td><td>Neutral metallic accent</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#3f474d"></span></td><td>Gunmetal</td><td class="hex">#3f474d</td><td>Dark premium border</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="charts">Graphs, charts, and tables</h2>
+    <p>One hex per channel in every chart, funnel, legend, and table swatch. Align live dashboard tokens in <span class="hex">index.html</span> when these change.</p>
+    <h3>Marketing channel colors</h3>
+    <table>
+      <thead><tr><th>Sample</th><th>Channel</th><th>Hex</th></tr></thead>
+      <tbody>
+        <tr><td><span class="swatch-cell" style="background:#0d9488"></span></td><td>Search / PPC / Google Ads</td><td class="hex">#0d9488</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#1e3a8a"></span></td><td>LSA</td><td class="hex">#1e3a8a</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#b23a78"></span></td><td>Website</td><td class="hex">#b23a78</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#0f766e"></span></td><td>Organic</td><td class="hex">#0f766e</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#7c3aed"></span></td><td>Yelp</td><td class="hex">#7c3aed</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#0284c7"></span></td><td>Justia</td><td class="hex">#0284c7</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#7f234f"></span></td><td>FindLaw</td><td class="hex">#7f234f</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#48cae4"></span></td><td>Direct Referral</td><td class="hex">#48cae4</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#1d1d1f"></span></td><td>Apple Maps</td><td class="hex">#1d1d1f</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#64748b"></span></td><td>Other</td><td class="hex">#64748b</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="type">Typography</h2>
+    <div class="font-row">
+      <div class="font-specimen">
+        <div class="label">Serif body · cockpit and long-form</div>
+        <div class="font-serif">Georgia or Times New Roman. Primary reader text for dashboards, memos, and client-facing print when the firm wants a traditional legal tone.</div>
+      </div>
+      <div class="font-specimen">
+        <div class="label">Georgia UI labels</div>
+        <div class="font-serif">Section bars, table headers, and KPI labels use Georgia bold on shield blue bars or paper panels.</div>
+      </div>
+      <div class="font-specimen">
+        <div class="label">Monospace · hex and data tokens</div>
+        <div class="font-mono">#3a1a6e · ui-monospace / Menlo for specs and developer handoff only.</div>
+      </div>
+    </div>
+    <h3>Minimum sizes and styles</h3>
+    <table>
+      <thead><tr><th>Element</th><th>Font</th><th>Min size</th><th>Weight / style</th></tr></thead>
+      <tbody>
+        <tr><td>Cover / document title</td><td>Georgia</td><td>26 pixels web, 18 point print</td><td>Bold, shield navy, peacock gradient underline 4 pixels</td></tr>
+        <tr><td>Section bar (H2)</td><td>Georgia</td><td>14 point</td><td>Bold, uppercase, white on shield blue fill</td></tr>
+        <tr><td>Subsection (H3)</td><td>Georgia</td><td>12 point</td><td>Bold, shield navy, Title Case</td></tr>
+        <tr><td>Body on light</td><td>Georgia</td><td>18 pixels, 11 point print</td><td>Regular, line-height 1.65 to 1.7</td></tr>
+        <tr><td>Cockpit body</td><td>Georgia</td><td>18 pixels</td><td>Regular, memo tone</td></tr>
+        <tr><td>UI labels and hints</td><td>Georgia</td><td>14 pixels minimum</td><td>Semibold labels, muted secondary hints</td></tr>
+        <tr><td>NTGUILT kicker on dark</td><td>Georgia</td><td>12 point</td><td>Bold, electric teal #00d4c4 on #040810</td></tr>
+        <tr><td>Table headers</td><td>Georgia</td><td>10 point</td><td>Bold, Title Case, paper panel fill</td></tr>
+        <tr><td>Links on light</td><td>Georgia</td><td>Same as parent</td><td>Gem royal #6d28d9, always underlined</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="ada">Accessibility and contrast</h2>
+    <ul>
+      <li>On paper surfaces, body text uses body ink #3d3028 or gem royal #6d28d9. Never #f0f4fc, white, or light gray alone on light panels.</li>
+      <li>Section bars use white label on shield blue #1e3a8a. Do not place white text on paper except inside filled dark bars.</li>
+      <li>Links must be underlined and gem royal on light backgrounds. Do not rely on color alone for meaning; keep words, icons, or legends visible.</li>
+      <li>Chart numbers on light plots use body ink or #111. Never white numerals sitting inside bar fills.</li>
+      <li>Semantic red, yellow, and green are for negative, caution, and positive states only. Pair with arrows, words, or corner marks for color-blind readers.</li>
+      <li>Focus rings: 2px outline on interactive controls using royal mid #4c1d95 where the product allows custom focus styles.</li>
+      <li>Percentage change labels stay black regular weight. Do not color or bold MoM deltas for status alone.</li>
+    </ul>
+
+    <h2 id="examples">Good and bad examples</h2>
+    <h3>Color and peacock energy</h3>
+    <div class="example-grid">
+      <div class="example-good">
+        <p class="example-mark">Good</p>
+        <div class="example-demo">
+          <div class="demo-kicker">CAMPAIGN KICKER</div>
+          Body on paper with a <span class="demo-link">gem royal link</span><span class="demo-accent"></span>
+        </div>
+      </div>
+      <div class="example-bad">
+        <p class="example-mark">Bad</p>
+        <div class="example-demo" style="background:#e8e0d5;color:#8a8078">
+          Flat taupe panel, no teal kicker, muddy link color, tan fill blocks.
+        </div>
+      </div>
+    </div>
+    <h3>Typography</h3>
+    <div class="example-grid">
+      <div class="example-good">
+        <p class="example-mark">Good</p>
+        <div class="example-demo" style="font-size:18px">Georgia body at 18 pixels on paper.</div>
+      </div>
+      <div class="example-bad">
+        <p class="example-mark">Bad</p>
+        <div class="example-demo" style="font-family:system-ui,sans-serif;font-size:12px;color:#999">Roboto 12px gray on paper.</div>
+      </div>
+    </div>
+    <h3>Links and contrast</h3>
+    <div class="example-grid">
+      <div class="example-good">
+        <p class="example-mark">Good</p>
+        <div class="example-demo">Chart label 42 · <span class="demo-link">View source</span></div>
+      </div>
+      <div class="example-bad">
+        <p class="example-mark">Bad</p>
+        <div class="example-demo">Chart label <span style="color:#fff;background:#c45c26;padding:0 0.35rem;border-radius:3px">42</span> on a light bar with no text label.</div>
+      </div>
+    </div>
+    <h3>NTGUILT gradient</h3>
+    <div class="example-grid">
+      <div class="example-good">
+        <p class="example-mark">Good</p>
+        <div class="example-demo" style="background:#040810;color:#ececf2;padding:0.65rem">
+          <div class="demo-kicker">NOT GUILTY CTA</div>
+          <div class="demo-gradient"></div>
+        </div>
+      </div>
+      <div class="example-bad">
+        <p class="example-mark">Bad</p>
+        <div class="example-demo">
+          Rainbow gradient on letterhead mock with no approval.
+          <div class="demo-gradient" style="background:linear-gradient(90deg,red,yellow,lime,blue)"></div>
+        </div>
+      </div>
+    </div>
+    <h3>Channel swatches</h3>
+    <div class="example-grid">
+      <div class="example-good">
+        <p class="example-mark">Good</p>
+        <div class="example-demo demo-swatches">
+          Search <span style="background:#0d9488"></span>
+          Website <span style="background:#b23a78"></span>
+          same hex in chart and table.
+        </div>
+      </div>
+      <div class="example-bad">
+        <p class="example-mark">Bad</p>
+        <div class="example-demo demo-swatches">
+          Search <span style="background:#7c5cff"></span>
+          Search again <span style="background:#6d28d9"></span>
+          two purple neighbors, different hex each chart.
+        </div>
+      </div>
+    </div>
+
+    <h2 id="assets">Logos and icons</h2>
+    <p>Use the current production Pav Law marks below only. Do not use peacock refresh wordmarks, feather shield art, or concept logos from agency drafts unless marketing approves a full rebrand.</p>
+    <div class="logo-grid">
+      <div class="logo-card">
+        <div class="logo-preview" style="background:#fffcf7;border:1px solid #ebe6de"><img src="assets/brand-guide/pav-law-logo-horizontal.png" alt="Pav Law horizontal wordmark" /></div>
+        Horizontal wordmark. Website header, email signatures, wide banners, co-brand rows. Default firm lockup.
+      </div>
+      <div class="logo-card">
+        <div class="logo-preview" style="background:#fffcf7;border:1px solid #ebe6de"><img src="assets/brand-guide/pav-law-logo-square.jpg" alt="Pav Law square mark" /></div>
+        Square mark. Social avatars, favicon source, tight squares when the horizontal does not fit.
+      </div>
+      <div class="logo-card">
+        <div class="logo-preview" style="background:#1e3a8a"><img src="assets/brand-guide/pav-law-shield-mark.png" alt="Pav Law shield mark" /></div>
+        Shield mark on navy. Swag, print, and approved campaign lockups. Not the peacock feather shield concept.
+      </div>
+      <div class="logo-card">
+        <div class="logo-preview" style="background:linear-gradient(135deg,#00d4c4,#7c5cff,#b24bf3);color:#fff;font-family:Georgia,serif;font-weight:700">NOT GUILTY</div>
+        NTGUILT gradient type. Ads, ntguilt.com, and campaign social only. Not a substitute for the firm wordmark.
+      </div>
+    </div>
+
+    <h2 id="mood">Mood board direction</h2>
+    <p>Placeholder for future mood boards. Marketing will add photography, feather texture, and NTGUILT plate references here.</p>
+
+    <h2 id="ntguilt">NTGUILT on the same peacock system</h2>
+    <div class="ntg-dark">
+      <h3>NTGUILT core swatches</h3>
+      <div class="palette-grid">
+        <div class="chip"><div class="chip-color" style="background:#040810"></div><div class="chip-label">Background</div><div class="chip-hex">#040810</div></div>
+        <div class="chip"><div class="chip-color" style="background:#0a1020"></div><div class="chip-label">Card</div><div class="chip-hex">#0a1020</div></div>
+        <div class="chip"><div class="chip-color" style="background:#00d4c4"></div><div class="chip-label">Electric teal</div><div class="chip-hex">#00d4c4 · headers, links</div></div>
+        <div class="chip"><div class="chip-color" style="background:#4d8bff"></div><div class="chip-label">Electric blue</div><div class="chip-hex">#4d8bff · icon strokes</div></div>
+        <div class="chip"><div class="chip-color" style="background:#7c5cff"></div><div class="chip-label">Violet</div><div class="chip-hex">#7c5cff · gradient mid</div></div>
+        <div class="chip"><div class="chip-color" style="background:#b24bf3"></div><div class="chip-label">Magenta</div><div class="chip-hex">#b24bf3 · gradient end</div></div>
+        <div class="chip"><div class="chip-color" style="background:#ececf2"></div><div class="chip-label">Body text</div><div class="chip-hex">#ececf2</div></div>
+        <div class="chip"><div class="chip-color" style="background:#9494a8"></div><div class="chip-label">Muted</div><div class="chip-hex">#9494a8</div></div>
+      </div>
+      <p>Wordmark and primary CTA: gradient teal, violet, magenta at 90 or 135 degrees. Request the current NTGUILT render pack before editing live ads.</p>
+    </div>
+    <h3>NTGUILT campaign icons</h3>
+    <div class="icon-samples">
+      <div class="icon-card"><img src="assets/brand-guide/bul-shield.svg" alt="" />Shield bullet</div>
+      <div class="icon-card"><img src="assets/brand-guide/bul-dui.svg" alt="" />DUI bullet</div>
+      <div class="icon-card"><img src="assets/brand-guide/bul-ticket.svg" alt="" />Ticket bullet</div>
+    </div>
+    <table>
+      <thead><tr><th>Asset type</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>License plate / TRON hero scenes</td><td>Performed well in digital and print. Continue building on plate and TRON hero scenes for Search and display.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <p class="hex">Gilded Goose Limited · Pav Law brand guidelines · Revised 12/27/2026</p>
+    </div>
+  </div>
+</body>
+</html>
