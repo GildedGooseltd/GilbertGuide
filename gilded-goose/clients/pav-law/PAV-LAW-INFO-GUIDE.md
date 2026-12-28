@@ -36,7 +36,7 @@ Keep 17 shown, drop duplicate `Military Criminal Defense` (covered by `Military 
 
 Final paste list: Criminal Defense, DUI Defense, DWAI Defense, Domestic Violence Defense, Assault Defense, Drug Crime Defense, Sex Crime Defense, Theft & Property Crime Defense, Colorado Criminal Defense, Military & Veterans Defense, Felony Defense, Misdemeanor Defense, Traffic Offenses Defense, Express Consent DMV Hearings, Immigration Consequences of Criminal Charges, Marijuana Possession & Distribution, CDL Defense, Record Sealing & Post Conviction, Weapons Charges Defense, Protection Orders Defense.
 
-Rotation bench (swap in by season): Warrants and Failure to Appear, Probation Violations Defense, Federal Criminal Defense.
+Rotation bench (5 more, swap in by season): Warrants and Failure to Appear, Probation Violations Defense, Federal Criminal Defense, Harassment and Stalking Defense, Juvenile Defense.
 
 Firm does NOT do white collar — flag `White Collar Crimes`, `Mail Fraud`, `Wire Fraud` tiles/pages for removal from home + areas page. (2026-12-28)
 
