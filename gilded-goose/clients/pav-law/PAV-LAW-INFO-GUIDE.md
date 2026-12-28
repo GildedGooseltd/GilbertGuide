@@ -30,6 +30,14 @@ Updated: 2026-12-28 (America/Denver)
 >
 > Learn more at pav.law or call (719) 888-7888.
 
+## LinkedIn specialties (final 20, 2026-12-28)
+
+Keep 17 shown, drop duplicate `Military Criminal Defense` (covered by `Military & Veterans Defense`), add 3: `DWAI Defense`, `Weapons Charges Defense`, `White Collar Defense`.
+
+Final paste list: Criminal Defense, DUI Defense, DWAI Defense, Domestic Violence Defense, Assault Defense, Drug Crime Defense, Sex Crime Defense, Theft & Property Crime Defense, Colorado Criminal Defense, Military & Veterans Defense, Felony Defense, Misdemeanor Defense, Traffic Offenses Defense, Express Consent DMV Hearings, Immigration Consequences of Criminal Charges, Marijuana Possession & Distribution, CDL Defense, Record Sealing & Post Conviction, Weapons Charges Defense, White Collar Defense.
+
+Rotation bench (swap in by season): Protection Orders Defense, Warrants and Failure to Appear, Probation Violations Defense, Federal Criminal Defense.
+
 ## Firm facts
 
 - Name: Pav Law. Site: https://pav.law/. Email: info@pav.law
