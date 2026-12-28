@@ -1184,11 +1184,12 @@ window.PROJECT_DATA = {
         }
       ],
       "completedItems": [
-        "(None — discovery starts on kickoff)"
+        "2026-12-28: Pav Law LinkedIn company updates done — 1,870-char overview with bulleted counties + full practice list, 20 specialties locked (white collar out), locked taglines live",
+        "2026-12-28: Andrew personal LinkedIn updates done — headline, bio (no `I`-starts, bio not ad), Experience per rebrand locks"
       ],
       "inProgressItems": [
-        "LinkedIn company showcase exists but shows low follower count and 2024-era launch copy — needs refresh",
-        "Andrew + Casey personal LinkedIn and directory profiles — audit not started",
+        "Casey personal LinkedIn + directory profiles — audit not started (Andrew done 2026-12-28)",
+        "LinkedIn company showcase — sunset or suppress duplicate of main company page",
         "GBP attorney verification support for Casey — outreach drafted in project tracker; fold into this scope",
         "Partial UTM logic already drafted for Pav Law contact-page URLs (project tracker) — extend naming scheme to all profile links in this project",
         "GBP social links previously cleaned (B8 completed) — verify firm and attorney photos still current"
