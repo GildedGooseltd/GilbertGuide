@@ -38,12 +38,29 @@ Sources: pav.law sitemaps + page fetches 2026-12-28; LinkedIn company + showcase
 
 Full swap research: buzzword retire list (passionate, strategic, results-driven, expert, aggressive, fight, premier, trusted) and guardian-verb set (protect, steady, stand with, discreet, clear) locked in CONTENT-PERSONA-LOCK.md.
 
+## Homepage specialty adds (queued for pav.law grid)
+
+- Marijuana DUI + DUID (marijuana) — new tile or DUI sub-row: `Marijuana DUI & drugged driving defense — roadside tests, blood draws, express consent`
+- Marijuana possession over limit, illegal distribution, underage marijuana — under Drug Offenses or standalone: `Colorado marijuana limits, distribution without license, campus + employment impact`
+- Federal Charges — exists on areas page, missing on home grid
+- Harassment & Stalking — exists on areas page, missing on home grid
+- Robbery & Burglary — exists on areas page, missing on home grid (single tile)
+- Menacing — exists on areas page, missing on home grid
+- Military & Veterans Defense — active-duty page exists, homepage has no tile (Fort Carson angle)
+- CDL Defense — CDL page exists, fold into Traffic tile qualifier
+- Record Sealing & Post-Conviction — 2 blogs exist, no tile
+- Juvenile Defense — no tile, parent searchers
+- Internet & Cyber Crimes — sex-crimes adjacent, searched separately
+
+Keyword rule for tiles: `X Defense in [County]` sublines carry the SEO, not the tile name. Tile stays plain (`DUI & DWAI`), subline carries `Colorado Springs DUI, El Paso County DWAI, marijuana DUI`.
+
 ## Open decisions for Kate
 
-1. Service footprint: lock 4 core vs 6 with Adams + Denver?
-2. Tagline: lock `Steady defense. Clear next steps.` as primary?
+1. Service footprint: lock full ad-county list (6 hubs + any missing)?
+2. Values line: pick replacement for `compassion, respect, dedication` (4 options open)?
 3. Team headcount + titles to publish on home vs team index?
 4. Phone: 888-7888 as sole CTA, or keep 530-7464 as secondary?
+5. Homepage tiles: approve marijuana + 10 adds above, or start with marijuana + military/CDL + record sealing?
 
 ## History
 
