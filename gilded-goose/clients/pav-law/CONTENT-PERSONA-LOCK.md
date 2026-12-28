@@ -2,6 +2,8 @@
 
 Updated: 2026-12-28 (America/Denver)
 
+Source of truth: [PAV-LAW-INFO-GUIDE.md](PAV-LAW-INFO-GUIDE.md) — update that guide first, then this lock.
+
 ## Newest lock (2026-12-28) — Swap to language proving to convert
 
 Use guardian verbs over war verbs. Use person-first over label-first. Use proof over adjectives.

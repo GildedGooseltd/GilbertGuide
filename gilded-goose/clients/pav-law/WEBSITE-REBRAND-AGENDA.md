@@ -2,6 +2,8 @@
 
 Updated: 2026-12-28 (America/Denver)
 
+Source of truth: [PAV-LAW-INFO-GUIDE.md](PAV-LAW-INFO-GUIDE.md) — update that guide first, then this agenda.
+
 ## Newest locks (2026-12-28)
 
 - Hero `When Your Freedom Is at Risk` is retired. Replacement lead: `Colorado Criminal Defense Lawyer in Colorado Springs / Clear advice from the first call.`
