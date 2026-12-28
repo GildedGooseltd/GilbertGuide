@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status Updates chips · edit</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; margin: 24px; max-width: 1100px; color: #1a1a1a; }
+    h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 8px; }
+    p { margin: 0 0 16px; line-height: 1.45; }
+    table { border-collapse: collapse; width: 100%; font-size: 15px; }
+    th, td { border: 1px solid #c8c8c8; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f4f4f4; font-weight: 600; }
+    td[contenteditable="true"]:focus { outline: 2px solid #6b4ce6; background: #fffef8; }
+    .actions { margin: 20px 0; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    button { font-size: 15px; padding: 10px 18px; cursor: pointer; border: 1px solid #333; background: #fff; border-radius: 6px; }
+    button.primary { background: #2d2d2d; color: #fff; border-color: #2d2d2d; }
+    #msg { font-size: 14px; color: #0a6b0a; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <h1>Status Updates · overview chips</h1>
+  <p>Click any cell and type. When you download, replace <code>content/status-chips.csv</code> with the file, then run <code>npm run build</code> in project-picker and refresh the Guide.</p>
+  <div class="actions">
+    <button type="button" class="primary" id="download">Download status-chips.csv</button>
+    <span id="msg"></span>
+  </div>
+  <table id="grid">
+    <thead>
+      <tr><th>project</th><th>bullet</th><th>status</th><th>pct</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <script>
+    const ROWS = [
+["Yelp","Phone Routing & Tracking","done","100"],
+["Yelp","Yelp Messaging and Content","done","100"],
+["Yelp","Tracking & Dashboards","done","100"],
+["Yelp","Insurance Envelope and Handout","done","100"],
+["Yelp","Email Nurture Campaign","done","100"],
+["AdEnhance","Forms & landings","waiting","30"],
+["AdEnhance","Ad 1 · Criminal mischief","waiting","10"],
+["AdEnhance","Ad 2 graphics","waiting","10"],
+["AdEnhance","Ad 2 · College towns / trade schools","waiting","10"],
+["AdEnhance","Semester mailer","waiting","10"],
+["AdEnhance","Video inventory review","waiting","10"],
+["AdEnhance","Ad 1 graphics","waiting","5"],
+["AdEnhance","Clips after Search live","waiting","0"],
+["LegalDirs","Justia refresh","done","100"],
+["LegalDirs","FindLaw refresh","done","100"],
+["LegalDirs","URL and content tracking","launched","100"],
+["LegalDirs","Lawyer questionnaire","active","100"],
+["LegalDirs","Directory Profile(s)","active","70"],
+["LegalDirs","Dedicated HubSpot DID","waiting","100"],
+["LegalDirs","Jr Attorney Digital Brand Update Guide","waiting","0"],
+["TsMgmt","MyCase and KLO hygiene","active","100"],
+["TsMgmt","Google Workspace admin","done","100"],
+["TsMgmt","Bluehost and pav.law hosting","active","70"],
+["TsMgmt","Ops Dashboard and KPI source touch","wip","75"],
+["TsMgmt","Subscription and tooling cuts","done","100"],
+["TsMgmt","Light IT and Gabriel computer plan","waiting","25"],
+["HsWebRebuild","Help Desk","waiting","20"],
+["HsWebRebuild","Phone Setup & Routing","wip","40"],
+["HsWebRebuild","Lead Source Tracking","wip","35"],
+["HsWebRebuild","Yelp Zapier","active","70"],
+["HsWebRebuild","Social Hub","waiting","15"],
+["HsWebRebuild","Pages","wip","25"],
+["HsWebRebuild","SEO/AEO","waiting","20"],
+["HsWebRebuild","Brand Refresh","wip","30"],
+["HsWebRebuild","Directories & Redirects","waiting","15"],
+["HsWebRebuild","Project Management","active","50"],
+["StatusAdHoc","December KPI incoming net revenue all months","done","100"],
+["StatusAdHoc","KPI revenue no PDF blend agent lock","done","100"],
+["StatusAdHoc","Insurance mailer solo tile removal","wip","40"],
+["StatusAdHoc","Address postcard queue still on mailer pack","wip","60"],
+["StatusAdHoc","Campus utility promo print","waiting","10"],
+["StatusAdHoc","Safety First kit insert card","waiting","0"]
+    ];
+    const tb = document.querySelector("#grid tbody");
+    for (const r of ROWS) {
+      const tr = document.createElement("tr");
+      for (const cell of r) {
+        const td = document.createElement("td");
+        td.contentEditable = "true";
+        td.textContent = cell;
+        tr.appendChild(td);
+      }
+      tb.appendChild(tr);
+    }
+    function csvEscape(s) {
+      const t = String(s || "").trim();
+      if (/[",\n]/.test(t)) return '"' + t.replace(/"/g, '""') + '"';
+      return t;
+    }
+    function buildCsv() {
+      const lines = [
+        "# Status Updates chips. project = file id (Yelp AdEnhance LegalDirs TsMgmt HsWebRebuild StatusAdHoc). Save then npm run build.",
+        "project,bullet,status,pct"
+      ];
+      for (const tr of tb.querySelectorAll("tr")) {
+        const c = [...tr.children].map(td => td.textContent.trim());
+        if (c.length < 4) continue;
+        lines.push(c.map(csvEscape).join(","));
+      }
+      return lines.join("\n") + "\n";
+    }
+    document.getElementById("download").addEventListener("click", () => {
+      const blob = new Blob([buildCsv()], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "status-chips.csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      document.getElementById("msg").textContent = "Downloaded. Replace content/status-chips.csv in project-picker, then npm run build.";
+    });
+  </script>
+</body>
+</html>

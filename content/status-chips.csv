@@ -1,0 +1,40 @@
+# Status Updates chips. project = file id (Yelp AdEnhance LegalDirs TsMgmt HsWebRebuild StatusAdHoc). Save then npm run build.
+project,bullet,status,pct
+Yelp,Phone Routing & Tracking,done,100
+Yelp,Yelp Messaging and Content,done,100
+Yelp,Tracking & Dashboards,done,100
+Yelp,Insurance Envelope and Handout,done,100
+Yelp,Email Nurture Campaign,done,100
+AdEnhance,Emergency holiday campaign,active,90
+AdEnhance,Winter emergency mailer,done,100
+AdEnhance,HubSpot phone line,wip,40
+AdEnhance,Graphic set,wip,30
+AdEnhance,Search expansion lanes,wip,15
+AdEnhance,Video inventory review,wip,60
+HsWebRebuild,Forms & landings,wip,30
+LegalDirs,Justia and FindLaw,done,100
+LegalDirs,Digital Brand Update Guidelines,wip,70
+LegalDirs,Apple Maps,active,60
+LegalDirs,LinkedIn,wip,65
+TsMgmt,MyCase and KLO hygiene,active,100
+TsMgmt,Google Workspace admin,done,100
+TsMgmt,Bluehost and pav.law hosting,active,70
+TsMgmt,Ops Dashboard and KPI source touch,wip,75
+TsMgmt,Subscription and tooling cuts,done,100
+TsMgmt,Light IT and Gabriel computer plan,waiting,25
+HsWebRebuild,Help Desk,waiting,20
+HsWebRebuild,Phone Setup & Routing,wip,40
+HsWebRebuild,Lead Source Tracking,wip,35
+HsWebRebuild,Yelp Zapier,active,70
+HsWebRebuild,Social Hub,waiting,15
+HsWebRebuild,Pages,wip,25
+HsWebRebuild,SEO/AEO,waiting,20
+HsWebRebuild,Brand Refresh,wip,30
+HsWebRebuild,Directories & Redirects,waiting,0
+HsWebRebuild,Project Management,active,50
+StatusAdHoc,December KPI incoming net revenue all months,done,100
+StatusAdHoc,KPI revenue no PDF blend agent lock,done,100
+StatusAdHoc,Insurance mailer solo tile removal,wip,40
+StatusAdHoc,Address postcard queue still on mailer pack,wip,60
+StatusAdHoc,Campus utility promo print,waiting,10
+StatusAdHoc,Safety First kit insert card,waiting,0
