@@ -8,7 +8,20 @@ Updated: 2026-12-28 (America/Denver)
 - Phone: (719) 888-7888 primary everywhere. 530-7464 backup only.
 - Service area: homepage core is El Paso, Teller, Douglas, Arapahoe. Adams + Denver hubs exist. Full served list pending Kate — the 60-county table is NOT the source of truth.
 - LinkedIn: no false-accusation story unless approved as later campaign/post. Engineering = education only.
+- LinkedIn company overview (1,865 chars, 2026-12-28): paste-ready in section below. Counties listed = 6 hub counties; expand once Kate sends full list.
 - Referenced by: [WEBSITE-REBRAND-AGENDA.md](WEBSITE-REBRAND-AGENDA.md) + [CONTENT-PERSONA-LOCK.md](CONTENT-PERSONA-LOCK.md). Update this guide first, then those docs.
+
+## LinkedIn company overview (paste-ready, 1,865 chars)
+
+> Pav Law is a Colorado criminal defense firm based in Colorado Springs, founded in 2024 by Andrew Brown. Clear advice when everything feels uncertain. Know where you stand. Know what comes next.
+>
+> Defense covers DUI and DWAI, domestic violence, assault and violent crimes, drug offenses, sex crimes, felony charges, misdemeanor charges, theft and property crimes, traffic offenses, warrants and failure to appear, weapons charges, white collar crimes, protection orders, probation violations, harassment and stalking, burglary, robbery, criminal mischief, menacing, kidnapping, federal charges, mail fraud and wire fraud.
+>
+> Clients come from El Paso County (Colorado Springs, Fountain, Monument, Manitou Springs, Security-Widefield), Teller County (Woodland Park, Cripple Creek, Florissant, Victor), Douglas County (Castle Rock, Parker, Highlands Ranch, Lone Tree, Castle Pines), Arapahoe County (Aurora, Centennial, Englewood, Littleton, Greenwood Village), Adams County (Thornton, Westminster, Brighton, Commerce City, Northglenn), Denver County and surrounding Front Range communities. Municipal, county and district courts included.
+>
+> The firm operates on compassion, respect and dedication to the truth, with a growing team led by Andrew Brown with Casey Dinaro, plus case management and paralegal support. Focus stays on clear advice, careful evidence review, and defense built around the person, not just the charge. Support includes early case assessment, evidence and discovery review, negotiation toward dismissal or reduction where appropriate, and trial-ready preparation. Experience includes defense around military, law enforcement and CDL concerns near Fort Carson and across commuter corridors. The firm holds 150+ Google reviews and offers flat-fee, transparent pricing with a free 30-minute consultation.
+>
+> Learn more at pav.law or call (719) 888-7888.
 
 ## Firm facts
 
