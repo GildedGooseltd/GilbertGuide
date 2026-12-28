@@ -53,7 +53,7 @@ Bio (396 chars, no `I`-starts, bio not ad):
 
 Note: county list above reflects 4 core + 2 hubs pending final lock. Update this block once Kate locks 4 vs 6.
 
-Tagline lead: `Steady defense. Clear next steps.` Alts held: `In your corner, statewide.` / `Defense built around the person, not just the charge.` / `Know where you stand. Know what comes next.`
+Tagline locks (2026-12-28): `Clear advice when everything feels uncertain.` + `Know where you stand. Know what comes next.` Prior lead held as alt: `Steady defense. Clear next steps.` Other alts: `In your corner.` / `Defense built around the person, not just the charge.`
 
 ## History
 

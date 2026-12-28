@@ -5,9 +5,9 @@ Updated: 2026-12-28 (America/Denver)
 ## Newest locks (2026-12-28)
 
 - Hero `When Your Freedom Is at Risk` is retired. Replacement lead: `Colorado Criminal Defense Lawyer in Colorado Springs / Clear advice from the first call.`
-- Tagline lead: `Steady defense. Clear next steps.` Alt: `In your corner, statewide.` — pending Kate pick for lockup pairing with SEO line.
+- Tagline locks: `Clear advice when everything feels uncertain.` + `Know where you stand. Know what comes next.` Prior lead `Steady defense. Clear next steps.` held as alt.
 - Phone lock: (719) 888-7888 everywhere. 530-7464 refs move to backup or removal.
-- Service area correction: core 4 per homepage are El Paso, Teller, Douglas, Arapahoe. Adams + Denver have real hub pages. The 60-county table on `/service-areas/` overstates — NOT all counties. Confirm 4 vs 6 before rebuild.
+- Service area: homepage 4 + Adams/Denver hubs are incomplete per Kate — full served-county list still needed. The 60-county table on `/service-areas/` is NOT the source of truth. Awaiting Kate's authoritative list before rebuild.
 - Team: reflect growing team (Andrew, Casey, America + Romina, Gabriel per homepage). Sitemap lists 3 profiles only — reconcile before publishing headcount.
 - No false-accusation story on LinkedIn unless approved as later campaign/post. Site keeps Andrew's Story where it lives.
 - Engineering is education background only, not lead message. Keep in Education section.
