@@ -323,6 +323,32 @@
       gap: var(--space-md);
       align-items: stretch;
     }
+    .project-tile-adhoc-head {
+      margin-top: calc(var(--space-md) + var(--space-lg));
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border);
+    }
+    .unbilled-adhoc-list {
+      margin: 0 0 var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      list-style: none;
+      border-radius: 10px;
+      border: 1px solid rgba(45, 90, 61, 0.22);
+      background: rgba(232, 245, 236, 0.55);
+    }
+    .unbilled-adhoc-row {
+      margin: 0;
+      padding: 0.35rem 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gg-forest-deep, #1b4332);
+      line-height: 1.45;
+    }
+    .unbilled-adhoc-row + .unbilled-adhoc-row {
+      border-top: 1px solid rgba(45, 90, 61, 0.12);
+      margin-top: 0.25rem;
+      padding-top: 0.5rem;
+    }
     .project-tile {
       display: flex;
       flex-direction: column;
@@ -12703,12 +12729,12 @@
 
   <script src="pages-config.js?v=20260717-toc3col-r2"></script>
   <script src="config.js" onerror="/* local override optional */"></script>
-  <script src="projects-data.js?v=20261224-adenhance-v2"></script>
+  <script src="projects-data.js?v=20261228-adenhance-trim"></script>
   <script src="recommendations-data.js?v=20260727-hubspot-casey-r1"></script>
-  <script src="dui-goal-data.js?v=20261225-mycase-refresh"></script>
+  <script src="dui-goal-data.js?v=20261227-mycase-refresh"></script>
   <script src="goals-data.js?v=20261203-proposed-goals"></script>
-  <script src="kpi-report.js?v=20261225-full-refresh"></script>
+  <script src="kpi-report.js?v=20261228-dl-publish"></script>
   <script src="metrics-feedback.js?v=20260715-comments-off"></script>
-  <script src="app.js?v=20261224-tsmgmt-tile-last"></script>
+  <script src="app.js?v=20261228-unbilled-adhoc"></script>
 </body>
 </html>
