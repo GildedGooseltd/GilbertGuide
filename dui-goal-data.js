@@ -14,12 +14,12 @@ window.DUI_GOAL_DATA = {
   label: "DUI",
   definition:
     "Client contacts with Created date in 2026 in the Auto stack: DUI practice-area rule, or literal (Traffic) tag with no DUI/DWAI matter. Chart = two buckets. DUI/DWAI = practice DUI rule. Traffic = (Traffic) tag only.",
-  sourceFile: "Downloads/Contact_12-27-2026.csv",
+  sourceFile: "Downloads/Contact_12-28-2026.csv",
   exportStrictCount: 26,
   exportNote:
-    "Recheck 12/27/2026 from Contact_12-27-2026.csv. DUI/DWAI 26, Traffic 47, Auto total 73. Thermostat and Team Goal pace use DUI/DWAI 26 only vs goal 50. Emergency auto since 12/15 = 8.",
-  updatedAt: "2026-12-27",
-  notes: "Verified from Cases (practice area) on Contact_12-27-2026.csv. Emergency row counts Client creates on or after 12/15/2026 in the auto stack.",
+    "Recheck 12/28/2026 from Contact_12-28-2026.csv. DUI/DWAI 26, Traffic 47, Auto total 73 unchanged from 12/27 recount. Thermostat and Team Goal pace use DUI/DWAI 26 only vs goal 50. Emergency auto since 12/15 = 8.",
+  updatedAt: "2026-12-28",
+  notes: "Verified from Cases (practice area) on Contact_12-28-2026.csv. Emergency row counts Client creates on or after 12/15/2026 in the auto stack.",
   autoColumns: [
     { label: "DUI/DWAI", current: 26, vsTarget: true },
     { label: "Traffic", current: 47, vsTarget: false }
