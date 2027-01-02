@@ -494,14 +494,17 @@
     if (t === "revenue" || t === "completed" || t === "results" || t === "impact") return "kpis";
     if (t === "dashboards") return "kpis";
     if (t === "recs" || t === "recommendation" || t === "recommendations") return "kpis";
+    if (t === "rollup2026" || t === "rollup" || t === "2026-rollup") return "rollup2026";
     if (
+      t === "forecast2027" ||
+      t === "2027-forecast" ||
+      t === "forecast" ||
       t === "prediction" ||
       t === "predictions" ||
-      t === "forecast" ||
       t === "cash-projection" ||
       t === "recs-predictions"
     ) {
-      return "kpis";
+      return "forecast2027";
     }
     if (
       t === "picker" ||
@@ -536,6 +539,8 @@
   function viewTabHash(tab) {
     const t = normalizeViewTab(tab);
     if (t === "picker") return "proposal";
+    if (t === "rollup2026") return "rollup2026";
+    if (t === "forecast2027") return "forecast2027";
     return t;
   }
 
@@ -788,7 +793,7 @@
 
   function projectTileProgressMetaHtml(item) {
     const pack = projectProgressPack(item);
-    const pctLabel = pack.pct != null ? `${pack.pct}% complete` : "In progress";
+    const pctLabel = pack.pct != null ? `${pack.pct} complete` : "In progress";
     const startIso = projectTileStartIso(item);
     const startLabel = startIso ? americanDate(startIso) : "—";
     const closedIso = projectTileClosedIso(item);
@@ -2073,6 +2078,8 @@
         view === "kpis" ||
         view === "data" ||
         view === "leadsource" ||
+        view === "rollup2026" ||
+        view === "forecast2027" ||
         view === "recommendations" ||
         view === "wipstatus"
       ) {
@@ -2100,9 +2107,13 @@
     const isRecs = state.activeViewTab === "recommendations";
     const isPicker = state.activeViewTab === "picker";
     const isImpact = state.activeViewTab === "impact";
+    const isRollup2026 = state.activeViewTab === "rollup2026";
+    const isForecast2027 = state.activeViewTab === "forecast2027";
     const kpisPanel = document.getElementById("cockpit-panel-kpis");
     const dataPanel = document.getElementById("cockpit-panel-data");
     const leadSourcePanel = document.getElementById("cockpit-panel-leadsource");
+    const rollup2026Panel = document.getElementById("cockpit-panel-rollup2026");
+    const forecast2027Panel = document.getElementById("cockpit-panel-forecast2027");
     const wipStatusPanel = document.getElementById("cockpit-panel-wipstatus");
     const recsPanel = document.getElementById("cockpit-panel-recommendations");
     const pickerPanel = document.getElementById("cockpit-panel-picker");
@@ -2110,11 +2121,13 @@
     if (kpisPanel) kpisPanel.hidden = !isKpis;
     if (dataPanel) dataPanel.hidden = !isData;
     if (leadSourcePanel) leadSourcePanel.hidden = !isLeadSource;
+    if (rollup2026Panel) rollup2026Panel.hidden = !isRollup2026;
+    if (forecast2027Panel) forecast2027Panel.hidden = !isForecast2027;
     if (wipStatusPanel) wipStatusPanel.hidden = !isWipStatus;
     if (recsPanel) recsPanel.hidden = !isRecs;
     if (pickerPanel) pickerPanel.hidden = !isPicker;
     if (impactPanel) impactPanel.hidden = !isImpact;
-    const isReportingView = isKpis || isData || isLeadSource;
+    const isReportingView = isKpis || isData || isLeadSource || isRollup2026 || isForecast2027;
     document.body.classList.toggle("cockpit-reporting-view", isReportingView);
     ["confirm-page", "sow-page"].forEach(id => {
       const el = document.getElementById(id);
@@ -2133,6 +2146,14 @@
     if (isLeadSource && window.KPI_REPORT && typeof KPI_REPORT.renderLeadSource === "function") {
       const leadEl = document.getElementById("kpi-report-leadsource");
       if (leadEl) KPI_REPORT.renderLeadSource(leadEl);
+    }
+    if (isRollup2026 && window.KPI_REPORT && typeof KPI_REPORT.renderRollup2026 === "function") {
+      const rollEl = document.getElementById("kpi-report-rollup2026");
+      if (rollEl) KPI_REPORT.renderRollup2026(rollEl);
+    }
+    if (isForecast2027 && window.KPI_REPORT && typeof KPI_REPORT.renderForecast2027 === "function") {
+      const fcEl = document.getElementById("kpi-report-forecast2027");
+      if (fcEl) KPI_REPORT.renderForecast2027(fcEl);
     }
     if (isWipStatus) renderWipStatusPanel();
     if (isRecs && window.KPI_REPORT) {
@@ -5687,9 +5708,40 @@
     const inFlight = statusUpdatesInFlightSort(
       STATUS_UPDATES_IN_FLIGHT_IDS.map(id => byId.get(id)).filter(Boolean)
     );
-    const adHoc = [];
+    const adHoc = unbilledAdHocCompletedBullets();
     const hidden = working.filter(p => p && !allowed.has(p.id));
     return { inFlight, adHoc, hidden };
+  }
+
+  /** StatusAdHoc chips marked done · Status Updates unbilled list · chips from status-chips.csv */
+  function unbilledAdHocCompletedBullets() {
+    const item = findProjectById("StatusAdHoc");
+    const rows = Array.isArray(item?.overviewBulletStatus) ? item.overviewBulletStatus : [];
+    return rows.filter(row => {
+      const st = String(row?.status || "").toLowerCase();
+      const pct = Number(row?.pct);
+      return st === "done" || (Number.isFinite(pct) && pct >= 100);
+    });
+  }
+
+  function unbilledAdHocSectionHtml() {
+    const rows = unbilledAdHocCompletedBullets();
+    if (!rows.length) return "";
+    const list = rows
+      .map(row => {
+        const emoji = row.emoji ? `${row.emoji} ` : "";
+        const label = String(row.bullet || "").trim();
+        if (!label) return "";
+        return `<li class="unbilled-adhoc-row">${escapeHtml(emoji + label)}</li>`;
+      })
+      .filter(Boolean)
+      .join("");
+    if (!list) return "";
+    return `<div class="project-tile-grid-head project-tile-adhoc-head">
+      <h3 class="project-tile-grid-title">Unbilled ad hoc</h3>
+      <p class="project-tile-grid-note">Completed work · not yet on a program invoice</p>
+    </div>
+    <ul class="unbilled-adhoc-list" aria-label="Unbilled ad hoc completed">${list}</ul>`;
   }
 
   function projectTileBrandLogoSrc(item) {
@@ -5902,9 +5954,11 @@
            </div>
            <div class="project-tile-grid" role="list">${tileRows(inFlight)}</div>`
         : "";
+    const adhocHtml = unbilledAdHocSectionHtml();
     list.innerHTML = flightHtml
-      ? flightHtml
-      : `<p class="project-tile-empty">No in-flight projects on file. Check INDEX Show and status-chips.csv.</p>`;
+      ? flightHtml + adhocHtml
+      : adhocHtml ||
+        `<p class="project-tile-empty">No in-flight projects on file. Check INDEX Show and status-chips.csv.</p>`;
     syncExpandAllCheckbox();
     attachProjectListListeners(list);
     attachProjectListListeners(document.getElementById("research-section-wrap"));
@@ -7445,7 +7499,7 @@
   window.addEventListener("hashchange", () => {
     const next = viewTabFromLocation();
     if (normalizeViewTab(state.activeViewTab) === next) return;
-    state.activeViewTab = next;
+    setActiveViewTab(next);
     renderAllCards();
     renderSummary();
   });
@@ -7457,21 +7511,9 @@
   renderCondensedToc();
   renderAllCards();
   renderViewLayout();
-  if (state.activeViewTab === "kpis") {
-    pinKpiTabToTop();
-    requestAnimationFrame(() => {
-      pinKpiTabToTop();
-      requestAnimationFrame(pinKpiTabToTop);
-    });
-  }
   window.addEventListener("kpi-report-rendered", () => {
-    if (state.activeViewTab === "kpis" && !window.__gilbertKpiScrolledOnce) {
-      window.__gilbertKpiScrolledOnce = true;
-      pinKpiTabToTop();
-      /* Feedback wraps can shift layout after paint — re-pin once more */
-      setTimeout(pinKpiTabToTop, 50);
-      setTimeout(pinKpiTabToTop, 200);
-    }
+    if (state.activeViewTab !== "kpis") return;
+    window.__gilbertKpiScrolledOnce = true;
   }, { once: false });
   if (state.goalText.trim()) suggestPlan(true);
   else {

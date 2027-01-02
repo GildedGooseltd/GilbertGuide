@@ -2118,10 +2118,17 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   background-color: var(--kpi-tile-cyan-plot-fill) !important;
   border-color: color-mix(in srgb, #0077b6 28%, #caf0f8);
 }
-.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-revenue-mix-pie-wrap {
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-revenue-mix-pie-wrap,
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-revenue-income-bar-wrap {
   background: var(--kpi-tile-cyan-plot-grad);
   background-color: var(--kpi-tile-cyan-plot-fill);
   border-radius: 6px;
+}
+.kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-collected-mix .kpi-revenue-income-bar-chart {
+  width: 100%;
+  max-width: none;
+  max-height: calc(var(--kpi-team-goal-visual-h) - 1.35rem);
+  margin: 0 auto;
 }
 .kpi-top-team-goals-group .kpi-goal-card.kpi-stat-revenue-goal .kpi-goal-visual .kpi-metric-with-delta {
   width: 100%;
@@ -2572,6 +2579,7 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   color: var(--gg-brown);
   text-align: right;
 }
+.kpi-team-goal-drivers-metrics-title,
 .kpi-team-goal-drivers-marketing-title {
   margin: 0 0 0.28rem;
   font-size: max(9pt, 0.62rem);
@@ -2580,7 +2588,32 @@ ul.kpi-work-goal-note.kpi-answer-rate-refs a:hover {
   text-transform: uppercase;
   color: var(--gg-royal, #3a1a6e);
 }
+.kpi-team-goal-drivers-metrics-title {
+  margin-bottom: 0.35rem;
+}
 .kpi-team-goal-drivers-campaign-list {
+  margin: 0;
+  padding: 0 0 0 1.05rem;
+  font-size: max(10pt, calc(0.66rem + 2pt));
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--data-ink, #201813);
+  text-align: left;
+}
+.kpi-team-goal-drivers-operational {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid color-mix(in srgb, var(--kpi-period-pill-active, #ff1493) 22%, rgba(45, 20, 84, 0.14));
+}
+.kpi-team-goal-drivers-operational-title {
+  margin: 0 0 0.28rem;
+  font-size: max(9pt, 0.62rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--gg-royal, #3a1a6e);
+}
+.kpi-team-goal-drivers-operational-list {
   margin: 0;
   padding: 0 0 0 1.05rem;
   font-size: max(10pt, calc(0.66rem + 2pt));
